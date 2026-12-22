@@ -1,0 +1,73 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { calculatePrayerEvents as events, calculatePrayerTimes as times } from "@azanair/prayer-times";
+
+const north = { date: "2026-06-01", latitude: 69.65, longitude: 18.955, timezone: "Europe/Oslo", method: "mwl" };
+
+test("dated polar events preserve UTC and tomorrow's local clock", () => {
+  const day = events(north);
+  assert.deepEqual(day.isha, { time: "00:23", dayOffset: 1, estimated: true,
+    utcMinute: Date.UTC(2026, 5, 1, 22, 23) / 60000 });
+  assert.throws(() => times(north), /outside_day/);
+  assert.throws(() => events({...north, polar: "unresolved"}), /unresolved/);
+  assert.equal(events({...north, polar: "nearest-day"}).sunrise.estimated, true);
+  assert.throws(() => events({...north, polar: "invalid"}));
+  assert.throws(() => events({...north, highLatitude: "invalid"}));
+});
+
+test("do not invent an earlier sunset for a civil-day consumer", () => {
+  const day = { ...north, date: "2026-05-16" };
+  assert.equal(events(day).maghrib.dayOffset, 1);
+  assert.throws(() => events({...day, polar:"civil-day"}), /outside_day/);
+});
+
+test("fixed Isha crossing midnight retains its duration in the dated API", () => {
+  const input = {...north, latitude:60.17, longitude:24.94, timezone:"Europe/Helsinki",
+    method:"umm-al-qura", ramadanNight:true, date:"2026-06-21"};
+  const result = events(input);
+  assert.equal(result.isha.utcMinute - result.maghrib.utcMinute, 120);
+  assert.equal(result.isha.dayOffset, 1);
+  assert.throws(() => times({...input,polar:"civil-day"}), /outside_day/);
+});
+
+test("twilight rules are selectable without changing the horizon", () => {
+  const input = {...north, latitude:60.17, longitude:24.94, timezone:"Europe/Helsinki"};
+  const standard = events(input);
+  for (const highLatitude of ["seventh","half"]) {
+    const day = events({...input, highLatitude});
+    assert.notEqual(day.isha.time, standard.isha.time);
+    assert.deepEqual(day.maghrib,standard.maghrib);
+  }
+});
+
+for (const [timezone, latitude, longitude, rejected] of [
+  ["Europe/Oslo",69.65,18.955,5], ["Arctic/Longyearbyen",78.22,15.65,2], ["Europe/Helsinki",60.17,24.94,0],
+]) {
+  test(timezone + " 2026 civil-day estimates and adjacent-day ordering", () => {
+    let blocked = 0, prior;
+    for (let n=0; n<365; n++) {
+      const date = new Date(Date.UTC(2026,0,n+1)).toISOString().slice(0,10);
+      const input = { ...north, timezone, latitude, longitude, date };
+      const raw = events(input);
+      let day;
+      try { day = events({...input, polar:"civil-day"}); }
+      catch (error) {
+        assert.match(error.message, /outside_day/);
+        blocked++;
+        prior = undefined;
+        continue;
+      }
+      if (!raw.maghrib.estimated) assert.deepEqual(day.maghrib,raw.maghrib);
+      if (prior) {
+        assert.ok(prior < day.imsak.utcMinute);
+        assert.ok(Math.abs(day.isha.utcMinute-prior-1440) < 15);
+      }
+      for (const event of Object.values(day)) {
+        assert.equal(event.dayOffset,0);
+        if (prior) assert.ok(prior < event.utcMinute);
+        prior = event.utcMinute;
+      }
+    }
+    assert.equal(blocked,rejected);
+  });
+}

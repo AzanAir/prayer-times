@@ -7,7 +7,7 @@ TypeScript declarations and has no runtime dependencies.
 **Local alpha.** This package is private and has no registry release. Use Node.js
 24 for development. Run `npm ci`, then `npm test` and `node examples/london.mjs`.
 To use it in another project, run `npm pack` here and install the resulting
-archive with `npm install /path/to/azanair-prayer-times-0.1.0-alpha.2.tgz`.
+archive with `npm install /path/to/azanair-prayer-times-0.1.0-alpha.3.tgz`.
 
 ## One day in London
 
@@ -61,3 +61,21 @@ license. AzanAir contributions are covered by the [MIT license](LICENSE).
 [AlAdhan](https://aladhan.com/calculation-methods) provided the method reference
 and archived calendars used for [validation](docs/validation.md). This package
 contains no AlAdhan implementation or calendar archive and makes no API requests.
+
+## Ramadan and overnight events
+
+```ts
+import { calculatePrayerEvents, isRamadanNight } from "@azanair/prayer-times";
+
+const date = "2027-02-07";
+const events = calculatePrayerEvents({
+  date, latitude: 21.4225, longitude: 39.8262, timezone: "Asia/Riyadh",
+  method: "umm-al-qura",
+  // Example projected dates. Supply the confirmed local evenings when known.
+  ramadanNight: isRamadanNight(date, { firstEvening: "2027-02-07", eidEve: "2027-03-08" }),
+});
+console.log(events.isha.time, events.isha.dayOffset, events.isha.utcMinute);
+```
+
+Use calculatePrayerEvents for overnight schedules and estimation flags.
+See [method policies](docs/methods.md) for highLatitude and polar options.

@@ -29,6 +29,9 @@ export default class PrayerTimes {
   // Every field starts as an invalid Date and is only set once all prayer
   // times have been computed, so callers can't accidentally use a subset of
   // the times.
+  estimatedFajr = false;
+  estimatedIsha = false;
+  substituted = false;
   fajr = new Date(NaN);
   sunrise = new Date(NaN);
   dhuhr = new Date(NaN);
@@ -79,6 +82,7 @@ export default class PrayerTimes {
         calculationParameters,
       );
       if (resolved) {
+        this.substituted = true;
         result = resolved;
       }
     }
@@ -90,6 +94,8 @@ export default class PrayerTimes {
       return;
     }
 
+    this.estimatedFajr = result.estimatedFajr;
+    this.estimatedIsha = result.estimatedIsha;
     this.fajr = result.fajr;
     this.sunrise = result.sunrise;
     this.dhuhr = result.dhuhr;

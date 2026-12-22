@@ -8,7 +8,7 @@ at sunset. Delays in the last column are added to the named event.
 | mwl | 18° | 17° | |
 | isna | 15° | 15° | |
 | egypt | 19.5° | 17.5° | |
-| umm-al-qura | 18.5° | 90 min | Same interval all year |
+| umm-al-qura | 18.5° | 90 min | 120 min on designated Ramadan evenings |
 | karachi | 18° | 18° | |
 | tehran | 17.7° | 14° | Maghrib at 4.5° |
 | gulf | 19.5° | 90 min | |
@@ -28,7 +28,7 @@ at sunset. Delays in the last column are added to the named event.
 | jordan | 18° | 18° | Maghrib +5 min |
 
 These are AzanAir profile conventions. Published local schedules may add
-seasonal or administrative adjustments. No Ramadan override is inferred.
+seasonal or administrative adjustments. The caller supplies Ramadan evening boundaries.
 Authority-supplied calendars such as Diyanet are outside the package.
 
 ## From solar position to local time
@@ -46,5 +46,34 @@ Authority-supplied calendars such as Diyanet are outside the package.
    minutes from Fajr for Imsak. Resolve the UTC offset at each event.
 
 The calculation tracks the local date of solar noon across the international
-date line. It cannot represent an event outside that local day. Local clock
+date line. The dated API retains events outside that local day. Local clock
 strings alone do not disambiguate a repeated minute during a time change.
+
+## Ramadan
+
+Umm al-Qura uses 120 minutes after sunset when ramadanNight is true, otherwise
+90 minutes. All other profiles ignore the flag. The helper isRamadanNight takes
+a local civil date and an explicit 29- or 30-night interval. firstEvening is
+inclusive and eidEve is exclusive. The application owns the calendar and any
+corrections. No moon sighting is inferred.
+
+## Polar regions
+
+The dated API retains Unix minutes, local HH:mm and signed dayOffset. The
+estimated flag marks twilight substitutions and events from a substitute day
+or latitude. A fixed interval is a method rule. It has no astronomical claim.
+
+- polar defaults to nearest-latitude. Alternatives are nearest-day and
+  unresolved (reject if no complete solar solution). highLatitude accepts
+  angle, seventh or half. Moonsighting keeps its own seasonal policy.
+- civil-day is an explicit compatibility estimate for single-day devices.
+  At absolute latitudes of at least 48° it searches in half-degree steps toward
+  45° on the same meridian. If the original solar schedule exists it replaces
+  only an estimated twilight that crossed midnight. If no complete schedule
+  exists, it uses the first fitting proxy day, rejecting an earlier Maghrib
+  when a physical sunset can still be computed. It never wraps a fixed interval.
+  Unrepresentable cases throw. This is an AzanAir policy, not an authority ruling.
+
+Compare adjacent UTC instants before scheduling across days. In particular,
+a next-day Isha can conflict with the next Imsak. A local time alone cannot
+identify a unique instant during a daylight-saving fold.

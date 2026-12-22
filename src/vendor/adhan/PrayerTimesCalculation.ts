@@ -19,6 +19,8 @@ const HIGH_LATITUDE_THRESHOLD = 55;
 
 export interface ValidPrayerTimesResult {
   isValid: true;
+  estimatedFajr: boolean;
+  estimatedIsha: boolean;
   fajr: Date;
   sunrise: Date;
   dhuhr: Date;
@@ -92,6 +94,8 @@ export function computePrayerTimesForDay(
   );
   const night = (Number(tomorrowSunrise) - Number(sunsetTime)) / 1000;
 
+  let estimatedFajr = false;
+  let estimatedIsha = false;
   let nightFraction;
 
   let fajrTime = new TimeComponents(
@@ -104,6 +108,7 @@ export function computePrayerTimesForDay(
     coordinates.latitude >= HIGH_LATITUDE_THRESHOLD
   ) {
     nightFraction = night / 7;
+    estimatedFajr = true;
     fajrTime = dateByAddingSeconds(sunriseTime, -nightFraction);
   }
 
@@ -127,6 +132,7 @@ export function computePrayerTimesForDay(
     safeFajr > fajrTime ||
     !timesInOrder(fajrTime, sunriseTime)
   ) {
+    estimatedFajr = true;
     fajrTime = safeFajr;
   }
 
@@ -147,6 +153,7 @@ export function computePrayerTimesForDay(
       coordinates.latitude >= HIGH_LATITUDE_THRESHOLD
     ) {
       nightFraction = night / 7;
+      estimatedIsha = true;
       ishaTime = dateByAddingSeconds(sunsetTime, nightFraction);
     }
 
@@ -171,6 +178,7 @@ export function computePrayerTimesForDay(
       !timesInOrder(sunsetTime, ishaTime) ||
       safeIsha < ishaTime
     ) {
+      estimatedIsha = true;
       ishaTime = safeIsha;
     }
   }
@@ -220,7 +228,7 @@ export function computePrayerTimesForDay(
   }
 
   return {
-    isValid: true,
+    isValid: true, estimatedFajr, estimatedIsha,
     fajr: roundedMinute(
       dateByAddingMinutes(fajrTime, fajrAdjustment),
       calculationParameters.rounding,
@@ -267,7 +275,7 @@ export function shiftPrayerTimesByDays(
 
   const seconds = days * 86400;
   return {
-    isValid: true,
+    isValid: true, estimatedFajr: result.estimatedFajr, estimatedIsha: result.estimatedIsha,
     fajr: dateByAddingSeconds(result.fajr, seconds),
     sunrise: dateByAddingSeconds(result.sunrise, seconds),
     dhuhr: dateByAddingSeconds(result.dhuhr, seconds),
