@@ -1,9 +1,9 @@
 {
   "name": "@azanair/prayer-times",
-  "version": "0.1.0-alpha.1",
+  "version": "0.1.0-alpha.2",
   "private": true,
   "description": "Offline prayer times for a civil date, coordinates and time zone",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "type": "module",
   "sideEffects": false,
   "exports": {

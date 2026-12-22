@@ -7,7 +7,7 @@ TypeScript declarations and has no runtime dependencies.
 **Local alpha.** This package is private and has no registry release. Use Node.js
 24 for development. Run `npm ci`, then `npm test` and `node examples/london.mjs`.
 To use it in another project, run `npm pack` here and install the resulting
-archive with `npm install /path/to/azanair-prayer-times-0.1.0-alpha.1.tgz`.
+archive with `npm install /path/to/azanair-prayer-times-0.1.0-alpha.2.tgz`.
 
 ## One day in London
 
@@ -56,4 +56,8 @@ and why exact agreement with a published timetable can vary.
 
 The astronomy engine derives from [Batoul Apps adhan-js PR 243](https://github.com/batoulapps/adhan-js/pull/243).
 See [third-party notices](THIRD_PARTY_NOTICES.md) for attribution and the MIT
-license. AzanAir's own code is pending a distribution license decision.
+license. AzanAir contributions are covered by the [MIT license](LICENSE).
+
+[AlAdhan](https://aladhan.com/calculation-methods) provided the method reference
+and archived calendars used for [validation](docs/validation.md). This package
+contains no AlAdhan implementation or calendar archive and makes no API requests.
