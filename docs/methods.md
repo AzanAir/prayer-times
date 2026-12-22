@@ -77,3 +77,12 @@ or latitude. A fixed interval is a method rule. It has no astronomical claim.
 Compare adjacent UTC instants before scheduling across days. In particular,
 a next-day Isha can conflict with the next Imsak. A local time alone cannot
 identify a unique instant during a daylight-saving fold.
+
+## Overnight trial
+
+calculateOvernightEvents selects the civil-day policy first. On an incompatible
+evening it retains the actual next-day UTC instant. If missing sunrise forced
+a whole-day proxy, recover the physical sunset and use the night ending at
+the following physical sunrise for estimated twilight. Validate consecutive
+events across rows before use. This trial covers 2026 standard MWL in Tromsø
+and Longyearbyen. It is not a locally ratified timetable.

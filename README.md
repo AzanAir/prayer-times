@@ -7,7 +7,7 @@ TypeScript declarations and has no runtime dependencies.
 **Local alpha.** This package is private and has no registry release. Use Node.js
 24 for development. Run `npm ci`, then `npm test` and `node examples/london.mjs`.
 To use it in another project, run `npm pack` here and install the resulting
-archive with `npm install /path/to/azanair-prayer-times-0.1.0-alpha.3.tgz`.
+archive with `npm install /path/to/azanair-prayer-times-0.1.0-alpha.4.tgz`.
 
 ## One day in London
 

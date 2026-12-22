@@ -178,3 +178,68 @@ export function calculatePrayerEvents(options: PrayerOptions): PrayerEvents {
   }
   throw new RangeError("local_prayer_unresolved");
 }
+
+/**
+ * Preserve compatible civil schedules, retaining real overnight evenings
+ * where a single-day schedule would move sunset earlier. Pair both sides
+ * of a short night even when the caller requests just the second date.
+ */
+export function calculateOvernightEvents(options: PrayerOptions): PrayerEvents {
+  const civil = { ...options, polar: "civil-day" as const };
+  const start = calendarDay(options.date);
+  const zone = offsetResolver(options.timezone);
+  function resolve(input: PrayerOptions) {
+    try {
+      return { events: calculatePrayerEvents(input), overnight: false };
+    } catch (error) {
+      if (!(error instanceof RangeError) || error.message !== "local_prayer_outside_day") throw error;
+      return { events: calculatePrayerEvents({ ...input, polar: "nearest-latitude" }), overnight: true };
+    }
+  }
+  const today = resolve(civil);
+  const result = today.events;
+  if (Math.abs(options.latitude) < 48) return result;
+  const policy = policyFor(options.method.toLowerCase() as Method);
+  const point = new Coordinates(options.latitude, options.longitude);
+  const toEvent = (utcMinute: number, estimated: boolean): PrayerEvent => {
+    const local = utcMinute + zone(utcMinute) - start / 60000;
+    const time = new Date(local * 60000).toISOString().slice(11, 16);
+    return { time, utcMinute, dayOffset: Math.floor(local / 1440), estimated };
+  };
+  function night(ms: number) {
+    const evening = new SolarTime(new Date(ms), point);
+    const morning = new SolarTime(new Date(ms + 86400000), point);
+    const sunset = ms / 60000 + evening.sunset * 60;
+    const sunrise = ms / 60000 + 1440 + morning.sunrise * 60;
+    const duration = sunrise - sunset;
+    if (!Number.isFinite(sunset) || !Number.isFinite(duration) || duration <= 0) {
+      throw new RangeError("local_prayer_unresolved");
+    }
+    const portion = (angle: number) => options.highLatitude === "seventh" ? 1/7 :
+      options.highLatitude === "half" ? 1/2 : angle / 60;
+    const interval = options.method.toLowerCase() === "umm-al-qura" && options.ramadanNight
+      ? 120 : policy.afterSunset;
+    const isha = Math.round(sunset + (interval ?? duration * portion(policy.isha!)));
+    const fajr = Math.round(sunrise - duration * portion(policy.fajr));
+    return { sunset: Math.round(sunset), isha, fajr };
+  }
+  // With no sunrise on the first day after midnight sun, the library's
+  // whole-day proxy can place sunset before the first physical sunset.
+  if (today.overnight && result.maghrib.estimated) {
+    const n = night(start);
+    if (policy.maghribAngle) throw new RangeError("local_prayer_unresolved");
+    result.maghrib = toEvent(n.sunset + (policy.maghribDelay ?? 0), false);
+    result.isha = toEvent(n.isha, !policy.afterSunset);
+  }
+  if (result.fajr.estimated && !policy.afterSunset) {
+    const yesterday = start - 86400000;
+    const prior = resolve({ ...civil, date: new Date(yesterday).toISOString().slice(0, 10) });
+    if (prior.overnight && prior.events.maghrib.estimated) {
+      const n = night(yesterday);
+      if (n.fajr - 10 <= n.isha) throw new RangeError("local_prayer_night_collision");
+      result.fajr = toEvent(n.fajr, true);
+      result.imsak = toEvent(n.fajr - 10, true);
+    }
+  }
+  return result;
+}

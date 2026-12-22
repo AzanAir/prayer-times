@@ -71,3 +71,35 @@ for (const [timezone, latitude, longitude, rejected] of [
     assert.equal(blocked,rejected);
   });
 }
+
+import { calculateOvernightEvents } from "@azanair/prayer-times";
+
+for (const [timezone, latitude, longitude, expected] of [
+  ["Europe/Oslo", 69.65, 18.955, {
+    "2026-05-16":"00:03 00:24", "2026-05-17":"00:29 00:35",
+    "2026-07-25":"00:38 00:45", "2026-07-26":"00:13 00:35", "2026-07-27":"23:59 00:29",
+  }],
+  ["Arctic/Longyearbyen", 78.22, 15.65, {
+    "2026-04-17":"00:12 00:37", "2026-08-24":"00:29 00:47",
+  }],
+]) {
+  test(timezone + " overnight MWL year retains real sunset and UTC order", () => {
+    const actual = {};
+    let last = -Infinity;
+    for (let n = 0; n < 365; n++) {
+      const date = new Date(Date.UTC(2026,0,n+1)).toISOString().slice(0,10);
+      const day = calculateOvernightEvents({...north, latitude, longitude, timezone, date});
+      if (day.isha.dayOffset) {
+        assert.equal(day.maghrib.estimated, false);
+        assert.equal(day.isha.estimated, true);
+        actual[date] = day.maghrib.time + " " + day.isha.time;
+      }
+      for (const [key,event] of Object.entries(day)) {
+        assert.ok(event.utcMinute > last, date + " " + key);
+        assert.ok(event.dayOffset === 0 || (["maghrib","isha"].includes(key) && event.dayOffset === 1));
+        last = event.utcMinute;
+      }
+    }
+    assert.deepEqual(actual, expected);
+  });
+}
