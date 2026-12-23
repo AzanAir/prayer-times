@@ -1,7 +1,7 @@
 // Run after npm run build with esbuild 0.28.1 available on PATH.
 import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
-import cities from "./cities.json" with { type: "json" };
+import cities from "./calculator-cities.json" with { type: "json" };
 const cli = process.env.ESBUILD || "esbuild";
 if (execFileSync(cli, ["--version"], { encoding: "utf8" }).trim() !== "0.28.1")
   throw Error("Use esbuild 0.28.1");

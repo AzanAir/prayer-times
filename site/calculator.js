@@ -10,7 +10,7 @@ function load(rows) {
   const list = document.createDocumentFragment();
   for (const x of rows) {
     if (
-      !Number.isSafeInteger(x.id) ||
+      typeof x.id !== "string" || !/^[A-HJ-NP-Z2-9]{5}$/.test(x.id) || !/[A-Z]/.test(x.id) ||
       typeof x.city !== "string" ||
       !x.city.trim() ||
       typeof x.timezone !== "string" ||
@@ -63,11 +63,15 @@ function translate() {
     polarLabel: t("Polar policy", "Kutup kuralı"),
     limitLabel: t("Twilight limit", "Gece sınırı"),
     ramadanLabel: t("Ramadan evening · 120 min", "Ramazan gecesi · 120 dk"),
+    download: t(
+      "Download 8,489 locations and open the JSON file below",
+      "8.489 konumu indirin ve JSON dosyasını aşağıdan açın",
+    ),
     importLabel: t("Open a local catalog", "Yerel katalog aç"),
     format:
       t(
-        "JSON array of locations, up to 20,000 rows. Required fields",
-        "En fazla 20.000 konum içeren JSON dizisi. Gerekli alanlar",
+        "JSON array with five-character AzanAir IDs, up to 20,000 rows. Required fields",
+        "Beş karakterli AzanAir kimlikleriyle en fazla 20.000 konum içeren JSON dizisi. Gerekli alanlar",
       ) + " · id, city, latitude, longitude, timezone",
     run: t("Calculate", "Hesapla"),
     traceLabel: t("Calculation details", "Hesaplama ayrıntıları"),
@@ -186,7 +190,7 @@ function draw() {
   }
 }
 load(cities);
-choose([...points.keys()].find((k) => k.endsWith("· 9541")));
+choose([...points.keys()].find((k) => k.startsWith("Istanbul · ")));
 ui("date").value = "2027-03-15";
 select(
   "method",

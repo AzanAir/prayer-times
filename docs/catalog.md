@@ -1,18 +1,20 @@
 # Using a location catalog
 
-Each district needs a latitude and longitude in decimal degrees, an IANA
-time zone, and a local date for the calculation. Do not divide signed E7
-coordinates more than once. Divide each integer by 10,000,000 to obtain
-decimal degrees. Keep the original district ID separate from its display name.
+The calculation API accepts decimal coordinates, an IANA time zone, a
+local date and a method. Keep district identifiers in your application.
+If your catalog stores integer E7 coordinates, divide by 10,000,000 once.
 
-The browser calculator can open a UTF-8 JSON array locally. It accepts a
-maximum of 20,000 locations in a file of up to 5 MB. For example,
+```ts
+import { calculatePrayerEvents } from "@azanair/prayer-times";
 
-```json
-[
-  {"id":9541,"city":"Istanbul","latitude":41.007107,"longitude":28.972182,"timezone":"Europe/Istanbul"}
-]
+const place = { latitude: 41.007107, longitude: 28.972182, timezone: "Europe/Istanbul" };
+const events = calculatePrayerEvents({ ...place, date: "2027-03-15", method: "mwl" });
 ```
+
+The [browser calculator](https://azanair.github.io/prayer-times/calculator.html)
+also accepts local UTF-8 JSON arrays of up to 20,000 locations in a 5 MB
+file. Each row has a five-character AzanAir string `id`, a display label `city`, and the three
+fields shown in `place`. The ID is only used for local selection.
 
 Use the coordinates and timezone with an explicit method. A catalog
 alone does not identify a religious authority or prescribe an Asr rule.
