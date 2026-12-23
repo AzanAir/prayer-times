@@ -393,7 +393,7 @@ function render() {
           `<a href="https://namazvakitleri.diyanet.gov.tr/en-US/${r.id}/${r.city.toLowerCase()}-prayer-times">${cityName(r.city)} ↗</a>`,
       )
       .join("") +
-    '<a href="https://github.com/batoulapps/adhan-js/issues/244">#244 ↗</a> <a href="https://github.com/AzanTime/prayer-times">GitHub ↗</a>';
+    '<a href="https://github.com/batoulapps/adhan-js/issues/244">#244 ↗</a> <a href="https://github.com/AzanAir/prayer-times">GitHub ↗</a>';
 }
 el("lang").onclick = () => {
   tr = !tr;
