@@ -4,7 +4,7 @@
 
 [European summer reconstruction and Türkiye coordinate bounds](seasonal.md)
 
-[Interactive report](https://azantime.github.io/prayer-times/) · [Calculation guide](https://azantime.github.io/prayer-times/guide.html) · [Study locations](cities.json) · [Analysis](compare.mjs) · [AlAdhan migration sample](../docs/validation.md)
+[Interactive report](https://azanair.github.io/prayer-times/) · [Calculation guide](https://azanair.github.io/prayer-times/guide.html) · [Study locations](cities.json) · [Analysis](compare.mjs) · [AlAdhan migration sample](../docs/validation.md)
 
 We measure how closely a calculation reproduces a published calendar. Agreement
 alone cannot establish astronomical accuracy or determine local religious practice.

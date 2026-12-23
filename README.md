@@ -4,7 +4,7 @@ Calculate a day of prayer times from a Gregorian date, coordinates and a time
 zone. Runs offline in Node.js, browsers and Workers. The ESM package ships
 TypeScript declarations and has no runtime dependencies.
 
-[Interactive study](https://azantime.github.io/prayer-times/) · [Calculation guide](https://azantime.github.io/prayer-times/guide.html) · [Türkçe](https://azantime.github.io/prayer-times/?lang=tr)
+[Interactive study](https://azanair.github.io/prayer-times/) · [Calculation guide](https://azanair.github.io/prayer-times/guide.html) · [Türkçe](https://azanair.github.io/prayer-times/?lang=tr)
 
 **Source beta.** The npm package is unpublished. Use Node.js
 24 for development. Run `npm ci`, then `npm test` and `node examples/london.mjs`.
@@ -14,7 +14,7 @@ archive with `npm install /path/to/azanair-prayer-times-0.1.0-beta.2.tgz`.
 ## Research
 
 Explore [calendar comparisons](research/README.md) for 13 cities in 2027.
-The [interactive report](https://azantime.github.io/prayer-times/) runs locally in English and Turkish.
+The [interactive report](https://azanair.github.io/prayer-times/) runs locally in English and Turkish.
 Open `site/index.html` in a browser. It includes all aggregate data and makes
 no provider requests. The experiment is separate from the 21 stable methods.
 
