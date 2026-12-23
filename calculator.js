@@ -63,6 +63,10 @@ function translate() {
     polarLabel: t("Polar policy", "Kutup kuralı"),
     limitLabel: t("Twilight limit", "Gece sınırı"),
     ramadanLabel: t("Ramadan evening · 120 min", "Ramazan gecesi · 120 dk"),
+    download: t(
+      "Download 8,529 locations and open the JSON file below",
+      "8.529 konumu indirin ve JSON dosyasını aşağıdan açın",
+    ),
     importLabel: t("Open a local catalog", "Yerel katalog aç"),
     format:
       t(
