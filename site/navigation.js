@@ -13,6 +13,7 @@ function navigation(turkish) {
   const nav = document.querySelector("nav");
   nav.querySelector(".brand").href = root + "index.html?lang=" + lang;
   nav.querySelector(".links").innerHTML = [
+    ["calculator", "calculator.html", "Calculator", "Hesapla"],
     ["guide", "guide.html", "Guide", "Rehber"],
     ["methods", "methods/index.html", "Methods", "Yöntemler"],
     ["diyanet", "diyanet/index.html", "Diyanet", "Diyanet"],

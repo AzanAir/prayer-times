@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prayer time calculator · AzanAir</title>
+    <link rel="icon" href="favicon.svg" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="navigation.js"></script>
+    <script defer src="engine.js"></script>
+    <script defer src="calculator.js"></script>
+  </head>
+  <body data-section="calculator" data-root="">
+    <header></header>
+    <main class="guide">
+      <section class="hero">
+        <small>@azanair/prayer-times</small>
+        <h1 id="title"></h1>
+        <p id="lead"></p>
+      </section>
+      <form class="block" id="settings">
+        <div class="fieldgrid">
+          <label
+            ><span id="cityLabel"></span
+            ><input id="city" list="cities" autocomplete="off"
+          /></label>
+          <datalist id="cities"></datalist>
+          <label
+            ><span id="dateLabel"></span
+            ><input
+              type="date"
+              id="date"
+              required
+              min="1000-01-01"
+              max="9999-12-31"
+          /></label>
+          <label
+            ><span id="zoneLabel"></span><input type="text" id="zone" required
+          /></label>
+          <label
+            ><span id="latLabel"></span
+            ><input
+              id="lat"
+              type="number"
+              step="any"
+              min="-90"
+              max="90"
+              required
+          /></label>
+          <label
+            ><span id="lonLabel"></span
+            ><input
+              id="lon"
+              type="number"
+              step="any"
+              min="-180"
+              max="180"
+              required
+          /></label>
+          <label
+            ><span id="methodLabel"></span
+            ><select id="method"></select
+          ></label>
+          <label
+            ><span id="ruleLabel"></span
+            ><select id="rule"></select
+          ></label>
+          <label
+            ><span id="polarLabel"></span
+            ><select id="polar"></select
+          ></label>
+          <label
+            ><span id="limitLabel"></span
+            ><select id="limit"></select
+          ></label>
+        </div>
+        <label id="ramadanField" hidden
+          ><input type="checkbox" id="ramadan" /><span id="ramadanLabel"></span
+        ></label>
+        <details>
+          <summary id="importLabel"></summary>
+          <p id="format"></p>
+          <input type="file" id="catalog" accept=".json" />
+          <p role="status" id="importNote"></p>
+        </details>
+        <button type="submit" class="primary" id="run"></button>
+      </form>
+      <p id="error" role="alert"></p>
+      <section id="answer" hidden>
+        <h2 id="caption"></h2>
+        <p id="status" aria-live="polite"></p>
+        <div id="times"></div>
+        <p id="warning"></p>
+        <details class="block">
+          <summary id="traceLabel"></summary>
+          <p id="units"></p>
+          <div class="scroll">
+            <table>
+              <thead id="head"></thead>
+              <tbody id="results"></tbody>
+            </table>
+          </div>
+        </details>
+        <section class="dev">
+          <div class="heading">
+            <h2>TypeScript</h2>
+            <button id="copy" type="button"></button>
+          </div>
+          <pre><code id="source"></code></pre>
+        </section>
+      </section>
+    </main>
+    <footer>
+      <a href="https://github.com/AzanAir/prayer-times"
+        >@azanair/prayer-times</a
+      >
+      · MIT
+    </footer>
+  </body>
+</html>

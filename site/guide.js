@@ -30,6 +30,7 @@ function update() {
     hanafi,
     method,
   } = examples[el("profile").selectedIndex];
+  drawSky();
   const row = times.slice();
   if (el("rule").value === "hanafi") row[3] = hanafi;
   el("times").innerHTML = slots()
@@ -91,6 +92,13 @@ function render() {
     new Option(t("Hanafi · 2×", "Hanefî · 2×"), "hanafi"),
   );
   el("rule").value = rule || "standard";
+  const season = el("season").value;
+  el("season").replaceChildren(
+    new Option(t("June solstice", "Haziran gündönümü"), "23.44"),
+    new Option(t("Equinox", "Ekinoks"), "0"),
+    new Option(t("December solstice", "Aralık gündönümü"), "-23.44"),
+  );
+  el("season").value = season || "23.44";
   const chapters = [
     [
       t(
@@ -165,3 +173,97 @@ el("lang").onclick = () => {
   render();
 };
 render();
+
+// Illustrative daily curve at constant declination, in apparent solar time.
+function drawSky() {
+  const lat = +el("latitude").value,
+    dec = +el("season").value,
+    rad = Math.PI / 180;
+  const p = examples[el("profile").selectedIndex].policy;
+  const angle = p.fajr;
+  const altitude = (h) =>
+    Math.asin(
+      Math.max(
+        -1,
+        Math.min(
+          1,
+          Math.sin(lat * rad) * Math.sin(dec * rad) +
+            Math.cos(lat * rad) *
+              Math.cos(dec * rad) *
+              Math.cos((h - 12) * 15 * rad),
+        ),
+      ),
+    ) / rad;
+  const y = (a) => 138 - a * 1.35;
+  const curve = Array.from(
+    { length: 241 },
+    (_, i) =>
+      (i ? "L" : "M") +
+      (52 + i * 2.35).toFixed(2) +
+      " " +
+      y(altitude(i / 10)).toFixed(2),
+  ).join("");
+  const low = altitude(0),
+    high = altitude(12);
+  el("skyTitle").textContent = t(
+    "The Sun over 24 hours",
+    "Güneş’in 24 saatlik yolu",
+  );
+  el("skyIntro").textContent = t(
+    "Move the latitude slider or change the season. The dashed line shows the selected method’s dawn angle.",
+    "Enlemi veya mevsimi değiştirin. Kesikli çizgi yukarıda seçtiğiniz yöntemin sabah açısını gösterir.",
+  );
+  el("latitudeLabel").textContent = t("Latitude", "Enlem") + " · " + lat + "°";
+  el("seasonLabel").textContent = t("Season", "Mevsim");
+  el("sky").innerHTML =
+    `<rect width="640" height="138" fill="#e1efe8"/><rect y="138" width="640" height="152" fill="#0b4548"/>
+ <g font-size="18"><text x="8" y="36" fill="#195550">80°</text><text x="15" y="130" fill="#195550">0°</text>
+ <text x="6" y="${y(-angle) + 7}" fill="#ffda96">−${angle}°</text>
+ <path stroke="#ffda96" stroke-width="2" stroke-dasharray="6 6" d="M56 ${y(-angle)}H622"/>
+ <path d="${curve}" stroke="#c7842e" fill="none" stroke-width="4"/>
+ <circle cx="334" cy="${y(high)}" r="8" fill="#ffd26f" stroke="#996526"/>
+ ${[0, 6, 12, 18, 24].map((h) => `<text fill="white" text-anchor="middle" x="${52 + h * 23.5}" y="282">${h}h</text>`).join("")}</g>`;
+  el("skyText").textContent =
+    t(
+      `At solar midnight the Sun is at ${low.toFixed(1)}°. `,
+      `Güneş gece yarısında ${low.toFixed(1)}° yükseklikte. `,
+    ) +
+    (low >= -angle || high <= -angle
+      ? t(
+          "The Sun does not cross the dawn angle. A twilight limit or a polar estimate may be needed.",
+          "Güneş sabah açısını kesmiyor. Gece sınırı veya kutup tahmini gerekebilir.",
+        )
+      : t(
+          "The rising Sun crosses the selected dawn angle.",
+          "Güneş yükselirken seçili sabah açısını kesiyor.",
+        ));
+  const noon = 1 / Math.tan(high * rad),
+    extra = el("rule").value === "hanafi" ? 2 : 1;
+  el("shadowText").textContent =
+    high > 0
+      ? t(
+          `A 1 m pole casts a ${noon.toFixed(2)} m shadow at solar noon. The selected Asr rule adds ${extra} m, giving a target of ${(noon + extra).toFixed(2)} m.`,
+          `1 m’lik çubuğun güneş öğlesindeki gölgesi ${noon.toFixed(2)} m. Seçili ikindi kuralı buna ${extra} m ekler. Hedef gölge uzunluğu ${(noon + extra).toFixed(2)} m olur.`,
+        )
+      : t(
+          "The Sun does not rise above the horizon in this model.",
+          "Bu modelde Güneş ufkun üzerine çıkmıyor.",
+        );
+  el("skyNote").textContent = t(
+    "This illustration uses solar time, a fixed declination and a geometric horizon. The Istanbul example above stays fixed.",
+    "Çizim güneş saatini, sabit deklinasyonu ve geometrik ufku kullanır. Yukarıdaki İstanbul örneği sabit kalır.",
+  );
+  el("references").textContent = t(
+    "Sources and equations",
+    "Kaynaklar ve denklemler",
+  );
+  el("geometry").textContent = t(
+    "Solar geometry in the code",
+    "Koddaki güneş geometrisi",
+  );
+  el("policies").textContent = t(
+    "AzanAir method rules",
+    "AzanAir yöntem kuralları",
+  );
+}
+el("latitude").oninput = el("season").onchange = drawSky;

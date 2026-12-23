@@ -41,9 +41,61 @@
           <p id="policy"></p>
         </div>
       </section>
+      <section class="block solar">
+        <h2 id="skyTitle"></h2>
+        <p id="skyIntro"></p>
+        <div class="filters">
+          <label
+            ><span id="latitudeLabel"></span
+            ><input
+              type="range"
+              min="-80"
+              max="80"
+              step="1"
+              value="41"
+              id="latitude"
+          /></label>
+          <label
+            ><span id="seasonLabel"></span
+            ><select id="season"></select
+          ></label>
+        </div>
+        <svg
+          id="sky"
+          viewBox="0 0 640 290"
+          role="img"
+          aria-labelledby="skyTitle skyText"
+        ></svg>
+        <p id="skyText" aria-live="polite"></p>
+        <p id="shadowText"></p>
+        <p id="skyNote"></p>
+      </section>
       <section id="chapters"></section>
+      <section class="reading">
+        <h2 id="references"></h2>
+        <ul>
+          <li>
+            Jean Meeus, <i>Astronomical Algorithms</i> ·
+            <a
+              id="geometry"
+              href="https://github.com/AzanAir/prayer-times/blob/main/src/vendor/adhan/Astronomical.ts"
+            ></a>
+          </li>
+          <li>
+            <a href="https://github.com/batoulapps/adhan-js/pull/243"
+              >Batoul Apps · adhan-js #243</a
+            >
+          </li>
+          <li>
+            <a
+              id="policies"
+              href="https://github.com/AzanAir/prayer-times/blob/main/docs/methods.md"
+            ></a>
+          </li>
+        </ul>
+      </section>
       <a href="methods/index.html" id="back"></a>
     </main>
-    <footer>AzanAir · @azanair/prayer-times · 0.1.0-beta.2</footer>
+    <footer>AzanAir · @azanair/prayer-times · 0.1.0</footer>
   </body>
 </html>

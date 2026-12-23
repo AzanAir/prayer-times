@@ -118,3 +118,25 @@ prints each model's total, available, exact, within one minute, early, late,
 sum of absolute errors, maximum absolute error, late dawn and early Maghrib.
 The secondary winter sample is a separate internal verification using
 signed archives. The source calendars are excluded from this repository.
+
+## Summer twilight, isolated from daytime events
+
+The annual rate includes four other events. Restricting the six European
+cities to Fajr and Isha in June–August 2027 gives 1,104 observations. The
+fixed D = 88 rule matched 219 exactly and 536 within one minute. Choosing
+D on the other five cities instead reduced coverage within one minute to
+415 and raised the maximum error from six to eight minutes.
+
+We then used June in each city to select D from 80 to 100 in steps of
+0.5. We ranked candidates by one-minute coverage, then absolute error,
+maximum error and exact matches. We froze each choice for July and August.
+
+| July–August twilight | Exact | Within one minute | Maximum |
+| --- | ---: | ---: | ---: |
+| Shared D = 88 | 141 / 744 | 364 / 744 | 6 min |
+| Local June fit | 377 / 744 | 631 / 744 | 4 min |
+
+This is a time split within a previously explored sample. It requires a
+local calendar and does not establish a transferable rule. The package
+retains D = 88. Run `node research/summer.mjs /path/to/annual-pages` for
+the city results and the in-sample diagnostic.

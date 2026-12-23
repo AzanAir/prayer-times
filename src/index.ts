@@ -62,6 +62,41 @@ function sameDay(events: PrayerEvents) {
 
 /** Return dated events, including any previous or next civil day. */
 export function calculatePrayerEvents(options: PrayerOptions): PrayerEvents {
+  return computeEvents(options);
+}
+
+export interface PrayerExplanation {
+  /** Time after twilight/polar resolution, before offsets and rounding. */
+  baseUtcMs: number;
+  adjustmentMinutes: number;
+  roundingMs: number;
+  solarDepressionDegrees: number | null;
+  sunsetIntervalMinutes: number | null;
+  shadowLengths: number | null;
+  polarSubstitution: boolean;
+  twilightLimited: boolean;
+}
+
+export type PrayerExplanations = Record<keyof PrayerEvents, PrayerExplanation>;
+
+/** Explain the 21 stable profiles. A trace always describes the selected event,
+ * including civil-day schedules assembled from more than one latitude. */
+export function explainPrayerEvents(options: PrayerOptions): {
+  events: PrayerEvents; details: PrayerExplanations;
+} {
+  if (isExperimental(options.method)) throw new RangeError("experimental_explanation_unavailable");
+  const trace = new WeakMap<PrayerEvent, PrayerExplanation>();
+  const events = computeEvents(options, trace);
+  const details = {} as PrayerExplanations;
+  for (const key of Object.keys(events) as (keyof PrayerEvents)[]) {
+    const entry = trace.get(events[key]);
+    if (!entry) throw new Error("missing_prayer_explanation");
+    details[key] = entry;
+  }
+  return { events, details };
+}
+
+function computeEvents(options: PrayerOptions, trace?: WeakMap<PrayerEvent, PrayerExplanation>): PrayerEvents {
   const { latitude, longitude, date, timezone, madhab = "standard" } = options;
   if (!Number.isFinite(latitude) || Math.abs(latitude) > 90 ||
       !Number.isFinite(longitude) || Math.abs(longitude) > 180) {
@@ -130,7 +165,7 @@ export function calculatePrayerEvents(options: PrayerOptions): PrayerEvents {
     if (!times.isValid) return null;
     const proxy = candidate !== latitude || times.substituted;
     const dawn = proxy || times.estimatedFajr;
-    return {
+    const events = {
       imsak: event(times.fajr, dawn, -10),
       fajr: event(times.fajr, dawn),
       sunrise: event(times.sunrise, proxy),
@@ -139,6 +174,32 @@ export function calculatePrayerEvents(options: PrayerOptions): PrayerEvents {
       maghrib: event(times.maghrib, proxy),
       isha: event(times.isha, proxy || times.estimatedIsha),
     };
+    if (trace) {
+      // Replay only when requested. Preserve the selected date and polar policy.
+      const rawParams = Object.assign(new CalculationParameters("Other"), params);
+      rawParams.rounding = "none";
+      const raw = new PrayerTimes(point, times.date, rawParams);
+      for (const key of Object.keys(events) as (keyof PrayerEvents)[]) {
+        const dawnSlot = key === "imsak" || key === "fajr";
+        const baseKey = key === "imsak" ? "fajr" : key;
+        const adjustmentMinutes = key === "imsak" ? -10 : params.adjustments[baseKey];
+        const adjusted = raw[baseKey].getTime() + (key === "imsak" ? -600000 : 0);
+        const twilightLimited = dawnSlot ? raw.estimatedFajr : key === "isha" && raw.estimatedIsha;
+        const solarDepressionDegrees = twilightLimited ? null :
+          dawnSlot ? policy.fajr : key === "isha" ? policy.isha ?? null :
+          key === "sunrise" ? 50/60 : key === "maghrib" ?
+          (raw.maghrib.getTime() - adjustmentMinutes * 60000 === raw.sunset.getTime()
+            ? 50/60 : policy.maghribAngle ?? null) : null;
+        trace.set(events[key], {
+          baseUtcMs: adjusted - adjustmentMinutes * 60000,
+          adjustmentMinutes, roundingMs: events[key].utcMinute * 60000 - adjusted,
+          solarDepressionDegrees, sunsetIntervalMinutes: key === "isha" ? interval ?? null : null,
+          shadowLengths: key === "asr" ? (madhab === "hanafi" ? 2 : 1) : null,
+          polarSubstitution: proxy, twilightLimited,
+        });
+      }
+    }
+    return events;
   }
 
   const original = at(latitude);

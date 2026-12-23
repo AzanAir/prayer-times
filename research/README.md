@@ -164,3 +164,10 @@ UTC instants and estimation flags before scheduling. See the [policy notes](../d
 Regenerate the method pages with `node research/pages.mjs` after building.
 Run `node research/examples.mjs` to refresh the guide and profile examples.
 The site uses only local assets. Its homepage is `site/index.html`.
+
+## Browser calculator
+
+Use Node.js 24 and esbuild 0.28.1 on PATH, or set ESBUILD to its executable.
+Run `npm run build:site` to refresh the profile pages, examples and browser
+bundle from the same package source. The calculator only reads a catalog
+when a visitor selects a local file. See [the input schema](../docs/catalog.md).

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.0
+
+- Added optional calculation traces for all 21 stable methods, with per-event rounding and substitution flags.
+- Added a bilingual browser calculator, local catalog import and a solar geometry illustration.
+- Kept the Diyanet model experimental and documented annual and winter validation limits.
+
 ## 0.1.0-beta.2
 
 - Added `diyanet-experimental` and kept `turkey-experimental` as an alias.

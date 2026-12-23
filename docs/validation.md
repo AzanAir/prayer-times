@@ -30,3 +30,27 @@ The 2027 Diyanet study uses 13 cities and 28,470 observations. It compares
 the published dawn slot to Fajr. The AlAdhan archive above compares Imsak.
 Do not pool these two samples. The research directory in the source tree
 contains the analysis, a browser report and the input specification.
+
+## Additional winter checks
+
+We verified archived signed 32-day windows and excluded all 13 cities in
+the annual study. The opt-in Diyanet estimates used the original locations.
+
+| Sample | Dates covered | Exact | Within one minute |
+| --- | --- | ---: | ---: |
+| 74 districts in Türkiye | 14 Dec 2026 – 21 Jan 2027 | 13,490 / 14,208 | 14,208 / 14,208 |
+| 9 other European districts | 12 Dec 2026 – 19 Jan 2027 | 1,526 / 1,728 | 1,728 / 1,728 |
+
+These winter observations cannot validate summer transitions. The 13
+American windows in the local archive used calculated profiles, so none
+qualified for an official Diyanet comparison. The experimental model
+continues to reject unsupported regions.
+
+## Annual integration audit
+
+The 2027 beta.2 replay included 8,529 districts, 21 local methods and two
+Asr rules. It also checked 1,529 historical inputs separately. Of 358,218
+current district/method/Asr combinations, 338,194 passed civil-day checks,
+19,250 more passed with overnight support and 774 had at least one exception
+across 40 districts. This is coverage under a specific client's rules. It
+does not guarantee local-authority agreement. See [catalog usage](catalog.md).

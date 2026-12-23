@@ -24,7 +24,10 @@ function page(path, section, title, method = "") {
 </body>
 </html>
 `;
-  writeFileSync(new URL("../site/" + path, import.meta.url), html.replace(/^ +$/gm, ""));
+  writeFileSync(
+    new URL("../site/" + path, import.meta.url),
+    html.replace(/^ +$/gm, ""),
+  );
 }
 page("index.html", "home", "Prayer Times");
 page("methods/index.html", "methods", "Calculation methods");

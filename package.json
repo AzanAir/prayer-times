@@ -1,10 +1,12 @@
 {
   "name": "@azanair/prayer-times",
-  "version": "0.1.0-beta.2",
-  "private": true,
+  "version": "0.1.0",
   "description": "Offline prayer times for a civil date, coordinates and time zone",
   "homepage": "https://azanair.github.io/prayer-times/",
-  "repository": "github:AzanAir/prayer-times",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AzanAir/prayer-times.git"
+  },
   "license": "MIT",
   "type": "module",
   "sideEffects": false,
@@ -23,9 +25,13 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "test": "npm run build && node --test test/*.test.mjs",
-    "prepack": "npm run build"
+    "prepack": "npm run build",
+    "build:site": "npm run build && node research/examples.mjs && node research/pages.mjs && node research/browser.mjs"
   },
   "devDependencies": {
     "typescript": "6.0.3"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

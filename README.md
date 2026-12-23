@@ -6,10 +6,14 @@ TypeScript declarations and has no runtime dependencies.
 
 [Overview](https://azanair.github.io/prayer-times/) · [Methods](https://azanair.github.io/prayer-times/methods/) · [Diyanet study](https://azanair.github.io/prayer-times/diyanet/comparison.html) · [Calculation guide](https://azanair.github.io/prayer-times/guide.html) · [Türkçe](https://azanair.github.io/prayer-times/?lang=tr)
 
-**Source beta.** The npm package is unpublished. Use Node.js
-24 for development. Run `npm ci`, then `npm test` and `node examples/london.mjs`.
-To use it in another project, run `npm pack` here and install the resulting
-archive with `npm install /path/to/azanair-prayer-times-0.1.0-beta.2.tgz`.
+[Try the offline calculator](https://azanair.github.io/prayer-times/calculator.html)
+
+## Install from source
+
+Use Node.js 24 for development. Run `npm ci`, `npm test` and
+`node examples/london.mjs`. To install the built package in another project,
+run `npm pack` and install the archive with
+`npm install /path/to/azanair-prayer-times-0.1.0.tgz`.
 
 ## Research
 
@@ -114,3 +118,29 @@ Use the published Diyanet calendar when official times are required.
 The 2027 comparison covered 7 Turkish and 6 other European cities.
 The largest observed differences were one and six minutes respectively.
 See [model limits](docs/methods.md) and [the offline study](research/calendar-free.md).
+
+## Explain a calculation
+
+```ts
+import { explainPrayerEvents } from "@azanair/prayer-times";
+
+const { events, details } = explainPrayerEvents({
+  date: "2027-03-15", latitude: 41.007107, longitude: 28.972182,
+  timezone: "Europe/Istanbul", method: "mwl"
+});
+console.log(events.fajr.time, details.fajr.solarDepressionDegrees); // 05:45 18
+```
+
+All 21 stable profiles support this optional API. The base instant includes
+any twilight limit, polar substitution or fixed interval. It precedes the
+profile’s minute offset and rounding. Each event satisfies
+`baseUtcMs + adjustmentMinutes * 60000 + roundingMs === utcMinute * 60000`.
+Imsak uses the Fajr base minus a ten-minute reminder. A null solar depression
+means no angle was used for that event. Check `polarSubstitution`,
+`twilightLimited` and the event’s `estimated` flag before displaying a time.
+The Diyanet experiment and overnight recovery do not provide this trace.
+
+## Local catalog
+
+[Catalog inputs and limitations](docs/catalog.md) explains how to pass a
+location list to the calculator. This package contains no district database.
