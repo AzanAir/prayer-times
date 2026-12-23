@@ -1,7 +1,5 @@
 const el = (id) => document.getElementById(id);
-let tr = (
-  new URLSearchParams(location.search).get("lang") || navigator.language
-).startsWith("tr");
+let tr = language;
 const t = (en, turkish) => (tr ? turkish : en);
 const cityName = (s) =>
   ({
@@ -26,6 +24,11 @@ function sum(rows) {
   );
 }
 function render() {
+  navigation(tr);
+  document.title =
+    t("Diyanet calendar comparison", "Diyanet takvim karşılaştırması") +
+    " · AzanAir";
+  el("parent").href = "index.html?lang=" + t("en", "tr");
   const num = (v, d = 0) =>
     v.toLocaleString(t("en", "tr"), {
       minimumFractionDigits: d,
@@ -157,7 +160,7 @@ function render() {
     "How prayer times work →",
     "Vakitler nasıl hesaplanıyor? →",
   );
-  el("guide").href = "guide.html?lang=" + t("en", "tr");
+  el("guide").href = "../guide.html?lang=" + t("en", "tr");
   copy.explain +=
     " " +
     t(

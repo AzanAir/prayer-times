@@ -1,7 +1,5 @@
 const el = (id) => document.getElementById(id);
-let tr = (
-  new URLSearchParams(location.search).get("lang") || navigator.language
-).startsWith("tr");
+let tr = language;
 const t = (en, turkish) => (tr ? turkish : en);
 const slots = () =>
   t(
@@ -23,6 +21,8 @@ el("profile").replaceChildren(
       ),
   ),
 );
+const initial = new URLSearchParams(location.search).get("method");
+if (examples.some((x) => x.method === initial)) el("profile").value = initial;
 function update() {
   const {
     times,
@@ -60,11 +60,13 @@ function update() {
 }
 function render() {
   document.documentElement.lang = t("en", "tr");
-  el("lang").textContent = t("Türkçe", "English");
-  for (const id of ["read", "back"]) {
-    el(id).textContent = t("← Research", "← Araştırma");
-    el(id).href = "index.html?lang=" + t("en", "tr");
-  }
+  navigation(tr);
+  document.title = t("Calculation guide", "Hesaplama rehberi") + " · AzanAir";
+  el("back").textContent = t(
+    "Explore all methods →",
+    "Tüm yöntemleri inceleyin →",
+  );
+  el("back").href = "methods/index.html?lang=" + t("en", "tr");
   el("issue").textContent = t(
     "A field guide  /  21 methods",
     "Hesaplama rehberi  /  21 yöntem",
