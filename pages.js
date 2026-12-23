@@ -41,7 +41,7 @@ function home() {
   return `<section class="welcome"><div><small>@azanair/prayer-times</small>
  <h1>${t("Prayer Times", "Namaz Vakitleri")}</h1>
  <p>${t("How does the Sun’s position set the time for each prayer? Explore the calculations with AzanAir’s open-source TypeScript library. All 21 methods work offline.", "Güneş’in konumu namaz vakitlerini nasıl belirliyor? AzanAir’in açık kaynaklı TypeScript kütüphanesiyle 21 hesaplama yöntemini keşfedin. Tümü çevrimdışı çalışır.")}</p>
- <div class="actions">${link("guide.html", t("How it works →", "Nasıl hesaplanır? →"), "primary")}
+ <div class="actions">${link("calculator.html", t("Calculate times →", "Vakitleri hesapla →"), "primary")}
  ${link("methods/index.html", t("Browse methods", "Yöntemleri incele"))}</div></div>
  <img src="dusk.svg" alt="" width="360" height="360"></section>
  ${sample(examples.find((r) => r.method === "mwl"))}
@@ -141,6 +141,9 @@ function diyanet() {
  <p>${t("Our model calculates solar position with the Meeus equations. It uses 18° for dawn and 17° for nightfall. We round to the nearest second before rounding to the nearest minute. This order matters when an event falls near the half-minute mark.", "Modelimiz Güneş’in konumunu Meeus denklemleriyle hesaplar. İmsak için 18°, yatsı için 17° kullanır. Saati önce en yakın saniyeye, sonra en yakın dakikaya yuvarlarız. Bu sıra özellikle yarım dakika sınırındaki vakitleri etkiler.")}</p>
  <h2>${t("Short summer nights in Europe", "Avrupa’da kısa yaz geceleri")}</h2>
  <p>${t("The European model uses 18° and 16°. In summer the Sun may never reach 18° below the horizon. For those nights our model estimates dawn and dusk using 18/88 and 16/88 of the adjusted night. It blends the estimates back into the angle calculation as the seasons change.", "Avrupa modeli imsak için 18°, yatsı için 16° kullanır. Yazın Güneş ufkun 18° altına hiç inmeyebilir. Böyle gecelerde model düzeltilmiş gece süresinin 18/88’ini güneş doğuşundan çıkarır, 16/88’ini akşam vaktine ekler. Mevsim geçişlerinde açı hesabına kademeli olarak döner.")}</p>
+ <h2>${t("Can a local June calendar help?", "Haziran takvimi yaz aylarına ışık tutuyor mu?")}</h2>
+ <p>${t("For July and August 2027, the shared model came within one minute of 364 out of 744 dawn and nightfall times. Choosing a separate coefficient for each city using June alone raised that to 631. This requires local observations, so the library keeps the shared rule.", "Temmuz ve Ağustos 2027’de ortak model, 744 imsak ve yatsı vaktinin 364’ünde takvime en fazla bir dakika farkla yaklaştı. Her şehrin katsayısını kendi haziran takvimiyle belirlediğimizde bu sayı 631’e çıktı. Bu işlem yerel gözlem gerektirdiği için kütüphane ortak kuralı kullanıyor.")}</p>
+ <a href="${repo}/blob/main/research/calendar-free.md#summer-twilight-isolated-from-daytime-events">${t("Read the summer experiment ↗", "Yaz araştırmasının ayrıntıları ↗")}</a>
  <h2>${t("What we tested", "Neyi sınadık?")}</h2>
  <p>${t("We compared six daily events across 13 cities in 2027. The rules above are our estimates. The study cannot establish Diyanet’s internal calculation rules or predict accuracy in other years.", "2027 boyunca 13 şehirde her gün altı vakti karşılaştırdık. Buradaki kurallar kendi tahminlerimizdir. Bu çalışma Diyanet’in kullandığı iç kuralları doğrulamaz. Başka yıllardaki hata payı değişebilir.")}</p>
  <a href="${repo}/tree/main/research">${t("Research notes and code ↗", "Araştırma notları ve kod ↗")}</a></div>`;

@@ -607,3 +607,83 @@ body {
     font-size: clamp(37px, 11vw, 54px);
   }
 }
+.fieldgrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 12px 0 22px;
+}
+.fieldgrid input,
+.fieldgrid select {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  font: inherit;
+  color: inherit;
+  padding: 9px;
+  border: 1px solid #bdcfc5;
+  border-radius: 8px;
+  background: white;
+  min-width: 0;
+}
+#settings details {
+  margin: 14px 0;
+}
+#catalog {
+  max-width: 100%;
+}
+#answer h2 {
+  overflow-wrap: anywhere;
+}
+#answer #times {
+  grid-template-columns: repeat(7, 1fr);
+}
+#answer td {
+  white-space: nowrap;
+}
+#answer .block {
+  padding: 16px;
+}
+#answer summary {
+  font-size: 16px;
+}
+#answer .dev .heading {
+  justify-content: space-between;
+}
+@media (max-width: 740px) {
+  .fieldgrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #answer #times {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+@media (max-width: 540px) {
+  .links {
+    gap: 4px;
+  }
+  .links a {
+    font-size: 13px;
+  }
+  .fieldgrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #answer #times b {
+    font-size: 18px;
+  }
+}
+.solar input,
+#sky {
+  width: 100%;
+}
+.solar input {
+  accent-color: #105653;
+  margin: 16px 0;
+}
+#sky {
+  display: block;
+  border-radius: 12px;
+}
+#skyNote {
+  font-style: italic;
+}
