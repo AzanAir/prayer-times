@@ -1,0 +1,93 @@
+[
+  {
+    "id": 9206,
+    "city": "Ankara",
+    "latitude": 39.91987,
+    "longitude": 32.85427,
+    "timezone": "Europe/Istanbul"
+  },
+  {
+    "id": 9225,
+    "city": "Antalya",
+    "latitude": 36.90812,
+    "longitude": 30.69556,
+    "timezone": "Europe/Istanbul"
+  },
+  {
+    "id": 9402,
+    "city": "Diyarbakir",
+    "latitude": 37.935556,
+    "longitude": 40.199327,
+    "timezone": "Europe/Istanbul"
+  },
+  {
+    "id": 9451,
+    "city": "Erzurum",
+    "latitude": 39.901839,
+    "longitude": 41.272185,
+    "timezone": "Europe/Istanbul"
+  },
+  {
+    "id": 9541,
+    "city": "Istanbul",
+    "latitude": 41.007107,
+    "longitude": 28.972182,
+    "timezone": "Europe/Istanbul"
+  },
+  {
+    "id": 9689,
+    "city": "Kutahya",
+    "latitude": 39.425433,
+    "longitude": 30.018958,
+    "timezone": "Europe/Istanbul"
+  },
+  {
+    "id": 9905,
+    "city": "Trabzon",
+    "latitude": 41.005,
+    "longitude": 39.72694,
+    "timezone": "Europe/Istanbul"
+  },
+  {
+    "id": 11002,
+    "city": "Berlin",
+    "latitude": 52.524932,
+    "longitude": 13.407032,
+    "timezone": "Europe/Berlin"
+  },
+  {
+    "id": 12929,
+    "city": "Helsinki",
+    "latitude": 60.16952,
+    "longitude": 24.93545,
+    "timezone": "Europe/Helsinki"
+  },
+  {
+    "id": 13382,
+    "city": "Paris",
+    "latitude": 48.858705,
+    "longitude": 2.342865,
+    "timezone": "Europe/Paris"
+  },
+  {
+    "id": 13976,
+    "city": "Amsterdam",
+    "latitude": 52.37243,
+    "longitude": 4.89973,
+    "timezone": "Europe/Amsterdam"
+  },
+  {
+    "id": 14096,
+    "city": "London",
+    "latitude": 51.509648,
+    "longitude": -0.099076,
+    "timezone": "Europe/London"
+  },
+  {
+    "id": 14351,
+    "city": "Stockholm",
+    "latitude": 59.275254,
+    "longitude": 18.035164,
+    "timezone": "Europe/Stockholm"
+  }
+]

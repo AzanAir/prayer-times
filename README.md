@@ -4,10 +4,19 @@ Calculate a day of prayer times from a Gregorian date, coordinates and a time
 zone. Runs offline in Node.js, browsers and Workers. The ESM package ships
 TypeScript declarations and has no runtime dependencies.
 
-**Local alpha.** This package is private and has no registry release. Use Node.js
+[Interactive study](https://azantime.github.io/prayer-times/) · [Calculation guide](https://azantime.github.io/prayer-times/guide.html) · [Türkçe](https://azantime.github.io/prayer-times/?lang=tr)
+
+**Source beta.** The npm package is unpublished. Use Node.js
 24 for development. Run `npm ci`, then `npm test` and `node examples/london.mjs`.
 To use it in another project, run `npm pack` here and install the resulting
-archive with `npm install /path/to/azanair-prayer-times-0.1.0-alpha.4.tgz`.
+archive with `npm install /path/to/azanair-prayer-times-0.1.0-beta.2.tgz`.
+
+## Research
+
+Explore [calendar comparisons](research/README.md) for 13 cities in 2027.
+The [interactive report](https://azantime.github.io/prayer-times/) runs locally in English and Turkish.
+Open `site/index.html` in a browser. It includes all aggregate data and makes
+no provider requests. The experiment is separate from the 21 stable methods.
 
 ## One day in London
 
@@ -41,7 +50,7 @@ console.log(day.asr); // "18:31"
   Import `methods` to enumerate slugs and `isMethod` to validate a canonical slug.
 - `madhab` defaults to `"standard"`. Use `"hanafi"` for the double shadow rule.
 
-The seven result fields contain local 24-hour `HH:mm` strings. Imsak is ten
+The seven result fields contain local 24-hour `HH:mm` strings. For stable methods, Imsak is ten
 minutes before Fajr. Use Fajr when you need the dawn prayer time.
 
 Invalid inputs and unresolved events raise a RangeError. A schedule that crosses
@@ -77,5 +86,31 @@ const events = calculatePrayerEvents({
 console.log(events.isha.time, events.isha.dayOffset, events.isha.utcMinute);
 ```
 
-Use calculatePrayerEvents for overnight schedules and estimation flags.
+Use `calculatePrayerEvents` for dated results. The opt-in
+`calculateOvernightEvents` policy can recover a physical sunset when the
+civil-day calculation fails. Check adjacent rows before scheduling alerts.
 See [method policies](docs/methods.md) for highLatitude and polar options.
+
+## Experimental Diyanet estimates
+
+```ts
+import { calculatePrayerEvents } from "@azanair/prayer-times";
+
+const day = calculatePrayerEvents({
+  date: "2027-06-21",
+  latitude: 52.524932,
+  longitude: 13.407032,
+  timezone: "Europe/Berlin",
+  method: "diyanet-experimental",
+});
+console.log(day.isha.time, day.isha.estimated); // 22:56 true
+```
+
+This opt-in model uses Meeus solar terms with second-first rounding in
+Türkiye and a seasonal D = 88 rule in Europe. The existing
+`turkey-experimental` spelling remains available. All times are estimates.
+Use the published Diyanet calendar when official times are required.
+
+The 2027 comparison covered 7 Turkish and 6 other European cities.
+The largest observed differences were one and six minutes respectively.
+See [model limits](docs/methods.md) and [the offline study](research/calendar-free.md).

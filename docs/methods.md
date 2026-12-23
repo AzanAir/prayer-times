@@ -84,5 +84,39 @@ calculateOvernightEvents selects the civil-day policy first. On an incompatible
 evening it retains the actual next-day UTC instant. If missing sunrise forced
 a whole-day proxy, recover the physical sunset and use the night ending at
 the following physical sunrise for estimated twilight. Validate consecutive
-events across rows before use. This trial covers 2026 standard MWL in Tromsø
-and Longyearbyen. It is not a locally ratified timetable.
+events across rows before use. If the civil-day search fails, the resolver first retries
+the actual coordinates without a proxy. Tests include Nuuk, Naknek and
+Inuvik. Some short nights still have no ordered solution. This policy
+does not establish local religious practice.
+
+## Experimental Diyanet estimates
+
+Use `diyanet-experimental` or its compatibility alias `turkey-experimental`.
+The 21 stable methods, `methods` and `isMethod` stay unchanged. Standard
+Asr and a named time zone are required. High-latitude overrides and the
+Ramadan evening adjustment do not apply. Both dawn fields contain Fajr,
+with no ten-minute subtraction. Each event is marked estimated.
+
+The model extends the [daily solar hypothesis in adhan-js issue 244](https://github.com/batoulapps/adhan-js/issues/244).
+At 00:00 UTC it uses the vendored Meeus equations for geometric solar
+longitude and corrected obliquity. Both regions use a horizon altitude
+of −0.833°, a seven-minute lead at sunrise, five minutes added at noon,
+four at Asr and seven at sunset.
+
+- **Türkiye** uses Europe/Istanbul or Asia/Istanbul, with the original
+  approximate bounds of 35.5–42.5° N and 25.5–45° E. Dawn and dusk use
+  18° and 17°. Round to seconds, then to minutes.
+- **Europe** uses other Europe/* zones and Atlantic zones for Iceland,
+  the Faroe Islands, the Azores, Madeira and the Canary Islands. Supply
+  a zone matching the point. No country boundary database is bundled.
+  The normal angles are 18° and 16°. If the Sun never reaches −18° during
+  part of the year, the model uses 18/88 of the adjusted night before
+  sunrise and 16/88 after Maghrib for that period. It limits sunrise using
+  the latest Maghrib of that year minus 19 hours and interpolates across
+  the transition weeks. Round directly to minutes. Dates without a
+  resolvable physical horizon can throw `local_prayer_unresolved`.
+
+The European thresholds are empirical. The model was tested against six
+European cities outside Türkiye for 2027. It is not an official timetable.
+The library does not fetch calendar data or use per-city fitting at runtime.
+The experimental option is never selected by the official Diyanet backend.

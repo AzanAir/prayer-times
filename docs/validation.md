@@ -23,3 +23,10 @@ These checks measure compatibility for the sample. They cannot establish
 astronomical accuracy, year-round availability or agreement with local
 authorities. Review high-latitude and Ramadan policy before relying on a
 specific timetable.
+
+## Annual study
+
+The 2027 Diyanet study uses 13 cities and 28,470 observations. It compares
+the published dawn slot to Fajr. The AlAdhan archive above compares Imsak.
+Do not pool these two samples. The research directory in the source tree
+contains the analysis, a browser report and the input specification.
