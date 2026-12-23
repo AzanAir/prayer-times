@@ -9,28 +9,15 @@
       content="Understand dawn angles, shadows, twilight and rounding with 21 worked examples."
     />
     <link rel="stylesheet" href="style.css" />
+
+    <link rel="icon" href="favicon.svg" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <script defer src="navigation.js"></script>
     <script defer src="examples.js"></script>
     <script defer src="guide.js"></script>
   </head>
-  <body>
-    <header>
-      <nav>
-        <strong
-          ><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
-            <rect width="32" height="32" rx="9" fill="#115847" />
-            <path
-              d="M6 20h20M10 24h12M9 17a7 7 0 0 1 14 0M16 5v3M6 9l2 2M26 9l-2 2"
-              fill="none"
-              stroke="#f8eabd"
-              stroke-width="2"
-              stroke-linecap="round"
-            />
-          </svg>
-          AzanAir</strong
-        ><a href="index.html" id="read">Research</a
-        ><button id="lang" type="button">Türkçe</button>
-      </nav>
-    </header>
+  <body data-section="guide" data-root="">
+    <header></header>
     <main class="guide">
       <section class="hero">
         <small id="issue"></small>
@@ -55,7 +42,7 @@
         </div>
       </section>
       <section id="chapters"></section>
-      <a href="index.html" id="back"></a>
+      <a href="methods/index.html" id="back"></a>
     </main>
     <footer>AzanAir · @azanair/prayer-times · 0.1.0-beta.2</footer>
   </body>

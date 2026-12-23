@@ -4,7 +4,7 @@
 
 [European summer reconstruction and Türkiye coordinate bounds](seasonal.md)
 
-[Interactive report](https://azanair.github.io/prayer-times/) · [Calculation guide](https://azanair.github.io/prayer-times/guide.html) · [Study locations](cities.json) · [Analysis](compare.mjs) · [AlAdhan migration sample](../docs/validation.md)
+[Interactive report](https://azanair.github.io/prayer-times/diyanet/comparison.html) · [Calculation guide](https://azanair.github.io/prayer-times/guide.html) · [Study locations](cities.json) · [Analysis](compare.mjs) · [AlAdhan migration sample](../docs/validation.md)
 
 We measure how closely a calculation reproduces a published calendar. Agreement
 alone cannot establish astronomical accuracy or determine local religious practice.
@@ -130,7 +130,7 @@ TZ=UTC node research/compare.mjs /path/to/annual-pages
 node research/examples.mjs
 ```
 
-Open `site/index.html` locally. The self-contained static directory can also
+Open `site/diyanet/comparison.html` locally. The self-contained static directory can also
 be used as a GitHub Pages artifact. There is no automatic publishing workflow.
 
 - The parser checks the city title, duplicate dates, six clock values, 365
@@ -160,3 +160,7 @@ lead, before the library applies overnight recovery.
 
 Counts can overlap. A night crossing midnight can be valid. Inspect adjacent
 UTC instants and estimation flags before scheduling. See the [policy notes](../docs/methods.md).
+
+Regenerate the method pages with `node research/pages.mjs` after building.
+Run `node research/examples.mjs` to refresh the guide and profile examples.
+The site uses only local assets. Its homepage is `site/index.html`.

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="220 218 1160 1160">
+  <title>AzanAir</title>
+  <defs>
+    <linearGradient id="teal" x2="0.35" y2="1"><stop stop-color="#006B68"/><stop offset="1" stop-color="#003636"/></linearGradient>
+    <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#CDA352"/><stop offset=".35" stop-color="#FFE7A1"/><stop offset="1" stop-color="#A97528"/></linearGradient>
+  </defs>
+  <rect x="220" y="218" width="1160" height="1160" rx="270" fill="url(#teal)"/>
+  <path fill="url(#gold)" d="M505,790 C505,750 533,716 569,712 L569,1139 C534,1137 505,1105 505,1067 Z M634,650 C634,610 663,576 697,572 L697,1150 C662,1149 634,1117 634,1080 Z M759,1121 L767,594 C767,536 807,485 867,447 Q876,443 871,452 C837,498 823,542 824,593 L841,1121 C841,1162 759,1164 759,1121 Z M903,740 C940,747 966,778 966,818 L966,1079 C966,1118 936,1150 903,1150 Z M1031,836 C1068,844 1095,874 1095,914 L1095,1067 C1095,1106 1065,1136 1031,1139 Z"/>
+</svg>

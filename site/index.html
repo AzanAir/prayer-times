@@ -1,115 +1,20 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Prayer time research · AzanAir</title>
-    <meta
-      name="description"
-      content="Explore 28,470 prayer times across 13 cities against the 2027 Diyanet calendar."
-    />
-    <link rel="stylesheet" href="style.css" />
-    <script defer src="results.js"></script>
-    <script defer src="app.js"></script>
-  </head>
-  <body>
-    <header>
-      <nav>
-        <strong
-          ><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
-            <rect width="32" height="32" rx="9" fill="#115847" />
-            <path
-              d="M6 20h20M10 24h12M9 17a7 7 0 0 1 14 0M16 5v3M6 9l2 2M26 9l-2 2"
-              fill="none"
-              stroke="#f8eabd"
-              stroke-width="2"
-              stroke-linecap="round"
-            />
-          </svg>
-          AzanAir</strong
-        ><a href="#notes" id="read">Methodology ↓</a
-        ><button id="lang" type="button">Türkçe</button>
-      </nav>
-    </header>
-    <main>
-      <section class="hero">
-        <small id="issue"></small>
-        <h1 id="title"></h1>
-        <p id="lead"></p>
-        <a id="guide" href="guide.html"></a>
-        <svg viewBox="0 0 340 194" aria-hidden="true">
-          <defs>
-            <linearGradient id="sun" x2="0" y2="1">
-              <stop stop-color="#f0ab54" />
-              <stop offset="1" stop-color="#f8eac8" />
-            </linearGradient>
-          </defs>
-          <circle cx="185" cy="135" r="72" fill="url(#sun)" />
-          <path d="M25 154Q172 -91 323 154" stroke-dasharray="4 5" />
-          <path d="M2 154H338M36 164H305M82 174H252M133 184H203M185 15V153" />
-          <circle cx="185" cy="32" r="5" fill="#155c4b" />
-          <path d="M2 154Q98 95 150 134T337 111V154Z" fill="#d2e3d8" />
-          <path
-            d="M2 154Q68 113 115 147Q198 101 251 133Q286 113 337 150V154Z"
-            fill="#397663"
-          />
-        </svg>
-      </section>
-      <noscript>Enable JavaScript to filter the offline study.</noscript>
-      <section class="filters">
-        <label
-          ><span id="where"></span
-          ><select id="place"></select
-        ></label>
-        <label
-          ><span id="when"></span
-          ><select id="period"></select
-        ></label>
-        <label
-          ><span id="what"></span
-          ><select id="model"></select
-        ></label>
-      </section>
-      <section aria-live="polite">
-        <div id="summary"></div>
-        <div class="block">
-          <div class="heading">
-            <h2 id="breakdown"></h2>
-            <div id="legend"></div>
-          </div>
-          <div id="bars"></div>
-          <p id="risk"></p>
-        </div>
-        <div class="block">
-          <h2 id="compare"></h2>
-          <div class="scroll">
-            <table>
-              <thead id="thead"></thead>
-              <tbody id="matrix"></tbody>
-            </table>
-          </div>
-          <p id="explain"></p>
-        </div>
-      </section>
-      <section class="block">
-        <small>2027</small>
-        <h2 id="seasonTitle"></h2>
-        <p id="seasonText"></p>
-        <div class="scroll"><table id="seasonTable"></table></div>
-      </section>
-      <section class="block" id="transitions" hidden>
-        <h2 id="transitionTitle"></h2>
-        <p id="transitionText"></p>
-        <div class="scroll"><table id="transitionTable"></table></div>
-      </section>
-      <section id="notes">
-        <h2 id="method"></h2>
-        <div id="details"></div>
-        <div id="sources"></div>
-      </section>
-    </main>
-    <footer>
-      AzanAir &nbsp; / &nbsp; @azanair/prayer-times &nbsp; · &nbsp; 0.1.0-beta.2
-    </footer>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prayer Times · AzanAir</title>
+  <meta name="description" content="Explore prayer time calculations, solar angles and local times with AzanAir’s offline TypeScript library.">
+  <link rel="icon" href="favicon.svg">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="navigation.js"></script>
+  <script defer src="examples.js"></script>
+  <script defer src="pages.js"></script>
+</head>
+<body data-section="home" data-root="" data-method="">
+  <header></header>
+  <main><noscript>Enable JavaScript to explore the guide. <a href="https://github.com/AzanAir/prayer-times">GitHub</a></noscript></main>
+  <footer>AzanAir &nbsp; / &nbsp; <a href="https://github.com/AzanAir/prayer-times">@azanair/prayer-times</a> &nbsp; · &nbsp; MIT</footer>
+</body>
 </html>

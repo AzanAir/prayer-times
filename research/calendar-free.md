@@ -1,6 +1,6 @@
 # Predicting times without a local timetable
 
-[Interactive comparison](https://azanair.github.io/prayer-times/) · [Calculations](blind.mjs) · [Offline analysis](compare.mjs)
+[Interactive comparison](https://azanair.github.io/prayer-times/diyanet/comparison.html) · [Calculations](blind.mjs) · [Offline analysis](compare.mjs)
 
 Each calculation uses the original catalog coordinates. We distinguish
 a formula selected after studying the six cities from a transfer test

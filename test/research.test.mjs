@@ -134,3 +134,31 @@ test("coordinate interval test accepts an exact synthetic calendar", async () =>
     assert.ok(d.conflict === "longitude" ? d.noonSpan > 1 : d.lower > d.upper);
   }
 });
+
+test("every supported profile has a page and only the Diyanet comparison loads study data", async () => {
+  const { methods } = await import("@azanair/prayer-times");
+  const pages = [
+    "index.html",
+    "guide.html",
+    "methods/index.html",
+    "diyanet/index.html",
+    ...methods.map((id) => "methods/" + id + ".html"),
+    "diyanet/comparison.html",
+  ];
+  for (const path of pages) {
+    const url = new URL("../site/" + path, import.meta.url);
+    const html = readFileSync(url, "utf8");
+    assert.equal(
+      html.includes("results.js"),
+      path === "diyanet/comparison.html",
+      path,
+    );
+    assert.ok(html.includes("favicon.svg"), path);
+    for (const [, asset] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
+      if (!asset.startsWith("https:") && !asset.startsWith("#"))
+        readFileSync(new URL(asset, url));
+    }
+    const method = path.match(/^methods\/(?!index)(.+)\.html$/)?.[1];
+    if (method) assert.ok(html.includes('data-method="' + method + '"'));
+  }
+});
