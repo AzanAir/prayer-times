@@ -43,13 +43,17 @@ function renderLibrary(){
     ["src/index.ts#L71","src/index.ts#L57","src/index.ts#L114","src/index.ts#L301","src/index.ts#L386","src/ramadan.ts#L7","src/methods.ts#L38","src/index.ts#L76","src/index.ts#L93"],
     ["index.mjs#L1","country.mjs#L53"],
   ];
+  const archive = `https://github.com/AzanAir/${name}/releases/download/v${version}/azanair-${name}-${version}.tgz`;
   const sourceUrl = i => "https://github.com/AzanAir/"+name+"/blob/v"+version+"/"+sources[selected][i];
   main.innerHTML=heading("AzanAir · API",t("Library guide","Kütüphane rehberi"),t("Choose a package to see its inputs, example and return values.","Girdileri, örneği ve dönüş değerlerini görmek için bir paket seçin."))+
     `<div class="library"><aside>${titles.map((n,i)=>`<a href="#${packages[i]}" ${i===selected?'aria-current="page"':""}>${n}</a>`).join("")}</aside>
     <article><small>@azanair/${name} · ${version}</small><h2>${titles[selected]}</h2><p>${descriptions[selected]}</p>
-    <h3>${t("Local installation","Yerel kurulum")}</h3>
-    <p><a href="https://github.com/AzanAir/${name}/releases/download/v${version}/azanair-${name}-${version}.tgz">${t("Download the package","Paketi indir")} (.tgz)</a> · ${t("Use the downloaded file path in your project.","Projenizde indirdiğiniz dosyanın yolunu kullanın.")}</p>
-    <pre>npm install /path/to/azanair-${name}-${version}.tgz</pre>
+    <h3>${t("Install with npm","npm ile kurulum")}</h3>
+    <p>${t("Install the versioned archive directly from GitHub Releases.","Sürüm arşivini doğrudan GitHub Releases üzerinden kurun.")}</p>
+    <pre><code>npm install --save-exact ${archive}</code></pre>
+    <details><summary>${t("Offline installation","Çevrimdışı kurulum")}</summary>
+    <p><a href="${archive}">${t("Download the package","Paketi indir")} (.tgz)</a> · ${t("Run this command in the folder containing the file.","Komutu dosyanın bulunduğu dizinde çalıştırın.")}</p>
+    <pre><code>npm install ./azanair-${name}-${version}.tgz</code></pre></details>
     <div class="tools"><button id="js" aria-pressed="${!ts}">JavaScript</button><button id="ts" aria-pressed="${ts}">TypeScript</button><button id="copy">${t("Copy","Kopyala")}</button></div>
     <pre><code id="snippet"></code></pre>
     <p>${t("Output","Çıktı")} · <code>${["16:34 0","Europe/Istanbul TR"][selected]}</code></p>
