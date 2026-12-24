@@ -1,3 +1,5 @@
+> Historical experiment. See [current seasonal validation](seasonal-validation.md).
+
 # Predicting times without a local timetable
 
 [Interactive comparison](https://azanair.github.io/prayer-times/diyanet/comparison.html) · [Calculations](blind.mjs) · [Offline analysis](compare.mjs)
@@ -137,6 +139,5 @@ maximum error and exact matches. We froze each choice for July and August.
 | Local June fit | 377 / 744 | 631 / 744 | 4 min |
 
 This is a time split within a previously explored sample. It requires a
-local calendar and does not establish a transferable rule. The package
-retains D = 88. Run `node research/summer.mjs /path/to/annual-pages` for
+local calendar and does not establish a transferable rule. This historical comparison uses D = 88. Run `node research/summer.mjs /path/to/annual-pages` for
 the city results and the in-sample diagnostic.

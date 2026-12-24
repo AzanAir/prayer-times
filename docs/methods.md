@@ -106,17 +106,62 @@ four at Asr and seven at sunset.
 - **Türkiye** uses Europe/Istanbul or Asia/Istanbul, with the original
   approximate bounds of 35.5–42.5° N and 25.5–45° E. Dawn and dusk use
   18° and 17°. Round to seconds, then to minutes.
-- **Europe** uses other Europe/* zones and Atlantic zones for Iceland,
-  the Faroe Islands, the Azores, Madeira and the Canary Islands. Supply
-  a zone matching the point. No country boundary database is bundled.
-  The normal angles are 18° and 16°. If the Sun never reaches −18° during
-  part of the year, the model uses 18/88 of the adjusted night before
-  sunrise and 16/88 after Maghrib for that period. It limits sunrise using
-  the latest Maghrib of that year minus 19 hours and interpolates across
-  the transition weeks. Round directly to minutes. Dates without a
-  resolvable physical horizon can throw `local_prayer_unresolved`.
+- **Northern seasonal estimates** use other Europe/* zones, the supported
+  Atlantic zones (Iceland, Faroe Islands, Azores, Madeira and Canary Islands)
+  and America/* north of the equator and west of Greenwich. Pass an IANA
+  zone matching the point. The library uses only the supplied coordinates.
+  No calendar, location adjustments or network connection are required.
 
-The European thresholds are empirical. The model was tested against six
-European cities outside Türkiye for 2027. It is not an official timetable.
-The library does not fetch calendar data or use per-city fitting at runtime.
-The experimental option is never selected by the official Diyanet backend.
+At night the normal solar depression angles are 18° and 16°. If dawn
+disappears, take the last spring day with a physical dawn. Divide the
+sunset-to-dawn interval by the sunset-to-sunrise interval on that day.
+One third of that fraction of each adjusted night sets the evening
+interval. The morning interval is 18/16 as long. If dawn still occurs
+and the annual minimum night depth is at most 22.18°, use the shortest
+night instead. Above 22.18° retain direct solar times. This threshold
+selects the northern summer transition independently of the Isha angle.
+
+For each transition, move out from the estimated interval until the
+astronomical time differs in the expected direction by at least 20 minutes.
+Spread those 20 minutes linearly through the preceding day. Daily limits
+use adjusted noon ±150 minutes in winter and ±570 minutes in summer.
+At 60° N and above the summer estimate also respects June 21 bounds.
+These empirical rules require a physical horizon. Polar dates may throw
+`local_prayer_unresolved`. Outside the profile, expect
+`turkey_experimental_unsupported_profile`.
+
+AzanAir’s backend continues to use the published Diyanet schedule.
+
+### Optional regional inputs
+
+The [country-aware estimator](diyanet.md) requires a two-letter code.
+Below a catalog country maximum of 45° N it selects 17° Isha. Other
+groups retain the northern model. Older calls without a code keep their
+previous behavior. Outside Türkiye an explicit profile takes precedence.
+
+| Profile | Calculation |
+|---|---|
+| `solar-17` | Physical 18° dawn and 17° Isha |
+| `solar-16` | Physical 18° dawn and 16° Isha |
+| `seasonal-16` | Northern 16° model with the full summer transition even when physical dawn still occurs |
+
+The solar profiles throw if a required angle is absent. The seasonal
+override is intended for northern latitudes where the transition has been
+verified. It cannot supply a missing polar horizon. No country or city is
+inferred from a time zone. These overrides do not apply to Türkiye or to
+the 21 standard methods.
+
+### Checking the night ending on a date
+
+`calculateCheckedOvernightEvents(options, previousRamadanNight)` is an
+opt-in alternative to `calculateOvernightEvents`. The boolean describes
+the previous evening. The ordinary `options.ramadanNight` still describes
+the requested evening. The time zone resolver must cover both dates.
+
+The result contains `events` and `imsakAtFajr`. If only the ten-minute
+advance reminder overlaps the preceding Isha, the Imsak field carries
+Fajr and the flag is true. Consumers should avoid scheduling two alerts
+at that instant. An actual Isha–Fajr collision throws
+`local_prayer_night_collision`. An invalid daytime sequence throws
+`local_prayer_unresolved`. The check leaves fixed Isha intervals intact.
+Call it on the next date to check the night starting this evening.

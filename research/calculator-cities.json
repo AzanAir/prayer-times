@@ -2,92 +2,105 @@
   {
     "id": "T98RR",
     "city": "Ankara",
-    "latitude": 39.91987,
-    "longitude": 32.85427,
-    "timezone": "Europe/Istanbul"
+    "latitude": 39.93862,
+    "longitude": 32.84177,
+    "timezone": "Europe/Istanbul",
+    "countryCode": "TR"
   },
   {
     "id": "NV2DL",
     "city": "Antalya",
     "latitude": 36.90812,
     "longitude": 30.69556,
-    "timezone": "Europe/Istanbul"
+    "timezone": "Europe/Istanbul",
+    "countryCode": "TR"
   },
   {
     "id": "VZNZJ",
     "city": "Diyarbakir",
-    "latitude": 37.935556,
-    "longitude": 40.199327,
-    "timezone": "Europe/Istanbul"
+    "latitude": 37.916806,
+    "longitude": 40.211827,
+    "timezone": "Europe/Istanbul",
+    "countryCode": "TR"
   },
   {
     "id": "HEYYH",
     "city": "Erzurum",
     "latitude": 39.901839,
     "longitude": 41.272185,
-    "timezone": "Europe/Istanbul"
+    "timezone": "Europe/Istanbul",
+    "countryCode": "TR"
   },
   {
     "id": "BJU89",
     "city": "Istanbul",
     "latitude": 41.007107,
     "longitude": 28.972182,
-    "timezone": "Europe/Istanbul"
+    "timezone": "Europe/Istanbul",
+    "countryCode": "TR"
   },
   {
     "id": "X4F42",
     "city": "Kutahya",
     "latitude": 39.425433,
     "longitude": 30.018958,
-    "timezone": "Europe/Istanbul"
+    "timezone": "Europe/Istanbul",
+    "countryCode": "TR"
   },
   {
     "id": "Z2W8K",
     "city": "Trabzon",
     "latitude": 41.005,
     "longitude": 39.72694,
-    "timezone": "Europe/Istanbul"
+    "timezone": "Europe/Istanbul",
+    "countryCode": "TR"
   },
   {
     "id": "7Z46E",
     "city": "Berlin",
-    "latitude": 52.524932,
-    "longitude": 13.407032,
-    "timezone": "Europe/Berlin"
+    "latitude": 52.519932,
+    "longitude": 13.3746841,
+    "timezone": "Europe/Berlin",
+    "countryCode": "DE"
   },
   {
     "id": "D8F7Q",
     "city": "Helsinki",
     "latitude": 60.16952,
-    "longitude": 24.93545,
-    "timezone": "Europe/Helsinki"
+    "longitude": 24.9411049,
+    "timezone": "Europe/Helsinki",
+    "countryCode": "FI"
   },
   {
     "id": "6SLH7",
     "city": "Paris",
-    "latitude": 48.858705,
-    "longitude": 2.342865,
-    "timezone": "Europe/Paris"
+    "latitude": 48.867705,
+    "longitude": 2.3416618,
+    "timezone": "Europe/Paris",
+    "countryCode": "FR"
   },
   {
     "id": "T9658",
     "city": "Amsterdam",
-    "latitude": 52.37243,
-    "longitude": 4.89973,
-    "timezone": "Europe/Amsterdam"
+    "latitude": 52.36843,
+    "longitude": 4.8837434,
+    "timezone": "Europe/Amsterdam",
+    "countryCode": "NL"
   },
   {
     "id": "5ZFPR",
     "city": "London",
-    "latitude": 51.509648,
-    "longitude": -0.099076,
-    "timezone": "Europe/London"
+    "latitude": 51.521648,
+    "longitude": -0.1067255,
+    "timezone": "Europe/London",
+    "countryCode": "GB"
   },
   {
     "id": "W5QDP",
     "city": "Stockholm",
-    "latitude": 59.275254,
-    "longitude": 18.035164,
-    "timezone": "Europe/Stockholm"
+    "latitude": 59.330254,
+    "longitude": 18.0382365,
+    "timezone": "Europe/Stockholm",
+    "countryCode": "SE"
   }
 ]

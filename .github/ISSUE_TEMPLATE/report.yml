@@ -1,0 +1,23 @@
+name: Report a problem
+description: Reproduce a calculation or package problem using public inputs
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Package version and runtime
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Minimal reproduction
+      description: Include local date, public test coordinates, IANA zone, method, shadow rule and expected clock time. Omit personal data and secrets.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual results
+      description: Include a public reference where possible.
+    validations:
+      required: true

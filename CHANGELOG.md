@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0
+
+- Add country-aware offline estimates and the checked overnight API.
+- Apply the experimental 22.18° seasonal threshold and document rule sources.
+- Compare 78 cities with both raw and time-zone-aligned results.
+- Keep catalog and map data outside the runtime package.
+
 ## 0.1.0
 
 - Added optional calculation traces for all 21 stable methods, with per-event rounding and substitution flags.

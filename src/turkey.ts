@@ -1,10 +1,14 @@
 // Independent experimental model. The authority-backed Diyanet method is separate.
-// See research/calendar-free.md for the constants and study limitations.
+// Rule evidence: [solar angles](../docs/rules.md#solar) and [margins](../docs/rules.md#margins).
+// Diyanet proceedings, Aşıkkaya, pp. 222–223 (historical account):
+// https://www2.diyanet.gov.tr/dinisleriyuksekkurulu/Documents/G%C3%9CNCEL%20D%C4%B0N%C4%B0%20MESELELER%20V.pdf#page=112
 import A from "./vendor/adhan/Astronomical.js";
+
+export type DiyanetProfile = "solar-16" | "solar-17" | "seasonal-16";
 
 const deg = Math.PI / 180;
 const dayMs = 86_400_000;
-const denominator = 88;
+
 
 function solar(day: number, lat: number, lon: number, ishaAngle: number) {
   const T = (day - 10957.5) / 36525;
@@ -27,6 +31,7 @@ function solar(day: number, lat: number, lon: number, ishaAngle: number) {
       )) /
     deg;
   const shadow = Math.atan(1 / (1 + Math.tan(Math.abs(phi - delta))));
+  // Fixed horizon and ±7 min approximate the reported margins. See ../docs/rules.md#margins.
   const horizon = minutes(-0.833 * deg);
   // Keep the UTC clock relative to this day. Negative values are valid.
   return {
@@ -42,77 +47,106 @@ function solar(day: number, lat: number, lon: number, ishaAngle: number) {
   };
 }
 
-function europeanYear(year: number, lat: number, lon: number) {
+// Northern seasonal model, calibrated against the 2027 study. All values
+// remain fractional UTC minutes until the final event conversion.
+function seasonalYear(year: number, lat: number, lon: number, forceSeasonal: boolean) {
   const start = Date.UTC(year, 0, 1) / dayMs;
   const days = Date.UTC(year + 1, 0, 1) / dayMs - start;
-  const raw = Array.from({ length: days }, (_, i) =>
-    solar(start + i, lat, lon, 16),
-  );
-  const rows = raw.map((r) => r.times.slice());
-  const first = rows.findIndex((row) => !Number.isFinite(row[0]));
-  if (first < 0) return { start, lat, lon, rows };
+  const raw = Array.from({ length: days }, (_, i) => solar(start + i, lat, lon, 16));
+  const rows = raw.map(({ times }) => times.slice());
+  const result = { start, lat, lon, rows, forceSeasonal };
+  // No synthetic horizon for polar day or night. Keep usable winter dates.
+  if (rows.some(t => !Number.isFinite(t[1]))) return result;
+
+  // [Day and night limits](../docs/rules.md#limits), reported congress decisions:
+  // https://www.trthaber.com/haber/guncel/uluslararasi-namaz-vakitleri-kongresi-sona-erdi-612071.html
+  // Minimum five-hour winter day centered on the adjusted noon.
+  for (const t of rows) {
+    t[1] = Math.min(t[1], t[2] - 150);
+    t[4] = Math.max(t[4], t[2] + 150);
+  }
+  const peak = raw.reduce((p, r, i) => r.depth < raw[p].depth ? i : p, 0);
+  const depth = raw[peak].depth;
+  // [Empirical summer threshold](../docs/rules.md#transition), tested in research/summer-cutoffs.md.
+  if (!forceSeasonal && depth > 22.18) return result;
+  const shallow = depth >= 18;
+  const first = shallow ? peak : rows.findIndex(t => !Number.isFinite(t[0]));
+  if (first < 1) return result;
   let last = first;
   while (last + 1 < days && !Number.isFinite(rows[last + 1][0])) last++;
 
-  // This rule needs a physical horizon. Preserve normal winter days for
-  // polar locations but leave unsupported summer dates unresolved.
-  if (rows.some((row) => !Number.isFinite(row[1])))
-    return { start, lat, lon, rows };
-  const floor = Math.max(...rows.map((row) => row[4])) - 19 * 60;
-  for (let i = first; i <= last; i++) {
-    const row = rows[i];
-    row[1] = Math.max(row[1], floor);
-    const night = 1440 + row[1] - row[4];
-    row[0] = row[1] - (night * 18) / denominator;
-    row[5] = row[4] + (night * 16) / denominator;
+  // [Last dawn](../docs/rules.md#dawn). IGMG items 3–6 describe the principle.
+  // https://camiahaber.com/2022/12/08/igmg-din-istisare-kurulundan-ortak-takvim-aciklamasi/
+  // The transfer formula and 18/16 scaling are our reconstruction.
+  // Preserve the fraction of the night from sunset to the last physical
+  // dawn. Where dawn always occurs, use the shortest night instead.
+  const [fajr, rise, , , set] = raw[shallow ? peak : first - 1].times;
+  const divisor = 48 * (1440 + rise - set) / (1440 + fajr - set);
+  function estimate(t: number[]) {
+    t[1] = Math.max(t[1], t[2] - 570);
+    t[4] = Math.min(t[4], t[2] + 570);
+    const unit = (1440 + t[1] - t[4]) / divisor;
+    t[0] = t[1] - 18 * unit;
+    t[5] = t[4] + 16 * unit;
   }
-
-  // Blend from the proportional rule to the astronomical clock at a
-  // fractional day. Dawn and dusk have separate spring and autumn limits.
-  function transition(slot: 0 | 5, sign: -1 | 1, threshold: number) {
-    const edge = sign < 0 ? first : last;
-    let end = edge;
-    while (raw[end] && raw[end].depth < threshold) end += sign;
-    if (!raw[end] || end === edge)
-      throw new RangeError("local_prayer_unresolved");
-    const a = raw[end - sign],
-      b = raw[end];
-    const mix = (threshold - a.depth) / (b.depth - a.depth);
-    const value = a.times[slot] * (1 - mix) + b.times[slot] * mix;
-    const outer = end - sign + mix * sign;
-    for (let i = edge + sign; i !== end; i += sign) {
-      const t = (i - edge) / (outer - edge);
-      rows[i][slot] = rows[edge][slot] * (1 - t) + value * t;
+  // June 21 follows the reported principle. The 60° gate is empirical (../docs/rules.md#limits).
+  const bounds = raw[Date.UTC(year, 5, 21) / dayMs - start].times.slice();
+  estimate(bounds);
+  for (let i = first; i <= last; i++) {
+    const t = rows[i];
+    estimate(t);
+    if (lat >= 60) {
+      for (const k of [0, 1]) t[k] = Math.max(t[k], bounds[k]);
+      for (const k of [4, 5]) t[k] = Math.min(t[k], bounds[k]);
     }
   }
-  const north = lat - 52;
-  transition(0, -1, 26.75 - 0.15 * north);
-  transition(0, 1, 27.5 - 0.07 * north);
-  transition(5, -1, 26);
-  transition(5, 1, 25.75 - 0.1 * north);
-  return { start, lat, lon, rows };
+
+  // AzanAir interpolation, see [summer transition](../docs/rules.md#transition).
+  // End the linear transition the day before the astronomical clock
+  // crosses the 20-minute gap. Sunrise and sunset never use this ramp.
+  for (const slot of [0, 5]) {
+    const direction = slot === 0 ? 1 : -1;
+    for (const sign of [-1, 1]) {
+      const edge = sign < 0 ? first : last;
+      const anchor = rows[edge][slot];
+      let end = edge;
+      while (raw[end] && !(direction * (raw[end].times[slot] - anchor) >= 20))
+        end += sign;
+      if (!raw[end]) throw new RangeError("local_prayer_unresolved");
+      const span = Math.abs(end - edge) - 1;
+      for (let n = 1; n <= span; n++)
+        rows[edge + sign * n][slot] = anchor + direction * 20 * (n / span);
+    }
+  }
+  return result;
 }
 
 // Bounded to one location/year. Only unrounded UTC data is shared.
-let cached: ReturnType<typeof europeanYear> | undefined;
+let cached: ReturnType<typeof seasonalYear> | undefined;
 export function experimentalMinutes(
   day: number,
   lat: number,
   lon: number,
   turkey: boolean,
+  profile?: DiyanetProfile,
 ) {
   let times: number[];
+  // [Türkiye](../docs/rules.md#solar): rounding to seconds first is an empirical choice.
   if (turkey) {
     times = solar(day, lat, lon, 17).times.map((t) => Math.round(t * 60) / 60);
+  } else if (profile === "solar-16" || profile === "solar-17") {
+    times = solar(day, lat, lon, profile === "solar-17" ? 17 : 16).times;
   } else {
+    const forceSeasonal = profile === "seasonal-16";
     if (
       !cached ||
+      cached.forceSeasonal !== forceSeasonal ||
       cached.lat !== lat ||
       cached.lon !== lon ||
       day < cached.start ||
       day >= cached.start + cached.rows.length
     ) {
-      cached = europeanYear(new Date(day * dayMs).getUTCFullYear(), lat, lon);
+      cached = seasonalYear(new Date(day * dayMs).getUTCFullYear(), lat, lon, forceSeasonal);
     }
     times = cached.rows[day - cached.start];
   }

@@ -103,3 +103,21 @@ for (const [timezone, latitude, longitude, expected] of [
     assert.deepEqual(actual, expected);
   });
 }
+
+test("polar reconstruction follows local transit across the date line", async () => {
+  const { calculateOvernightEvents } = await import("@azanair/prayer-times");
+  const { offsetResolver } = await import("../dist/timezone.js");
+  const timezone = offsetResolver("Asia/Anadyr");
+  for (const longitude of [-169.80979, -170.1]) {
+    let previous = -Infinity;
+    for (let ms = Date.UTC(2027, 0, 1); ms < Date.UTC(2028, 0, 1); ms += 86400000) {
+      const date = new Date(ms).toISOString().slice(0, 10);
+      const row = calculateOvernightEvents({ date, latitude: 66.15966, longitude, timezone, method: "mwl" });
+      assert.equal(row.dhuhr.dayOffset, 0, date);
+      for (const key of ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"]) {
+        assert.ok(row[key].utcMinute > previous, date + " " + key);
+        previous = row[key].utcMinute;
+      }
+    }
+  }
+});

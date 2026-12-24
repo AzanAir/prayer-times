@@ -37,6 +37,9 @@ function choose(label) {
   ui("lat").value = row.latitude;
   ui("lon").value = row.longitude;
   ui("zone").value = row.timezone;
+  const country = row.city.split(" · ").at(-1);
+  ui("country").value = row.countryCode ?? (Object.hasOwn(catalogCountryCodes, country)
+    ? catalogCountryCodes[country] : "");
 }
 function select(id, entries) {
   const prior = ui(id).value;
@@ -47,6 +50,8 @@ function select(id, entries) {
 }
 function translate() {
   navigation(tr);
+  ui("method").options[ui("method").options.length-1].textContent =
+    t("Diyanet · Experimental", "Diyanet · Deneysel");
   const text = {
     title: t("Prayer time calculator", "Namaz vakitlerini hesapla"),
     lead: t(
@@ -55,6 +60,7 @@ function translate() {
     ),
     cityLabel: t("Find a city", "Şehir ara"),
     dateLabel: t("Local date", "Yerel tarih"),
+    countryLabel: t("Country code (optional)", "Ülke kodu (isteğe bağlı)"),
     zoneLabel: t("Time zone", "Saat dilimi"),
     latLabel: t("Latitude", "Enlem"),
     lonLabel: t("Longitude", "Boylam"),
@@ -99,6 +105,11 @@ function draw() {
   ui("answer").hidden = true;
   ui("error").textContent = "";
   ui("ramadanField").hidden = ui("method").value !== "umm-al-qura";
+  const experimental = ui("method").value === "diyanet-experimental";
+  ui("country").disabled = !experimental;
+  ui("country").closest("label").hidden = !experimental;
+  for (const id of ["rule","polar","limit"]) ui(id).closest("label").hidden = experimental;
+  ui("traceLabel").closest("details").hidden = experimental;
   if (!ui("settings").checkValidity()) return;
   if (ui("city").value && !points.has(ui("city").value)) {
     ui("error").textContent = t(
@@ -120,12 +131,25 @@ function draw() {
   };
   if (!ui("ramadanField").hidden) options.ramadanNight = ui("ramadan").checked;
   try {
-    const { events, details } = AzanAir.explainPrayerEvents(options);
+    if (experimental) {
+      delete options.madhab;
+      delete options.highLatitude;
+      delete options.polar;
+      const code = ui("country").value.trim().toUpperCase();
+      if (code) options.countryCode = code;
+    }
+    const { events, details } = experimental
+      ? { events: AzanAir.calculatePrayerEvents(options), details: {} }
+      : AzanAir.explainPrayerEvents(options);
     const labels = t(
       ["Imsak", "Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"],
       ["İmsak", "Sabah", "Güneş", "Öğle", "İkindi", "Akşam", "Yatsı"],
     );
     const ordered = Object.values(events);
+    if (experimental) {
+      labels.splice(0, 2, t("Dawn", "İmsak"));
+      ordered.shift();
+    }
     if (ordered.some((e, i) => i && e.utcMinute <= ordered[i - 1].utcMinute))
       throw Error("order");
     ui("caption").textContent =
@@ -150,6 +174,10 @@ function draw() {
         "Imsak is a reminder 10 minutes before Fajr. When an event crosses midnight, check the following day before scheduling alerts.",
         "İmsak alanı sabah vaktinden 10 dakika önceki hatırlatmadır. Gece yarısını aşan vakitler için alarm kurmadan önce ertesi günü de kontrol edin.",
       );
+    if (experimental) ui("warning").textContent = t(
+      "* Offline estimates. Check Diyanet’s published calendar for official times.",
+      "* Çevrimdışı tahminler. Resmî vakitler için Diyanet takvimine bakın."
+    );
     ui("head").innerHTML =
       "<tr>" +
       t(
@@ -177,8 +205,20 @@ function draw() {
       'import { explainPrayerEvents } from "@azanair/prayer-times";\n\nconst { events, details } = explainPrayerEvents(' +
       JSON.stringify(options, null, 2) +
       ");\nconsole.log(events, details);";
+    if (experimental && options.countryCode) {
+      const { method, ...estimate } = options;
+      ui("source").textContent =
+        'import { calculateDiyanetEstimate } from "@azanair/prayer-times";\n\nconst events = calculateDiyanetEstimate(' +
+        JSON.stringify(estimate, null, 2) + ");\nconsole.log(events);";
+    } else if (experimental) ui("source").textContent =
+      'import { calculatePrayerEvents } from "@azanair/prayer-times";\n\nconst events = calculatePrayerEvents(' +
+      JSON.stringify(options, null, 2) + ");\nconsole.log(events);";
     ui("answer").hidden = false;
   } catch (e) {
+    if (e instanceof Error && e.message.includes("country")) {
+      ui("error").textContent = t("Check the two-letter country code and time zone.", "İki harfli ülke kodunu ve saat dilimini kontrol edin.");
+      return;
+    }
     ui("error").textContent = t(
       "No ordered schedule for these inputs. Check the time zone, date and polar policy.",
       "Bu bilgilerle sıralı bir takvim üretilemedi. Saat dilimini, tarihi ve kutup kuralını kontrol edin.",
@@ -190,7 +230,7 @@ choose([...points.keys()].find((k) => k.startsWith("Istanbul · ")));
 ui("date").value = "2027-03-15";
 select(
   "method",
-  AzanAir.methods.map((m) => [m, m.toUpperCase()]),
+  [...AzanAir.methods.map((m) => [m, m.toUpperCase()]), ["diyanet-experimental","Diyanet · Experimental"]],
 );
 ui("settings").onsubmit = (e) => {
   e.preventDefault();
@@ -201,10 +241,13 @@ ui("settings").oninput = (e) => {
   ui("answer").hidden = true;
   ui("error").textContent = "";
   if (e.target.id === "city") {
-    if (!points.has(e.target.value)) return;
+    if (!points.has(e.target.value)) { ui("country").value = ""; return; }
     choose(e.target.value);
   }
-  if (["zone", "lat", "lon"].includes(e.target.id)) ui("city").value = "";
+  if (["zone", "lat", "lon"].includes(e.target.id) && ui("city").value) {
+    ui("city").value = "";
+    ui("country").value = "";
+  }
   if (
     e.target.tagName === "SELECT" ||
     ["city", "ramadan"].includes(e.target.id)

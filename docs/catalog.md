@@ -32,3 +32,28 @@ When events overlap, reject the affected schedule and show its status.
 Do not shorten the interval, move a real sunset, or infer a new method.
 A location that passes in one year may need a new review after changes to
 coordinates, time zones, method settings or Ramadan dates.
+
+## Integrated local lookup
+
+The current AzanAir catalog adds an uppercase two-letter `countryCode`.
+Build the index once. Pass a location ID and the date and method as follows.
+
+```js
+import { createCatalogCalculator } from "@azanair/prayer-times";
+import { locations, createCountryLookup } from "@azanair/location-catalog";
+
+const countryAt = createCountryLookup(locations);
+const calculate = createCatalogCalculator(locations, countryAt);
+const day = calculate("STK4J", {
+  date: "2027-06-21",
+  method: "diyanet-experimental",
+});
+console.log(day.isha.time); // 23:44
+```
+
+For ID-only use, omit the lookup callback. You can also pass a point with
+latitude, longitude and IANA timezone in place of the ID. An explicit code
+wins. For experimental Diyanet a missing code triggers the supplied lookup
+and an unresolved country raises an error. Other methods need no lookup.
+The location catalog's `country.mjs` supports exact coordinates and optional
+local GeoJSON polygons. Supply your own map for coordinates outside the catalog.

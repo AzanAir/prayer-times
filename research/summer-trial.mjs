@@ -8,7 +8,7 @@ import A from "../dist/vendor/adhan/Astronomical.js";
 const deg = Math.PI / 180;
 const dayMs = 86_400_000;
 
-function solar(day, lat, lon, ishaAngle) {
+export function solar(day, lat, lon, ishaAngle) {
     const T = (day - 10957.5) / 36525;
     const mean = A.meanSolarLongitude(T);
     const longitude = deg * (mean + A.solarEquationOfTheCenter(T, A.meanSolarAnomaly(T)));
@@ -109,4 +109,16 @@ export function trialYear(year, lat, lon, {early=false, variable=false, symmetri
     transition(5, -1, 26);
     transition(5, 1, 25.75 - 0.1 * north);
     return { start, lat, lon, rows };
+}
+
+// Research only. Select the profile once per point and year. Country angle
+// and Türkiye-specific rounding stay under control of the regular engine.
+export function minimumNightDepth(year, latitude) {
+  const first = Date.UTC(year, 0, 1) / dayMs;
+  const end = Date.UTC(year + 1, 0, 1) / dayMs;
+  let min = Infinity;
+  for (let day = first; day < end; day++) {
+    min = Math.min(min, solar(day, latitude, 0, 16).depth);
+  }
+  return min;
 }

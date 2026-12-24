@@ -1,5 +1,21 @@
 # Prayer time research
 
+[Last dawn and the thirteen remaining locations](last-dawn.md)
+
+[Regional profile trial and clock differences](profile-trial.md)
+
+[Shared documentation site and data sources](site.md)
+
+[2027 archive · 78 cities, raw and time-zone-aligned results](annual-2027.md)
+
+[Summer cutoff tests and country classification](summer-cutoffs.md)
+
+[Independent regional angle and summer boundary tests](regional-validation.md)
+
+[Global validation and 12 new calendar comparisons](global-validation.md)
+
+[Earlier seasonal study · 37 cities and catalog coverage](seasonal-validation.md)
+
 [Calendar-free experiments and transfer across cities](calendar-free.md)
 
 [European summer reconstruction and Türkiye coordinate bounds](seasonal.md)
@@ -10,7 +26,7 @@ We measure how closely a calculation reproduces a published calendar. Agreement
 alone cannot establish astronomical accuracy or determine local religious practice.
 Use the published calendar when that calendar is the requirement.
 
-## Diyanet · 2027
+## Earlier 13-city Diyanet study · 2027
 
 We retained one public annual page per city locally. The sample covers 365
 dates, 13 cities and six daily entries, for 28,470 observations. The city

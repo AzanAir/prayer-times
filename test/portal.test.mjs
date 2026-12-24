@@ -1,0 +1,186 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { runInNewContext } from "node:vm";
+const site=new URL("../site/",import.meta.url);
+const read=file=>readFileSync(new URL(file,site),"utf8");
+
+test("monthly charts reconcile with every city and both 2027 study views",()=>{
+  const {annual,annualRaw,months}=runInNewContext(read("annual.js")+"\n"+read("months.js")+"\n;({annual,annualRaw,months})");
+  assert.deepEqual(Object.keys(months).sort(),Object.keys(annual.cities).sort());
+  for(const [city,year] of Object.entries(months)){
+    assert.equal(year.length,12);
+    const totals=[0,0,0,0];
+    for(const [i,month] of year.entries()){
+      assert.equal(month.length,6);
+      for(const row of month){
+        assert.equal(row[0],new Date(Date.UTC(2027,i+1,0)).getUTCDate());
+        row.forEach((v,j)=>totals[j]+=v);
+      }
+    }
+    const [count,aligned,raw,miss]=totals;
+    assert.equal(annual.cities[city][4]<=1,true);
+    assert.equal(aligned,annual.cities[city][3]);
+    assert.equal(count-aligned,annual.cities[city][1]);
+    assert.equal(raw,annualRaw.cities[city][3]);
+    assert.equal(count-miss,annualRaw.cities[city][1]);
+  }
+});
+
+test("atlas uses public five-character IDs, distinct points and only display geometry",()=>{
+  const {points,shapes}=runInNewContext(read("atlas.js")+"\natlas");
+  assert.equal(points.length,8489);
+  assert.equal(new Set(points.map(p=>p[0])).size,8489);
+  assert.equal(new Set(points.map(p=>p.slice(3,5).join(","))).size,8489);
+  assert.equal(shapes.length,282);
+  for(const [id,city,code,lat,lon,tz] of points){
+    assert.match(id,/^[A-HJ-NP-Z2-9]{5}$/);
+    assert.match(code,/^[A-Z]{2}$/);
+    assert.ok(city && tz.includes("/") && Math.abs(lat)<=90 && Math.abs(lon)<=180);
+  }
+  assert.deepEqual([...points.find(p=>p[0]==="K4NCS").slice(3)], [54,128,"Asia/Yakutsk"]);
+});
+
+test("static entry points keep heavy assets local to explorer pages",()=>{
+  const files=readdirSync(site,{recursive:true}).filter(f=>f.endsWith(".html"));
+  for(const path of ["libraries","map","compare","status","diyanet/chart"])
+    assert.ok(files.includes(path+".html"));
+  for(const file of files){
+    const html=read(file);
+    for(const [,asset] of html.matchAll(/<script defer src="([^"]+)"/g))
+      assert.ok(existsSync(new URL(asset,new URL(file,site))),file+" "+asset);
+    assert.equal(html.includes("atlas.js"),["map.html","compare.html"].includes(file));
+    assert.equal(html.includes("months.js"),file==="diyanet/chart.html");
+  }
+});
+
+test("Diyanet pages use the Methods menu item in both languages", () => {
+  for (const section of ["methods","diyanet","chart"]) for (const lang of ["tr","en"]) {
+    const links = {};
+    const nav = {querySelector:selector=>selector===".links"?links:{}};
+    const document = {body:{dataset:{section,root:"../"}},documentElement:{},
+      querySelector:selector=>selector==="nav"?nav:{}};
+    runInNewContext(read("navigation.js")+"\nnavigation(language)", {
+      document, URLSearchParams, location:{search:"?lang="+lang,protocol:"file:"}
+    });
+    assert.doesNotMatch(links.innerHTML,/diyanet/i);
+    assert.ok(links.innerHTML.includes('aria-current="page" href="../methods/index.html?lang='+lang+'"'));
+  }
+});
+
+test("seven-continent coverage keeps solar research separate from API comparisons",()=>{
+  const scripts=["annual","coverage","supplement","accuracy"].map(name=>read(name+".js"));
+  const {calendarRows,coverage,continents}=runInNewContext(scripts.join("\n")+"\n;({calendarRows,coverage,continents})",{mount(){}});
+  assert.deepEqual([...continents].sort(),["AF","AN","AS","EU","NA","OC","SA"]);
+  for(const [key,count] of Object.entries({count:8489,mwl:8476,experimental:6017}))
+    assert.equal(continents.reduce((sum,c)=>sum+coverage[c][key],0),count);
+  for(const [mode,expected] of Object.entries({
+    trial:[445,884911,948749],expanded:[305,621973,661788],raw:[78,160490,170058],
+    aligned:[78,161239,170820],solar:[183,345741,372764]
+  })){
+    const totals=[0,0,0];
+    for(const [code,[n,x,y]] of Object.entries(calendarRows(mode))){
+      assert.ok(continents.includes(code) && n>0 && x<=y && y<=n*2190);
+      totals[0]+=n; totals[1]+=x; totals[2]+=y;
+    }
+    assert.deepEqual(totals,expected);
+  }
+  for(const code of ["AF","OC"]){
+    assert.equal(calendarRows("expanded")[code],undefined);
+    assert.equal(calendarRows("solar")[code][0],15);
+  }
+});
+
+test("every page has unique metadata and appears in search and the sitemap",()=>{
+  const paths=runInNewContext(read("search.js")+"\ndocsIndex").map(e=>e[0]);
+  const sitemap=read("sitemap.xml");
+  const urls=new Set();
+  for(const file of readdirSync(site,{recursive:true}).filter(path=>path.endsWith(".html"))){
+    const html=read(file);
+    const links=[...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)];
+    assert.equal(links.length,1,file);
+    const url=links[0][1];
+    assert.ok(!urls.has(url)&&sitemap.includes("<loc>"+url+"</loc>"),file);
+    urls.add(url);
+    assert.ok(paths.includes(file),file);
+    assert.equal(html.split('property="og:image"').length,2);
+  }
+});
+
+test("clock review requires every reading, all dates, and the reviewed seasonal pattern",async()=>{
+  const {clockReview}=await import("../research/clock-review.mjs");
+  const year=Array.from({length:365},(_,i)=>{
+    const date=new Date(Date.UTC(2027,0,i+1)).toISOString().slice(0,10);
+    return [date,Array(6).fill(i<93||i>=275?60:0)];
+  });
+  assert.deepEqual(clockReview("Australia/Perth",year),{shifted:1098,exact:2190,near:2190,max:0});
+  assert.equal(clockReview("Australia/Sydney",year),null);
+  assert.equal(clockReview("Australia/Perth",year.slice(1)),null);
+  year[92][1][5]=59;
+  assert.equal(clockReview("Australia/Perth",year).exact,2189);
+  year[92][1][5]=58;
+  assert.equal(clockReview("Australia/Perth",year),null);
+  assert.equal(clockReview("Asia/Hovd",year.map(([date])=>[date,Array(6).fill(0)])),null);
+});
+
+test("local clock view preserves raw rows and sample sizes",()=>{
+  const scripts=["annual","coverage","supplement","accuracy"].map(name=>read(name+".js"));
+  const rows=runInNewContext(scripts.join("\n")+"\ncalendarRows",{mount(){}});
+  for(const [key,expected] of Object.entries({
+    trial:[445,905729,970661,8],expanded:[305,626792,666930,8],
+    raw:[78,161239,170820,1],solar:[183,349919,377156,156]
+  })){
+    const before=JSON.stringify(rows(key));
+    const local=rows(key,true);
+    const total=Object.values(local).reduce(([n,x,y,m],[a,b,c,d])=>[n+a,x+b,y+c,Math.max(m,d)],[0,0,0,0]);
+    assert.deepEqual(total,expected);
+    assert.equal(JSON.stringify(rows(key)),before);
+    for(const [code,row] of Object.entries(local))assert.equal(row[0],rows(key)[code][0]);
+  }
+});
+
+test("geographic footnotes keep all thirteen records and leave scores intact",()=>{
+  const scripts=["annual","coverage","supplement","accuracy"].map(name=>read(name+".js"));
+  const result=runInNewContext(scripts.join("\n")+
+    "\n;({referencePoints,figures,continents})",{mount(){},t:en=>en,fmt:String});
+  const {referencePoints,figures,continents}=result;
+  assert.equal(referencePoints.length,13);
+  assert.equal(new Set(referencePoints.map(row=>row[0])).size,13);
+  for(const [,angle,km,a,d,b,e] of referencePoints){
+    assert.ok(Number.isInteger(angle)&&Number.isInteger(km));
+    assert.ok([angle,a,b].every(v=>v>=0&&v<360));
+    assert.ok([km,d,e].every(v=>v>0&&v<20100));
+  }
+  for(const [mode,count] of Object.entries({trial:2,solar:1,expanded:1,raw:0})){
+    const html=figures(mode,continents);
+    assert.equal(html.split('href="#reference-points"').length-1,count);
+    if(mode==="trial")assert.match(html,/99\.6%/);
+  }
+});
+
+test("fitted reference rates appear only in the 445-place footnote and follow the clock setting",()=>{
+  const scripts=["annual","coverage","supplement","accuracy"].map(name=>read(name+".js"));
+  const render=runInNewContext(scripts.join("\n")+
+    "\n(mode,local)=>{localClocks=local;return figures(mode,continents)}",
+    {mount(){},t:en=>en,fmt:String});
+  for(const local of [false,true]){
+    const html=render("trial",local);
+    const [main,note]=html.split('id="fit-study"');
+    assert.match(main,local?/99\.6%/:/97\.35%/);
+    assert.match(note,local?/99\.92%/:/97\.67%/);
+    assert.match(note,/8 to 13 minutes/);
+    for(const mode of ["expanded","solar","raw"])
+      assert.doesNotMatch(render(mode,local),/fit-study/);
+  }
+});
+
+test("the API guide and search list only the two GitHub releases",()=>{
+  const expected=["prayer-times","location-catalog"];
+  const libs=runInNewContext(read("libraries.js")+"\npackages",{
+    location:{hash:""}, window:{addEventListener(){}}, mount(){}
+  });
+  assert.deepEqual([...libs],expected);
+  const links=runInNewContext(read("search.js")+"\ndocsIndex");
+  assert.deepEqual(Array.from(links,row=>row[0]).filter(path=>path.startsWith("libraries.html#")),
+    expected.map(name=>"libraries.html#"+name));
+});

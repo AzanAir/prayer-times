@@ -1,10 +1,12 @@
 # @azanair/prayer-times
 
+[GitHub release v0.2.0](https://github.com/AzanAir/prayer-times/releases/tag/v0.2.0) · [Download package](https://github.com/AzanAir/prayer-times/releases/download/v0.2.0/azanair-prayer-times-0.2.0.tgz)
+
 Calculate a day of prayer times from a Gregorian date, coordinates and a time
 zone. Runs offline in Node.js, browsers and Workers. The ESM package ships
 TypeScript declarations and has no runtime dependencies.
 
-[Overview](https://azanair.github.io/prayer-times/) · [Methods](https://azanair.github.io/prayer-times/methods/) · [Diyanet study](https://azanair.github.io/prayer-times/diyanet/comparison.html) · [Calculation guide](https://azanair.github.io/prayer-times/guide.html) · [Türkçe](https://azanair.github.io/prayer-times/?lang=tr)
+[Overview](https://azanair.github.io/prayer-times/) · [Methods](https://azanair.github.io/prayer-times/methods/) · [Diyanet study](https://azanair.github.io/prayer-times/diyanet/) · [Calculation guide](https://azanair.github.io/prayer-times/guide.html) · [Türkçe](https://azanair.github.io/prayer-times/?lang=tr)
 
 [Try the offline calculator](https://azanair.github.io/prayer-times/calculator.html)
 
@@ -13,14 +15,15 @@ TypeScript declarations and has no runtime dependencies.
 Use Node.js 24 for development. Run `npm ci`, `npm test` and
 `node examples/london.mjs`. To install the built package in another project,
 run `npm pack` and install the archive with
-`npm install /path/to/azanair-prayer-times-0.1.0.tgz`.
+`npm install /path/to/azanair-prayer-times-0.2.0.tgz`.
 
 ## Research
 
-Explore [calendar comparisons](research/README.md) for 13 cities in 2027.
-The [interactive report](https://azanair.github.io/prayer-times/diyanet/comparison.html) runs locally in English and Turkish.
-Open `site/diyanet/comparison.html` in a browser. It includes all aggregate data and makes
-no provider requests. The experiment is separate from the 21 stable methods.
+The [Diyanet overview](https://azanair.github.io/prayer-times/diyanet/)
+covers the experimental model. In the source checkout open
+`site/diyanet/index.html` for the 78-city comparison in English or Turkish.
+The earlier 13-city study remains in `site/diyanet/comparison.html`.
+Both reports use local aggregates and require no provider requests.
 
 ## One day in London
 
@@ -97,27 +100,38 @@ See [method policies](docs/methods.md) for highLatitude and polar options.
 
 ## Experimental Diyanet estimates
 
-```ts
-import { calculatePrayerEvents } from "@azanair/prayer-times";
+[Rule sources](docs/rules.md) · [Kural kaynakları](docs/rules.tr.md)
 
-const day = calculatePrayerEvents({
+[Country-aware usage guide](docs/diyanet.md) · [Türkçe kullanım kılavuzu](docs/diyanet.tr.md)
+
+```ts
+import { calculateDiyanetEstimate } from "@azanair/prayer-times";
+
+const day = calculateDiyanetEstimate({
   date: "2027-06-21",
   latitude: 52.524932,
   longitude: 13.407032,
   timezone: "Europe/Berlin",
-  method: "diyanet-experimental",
+  countryCode: "DE",
 });
-console.log(day.isha.time, day.isha.estimated); // 22:56 true
+console.log(day.isha.time, day.isha.estimated); // 22:52 true
 ```
 
-This opt-in model uses Meeus solar terms with second-first rounding in
-Türkiye and a seasonal D = 88 rule in Europe. The existing
-`turkey-experimental` spelling remains available. All times are estimates.
-Use the published Diyanet calendar when official times are required.
+This opt-in method uses one coordinate pair and an IANA zone. Türkiye uses
+Meeus solar terms and second-first rounding. The northern seasonal profile
+uses the last astronomical dawn, a linear twilight transition and minimum
+day and night lengths. The alias `turkey-experimental` remains available.
+Use Diyanet’s published calendar when official times are required.
 
-The 2027 comparison covered 7 Turkish and 6 other European cities.
-The largest observed differences were one and six minutes respectively.
-See [model limits](docs/methods.md) and [the offline study](research/calendar-free.md).
+The 2027 archive comparison covers 78 cities. See `research/annual-2027.md` in the source tree.
+After aligning Winnipeg winter times to UTC−5, 161,239 of 170,820 readings
+matched exactly and all were within one minute. The report includes raw results. These results include calibrated points.
+
+The earlier study compared 37 cities. With unmodified catalog points, the
+eight additional cities matched within one minute for 17,130 of 17,520
+events. The winter fitting experiment is documented separately and is
+never applied by the library. See [model limits](docs/methods.md) and
+the earlier study in `research/seasonal-validation.md` in the source tree.
 
 ## Explain a calculation
 
@@ -144,3 +158,10 @@ The Diyanet experiment and overnight recovery do not provide this trace.
 
 [Catalog inputs and limitations](docs/catalog.md) explains how to pass a
 location list to the calculator. This package contains no district database.
+
+
+## Project
+
+[Contributing](CONTRIBUTING.md) · [Changes](CHANGELOG.md) · [Security](SECURITY.md)
+
+See [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md) for the calculation engine.

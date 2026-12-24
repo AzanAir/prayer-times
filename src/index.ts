@@ -1,4 +1,7 @@
-import { experimentalMinutes } from "./turkey.js";
+import { catalogCalculator, type CatalogLocation, type CountryLookup } from "./catalog.js";
+export type { CatalogLocation, CatalogOptions, CountryLookup } from "./catalog.js";
+import { countryIshaAngle } from "./country.js";
+import { experimentalMinutes, type DiyanetProfile } from "./turkey.js";
 import SolarTime from "./vendor/adhan/SolarTime.js";
 import { calendarDay } from "./ramadan.js";
 export { isRamadanNight, type RamadanWindow } from "./ramadan.js";
@@ -25,6 +28,10 @@ export interface PrayerOptions {
   polar?: "nearest-latitude" | "nearest-day" | "unresolved" | "civil-day";
   highLatitude?: "angle" | "seventh" | "half";
   ramadanNight?: boolean;
+  /** Optional two-letter catalog country code for experimental Diyanet. */
+  countryCode?: string;
+  /** Optional non-Türkiye profile for the experimental Diyanet method. */
+  diyanetProfile?: DiyanetProfile;
   madhab?: "standard" | "hanafi";
 }
 
@@ -65,6 +72,29 @@ export function calculatePrayerEvents(options: PrayerOptions): PrayerEvents {
   return computeEvents(options);
 }
 
+/** Index a local catalog once, then calculate by ID or by geographic point. */
+export function createCatalogCalculator(
+  locations: readonly CatalogLocation[],
+  countryAt?: CountryLookup,
+) {
+  return catalogCalculator(calculatePrayerEvents, locations, countryAt);
+}
+
+export interface DiyanetEstimateOptions {
+  date: string;
+  latitude: number;
+  longitude: number;
+  timezone: string;
+  countryCode: string;
+  diyanetProfile?: DiyanetProfile;
+}
+
+/** Country-aware offline estimate. Does not fetch Diyanet's official calendar. */
+export function calculateDiyanetEstimate(options: DiyanetEstimateOptions): PrayerEvents {
+  if (options.countryCode === undefined) throw new RangeError("Missing Diyanet country code");
+  return calculatePrayerEvents({ ...options, method: "diyanet-experimental" });
+}
+
 export interface PrayerExplanation {
   /** Time after twilight/polar resolution, before offsets and rounding. */
   baseUtcMs: number;
@@ -96,6 +126,20 @@ export function explainPrayerEvents(options: PrayerOptions): {
   return { events, details };
 }
 
+// SolarTime labels a UTC ephemeris day. Across the date line its transit
+// may belong to a different civil day, including during polar fallback.
+function localSolarDay(start: number, point: Coordinates, offset: OffsetResolver) {
+  let ms = start;
+  let solar = new SolarTime(new Date(ms), point);
+  const noon = Math.round(solar.transit * 60);
+  const local = noon + offset(ms / 60000 + noon);
+  if (local < 0 || local >= 1440) {
+    ms += local < 0 ? 86400000 : -86400000;
+    solar = new SolarTime(new Date(ms), point);
+  }
+  return { ms, solar };
+}
+
 function computeEvents(options: PrayerOptions, trace?: WeakMap<PrayerEvent, PrayerExplanation>): PrayerEvents {
   const { latitude, longitude, date, timezone, madhab = "standard" } = options;
   if (!Number.isFinite(latitude) || Math.abs(latitude) > 90 ||
@@ -105,6 +149,7 @@ function computeEvents(options: PrayerOptions, trace?: WeakMap<PrayerEvent, Pray
   if (madhab !== "standard" && madhab !== "hanafi") throw new RangeError("Invalid madhab");
   if (typeof options.method !== "string") throw new RangeError("Missing calculation method");
   if (isExperimental(options.method)) return experimentalEvents(options);
+  if (options.diyanetProfile !== undefined) throw new RangeError("Invalid Diyanet profile");
   const method = options.method.toLowerCase() as Method;
   const policy = policyFor(method);
   if (options.ramadanNight !== undefined && typeof options.ramadanNight !== "boolean") {
@@ -218,9 +263,9 @@ function computeEvents(options: PrayerOptions, trace?: WeakMap<PrayerEvent, Pray
   if (Math.abs(latitude) < 48) throw new RangeError("local_prayer_outside_day");
   // If the solar engine could not produce a full day, a physical sunset
   // may still exist (e.g. tomorrow has no sunrise). Never move it earlier.
-  const solar = original ? null : new SolarTime(new Date(start), new Coordinates(latitude, longitude));
-  const sunset = solar && Number.isFinite(solar.sunset)
-    ? start / 60000 + Math.round(solar.sunset * 60) : null;
+  const horizon = original ? null : localSolarDay(start, new Coordinates(latitude, longitude), offset);
+  const sunset = horizon && Number.isFinite(horizon.solar.sunset)
+    ? horizon.ms / 60000 + Math.round(horizon.solar.sunset * 60) : null;
   if (original && (original.maghrib.dayOffset !== 0 ||
       (original.isha.dayOffset !== 0 && !original.isha.estimated))) {
     throw new RangeError("local_prayer_outside_day");
@@ -254,6 +299,10 @@ function computeEvents(options: PrayerOptions, trace?: WeakMap<PrayerEvent, Pray
  * of a short night even when the caller requests just the second date.
  */
 export function calculateOvernightEvents(options: PrayerOptions): PrayerEvents {
+  return overnightEvents(options, true);
+}
+
+function overnightEvents(options: PrayerOptions, checkReminder: boolean): PrayerEvents {
   if (isExperimental(options.method)) return calculatePrayerEvents(options);
   const civil = { ...options, polar: "civil-day" as const };
   const start = calendarDay(options.date);
@@ -273,7 +322,7 @@ export function calculateOvernightEvents(options: PrayerOptions): PrayerEvents {
           if (!(missing instanceof RangeError) || missing.message !== "local_prayer_unresolved") throw missing;
         }
         const events = calculatePrayerEvents({ ...input, polar: "nearest-latitude" });
-        const solar = new SolarTime(new Date(calendarDay(input.date)), new Coordinates(input.latitude, input.longitude));
+        const { solar } = localSolarDay(calendarDay(input.date), new Coordinates(input.latitude, input.longitude), zone);
         return { events, overnight: Number.isFinite(solar.sunset) };
       }
       if (error.message !== "local_prayer_outside_day") throw error;
@@ -290,8 +339,8 @@ export function calculateOvernightEvents(options: PrayerOptions): PrayerEvents {
     const time = new Date(local * 60000).toISOString().slice(11, 16);
     return { time, utcMinute, dayOffset: Math.floor(local / 1440), estimated };
   };
-  function night(ms: number) {
-    const evening = new SolarTime(new Date(ms), point);
+  function night(civilStart: number) {
+    const { ms, solar: evening } = localSolarDay(civilStart, point, zone);
     const morning = new SolarTime(new Date(ms + 86400000), point);
     const sunset = ms / 60000 + evening.sunset * 60;
     const sunrise = ms / 60000 + 1440 + morning.sunrise * 60;
@@ -320,7 +369,7 @@ export function calculateOvernightEvents(options: PrayerOptions): PrayerEvents {
     const prior = resolve({ ...civil, date: new Date(yesterday).toISOString().slice(0, 10) });
     if (prior.overnight && prior.events.maghrib.estimated) {
       const n = night(yesterday);
-      if (n.fajr - 10 <= n.isha) throw new RangeError("local_prayer_night_collision");
+      if (checkReminder && n.fajr - 10 <= n.isha) throw new RangeError("local_prayer_night_collision");
       result.sunrise = toEvent(n.sunrise, false);
       result.fajr = toEvent(n.fajr, true);
       result.imsak = toEvent(n.fajr - 10, true);
@@ -329,7 +378,40 @@ export function calculateOvernightEvents(options: PrayerOptions): PrayerEvents {
   return result;
 }
 
-/** Both experimental regions use Fajr as the first calendar slot. */
+/**
+ * Opt-in check for the night ending on options.date. The prior evening
+ * may have a different Ramadan status. Never shorten fixed Isha intervals.
+ * When only the advance reminder collides, use Fajr in the Imsak slot.
+ */
+export function calculateCheckedOvernightEvents(
+  options: PrayerOptions,
+  previousRamadanNight: boolean,
+): { events: PrayerEvents; imsakAtFajr: boolean } {
+  if (typeof previousRamadanNight !== "boolean") {
+    throw new RangeError("Missing previous Ramadan night flag");
+  }
+  const start = calendarDay(options.date);
+  const yesterday = new Date(start - 86400000).toISOString().slice(0, 10);
+  const prior = overnightEvents({
+    ...options, date: yesterday, ramadanNight: previousRamadanNight,
+  }, false);
+  const events = overnightEvents(options, false);
+  const { fajr, sunrise, dhuhr, asr, maghrib, isha } = events;
+  if (prior.isha.utcMinute >= fajr.utcMinute) {
+    throw new RangeError("local_prayer_night_collision");
+  }
+  const ordered = [fajr, sunrise, dhuhr, asr, maghrib, isha];
+  if (!ordered.every((e, i) => i === 0 || e.utcMinute > ordered[i - 1].utcMinute)) {
+    throw new RangeError("local_prayer_unresolved");
+  }
+  const imsakAtFajr = events.imsak.utcMinute <= prior.isha.utcMinute;
+  if (imsakAtFajr) events.imsak = { ...fajr };
+  return { events, imsakAtFajr };
+}
+
+// Reuse a single zone formatter during annual runs. The offset is still
+// evaluated at each UTC event, including on clock-change days.
+let experimentalZone: { zone: string; resolve: OffsetResolver } | undefined;
 function experimentalEvents(options: PrayerOptions): PrayerEvents {
   const { timezone, latitude, longitude } = options;
   const turkey = timezone === "Europe/Istanbul" || timezone === "Asia/Istanbul";
@@ -338,15 +420,33 @@ function experimentalEvents(options: PrayerOptions): PrayerEvents {
      "Atlantic/Canary", "Atlantic/Faeroe"].includes(timezone));
   const supported = turkey
     ? latitude >= 35.5 && latitude <= 42.5 && longitude >= 25.5 && longitude <= 45
-    : european && latitude > 0;
+    : latitude > 0 && (european || (typeof timezone === "string" &&
+        timezone.startsWith("America/") && longitude < 0));
+  let profile = options.diyanetProfile;
+  if (profile !== undefined && (turkey ||
+      (profile !== "solar-16" && profile !== "solar-17" && profile !== "seasonal-16"))) {
+    throw new RangeError("Invalid Diyanet profile");
+  }
   if (!supported || (options.madhab ?? "standard") !== "standard" ||
       options.highLatitude !== undefined || (options.ramadanNight ?? false) !== false) {
     throw new RangeError("turkey_experimental_unsupported_profile");
   }
+  if (options.countryCode !== undefined) {
+    const angle = countryIshaAngle(options.countryCode);
+    if ((options.countryCode.toUpperCase() === "TR") !== turkey) {
+      throw new RangeError("Diyanet country does not match Türkiye profile");
+    }
+    // Only the Isha convention is selected here. The summer transition
+    // remains independent, and explicit profiles retain precedence.
+    if (!turkey && profile === undefined && angle === 17) profile = "solar-17";
+  }
   const start = calendarDay(options.date) / 60000;
-  const offset = offsetResolver(timezone);
+  if (typeof timezone !== "string") throw new RangeError("turkey_experimental_unsupported_profile");
+  if (experimentalZone?.zone !== timezone)
+    experimentalZone = { zone: timezone, resolve: offsetResolver(timezone) };
+  const offset = experimentalZone.resolve;
   const [fajr, sunrise, dhuhr, asr, maghrib, isha] =
-    experimentalMinutes(start / 1440, latitude, longitude, turkey).map((utcMinute) => {
+    experimentalMinutes(start / 1440, latitude, longitude, turkey, profile).map((utcMinute) => {
       const minute = utcMinute + offset(utcMinute) - start;
       const dayOffset = Math.floor(minute / 1440);
       return { utcMinute, time: new Date(minute * 60000).toISOString().slice(11, 16),
