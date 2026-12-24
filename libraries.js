@@ -23,7 +23,7 @@ function renderLibrary(){
   const titles=["Prayer Times","Location Catalog"];
   const descriptions=[
     t("Compute dated events in the location’s own time zone. No map or network connection is required.","Vakitleri konumun yerel saat diliminde, harita veya ağ bağlantısı olmadan hesaplayın."),
-    t("Search 8,489 places by stable ID. Each row supplies a name, coordinates, a two-letter code and an IANA zone.","Sabit kimliklerle 8.489 yer arasından seçim yapın. Her kayıtta ad, koordinat, iki harfli ülke kodu ve IANA saat dilimi bulunur."),
+    t("Search 8,490 places by stable ID. Each row supplies a name, coordinates, a two-letter code and an IANA zone.","Sabit kimliklerle 8.490 yer arasından seçim yapın. Her kayıtta ad, koordinat, iki harfli ülke kodu ve IANA saat dilimi bulunur."),
   ];
   const entries=[
     [["calculatePrayerEvents(options)",t("Returns time, dayOffset, utcMinute and estimation flags. Preserve the day when scheduling.","Saat, gün farkı, UTC dakikası ve tahmin bilgisini döndürür. Alarm kurarken gün farkını koruyun.")],
@@ -38,13 +38,14 @@ function renderLibrary(){
     [["locations",t("Array of { id, city, latitude, longitude, countryCode, timezone }. Keep the five-character ID as a string.","{ id, city, latitude, longitude, countryCode, timezone } dizisi. Beş karakterli kimliği metin olarak saklayın.")],
     ["createCountryLookup(rows, boundaries?)",t("Exact catalog points take priority. For other coordinates, supply your own GeoJSON or expect null.","Öncelik katalogla tam eşleşen koordinatlardadır. Diğer noktalar için kendi GeoJSON verinizi sağlayın. Aksi halde sonuç null olur.")]],
   ];
-  const name=packages[selected], version=["0.2.0","1.0.0"][selected];
+  const name=packages[selected], version=["0.2.0","1.1.0"][selected];
   const sources=[
     ["src/index.ts#L71","src/index.ts#L57","src/index.ts#L114","src/index.ts#L301","src/index.ts#L386","src/ramadan.ts#L7","src/methods.ts#L38","src/index.ts#L76","src/index.ts#L93"],
     ["index.mjs#L1","country.mjs#L53"],
   ];
-  const archive = `https://github.com/AzanAir/${name}/releases/download/v${version}/azanair-${name}-${version}.tgz`;
-  const sourceUrl = i => "https://github.com/AzanAir/"+name+"/blob/v"+version+"/"+sources[selected][i];
+  const file = (selected ? "" : "azanair-") + name + "-" + version + ".tgz";
+  const archive = selected ? `https://registry.npmjs.org/@azanair/${name}/-/${file}` : `https://github.com/AzanAir/${name}/releases/download/v${version}/${file}`;
+  const sourceUrl = i => "https://github.com/AzanAir/"+name+"/blob/"+(selected ? "11767bebd918e0484953d7a9677d13675e408691" : "v"+version)+"/"+sources[selected][i];
   main.innerHTML=heading("AzanAir · API",t("Library guide","Kütüphane rehberi"),t("Choose a package to see its inputs, example and return values.","Girdileri, örneği ve dönüş değerlerini görmek için bir paket seçin."))+
     `<div class="library"><aside>${titles.map((n,i)=>`<a href="#${packages[i]}" ${i===selected?'aria-current="page"':""}>${n}</a>`).join("")}</aside>
     <article><small>@azanair/${name} · ${version}</small><h2>${titles[selected]}</h2><p>${descriptions[selected]}</p>
@@ -53,7 +54,7 @@ function renderLibrary(){
     <pre><code>npm install --save-exact @azanair/${name}@${version}</code></pre>
     <details><summary>${t("Offline installation","Çevrimdışı kurulum")}</summary>
     <p><a href="${archive}">${t("Download the package","Paketi indir")} (.tgz)</a> · ${t("Run this command in the folder containing the file.","Komutu dosyanın bulunduğu dizinde çalıştırın.")}</p>
-    <pre><code>npm install ./azanair-${name}-${version}.tgz</code></pre></details>
+    <pre><code>npm install ./${file}</code></pre></details>
     <div class="tools"><button id="js" aria-pressed="${!ts}">JavaScript</button><button id="ts" aria-pressed="${ts}">TypeScript</button><button id="copy">${t("Copy","Kopyala")}</button></div>
     <pre><code id="snippet"></code></pre>
     <p>${t("Output","Çıktı")} · <code>${["16:34 0","Europe/Istanbul TR"][selected]}</code></p>

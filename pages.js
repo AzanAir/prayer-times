@@ -40,7 +40,7 @@ function sample(row) {
 function home() {
   const packages = [
     ["prayer-times","Prayer Times",t("Calculate six local times with 21 methods and inspect each adjustment.","21 yöntemle altı vakti hesaplayın, her düzeltmenin etkisini inceleyin."),"0.2.0"],
-    ["location-catalog","Location Catalog",t("Find coordinates, country codes and IANA time zones for 8,489 places.","8.489 yerin koordinatlarına, ülke koduna ve IANA saat dilimine ulaşın."),"1.0.0"],
+    ["location-catalog","Location Catalog",t("Find coordinates, country codes and IANA time zones for 8,490 places.","8.490 yerin koordinatlarına, ülke koduna ve IANA saat dilimine ulaşın."),"1.1.0"],
   ];
   return `<section class="welcome"><div><small>AzanAir · ${t("Open source","Açık kaynak")}</small>
  <h1>${t("Prayer times, offline","Çevrimdışı namaz vakitleri")}</h1>

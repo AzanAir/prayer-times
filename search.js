@@ -21,7 +21,7 @@ const docsIndex = [
     "map.html",
     "Location map",
     "Konum haritası",
-    "Explore 8,489 catalog locations, country codes and IANA time zones."
+    "Explore 8,490 catalog locations, country codes and IANA time zones."
   ],
   [
     "compare.html",
@@ -69,7 +69,7 @@ const docsIndex = [
     "status.html",
     "Limits and releases",
     "Sınırlar ve sürümler",
-    "Review GitHub releases, polar limitations and map coverage."
+    "Review package releases, polar limitations and map coverage."
   ],
   [
     "methods/mwl.html",
