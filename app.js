@@ -83,7 +83,7 @@ function render() {
   }
   if (eu) {
     models.euShared = t("No calendar · D = 89", "Takvimsiz · D = 89");
-    models.eu88 = t("Experimental · D = 88", "Deneysel · D = 88");
+    models.eu88 = t("Earlier model · D = 88", "Önceki model · D = 88");
     models.euHybrid = t("Other cities · mean D", "Diğer şehirler · ortalama D");
     models.euLatitude = t("Other cities · latitude", "Diğer şehirler · enlem");
   } else {
@@ -122,8 +122,8 @@ function render() {
       "Vakitler ne kadar örtüşüyor?",
     ),
     lead: t(
-      "Compare calculated times with Diyanet’s 2027 calendar across 13 cities. Explore 28,470 observations by season and prayer.",
-      "13 şehirde hesaplanan vakitleri Diyanet’in 2027 takvimiyle karşılaştırın. 28.470 gözlemi mevsime ve vakte göre inceleyin.",
+      "Historical study · Compare calculated times with Diyanet’s 2027 calendar across 13 cities. Explore 28,470 observations by season and prayer.",
+      "Önceki çalışma · 13 şehirde hesaplanan vakitleri Diyanet’in 2027 takvimiyle karşılaştırın. 28.470 gözlemi mevsime ve vakte göre inceleyin.",
     ),
     where: t("Location", "Konum"),
     when: t("Period", "Dönem"),
@@ -384,8 +384,8 @@ function render() {
   );
   notes.push(
     t(
-      "The library’s experimental method uses Meeus + seconds for Türkiye and D = 88 for Europe. The research table includes earlier models. Official Diyanet schedules remain separate.",
-      "Kütüphanenin deneysel yöntemi Türkiye’de Meeus ve saniyeye yuvarlama, Avrupa’da D = 88 kullanır. Tabloda önceki modeller de bulunur. Resmî Diyanet takvimi ayrı bir kaynaktır.",
+      "This archived comparison predates the last-dawn model. Open the Diyanet overview for current results. Official Diyanet schedules remain separate.",
+      "Bu arşiv son fecr modelinden önceki çalışmayı gösterir. Güncel sonuçlar Diyanet sayfasındadır. Resmî Diyanet takvimi ayrı bir kaynaktır.",
     ),
   );
   el("details").innerHTML = notes.map((n) => "<p>" + n + "</p>").join("");

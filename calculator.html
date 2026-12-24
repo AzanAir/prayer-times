@@ -4,6 +4,19 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Prayer time calculator · AzanAir</title>
+  <!-- metadata -->
+  <meta name="description" content="Calculate a local schedule by date, time zone and location offline.">
+  <link rel="canonical" href="https://azanair.github.io/prayer-times/calculator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Prayer time calculator · AzanAir">
+  <meta property="og:description" content="Calculate a local schedule by date, time zone and location offline.">
+  <meta property="og:url" content="https://azanair.github.io/prayer-times/calculator.html">
+  <meta property="og:image" content="https://azanair.github.io/prayer-times/share.png">
+  <meta property="og:image:alt" content="AzanAir offline prayer times and location catalog">
+  <meta name="twitter:card" content="summary_large_image">
+  <script src="tools.js"></script>
+  <script defer src="search.js"></script>
+  <!-- end metadata -->
     <link rel="icon" href="favicon.svg" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <link rel="stylesheet" href="style.css" />
@@ -38,6 +51,9 @@
           <label
             ><span id="zoneLabel"></span><input type="text" id="zone" required
           /></label>
+          <label hidden><span id="countryLabel"></span>
+            <input id="country" type="text" placeholder="ES" maxlength="2" pattern="[A-Za-z]{2}" disabled />
+          </label>
           <label
             ><span id="latLabel"></span
             ><input

@@ -1,0 +1,68 @@
+const packages=["prayer-times","location-catalog"];
+let selected=Math.max(0,packages.indexOf(location.hash.slice(1)));
+let ts=false;
+const snippets = [
+`import { calculatePrayerEvents } from "@azanair/prayer-times";
+
+const day = calculatePrayerEvents({
+  date: "2027-03-15",
+  latitude: 41.007107,
+  longitude: 28.972182,
+  timezone: "Europe/Istanbul",
+  method: "mwl"
+});
+console.log(day.asr.time, day.asr.dayOffset);`,
+`import { locations, createCountryLookup } from "@azanair/location-catalog";
+
+const city = locations.find(row => row.id === "BJU89");
+if (!city) throw new Error("Unknown location");
+const countryAt = createCountryLookup(locations);
+console.log(city.timezone, countryAt(city.latitude, city.longitude));`
+];
+function renderLibrary(){
+  const titles=["Prayer Times","Location Catalog"];
+  const descriptions=[
+    t("Compute dated events in the location’s own time zone. No map or network connection is required.","Vakitleri konumun yerel saat diliminde, harita veya ağ bağlantısı olmadan hesaplayın."),
+    t("Search 8,489 places by stable ID. Each row supplies a name, coordinates, a two-letter code and an IANA zone.","Sabit kimliklerle 8.489 yer arasından seçim yapın. Her kayıtta ad, koordinat, iki harfli ülke kodu ve IANA saat dilimi bulunur."),
+  ];
+  const entries=[
+    [["calculatePrayerEvents(options)",t("Returns time, dayOffset, utcMinute and estimation flags. Preserve the day when scheduling.","Saat, gün farkı, UTC dakikası ve tahmin bilgisini döndürür. Alarm kurarken gün farkını koruyun.")],
+    ["calculatePrayerTimes(options)",t("HH:mm strings for a single day. Throws if an event crosses midnight.","Tek güne ait SS:dd değerleri. Gün sınırı aşıldığında hata verir.")],
+    ["explainPrayerEvents(options)",t("Inspect adjustments and rounding for stable methods.","Kararlı yöntemlerde düzeltmeleri ve yuvarlamayı inceleyin.")],
+    ["calculateOvernightEvents(options)",t("Keep dates and adjust short nights across midnight.","Gece yarısını aşan kısa geceleri gün bilgisiyle hesaplar.")],
+    ["calculateCheckedOvernightEvents(options, previousRamadanNight)",t("Pass the previous evening’s Ramadan status. Read events and imsakAtFajr when the advance reminder cannot fit.","Önceki akşamın Ramazan durumunu verin. Hatırlatma sığmadığında events ve imsakAtFajr alanlarını okuyun.")],
+    ["isRamadanNight(date, { firstEvening, eidEve })",t("The 29 or 30 night window includes the first evening and excludes Eid eve.","29 veya 30 gecelik aralığa ilk akşam dahildir, bayram arifesi akşamı hariçtir.")],
+    ["methods · isMethod(value)",t("List and validate the 21 lowercase method identifiers.","21 kararlı yöntemin küçük harfli kodlarını listeleyin ve doğrulayın.")],
+    ["createCatalogCalculator(locations, countryAt?)",t("Build a reusable calculator for an ID or point.","Kimlik veya koordinatla çalışan bir hesaplayıcı oluşturur.")],
+    ["calculateDiyanetEstimate(options)",t("Experimental. Include countryCode. Some regions are unsupported.","Deneysel. countryCode gerektirir. Bazı bölgeler desteklenmez.")]],
+    [["locations",t("Array of { id, city, latitude, longitude, countryCode, timezone }. Keep the five-character ID as a string.","{ id, city, latitude, longitude, countryCode, timezone } dizisi. Beş karakterli kimliği metin olarak saklayın.")],
+    ["createCountryLookup(rows, boundaries?)",t("Exact catalog points take priority. For other coordinates, supply your own GeoJSON or expect null.","Öncelik katalogla tam eşleşen koordinatlardadır. Diğer noktalar için kendi GeoJSON verinizi sağlayın. Aksi halde sonuç null olur.")]],
+  ];
+  const name=packages[selected], version=["0.2.0","1.0.0"][selected];
+  const sources=[
+    ["src/index.ts#L71","src/index.ts#L57","src/index.ts#L114","src/index.ts#L301","src/index.ts#L386","src/ramadan.ts#L7","src/methods.ts#L38","src/index.ts#L76","src/index.ts#L93"],
+    ["index.mjs#L1","country.mjs#L53"],
+  ];
+  const sourceUrl = i => "https://github.com/AzanAir/"+name+"/blob/v"+version+"/"+sources[selected][i];
+  main.innerHTML=heading("AzanAir · API",t("Library guide","Kütüphane rehberi"),t("Choose a package to see its inputs, example and return values.","Girdileri, örneği ve dönüş değerlerini görmek için bir paket seçin."))+
+    `<div class="library"><aside>${titles.map((n,i)=>`<a href="#${packages[i]}" ${i===selected?'aria-current="page"':""}>${n}</a>`).join("")}</aside>
+    <article><small>@azanair/${name} · ${version}</small><h2>${titles[selected]}</h2><p>${descriptions[selected]}</p>
+    <h3>${t("Local installation","Yerel kurulum")}</h3>
+    <p><a href="https://github.com/AzanAir/${name}/releases/download/v${version}/azanair-${name}-${version}.tgz">${t("Download the package","Paketi indir")} (.tgz)</a> · ${t("Use the downloaded file path in your project.","Projenizde indirdiğiniz dosyanın yolunu kullanın.")}</p>
+    <pre>npm install /path/to/azanair-${name}-${version}.tgz</pre>
+    <div class="tools"><button id="js" aria-pressed="${!ts}">JavaScript</button><button id="ts" aria-pressed="${ts}">TypeScript</button><button id="copy">${t("Copy","Kopyala")}</button></div>
+    <pre><code id="snippet"></code></pre>
+    <p>${t("Output","Çıktı")} · <code>${["16:34 0","Europe/Istanbul TR"][selected]}</code></p>
+    <h3>API</h3>${entries[selected].map(([key,desc],i)=>`<div class="entry"><code>${key}</code><a class="source" href="${sourceUrl(i)}">${t("Source","Kaynak")} ↗</a><p>${desc}</p></div>`).join("")}
+    <div class="actions"><a class="primary" href="${urlFor(selected?"map.html":"calculator.html")}">${t("Try it","Dene")} →</a><a href="${urlFor("status.html")}">${t("Limits & releases","Sınırlar ve sürümler")}</a></div></article></div>`;
+  const snippet=byId("snippet");
+  snippet.textContent=ts ? snippets[selected].replace(/const (day|city) =/,(_,key)=>"const "+key+": "+({day:"ReturnType<typeof calculatePrayerEvents>",city:"(typeof locations)[number] | undefined"})[key]+" =") : snippets[selected];
+  byId("js").onclick=()=>{ts=false;renderLibrary()};
+  byId("ts").onclick=()=>{ts=true;renderLibrary()};
+  byId("copy").onclick=async()=>{
+    try {await navigator.clipboard.writeText(snippet.textContent);byId("copy").textContent=t("Copied","Kopyalandı")}
+    catch {window.getSelection().selectAllChildren(snippet);byId("copy").textContent=t("Select Copy","Kopyala seçin")}
+  };
+}
+window.addEventListener("hashchange",()=>{selected=Math.max(0,packages.indexOf(location.hash.slice(1)));renderLibrary()});
+mount(renderLibrary);

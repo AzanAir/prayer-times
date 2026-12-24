@@ -1,0 +1,224 @@
+const docsIndex = [
+  [
+    "index.html",
+    "AzanAir open source",
+    "AzanAir açık kaynak",
+    "Open source tools for offline prayer times, location search and time zones."
+  ],
+  [
+    "libraries.html",
+    "Library guide",
+    "Kütüphane rehberi",
+    "API reference and JavaScript and TypeScript examples for Prayer Times and Location Catalog."
+  ],
+  [
+    "calculator.html",
+    "Prayer time calculator",
+    "Namaz vakitlerini hesapla",
+    "Calculate a local schedule by date, time zone and location offline."
+  ],
+  [
+    "map.html",
+    "Location map",
+    "Konum haritası",
+    "Explore 8,489 catalog locations, country codes and IANA time zones."
+  ],
+  [
+    "compare.html",
+    "Compare methods",
+    "Yöntemleri karşılaştır",
+    "Compare two prayer time methods at one place and date. See differences in minutes."
+  ],
+  [
+    "guide.html",
+    "How prayer times work",
+    "Vakitler nasıl hesaplanır",
+    "Explore twilight angles, shadows, seasonal changes and rounding."
+  ],
+  [
+    "methods/index.html",
+    "Calculation methods",
+    "Hesaplama yöntemleri",
+    "Learn the rules of 21 prayer time profiles and the experimental Diyanet estimate."
+  ],
+  [
+    "diyanet/index.html",
+    "Experimental Diyanet",
+    "Deneysel Diyanet",
+    "Study country profiles, high latitude rules, and the 78-city Diyanet calendar comparison."
+  ],
+  [
+    "diyanet/chart.html",
+    "Monthly city results",
+    "Şehir bazında aylık farklar",
+    "Compare raw and adjusted monthly differences for six daily events in 78 cities."
+  ],
+  [
+    "diyanet/comparison.html",
+    "Earlier study",
+    "Önceki araştırma",
+    "Explore the historical 13-city Diyanet comparison."
+  ],
+  [
+    "accuracy.html",
+    "Agreement with Diyanet calendars by continent",
+    "Kıtalara göre Diyanet takvimiyle uyum",
+    "Compare calculated prayer times with published Diyanet calendars by continent. See exact matches, agreement within one minute and gaps in coverage."
+  ],
+  [
+    "status.html",
+    "Limits and releases",
+    "Sınırlar ve sürümler",
+    "Review GitHub releases, polar limitations and map coverage."
+  ],
+  [
+    "methods/mwl.html",
+    "Muslim World League",
+    "Dünya İslam Birliği",
+    "mwl prayer times, Fajr and Isha settings and a worked example."
+  ],
+  [
+    "methods/isna.html",
+    "Islamic Society of North America",
+    "Kuzey Amerika İslam Topluluğu",
+    "isna prayer times, Fajr and Isha settings and a worked example."
+  ],
+  [
+    "methods/egypt.html",
+    "Egypt",
+    "Mısır",
+    "egypt prayer times, Fajr and Isha settings and a worked example."
+  ],
+  [
+    "methods/umm-al-qura.html",
+    "Umm al-Qura",
+    "Ümmü’l-Kurâ",
+    "umm-al-qura prayer times, Fajr and Isha settings and a worked example."
+  ],
+  [
+    "methods/karachi.html",
+    "Karachi",
+    "Karaçi",
+    "karachi prayer times, Fajr and Isha settings and a worked example."
+  ],
+  [
+    "methods/tehran.html",
+    "Tehran",
+    "Tahran",
+    "tehran prayer times, Fajr and Isha settings and a worked example."
+  ],
+  [
+    "methods/gulf.html",
+    "Gulf",
+    "Körfez",
+    "gulf prayer times, Fajr and Isha settings and a worked example."
+  ],
+  [
+    "methods/kuwait.html",
+    "Kuwait",
+    "Kuveyt",
+    "kuwait prayer times, Fajr and Isha settings and a worked example."
+  ],
+  [
+    "methods/qatar.html",
+    "Qatar",
+    "Katar",
+    "qatar prayer times, Fajr and Isha settings and a worked example."
+  ],
+  [
+    "methods/singapore.html",
+    "Singapore",
+    "Singapur",
+    "singapore prayer times, Fajr and Isha settings and a worked example."
+  ],
+  [
+    "methods/france.html",
+    "France",
+    "Fransa",
+    "france prayer times, Fajr and Isha settings and a worked example."
+  ],
+  [
+    "methods/russia.html",
+    "Russia",
+    "Rusya",
+    "russia prayer times, Fajr and Isha settings and a worked example."
+  ],
+  [
+    "methods/moonsighting.html",
+    "Moonsighting Committee",
+    "Moonsighting Committee",
+    "moonsighting prayer times, Fajr and Isha settings and a worked example."
+  ],
+  [
+    "methods/dubai.html",
+    "Dubai",
+    "Dubai",
+    "dubai prayer times, Fajr and Isha settings and a worked example."
+  ],
+  [
+    "methods/jakim.html",
+    "JAKIM Malaysia",
+    "Malezya",
+    "jakim prayer times, Fajr and Isha settings and a worked example."
+  ],
+  [
+    "methods/tunisia.html",
+    "Tunisia",
+    "Tunus",
+    "tunisia prayer times, Fajr and Isha settings and a worked example."
+  ],
+  [
+    "methods/algeria.html",
+    "Algeria",
+    "Cezayir",
+    "algeria prayer times, Fajr and Isha settings and a worked example."
+  ],
+  [
+    "methods/kemenag.html",
+    "Kemenag Indonesia",
+    "Endonezya",
+    "kemenag prayer times, Fajr and Isha settings and a worked example."
+  ],
+  [
+    "methods/morocco.html",
+    "Morocco",
+    "Fas",
+    "morocco prayer times, Fajr and Isha settings and a worked example."
+  ],
+  [
+    "methods/portugal.html",
+    "Portugal",
+    "Portekiz",
+    "portugal prayer times, Fajr and Isha settings and a worked example."
+  ],
+  [
+    "methods/jordan.html",
+    "Jordan",
+    "Ürdün",
+    "jordan prayer times, Fajr and Isha settings and a worked example."
+  ],
+  [
+    "libraries.html#prayer-times",
+    "Prayer Times API",
+    "Prayer Times API",
+    "calculatePrayerEvents calculatePrayerTimes calculateOvernightEvents calculateCheckedOvernightEvents isRamadanNight isMethod createCatalogCalculator calculateDiyanetEstimate explainPrayerEvents"
+  ],
+  [
+    "libraries.html#location-catalog",
+    "Location Catalog API",
+    "Location Catalog API",
+    "locations konum katalog createCountryLookup"
+  ],
+  [
+    "diyanet/index.html#rules",
+    "Diyanet rule sources",
+    "Diyanet kural kaynakları",
+    "imsak yatsı takdir fecr last dawn high latitude"
+  ],
+  [
+    "diyanet/index.html#winnipeg",
+    "Winnipeg winter time",
+    "Winnipeg kış saati",
+    "Canada Kanada UTC"
+  ]
+];

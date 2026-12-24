@@ -38,12 +38,18 @@ function sample(row) {
  <div id="times">${labels.map((l, i) => `<div>${l}<b>${row.times[i]}</b></div>`).join("")}</div></section>`;
 }
 function home() {
-  return `<section class="welcome"><div><small>@azanair/prayer-times</small>
- <h1>${t("Prayer Times", "Namaz Vakitleri")}</h1>
- <p>${t("How does the Sun’s position set the time for each prayer? Explore the calculations with AzanAir’s open-source TypeScript library. All 21 methods work offline.", "Güneş’in konumu namaz vakitlerini nasıl belirliyor? AzanAir’in açık kaynaklı TypeScript kütüphanesiyle 21 hesaplama yöntemini keşfedin. Tümü çevrimdışı çalışır.")}</p>
- <div class="actions">${link("calculator.html", t("Calculate times →", "Vakitleri hesapla →"), "primary")}
- ${link("methods/index.html", t("Browse methods", "Yöntemleri incele"))}</div></div>
+  const packages = [
+    ["prayer-times","Prayer Times",t("Calculate six local times with 21 methods and inspect each adjustment.","21 yöntemle altı vakti hesaplayın, her düzeltmenin etkisini inceleyin."),"0.2.0"],
+    ["location-catalog","Location Catalog",t("Find coordinates, country codes and IANA time zones for 8,489 places.","8.489 yerin koordinatlarına, ülke koduna ve IANA saat dilimine ulaşın."),"1.0.0"],
+  ];
+  return `<section class="welcome"><div><small>AzanAir · ${t("Open source","Açık kaynak")}</small>
+ <h1>${t("Prayer times, offline","Çevrimdışı namaz vakitleri")}</h1>
+ <p>${t("Choose a place from the catalog or enter coordinates. Calculate local prayer times on your device, even without an internet connection.","Katalogdan bir yer seçin veya koordinat girin. İnternet bağlantısı olmadan da namaz vakitlerini cihazınızda yerel saate göre hesaplayın.")}</p>
+ <div class="actions">${link("libraries.html", t("Get started →", "Kullanmaya başla →"), "primary")}
+ ${link("map.html", t("Explore the map", "Haritayı keşfet"))}</div></div>
  <img src="dusk.svg" alt="" width="360" height="360"></section>
+ <div class="shelf">${packages.map(([id,name,desc,v])=>`<a href="libraries.html?lang=${t("en","tr")}#${id}"><small>v${v}</small><h2>${name} <span>↗</span></h2><p>${desc}</p></a>`).join("")}</div>
+ <p class="study-link">${link("accuracy.html",t("2027 · Compare times with Diyanet calendars by continent →","2027 · Kıtalara göre Diyanet takvimiyle uyumu incele →"))}</p>
  ${sample(examples.find((r) => r.method === "mwl"))}
  <section class="dev"><small>TypeScript · MIT</small><h2>${t("Calculate a day in Istanbul", "İstanbul için bir günlük hesaplama")}</h2>
  <p>${t("Pass a date, coordinates, time zone and method. The library returns local times without contacting a server.", "Tarih, koordinatlar, saat dilimi ve yöntemi seçin. Kütüphane bir sunucuya bağlanmadan yerel saatleri hesaplar.")}</p>
@@ -61,11 +67,12 @@ console.log(day.asr); // ${examples.find((r) => r.method === "mwl").times[3]}</c
  <a href="${repo}#readme">${t("Build from source on GitHub ↗", "GitHub’da kaynak kodu ve kurulum ↗")}</a></section>`;
 }
 function methodsList() {
-  return `<section class="hero"><small>AzanAir · 21 ${t("profiles", "profil")}</small>
+  return `<section class="hero"><small>AzanAir · ${examples.length + 1} ${t("profiles", "profil")}</small>
  <h1>${t("Calculation methods", "Hesaplama yöntemleri")}</h1>
  <p>${t("Choose a method to see how it sets dawn and nightfall. Angles measure how far the Sun is below the horizon. Minutes count from sunset. Local calendars may apply further corrections.", "Sabah ve yatsı vakitlerinin nasıl belirlendiğini görmek için bir yöntem seçin. Açılar Güneş’in ufkun kaç derece altında olduğunu, dakikalar gün batımından sonra geçen süreyi gösterir. Yerel takvimler ek düzeltmeler uygulayabilir.")}</p></section>
- <div class="profiles">${examples.map(({ method, policy: p }) => link("methods/" + method + ".html", `<b>${names()[method]} ↗</b><span>${t("Fajr", "Sabah")} ${angle(p.fajr)} · ${t("Isha", "Yatsı")} ${p.isha ? angle(p.isha) : p.afterSunset + t(" min", " dk")}</span>`)).join("")}</div>
- <p>${link("diyanet/index.html", t("Diyanet · Experimental model →", "Diyanet · Deneysel model →"))}</p>`;
+ <div class="profiles">${examples.map(({ method, policy: p }) => link("methods/" + method + ".html", `<b>${names()[method]} ↗</b><span>${t("Fajr", "Sabah")} ${angle(p.fajr)} · ${t("Isha", "Yatsı")} ${p.isha ? angle(p.isha) : p.afterSunset + t(" min", " dk")}</span>`)).join("")}
+ ${link("diyanet/index.html", `<b>Diyanet ↗ <span class="experimental-label">Experimental</span></b><span>${t("Fajr", "Sabah")} ${angle(18)} · ${t("Isha", "Yatsı")} ${angle(16)} / ${angle(17)}</span>`)}
+ </div>`;
 }
 function profile(row) {
   const { method, policy: p, times, hanafi } = row;
@@ -131,22 +138,148 @@ function profile(row) {
  <p>${t("These times illustrate the library’s settings. Twilight limits at high latitudes and local calendar adjustments can change the result.", "Bu saatler kütüphanenin ayarlarını örnekler. Yüksek enlemlerdeki alacakaranlık sınırları ve yerel takvim düzeltmeleri sonucu değiştirebilir.")}</p>
  <a href="../guide.html?method=${method}&amp;lang=${t("en", "tr")}">${t("Try this method in the guide →", "Bu yöntemi rehberde deneyin →")}</a></div>`;
 }
+const validation = {
+  "THUNDER BAY": {"year": [2190, 2128, 2190, 1], "march": [1836, 1774, 1836, 1]},
+  "KAMLOOPS": {"year": [2190, 2135, 2190, 1], "march": [1836, 1781, 1836, 1]},
+  "REGINA": {"year": [2190, 2159, 2190, 1], "march": [1836, 1805, 1836, 1]},
+  "DUBLIN": {"year": [2190, 2171, 2190, 1], "march": [1836, 1817, 1836, 1]},
+  "RIGA": {"year": [2190, 2167, 2190, 1], "march": [1836, 1814, 1836, 1]},
+  "STAVANGER": {"year": [2190, 2185, 2190, 1], "march": [1836, 1831, 1836, 1]},
+  "TURKU": {"year": [2190, 2167, 2190, 1], "march": [1836, 1814, 1836, 1]},
+  "TRONDHEIM": {"year": [2190, 2132, 2190, 1], "march": [1836, 1781, 1836, 1]},
+  "SPOKANE": {"year": [2190, 2095, 2190, 1], "march": [1836, 1746, 1836, 1]},
+  "WIEN": {"year": [2190, 2139, 2190, 1], "march": [1836, 1785, 1836, 1]},
+  "VICTORIA": {"year": [2190, 2127, 2190, 1], "march": [1836, 1774, 1836, 1]},
+  "WINNIPEG": {"year": [2190, 1398, 1428, 60], "march": [1836, 1398, 1428, 60]},
+  "CALGARY": {"year": [2190, 2158, 2190, 1], "march": [1836, 1805, 1836, 1]},
+  "JUNEAU": {"year": [2190, 2045, 2190, 1], "march": [1836, 1691, 1836, 1]},
+  "OSLO": {"year": [2190, 2101, 2190, 1], "march": [1836, 1750, 1836, 1]},
+  "BERGEN": {"year": [2190, 2180, 2190, 1], "march": [1836, 1826, 1836, 1]},
+  "NEW YORK": {"year": [2190, 1789, 2190, 1], "march": [1836, 1494, 1836, 1]},
+  "CHICAGO": {"year": [2190, 2057, 2190, 1], "march": [1836, 1730, 1836, 1]},
+  "LOS ANGELES": {"year": [2190, 2082, 2190, 1], "march": [1836, 1746, 1836, 1]},
+  "MIAMI": {"year": [2190, 2100, 2190, 1], "march": [1836, 1757, 1836, 1]},
+  "SEATTLE": {"year": [2190, 2141, 2190, 1], "march": [1836, 1787, 1836, 1]},
+  "ANCHORAGE": {"year": [2190, 2163, 2190, 1], "march": [1836, 1810, 1836, 1]},
+  "TORONTO": {"year": [2190, 2046, 2190, 1], "march": [1836, 1715, 1836, 1]},
+  "VANCOUVER": {"year": [2190, 2143, 2190, 1], "march": [1836, 1792, 1836, 1]},
+  "Ankara": {"year": [2190, 2168, 2190, 1], "march": [1836, 1818, 1836, 1]},
+  "Antalya": {"year": [2190, 1958, 2190, 1], "march": [1836, 1648, 1836, 1]},
+  "Diyarbakir": {"year": [2190, 2167, 2190, 1], "march": [1836, 1815, 1836, 1]},
+  "Erzurum": {"year": [2190, 2119, 2190, 1], "march": [1836, 1775, 1836, 1]},
+  "Istanbul": {"year": [2190, 2171, 2190, 1], "march": [1836, 1819, 1836, 1]},
+  "Kutahya": {"year": [2190, 1755, 2190, 1], "march": [1836, 1482, 1836, 1]},
+  "Trabzon": {"year": [2190, 1847, 2190, 1], "march": [1836, 1548, 1836, 1]},
+  "Berlin": {"year": [2190, 2188, 2190, 1], "march": [1836, 1834, 1836, 1]},
+  "Helsinki": {"year": [2190, 2153, 2190, 1], "march": [1836, 1801, 1836, 1]},
+  "Paris": {"year": [2190, 2134, 2190, 1], "march": [1836, 1783, 1836, 1]},
+  "Amsterdam": {"year": [2190, 2180, 2190, 1], "march": [1836, 1826, 1836, 1]},
+  "London": {"year": [2190, 2176, 2190, 1], "march": [1836, 1823, 1836, 1]},
+  "Stockholm": {"year": [2190, 2164, 2190, 1], "march": [1836, 1812, 1836, 1]}
+};
+function studyTable(mode) {
+  const format = new Intl.NumberFormat(tr ? "tr" : "en", { maximumFractionDigits: 2, style: "percent" });
+  const list = Object.entries(validation);
+  const rows = mode === "new" ? list.slice(29) : list;
+  const stats = rows.map(([city, item]) => [city, ...(mode === "new" ? item.march : item.year)]);
+  const total = stats.reduce((a,[,n,e,w,m]) => [a[0]+n,a[1]+e,a[2]+w,Math.max(a[3],m)], [0,0,0,0]);
+  const row = ([name,n,e,w,m]) => `<tr><th scope="row">${name}</th><td>${format.format(e/n)}</td><td>${format.format(w/n)}</td><td>${m}</td></tr>`;
+  return `<table><caption>${rows.length} ${t("cities","şehir")} · ${total[0].toLocaleString(tr?"tr":"en")} ${t("events","vakit")}</caption>
+    <thead><tr><th>${t("City","Şehir")}</th><th>${t("Exact","Birebir")}</th><th>±1 ${t("min","dk")}</th><th>${t("Max min","Maks. dk")}</th></tr></thead>
+    <tbody>${row([t("Overall","Toplam"),...total])}${stats.map(row).join("")}</tbody></table>`;
+}
+function annualTable(mode, data = annual) {
+  const locale = t("en-US", "tr-TR");
+  const count = n => n.toLocaleString(locale);
+  const pct = new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 2 });
+  const decimal = new Intl.NumberFormat(locale, { maximumFractionDigits: 3 });
+  const prayer = {
+    fajr: t("Fajr","İmsak"), sunrise: t("Sunrise","Güneş"), dhuhr: t("Dhuhr","Öğle"),
+    asr: t("Asr","İkindi"), maghrib: t("Maghrib","Akşam"), isha: t("Isha","Yatsı")
+  };
+  const combine = rows => rows.reduce((a,values) => values.map((x,i) =>
+    i === 4 ? Math.max(a[i],x) : a[i]+x), [0,0,0,0,0]);
+  const {TR, US, CA, ...others} = data.countries;
+  const rows = mode === "regions" ? [
+    ["Türkiye", TR],
+    [t("US and Canada","ABD ve Kanada"), combine([US,CA])],
+    [t("Other cities","Diğer şehirler"), combine(Object.values(others))]
+  ] : Object.entries(data[mode]);
+  const total = combine(rows.map(([,values]) => values));
+  const row = ([name,[n,exact,near,sum,max]]) => {
+    const aligned = data === annual && (mode === "regions"
+      ? name === t("US and Canada","ABD ve Kanada") || name === t("All","Toplam")
+      : annualRaw[mode][name]?.[2] !== near);
+    const mark = value => aligned
+      ? `<a href="#winnipeg" aria-describedby="winnipeg">${value}<sup>*</sup></a>` : value;
+    const rate = value => `<td>${mark(pct.format(value/n))}<br><small>${count(value)}</small></td>`;
+    return `<tr><th scope="row">${prayer[name] ?? name}</th><td>${count(n)}</td>
+      ${rate(exact)}${rate(near-exact)}${rate(near)}${rate(n-near)}
+      <td>${decimal.format(sum/n)}</td><td>${mark(max)}</td></tr>`;
+  };
+  const label = {regions:t("Region","Bölge"), cities:t("City","Şehir"), countries:t("Country","Ülke"), slots:t("Event","Vakit")}[mode];
+  const headings = [label,t("Count","Adet"),t("Exact","Birebir"),t("1 min","1 dk"),
+    t("Within ±1","±1 içinde"),t("Over 1","1 dk üzeri"),t("MAE (min)","Ort. mutlak (dk)"),t("Max (min)","En çok (dk)")];
+  return `<table class="annual"><thead><tr>${headings.map(h=>`<th scope="col">${h}</th>`).join("")}</tr></thead>
+    <tbody>${row([t("All","Toplam"),total])}${rows.map(row).join("")}</tbody></table>`;
+}
+function ruleSources() {
+  const {intro, sources, rules} = ruleGuide;
+  const lang = tr ? 1 : 0;
+  return `<section id="rules"><h2>${t("Which sources support each rule?", "Hangi kural hangi kaynağa dayanıyor?")}</h2>
+    <p>${intro[lang]}</p>
+    ${rules.map(([id, refs, label, body]) => {
+      const links = [...refs].map(key => {
+        const source = sources[key];
+        return `<a href="${source[2]}">${source[lang]}</a>`;
+      });
+      return `<h3 id="rule-${id}">${label[lang]}</h3><p>${body[lang]}</p><p>${links.join(" · ")}</p>`;
+    }).join("")}</section>`;
+}
 function diyanet() {
   return `<section class="hero"><small>${t("Experimental model", "Deneysel model")}</small>
- <h1>Diyanet</h1>
- <p>${t("How close can a calculation come to the published calendar using only a date and a location? We tested this question in Türkiye and Europe. For official times, consult Diyanet’s calendar.", "Yalnızca tarih ve konum bilgisiyle yayımlanan takvime ne kadar yaklaşabiliriz? Bu soruyu Türkiye ve Avrupa’da sınadık. Resmî vakitler için Diyanet’in takvimini esas alın.")}</p>
- <div class="actions">${link("diyanet/comparison.html", t("Calendar comparison →", "Takvim karşılaştırması →"), "primary")}
- <a href="https://namazvakitleri.diyanet.gov.tr/">${t("Official calendar ↗", "Resmî takvim ↗")}</a></div></section>
- <div class="reading"><h2>Türkiye</h2>
- <p>${t("Our model calculates solar position with the Meeus equations. It uses 18° for dawn and 17° for nightfall. We round to the nearest second before rounding to the nearest minute. This order matters when an event falls near the half-minute mark.", "Modelimiz Güneş’in konumunu Meeus denklemleriyle hesaplar. İmsak için 18°, yatsı için 17° kullanır. Saati önce en yakın saniyeye, sonra en yakın dakikaya yuvarlarız. Bu sıra özellikle yarım dakika sınırındaki vakitleri etkiler.")}</p>
- <h2>${t("Short summer nights in Europe", "Avrupa’da kısa yaz geceleri")}</h2>
- <p>${t("The European model uses 18° and 16°. In summer the Sun may never reach 18° below the horizon. For those nights our model estimates dawn and dusk using 18/88 and 16/88 of the adjusted night. It blends the estimates back into the angle calculation as the seasons change.", "Avrupa modeli imsak için 18°, yatsı için 16° kullanır. Yazın Güneş ufkun 18° altına hiç inmeyebilir. Böyle gecelerde model düzeltilmiş gece süresinin 18/88’ini güneş doğuşundan çıkarır, 16/88’ini akşam vaktine ekler. Mevsim geçişlerinde açı hesabına kademeli olarak döner.")}</p>
- <h2>${t("Can a local June calendar help?", "Haziran takvimi yaz aylarına ışık tutuyor mu?")}</h2>
- <p>${t("For July and August 2027, the shared model came within one minute of 364 out of 744 dawn and nightfall times. Choosing a separate coefficient for each city using June alone raised that to 631. This requires local observations, so the library keeps the shared rule.", "Temmuz ve Ağustos 2027’de ortak model, 744 imsak ve yatsı vaktinin 364’ünde takvime en fazla bir dakika farkla yaklaştı. Her şehrin katsayısını kendi haziran takvimiyle belirlediğimizde bu sayı 631’e çıktı. Bu işlem yerel gözlem gerektirdiği için kütüphane ortak kuralı kullanıyor.")}</p>
- <a href="${repo}/blob/main/research/calendar-free.md#summer-twilight-isolated-from-daytime-events">${t("Read the summer experiment ↗", "Yaz araştırmasının ayrıntıları ↗")}</a>
- <h2>${t("What we tested", "Neyi sınadık?")}</h2>
- <p>${t("We compared six daily events across 13 cities in 2027. The rules above are our estimates. The study cannot establish Diyanet’s internal calculation rules or predict accuracy in other years.", "2027 boyunca 13 şehirde her gün altı vakti karşılaştırdık. Buradaki kurallar kendi tahminlerimizdir. Bu çalışma Diyanet’in kullandığı iç kuralları doğrulamaz. Başka yıllardaki hata payı değişebilir.")}</p>
- <a href="${repo}/tree/main/research">${t("Research notes and code ↗", "Araştırma notları ve kod ↗")}</a></div>`;
+  <h1>Diyanet</h1>
+  <p>${t("Calculate six local times offline with a date, one coordinate pair and a time zone. These are research estimates. For official times use Diyanet’s calendar.", "Bir tarih, tek koordinat çifti ve saat dilimiyle altı vakti çevrimdışı hesaplayın. Bunlar deneysel tahminlerdir. Resmî vakitler için Diyanet takvimini kullanın.")}</p>
+  <div class="actions">${link("calculator.html",t("Open calculator →","Hesaplayıcıyı aç →"),"primary")}
+  <a href="#rules">${t("Rule sources ↓","Kural kaynakları ↓")}</a>
+  <a href="https://namazvakitleri.diyanet.gov.tr/">${t("Official calendar ↗","Resmî takvim ↗")}</a></div></section>
+  <div class="reading">
+  <p>${t("The calculator fills the country code for known catalog groups. A group whose northernmost catalog point is below 45° N uses 17° for Isha. Other groups keep the northern 16° model. This experimental rule uses the full catalog, even when you import a subset.", "Hesaplayıcı tanıdığı katalog gruplarında ülke kodunu doldurur. Ülke grubunun katalogdaki en kuzey noktası 45° kuzeyin altındaysa yatsı için 17° kullanılır. Diğer gruplarda 16° kuzey modeli korunur. Bu deneysel kural, dosyanızda tek şehir olsa bile tam kataloğa dayanır.")}</p>
+  <h2>${t("How a short night changes the calculation","Kısa gecelerde hesap nasıl değişiyor?")}</h2>
+  <p>${t("Türkiye uses 18° for dawn and 17° for nightfall, rounding to seconds first. The northern seasonal profile uses 18° and 16°. At high latitudes the Sun can stay above the dawn angle all night.", "Türkiye’de imsak için 18°, yatsı için 17° kullanıp önce saniyeye yuvarlıyoruz. Kuzeydeki mevsimsel modelde açılar 18° ve 16°. Yüksek enlemlerde Güneş gece boyunca imsak açısına ulaşamayabilir.")}</p>
+  <p>${t("On the last day with astronomical dawn, measure the portion of the night from sunset to dawn. One third of that fraction sets the evening interval on short nights. Dawn uses 18/16 of this interval. If dawn still occurs, the northern model uses the shortest night when the annual minimum night depth is at most 22.18°.", "Astronomik fecrin oluştuğu son günde akşamdan fecre geçen sürenin tüm geceye oranını buluyoruz. Kısa gecelerde bu oranın üçte biri akşam ile yatsı arasındaki payı belirliyor. İmsak için aynı süreyi 18/16 ile çarpıyoruz. Fecr hâlâ oluşuyorsa ve yılın en düşük gece derinliği 22,18° veya altındaysa kuzey modelinde en kısa geceyi referans alıyoruz.")}</p>
+  <p>${t("We interpolate a 20-minute change across the transition days. A five-hour minimum protects both day and night. From 60° N, June 21 also limits summer estimates. A missing physical horizon can leave dates unresolved.", "Geçiş günlerine 20 dakikalık değişimi doğrusal dağıtıyoruz. Gece ve gündüzü en az beş saat kabul ediyoruz. 60° kuzeyden itibaren yaz tahminlerinde 21 Haziran sınırı da var. Güneşin doğmadığı veya batmadığı günler çözümsüz kalabilir.")}</p>
+  <h2 id="annual">${t("2027 · 78 cities, 365 days","2027 · 78 şehir, 365 gün")}</h2>
+  <p>${t("We compared six local clock readings per day against archived Diyanet calendars. After aligning Winnipeg winter times to UTC−5, every reading in all 78 cities was within one minute. The sample includes 28 cities with coordinates estimated from winter calendars and checked against geographic records. It measures agreement on this archive and includes data used to develop the model.", "Her gün altı yerel saati Diyanet takvim arşiviyle karşılaştırdık. Winnipeg kış saatlerini UTC−5’e uyarladığımızda 78 şehrin tamamında fark en fazla bir dakika. 28 şehrin koordinatını kış takvimlerinden tahmin edip coğrafi kayıtlarla kontrol ettik. Sonuçlar bu arşivle uyumu ölçüyor ve modeli geliştirirken kullandığımız verileri de içeriyor.")}</p>
+  <p>${link("diyanet/chart.html",t("Explore monthly differences by city →","Şehirlere göre aylık farkları incele →"))}</p>
+  <p>${link("accuracy.html",t("Calendar agreement by continent →","Kıtalara göre takvim uyumu →"))}</p>
+  <label for="annualMode">${t("Group by","Gruplama")}</label>
+  <select id="annualMode"><option value="slots">${t("Event","Vakit")}</option><option value="regions">${t("Region","Bölge")}</option><option value="cities">${t("City","Şehir")}</option><option value="countries">${t("Country","Ülke")}</option></select>
+  <div id="annualTable" class="scroll" tabindex="0" role="region" aria-label="${t("2027 agreement","2027 eşleşmeleri")}">${annualTable("slots")}</div>
+  <p id="winnipeg" tabindex="-1"><strong>${t("* Winnipeg · winter time","* Winnipeg · kış saati")}</strong>
+  ${t("Manitoba kept UTC−5 on November 1, 2026. The archived Winnipeg calendar follows the previous winter offset on 127 days in 2027 (January 1–March 13 and November 7–December 31). The raw differences are 59–60 minutes. Adding one hour to those 762 archive readings gives 749 exact matches and 13 one-minute differences. All statistics in starred rows use this adjustment.", "Manitoba 1 Kasım 2026’da saatleri geri almadı ve UTC−5’te kaldı. Winnipeg arşivinde 2027’nin 127 gününde (1 Ocak–13 Mart ve 7 Kasım–31 Aralık) eski kış saatiyle uyumlu 59–60 dakikalık fark var. Bu 762 arşiv vaktine bir saat eklediğimizde 749’u birebir eşleşiyor, 13’ünde bir dakika fark kalıyor. Yıldızlı satırlardaki tüm ölçüler bu düzeltmeyi içeriyor.")}
+  <a href="https://www.gov.mb.ca/timechange/index.html">${t("Manitoba government announcement ↗","Manitoba Hükûmeti’nin resmî duyurusu ↗")}</a></p>
+  <p>${t("Raw archive · US and Canada matched exactly for 92.30% of readings and within one minute for 98.49%. Overall, these rates were 93.95% and 99.55%. The raw maximum was 60 minutes.", "Ham arşivde ABD ve Kanada için birebir eşleşme %92,30, ±1 dakika içinde eşleşme %98,49. Genel oranlar sırasıyla %93,95 ve %99,55. En büyük ham fark 60 dakika.")}</p>
+  <details><summary>${t("Raw results for the selected grouping","Seçili gruplamanın ham sonuçları")}</summary>
+  <div id="rawAnnualTable" class="scroll" tabindex="0">${annualTable("slots", annualRaw)}</div></details>
+  <h2>${t("Using the estimate","Tahmin nasıl kullanılır?")}</h2>
+  <p>${t("Pass the local calendar date, decimal coordinates, an IANA time zone and the two-letter country code to calculateDiyanetEstimate. Confirm the country near borders. Read dayOffset with time when a prayer crosses midnight. An unsupported profile or missing sunrise requires another source.", "calculateDiyanetEstimate işlevine yerel tarihi, ondalık koordinatları, IANA saat dilimini ve iki harfli ülke kodunu verin. Sınıra yakın konumlarda ülkeyi doğrulayın. Gece yarısını aşan vakitlerde time ile birlikte dayOffset değerini okuyun. Profil desteklenmiyorsa veya güneş doğmuyorsa başka bir kaynağa başvurun.")}</p>
+  <pre class="scroll"><code>calculateDiyanetEstimate({
+  date: "2027-06-21",
+  latitude: 40.43489,
+  longitude: -3.678245,
+  timezone: "Europe/Madrid",
+  countryCode: "ES"
+})</code></pre>
+  <details><summary>${t("Earlier study · 37 cities","Önceki çalışma · 37 şehir")}</summary>
+  <p>${t("The first 29 cities informed the model. We revised the winter rule after testing eight more cities. The table uses the revised catalog. For 27 cities, the single stored point was estimated from local calendar times and checked against a nearby geographic record. These results include calibration.", "Modeli ilk 29 şehirle geliştirdik. Sekiz yeni şehirdeki testten sonra kış kuralını güncelledik. Tabloda güncel katalog kullanılıyor. 27 şehrin tek kayıtlı noktası, takvimden tahmin edilip coğrafi kayıtlarla karşılaştırıldı. Sonuçlar bu kalibrasyonu içeriyor.")}</p>
+  <select id="studyMode" aria-label="${t("Sample","Örneklem")}"><option value="new">${t("Eight added cities · March–December","Sekiz yeni şehir · Mart–Aralık")}</option><option value="all">${t("All 37 cities · full year","37 şehrin tamamı · tüm yıl")}</option></select>
+  <div id="studyTable" style="overflow:auto">${studyTable("new")}</div>
+  <p>${t("Winnipeg’s archived winter times differ by about an hour from the year-round UTC−5 clock. Across all 37 cities, 79,216 of 81,030 events were within a minute before the catalog update and 80,268 afterwards. This comparison reuses the 2027 study data.", "Winnipeg kış arşivi ile yıl boyu UTC−5 kullanan yerel saat arasında yaklaşık bir saat fark var. 37 şehirdeki 81.030 vaktin güncelleme öncesinde 79.216’sı, sonrasında 80.268’i ±1 dakika içindeydi. Karşılaştırmada aynı 2027 verileri tekrar kullanıldı.")}</p>
+  </details>
+  ${ruleSources()}
+  <p><a href="https://dergipark.org.tr/tr/download/article-file/410252">${t("Further reading on dawn observations","Fecr gözlemleri için ek okuma")} · Özdemir &amp; Aşıkkaya (2016)</a></p>
+  ${link("diyanet/comparison.html",t("Earlier 13-city comparison →","Önceki 13 şehir karşılaştırması →"))}</div>`;
 }
 function show() {
   navigation(tr);
@@ -160,6 +293,15 @@ function show() {
         : method
           ? profile(examples.find((x) => x.method === method))
           : methodsList();
+  if (section === "diyanet") {
+    const annualMode = document.getElementById("annualMode");
+    annualMode.onchange = () => {
+      document.getElementById("annualTable").innerHTML = annualTable(annualMode.value);
+      document.getElementById("rawAnnualTable").innerHTML = annualTable(annualMode.value, annualRaw);
+    };
+    const input = document.getElementById("studyMode");
+    input.onchange = () => document.getElementById("studyTable").innerHTML = studyTable(input.value);
+  }
   document.title = main.querySelector("h1").textContent + " · AzanAir";
 }
 document.getElementById("lang").onclick = () => {
