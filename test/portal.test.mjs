@@ -191,7 +191,7 @@ test("the API guide and search list only the two GitHub releases",()=>{
     expected.map(name=>"libraries.html#"+name));
 });
 
-test("package guides pin GitHub release archives for npm and keep offline downloads in both languages",()=>{
+test("package guides pin npm versions and keep offline downloads in both languages",()=>{
   for(const [name,version] of [["prayer-times","0.2.0"],["location-catalog","1.0.0"]]){
     for(const tr of [false,true]){
       const main={};
@@ -202,10 +202,10 @@ test("package guides pin GitHub release archives for npm and keep offline downlo
       });
       const file="azanair-"+name+"-"+version+".tgz";
       const archive="https://github.com/AzanAir/"+name+"/releases/download/v"+version+"/"+file;
-      assert.ok(main.innerHTML.includes("npm install --save-exact "+archive));
+      assert.ok(main.innerHTML.includes("npm install --save-exact @azanair/"+name+"@"+version));
       assert.ok(main.innerHTML.includes('href="'+archive+'"'));
       assert.ok(main.innerHTML.includes("npm install ./"+file));
-      assert.ok(!main.innerHTML.includes("npm install --save-exact @azanair/"));
+      assert.ok(main.innerHTML.includes("https://www.npmjs.com/package/@azanair/"+name+"/v/"+version));
     }
   }
 });

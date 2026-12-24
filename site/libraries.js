@@ -49,8 +49,8 @@ function renderLibrary(){
     `<div class="library"><aside>${titles.map((n,i)=>`<a href="#${packages[i]}" ${i===selected?'aria-current="page"':""}>${n}</a>`).join("")}</aside>
     <article><small>@azanair/${name} · ${version}</small><h2>${titles[selected]}</h2><p>${descriptions[selected]}</p>
     <h3>${t("Install with npm","npm ile kurulum")}</h3>
-    <p>${t("Install the GitHub release archive with npm.","GitHub sürüm arşivini npm ile kurun.")}</p>
-    <pre><code>npm install --save-exact ${archive}</code></pre>
+    <p><a href="https://www.npmjs.com/package/@azanair/${name}/v/${version}">@azanair/${name} · npm ↗</a></p>
+    <pre><code>npm install --save-exact @azanair/${name}@${version}</code></pre>
     <details><summary>${t("Offline installation","Çevrimdışı kurulum")}</summary>
     <p><a href="${archive}">${t("Download the package","Paketi indir")} (.tgz)</a> · ${t("Run this command in the folder containing the file.","Komutu dosyanın bulunduğu dizinde çalıştırın.")}</p>
     <pre><code>npm install ./azanair-${name}-${version}.tgz</code></pre></details>
