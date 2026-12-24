@@ -4,7 +4,7 @@ const paths=atlas.shapes.map(s=>new Path2D(s));
 let scale=initial?7:1, cx=initial?point[4]:10, cy=initial?point[3]:19;
 let observer;
 mount(()=>{
-  main.innerHTML=heading("Location Catalog",t("Explore the map","Konum haritası"),t("Search 8,489 places or select a dot. Zoom in to separate nearby locations.","8.489 konumda arama yapın veya bir noktayı seçin. Yakın yerleri ayırmak için haritayı büyütün."))+
+  main.innerHTML=heading("Location Catalog",t("Explore the map","Konum haritası"),t("Search 8,490 places or select a dot. Zoom in to separate nearby locations.","8.490 konumda arama yapın veya bir noktayı seçin. Yakın yerleri ayırmak için haritayı büyütün."))+
   `<section class="atlas"><div class="plot"><canvas id="earth" aria-label="${t("Location map","Konum haritası")}"></canvas>
   <div class="zoom"><button id="plus" aria-label="${t("Zoom in","Büyüt")}">+</button><button id="minus" aria-label="${t("Zoom out","Küçült")}">−</button><button id="reset">${t("World","Dünya")}</button></div></div>
   <aside>${searchField()}<div id="place" aria-live="polite"></div></aside></section>

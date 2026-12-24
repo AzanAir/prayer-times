@@ -7,7 +7,7 @@ const pages=[
  ["index.html","AzanAir open source","AzanAir açık kaynak","Open source tools for offline prayer times, location search and time zones."],
  ["libraries.html","Library guide","Kütüphane rehberi","API reference and JavaScript and TypeScript examples for Prayer Times and Location Catalog."],
  ["calculator.html","Prayer time calculator","Namaz vakitlerini hesapla","Calculate a local schedule by date, time zone and location offline."],
- ["map.html","Location map","Konum haritası","Explore 8,489 catalog locations, country codes and IANA time zones."],
+ ["map.html","Location map","Konum haritası","Explore 8,490 catalog locations, country codes and IANA time zones."],
  ["compare.html","Compare methods","Yöntemleri karşılaştır","Compare two prayer time methods at one place and date. See differences in minutes."],
  ["guide.html","How prayer times work","Vakitler nasıl hesaplanır","Explore twilight angles, shadows, seasonal changes and rounding."],
  ["methods/index.html","Calculation methods","Hesaplama yöntemleri","Learn the rules of 21 prayer time profiles and the experimental Diyanet estimate."],
@@ -15,7 +15,7 @@ const pages=[
  ["diyanet/chart.html","Monthly city results","Şehir bazında aylık farklar","Compare raw and adjusted monthly differences for six daily events in 78 cities."],
  ["diyanet/comparison.html","Earlier study","Önceki araştırma","Explore the historical 13-city Diyanet comparison."],
  ["accuracy.html","AzanAir vs. Diyanet — Prayer Time Comparison by Continent","Kıtalara göre Diyanet takvimiyle uyum","See how often AzanAir’s calculated prayer times match Diyanet’s published times exactly or within one minute. Explore results by continent and see where data is missing."],
- ["status.html","Limits and releases","Sınırlar ve sürümler","Review GitHub releases, polar limitations and map coverage."],
+ ["status.html","Limits and releases","Sınırlar ve sürümler","Review package releases, polar limitations and map coverage."],
 ];
 const labels={mwl:"Muslim World League · Dünya İslam Birliği",isna:"Islamic Society of North America · Kuzey Amerika İslam Topluluğu",egypt:"Egypt · Mısır",france:"France · Fransa",jakim:"JAKIM Malaysia · Malezya",kemenag:"Kemenag Indonesia · Endonezya",russia:"Russia · Rusya",tehran:"Tehran · Tahran",karachi:"Karachi · Karaçi",qatar:"Qatar · Katar",kuwait:"Kuwait · Kuveyt",gulf:"Gulf · Körfez",jordan:"Jordan · Ürdün",singapore:"Singapore · Singapur",morocco:"Morocco · Fas",portugal:"Portugal · Portekiz",algeria:"Algeria · Cezayir",tunisia:"Tunisia · Tunus",moonsighting:"Moonsighting Committee",dubai:"Dubai","umm-al-qura":"Umm al-Qura · Ümmü’l-Kurâ"};
 for(const method of methods){

@@ -29,9 +29,10 @@ test("monthly charts reconcile with every city and both 2027 study views",()=>{
 
 test("atlas uses public five-character IDs, distinct points and only display geometry",()=>{
   const {points,shapes}=runInNewContext(read("atlas.js")+"\natlas");
-  assert.equal(points.length,8489);
-  assert.equal(new Set(points.map(p=>p[0])).size,8489);
-  assert.equal(new Set(points.map(p=>p.slice(3,5).join(","))).size,8489);
+  assert.equal(points.length,8490);
+  assert.equal(new Set(points.map(p=>p[0])).size,8490);
+  assert.equal(new Set(points.map(p=>p.slice(3,5).join(","))).size,8490);
+  assert.deepEqual([...points.find(p=>p[0]==="KVNCX")], ["KVNCX","DARH OBASI · SYRIA","SY",36.65784,36.77634,"Asia/Damascus"]);
   assert.equal(shapes.length,282);
   for(const [id,city,code,lat,lon,tz] of points){
     assert.match(id,/^[A-HJ-NP-Z2-9]{5}$/);
@@ -180,7 +181,7 @@ test("fitted reference rates appear only in the 445-place footnote and follow th
   }
 });
 
-test("the API guide and search list only the two GitHub releases",()=>{
+test("the API guide and search list only the two package releases",()=>{
   const expected=["prayer-times","location-catalog"];
   const libs=runInNewContext(read("libraries.js")+"\npackages",{
     location:{hash:""}, window:{addEventListener(){}}, mount(){}
@@ -192,7 +193,7 @@ test("the API guide and search list only the two GitHub releases",()=>{
 });
 
 test("package guides pin npm versions and keep offline downloads in both languages",()=>{
-  for(const [name,version] of [["prayer-times","0.2.0"],["location-catalog","1.0.0"]]){
+  for(const [name,version] of [["prayer-times","0.2.0"],["location-catalog","1.1.0"]]){
     for(const tr of [false,true]){
       const main={};
       runInNewContext(read("libraries.js"),{
@@ -200,8 +201,8 @@ test("package guides pin npm versions and keep offline downloads in both languag
         mount:render=>render(),t:(en,turkish)=>tr?turkish:en,
         heading:()=>"",urlFor:path=>path,byId:()=>({})
       });
-      const file="azanair-"+name+"-"+version+".tgz";
-      const archive="https://github.com/AzanAir/"+name+"/releases/download/v"+version+"/"+file;
+      const file=(name==="location-catalog"?"":"azanair-")+name+"-"+version+".tgz";
+      const archive=name==="location-catalog"?"https://registry.npmjs.org/@azanair/location-catalog/-/"+file:"https://github.com/AzanAir/"+name+"/releases/download/v"+version+"/"+file;
       assert.ok(main.innerHTML.includes("npm install --save-exact @azanair/"+name+"@"+version));
       assert.ok(main.innerHTML.includes('href="'+archive+'"'));
       assert.ok(main.innerHTML.includes("npm install ./"+file));
