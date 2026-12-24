@@ -9,18 +9,18 @@ the shortest absolute clock difference, checking event order separately.
 
 | Sample | Events | Exact | Exactly 1 min | Within 1 min | Over 1 min | Max (min) |
 |---|---:|---:|---:|---:|---:|---:|
-| All | 170,820 | [161,239*](#winnipeg) | 9,581 | [170,820*](#winnipeg) | 0 | [1\*](#winnipeg) |
+| All | 170,820 | [161,239¹](#winnipeg) | 9,581 | [170,820¹](#winnipeg) | 0 | [1¹](#winnipeg) |
 | Türkiye | 15,330 | 14,185 | 1,145 | 15,330 | 0 | 1 |
-| United States and Canada | 50,370 | [47,238*](#winnipeg) | 3,132 | [50,370*](#winnipeg) | 0 | [1\*](#winnipeg) |
+| United States and Canada | 50,370 | [47,238¹](#winnipeg) | 3,132 | [50,370¹](#winnipeg) | 0 | [1¹](#winnipeg) |
 | Remaining cities | 105,120 | 99,816 | 5,304 | 105,120 | 0 | 1 |
 
 ### Winnipeg
 
-\* [Manitoba kept UTC−5 on November 1, 2026](https://www.gov.mb.ca/timechange/index.html).
+¹ [Manitoba kept UTC−5 on November 1, 2026](https://www.gov.mb.ca/timechange/index.html).
 The raw maximum was **60 minutes**. All 762 differences above one minute
 were in Winnipeg, consistent with the previous winter offset. Adding one hour
 to the archived times for January 1–March 13 and November 7–December 31, 2027
-yielded 749 exact matches and 13 one-minute differences. All statistics in starred rows
+yielded 749 exact matches and 13 one-minute differences. All statistics in rows marked ¹
 use that adjustment. The adjusted mean absolute difference was 0.056 minutes.
 The calculation engine is unchanged.
 

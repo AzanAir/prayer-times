@@ -36,7 +36,7 @@ Neither the map nor study snapshots are included in the prayer-times npm package
 
 * The 305-place comparison pools the original 78 raw city rows and 227
   additional successful estimates. The original adjusted sample remains
-  selectable. Each sample has a raw view and a starred local-clock view.
+  selectable. Each sample has a raw view and a local-clock view marked ¹.
   See [clock evidence](profile-trial.md#clock-review) for the applicable records.
 * A separate 183-place analysis uses the fixed 18°/17° solar model where
   the experimental method has no supported profile. It does not contribute

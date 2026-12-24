@@ -41,7 +41,7 @@ test("annual comparison reconciles all four views in both languages", () => {
     assert.ok(region.includes(label==="US and Canada" ? "100%<sup>" : "%100<sup>"));
     assert.ok(region.includes('href="#winnipeg"'));
     assert.match(controls.rawAnnualTable.innerHTML,/98[.,]49/);
-    assert.ok(html.includes("1<sup>*</sup>"));
+    assert.ok(html.includes("1<sup>1</sup>"));
     assert.match(main.innerHTML,/id="winnipeg"/);
     assert.ok(main.innerHTML.includes("https://www.gov.mb.ca/timechange/index.html"));
     if (label==="US and Canada") controls.lang.onclick();

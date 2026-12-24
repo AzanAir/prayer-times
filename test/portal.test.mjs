@@ -166,6 +166,12 @@ test("fitted reference rates appear only in the 445-place footnote and follow th
   for(const local of [false,true]){
     const html=render("trial",local);
     const [main,note]=html.split('id="fit-study"');
+    for(const [id,n] of [["clock-sources",1],["hargeisa",2],["reference-points",3],["fit-study",4]]){
+      const links=[...main.matchAll(new RegExp(`href="#${id}"[^>]*>([^<]+)</a></sup>`,"g"))];
+      assert.equal(links.length>0,n!==1||local,id);
+      for(const link of links)assert.equal(link[1],String(n),id);
+    }
+    assert.match(note,/⁴ 11 estimated reference points/);
     assert.match(main,local?/99\.6%/:/97\.35%/);
     assert.match(note,local?/99\.92%/:/97\.67%/);
     assert.match(note,/8 to 13 minutes/);

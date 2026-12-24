@@ -147,7 +147,7 @@ All 15 African records remain included.
 
 ## Clock review
 
-The starred view uses the time people see at the catalog point. It adjusts
+The view marked ¹ uses the time people see at the catalog point. It adjusts
 only the comparison copy of the archived clocks. The archive pages do not
 identify the provider’s internal time-zone rules. The following inferences
 describe a 2027 snapshot under IANA 2026e and may change with later rules.

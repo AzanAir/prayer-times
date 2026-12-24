@@ -163,20 +163,20 @@ function draw() {
     ui("times").innerHTML = ordered
       .map(
         (e, i) =>
-          `<div>${labels[i]}<b>${e.time}</b>${e.dayOffset ? (e.dayOffset > 0 ? "+" : "") + e.dayOffset + t(" day", " gün") : ""}${e.estimated ? " *" : ""}</div>`,
+          `<div>${labels[i]}<b>${e.time}</b>${e.dayOffset ? (e.dayOffset > 0 ? "+" : "") + e.dayOffset + t(" day", " gün") : ""}${e.estimated ? "¹" : ""}</div>`,
       )
       .join("");
     ui("warning").textContent =
       (ordered.some((e) => e.estimated)
-        ? t("* Estimated times. ", "* Tahmini vakitler. ")
+        ? t("¹ Estimated times. ", "¹ Tahmini vakitler. ")
         : "") +
       t(
         "Imsak is a reminder 10 minutes before Fajr. When an event crosses midnight, check the following day before scheduling alerts.",
         "İmsak alanı sabah vaktinden 10 dakika önceki hatırlatmadır. Gece yarısını aşan vakitler için alarm kurmadan önce ertesi günü de kontrol edin.",
       );
     if (experimental) ui("warning").textContent = t(
-      "* Offline estimates. Check Diyanet’s published calendar for official times.",
-      "* Çevrimdışı tahminler. Resmî vakitler için Diyanet takvimine bakın."
+      "¹ Offline estimates. Check Diyanet’s published calendar for official times.",
+      "¹ Çevrimdışı tahminler. Resmî vakitler için Diyanet takvimine bakın."
     );
     ui("head").innerHTML =
       "<tr>" +

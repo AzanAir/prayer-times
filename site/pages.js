@@ -211,7 +211,7 @@ function annualTable(mode, data = annual) {
       ? name === t("US and Canada","ABD ve Kanada") || name === t("All","Toplam")
       : annualRaw[mode][name]?.[2] !== near);
     const mark = value => aligned
-      ? `<a href="#winnipeg" aria-describedby="winnipeg">${value}<sup>*</sup></a>` : value;
+      ? `<a href="#winnipeg" aria-describedby="winnipeg">${value}<sup>1</sup></a>` : value;
     const rate = value => `<td>${mark(pct.format(value/n))}<br><small>${count(value)}</small></td>`;
     return `<tr><th scope="row">${prayer[name] ?? name}</th><td>${count(n)}</td>
       ${rate(exact)}${rate(near-exact)}${rate(near)}${rate(n-near)}
@@ -256,8 +256,8 @@ function diyanet() {
   <label for="annualMode">${t("Group by","Gruplama")}</label>
   <select id="annualMode"><option value="slots">${t("Event","Vakit")}</option><option value="regions">${t("Region","Bölge")}</option><option value="cities">${t("City","Şehir")}</option><option value="countries">${t("Country","Ülke")}</option></select>
   <div id="annualTable" class="scroll" tabindex="0" role="region" aria-label="${t("2027 agreement","2027 eşleşmeleri")}">${annualTable("slots")}</div>
-  <p id="winnipeg" tabindex="-1"><strong>${t("* Winnipeg · winter time","* Winnipeg · kış saati")}</strong>
-  ${t("Manitoba kept UTC−5 on November 1, 2026. The archived Winnipeg calendar follows the previous winter offset on 127 days in 2027 (January 1–March 13 and November 7–December 31). The raw differences are 59–60 minutes. Adding one hour to those 762 archive readings gives 749 exact matches and 13 one-minute differences. All statistics in starred rows use this adjustment.", "Manitoba 1 Kasım 2026’da saatleri geri almadı ve UTC−5’te kaldı. Winnipeg arşivinde 2027’nin 127 gününde (1 Ocak–13 Mart ve 7 Kasım–31 Aralık) eski kış saatiyle uyumlu 59–60 dakikalık fark var. Bu 762 arşiv vaktine bir saat eklediğimizde 749’u birebir eşleşiyor, 13’ünde bir dakika fark kalıyor. Yıldızlı satırlardaki tüm ölçüler bu düzeltmeyi içeriyor.")}
+  <p id="winnipeg" tabindex="-1"><strong>${t("¹ Winnipeg · winter time","¹ Winnipeg · kış saati")}</strong>
+  ${t("Manitoba kept UTC−5 on November 1, 2026. The archived Winnipeg calendar follows the previous winter offset on 127 days in 2027 (January 1–March 13 and November 7–December 31). The raw differences are 59–60 minutes. Adding one hour to those 762 archive readings gives 749 exact matches and 13 one-minute differences. All statistics in rows marked ¹ use this adjustment.", "Manitoba 1 Kasım 2026’da saatleri geri almadı ve UTC−5’te kaldı. Winnipeg arşivinde 2027’nin 127 gününde (1 Ocak–13 Mart ve 7 Kasım–31 Aralık) eski kış saatiyle uyumlu 59–60 dakikalık fark var. Bu 762 arşiv vaktine bir saat eklediğimizde 749’u birebir eşleşiyor, 13’ünde bir dakika fark kalıyor. ¹ ile işaretlenen satırlardaki tüm ölçüler bu düzeltmeyi içeriyor.")}
   <a href="https://www.gov.mb.ca/timechange/index.html">${t("Manitoba government announcement ↗","Manitoba Hükûmeti’nin resmî duyurusu ↗")}</a></p>
   <p>${t("Raw archive · US and Canada matched exactly for 92.30% of readings and within one minute for 98.49%. Overall, these rates were 93.95% and 99.55%. The raw maximum was 60 minutes.", "Ham arşivde ABD ve Kanada için birebir eşleşme %92,30, ±1 dakika içinde eşleşme %98,49. Genel oranlar sırasıyla %93,95 ve %99,55. En büyük ham fark 60 dakika.")}</p>
   <details><summary>${t("Raw results for the selected grouping","Seçili gruplamanın ham sonuçları")}</summary>

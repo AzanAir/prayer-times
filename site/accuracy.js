@@ -41,20 +41,20 @@ const referencePoints=[
 function figures(mode,names){
   const raw=calendarRows(mode);
   const stats=calendarRows(mode,localClocks);
-  const star='<sup><a href="#clock-sources" aria-label="'+t("Clock alignment sources","Saat uyarlaması ve kaynaklar")+'">*</a></sup>';
+  const clockNote='<sup><a href="#clock-sources" aria-label="'+t("Clock alignment sources","Saat uyarlaması ve kaynaklar")+'">1</a></sup>';
   const pct=(n,total)=>new Intl.NumberFormat(t("en","tr"),{style:"percent",maximumFractionDigits:2}).format(n/total);
   const sum=rows=>Object.values(rows).reduce(([n,x,y,m],[a,b,c,d])=>[n+a,x+b,y+c,Math.max(m,d)],[0,0,0,0]);
   const total=sum(stats);
   const rate=(v,n,mark)=>`<td>${pct(v,n)}${mark}<br><small>${fmt(v)}</small></td>`;
-  const placeNote=stats.AF?`<sup><a href="#hargeisa" aria-label="${t("Hargeisa comparison","Hargeisa karşılaştırması")}">**</a></sup>`:"";
+  const placeNote=stats.AF?`<sup><a href="#hargeisa" aria-label="${t("Hargeisa comparison","Hargeisa karşılaştırması")}">2</a></sup>`:"";
   function referenceMark(code){
     if(code==="AF")return placeNote;
     const relevant=code==="EU"&&(mode==="expanded"||mode==="trial")||
       code==="AS"&&(mode==="solar"||mode==="trial");
-    return relevant?`<sup><a href="#reference-points" aria-label="${t("Reference point comparison","Referans noktası karşılaştırması")}">†</a></sup>`:"";
+    return relevant?`<sup><a href="#reference-points" aria-label="${t("Reference point comparison","Referans noktası karşılaştırması")}">3</a></sup>`:"";
   }
   const line=(name,values,before)=>{
-    const mark=before&&values[2]!==before[2]?star:"";
+    const mark=before&&values[2]!==before[2]?clockNote:"";
     const [n,x,y,m]=values||[0,0,0,0],count=n*2190;
     return `<tr><th scope="row">${name}</th><td>${n}</td>${n?rate(x,count,mark)+rate(y,count,mark)+`<td>${m}${mark}</td>`:`<td colspan="3">${t("No sample","Örneklem yok")}</td>`}</tr>`;
   };
@@ -67,7 +67,7 @@ function figures(mode,names){
     solar:t("Research only. For unsupported locations we tested a fixed 18°/17° solar calculation separately. These results do not measure the performance of the experimental Diyanet method.","Araştırma amaçlıdır. Desteklenmeyen konumlarda sabit 18°/17° güneş hesabını ayrıca sınadık. Bu sonuçlar kütüphanenin deneysel Diyanet yönteminin başarısını ölçmez.")
   };
   const fitNote=mode==="trial"?`
-    <p class="note"><strong>*** ${t("11 estimated reference points","11 tahmini referans noktası")}</strong> ·
+    <p class="note"><strong>⁴ ${t("11 estimated reference points","11 tahmini referans noktası")}</strong> ·
     ${t("Within ±1 minute","±1 dakika içinde uyum")} <strong>${pct(localClocks?973790:951878,total[0]*2190)}</strong>
     (${fmt(localClocks?973790:951878)} / ${fmt(total[0]*2190)}).
     ${t("We kept all 445 places and changed only 11 points for this comparison. Diyanet did not provide the coordinates.","Bu karşılaştırmada 445 konumun tamamını koruduk ve yalnızca 11 noktanın koordinatlarını değiştirdik. Diyanet bu koordinatları paylaşmadı.")}</p>
@@ -76,9 +76,9 @@ function figures(mode,names){
     <p>${t("With the same local clock adjustments, March–December agreement was 99.91% (816,260 of 817,020). In Bærum the maximum difference increased from 8 to 13 minutes. The catalog remains unchanged.","Aynı yerel saat uyarlamalarıyla mart–aralık döneminde 817.020 vaktin 816.260’ı ±1 dakika içinde kaldı (%99,91). Bærum’da en büyük fark 8 dakikadan 13 dakikaya yükseldi. Kataloğu değiştirmedik.")}</p>
     </details>`:"";
   return `<p>${note[localClocks&&mode==="raw"?"aligned":mode]}</p>
-    <div class="metrics">${[[t("Places","Konum"),total[0]],[t("Readings","Vakit"),fmt(total[0]*2190)],[t("Within ±1 min","±1 dk içinde"),pct(total[2],total[0]*2190)+(localClocks?star:"")]].map(([label,v])=>`<div>${label}<b>${v}</b></div>`).join("")}</div>
-    <div class="scroll"><table><thead><tr>${labels.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${continents.map((key,i)=>line(names[i]+referenceMark(key),stats[key],raw[key])).join("")}</tbody><tfoot>${line(t("Total","Toplam")+(fitNote?'<sup><a href="#fit-study">***</a></sup>':""),total,sum(raw))}</tfoot></table></div>
-    ${localClocks?`<p class="note">${star} ${t("Clock differences removed for comparison only. Raw total","Saat farkları yalnızca karşılaştırmada giderildi. Ham toplam")} · ${pct(sum(raw)[1],total[0]*2190)} ${labels[2]} · ${pct(sum(raw)[2],total[0]*2190)} ${labels[3]} · ${labels[4]} ${sum(raw)[3]}. <a href="#clock-sources">${t("Sources","Kaynaklar")}</a></p>`:""}
+    <div class="metrics">${[[t("Places","Konum"),total[0]],[t("Readings","Vakit"),fmt(total[0]*2190)],[t("Within ±1 min","±1 dk içinde"),pct(total[2],total[0]*2190)+(localClocks?clockNote:"")]].map(([label,v])=>`<div>${label}<b>${v}</b></div>`).join("")}</div>
+    <div class="scroll"><table><thead><tr>${labels.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${continents.map((key,i)=>line(names[i]+referenceMark(key),stats[key],raw[key])).join("")}</tbody><tfoot>${line(t("Total","Toplam")+(fitNote?'<sup><a href="#fit-study">4</a></sup>':""),total,sum(raw))}</tfoot></table></div>
+    ${localClocks?`<p class="note">${clockNote} ${t("Clock differences removed for comparison only. Raw total","Saat farkları yalnızca karşılaştırmada giderildi. Ham toplam")} · ${pct(sum(raw)[1],total[0]*2190)} ${labels[2]} · ${pct(sum(raw)[2],total[0]*2190)} ${labels[3]} · ${labels[4]} ${sum(raw)[3]}. <a href="#clock-sources">${t("Sources","Kaynaklar")}</a></p>`:""}
     ${fitNote?`<div id="fit-study">${fitNote}</div>`:""}`;
 }
 function renderResults(){
@@ -98,16 +98,16 @@ mount(()=>{
     `<section class="panel"><label for="sample">${t("Sample","Örneklem")}</label>
     <select id="sample">${[["expanded","305 places · experimental","305 konum · deneysel"],["raw","78 cities · initial study","78 şehir · ilk çalışma"],["trial","445 places · regional trial","445 konum · bölgesel araştırma"],["solar","183 places · solar research","183 konum · güneş araştırması"]].map(([key,en,translated])=>`<option value="${key}">${t(en,translated)}</option>`).join("")}</select>
     <label for="clocks">${t("Time basis","Saat seçimi")}</label>
-    <select id="clocks"><option value="local">${t("Local clock *","Yerel saate uyarlanmış *")}</option><option value="raw">${t("Raw archive","Ham arşiv")}</option></select>
+    <select id="clocks"><option value="local">${t("Local clock ¹","Yerel saate uyarlanmış ¹")}</option><option value="raw">${t("Raw archive","Ham arşiv")}</option></select>
     <div id="figures" aria-live="polite"></div><p class="note">${t("The ±1 column includes exact readings. Place counts reflect completed comparisons. Africa and Oceania appear in the separate solar study. There is no Antarctic catalog point.","±1 sütunu birebir eşleşmeleri içerir. Konum sayıları tamamlanan karşılaştırmaları gösterir. Afrika ve Okyanusya ayrı güneş araştırmasında yer alıyor. Antarktika’da katalog kaydı yok.")}</p>
     <a href="${urlFor("diyanet/chart.html")}">${t("Monthly charts for the initial 78 cities","İlk 78 şehrin aylık grafikleri")} →</a></section>
     <section class="panel" id="solarStudy"><h2>${t("Solar research · separate sample","Güneş araştırması · ayrı örneklem")}</h2><div id="solarResults"></div></section>
-    <section class="panel" id="hargeisa"><h2>** Hargeisa · ${t("Africa","Afrika")}</h2>
+    <section class="panel" id="hargeisa"><h2>² Hargeisa · ${t("Africa","Afrika")}</h2>
     <p>${t("All 15 places are included in the 93.33% agreement rate. Across the other 14 places, all 30,660 readings are within one minute. In Hargeisa the archived calendar is three to four minutes earlier for all 2,190 readings.","Afrika’daki %93,33 uyum oranına 15 konumun tamamı dahil. Hargeisa dışındaki 14 konumda 30.660 vaktin tamamı ±1 dakika içinde. Hargeisa’da ise arşivdeki 2.190 vaktin tamamı hesapladığımızdan 3–4 dakika erken.")}</p>
     <p>${t("The catalog point is 250 m from the GeoNames locality. Diyanet’s city service gives a geographic Qibla angle of 337° and a distance of 1,434 km to the Kaaba. These are closer to a point inferred from winter times about 109 km east of the city. The service did not return coordinates.","Katalog noktamız GeoNames kaydına 250 metre uzaklıkta. Diyanet’in şehir servisi coğrafi kıble açısını 337°, Kâbe uzaklığını 1.434 km olarak veriyor. Bu değerler, kış vakitlerinden tahmin ettiğimiz ve şehrin yaklaşık 109 km doğusunda kalan noktaya daha yakın. Servis koordinat döndürmedi.")}</p>
     <p class="note">${t("The archived page shows 342° without specifying the angle convention. The evidence suggests different reference points. It does not confirm a coordinate error.","Arşiv sayfasında açının türü belirtilmeden 342° yazıyor. Bulgular farklı referans noktalarına işaret ediyor. Koordinat hatası doğrulanmış değil.")} <a href="https://www.geonames.org/57289/">GeoNames · Hargeysa</a> · <a href="#reference-points">${t("Compare 13 locations","13 konumu karşılaştır")}</a> · <a href="https://awqatsalah.diyanet.gov.tr/files/56d83ac4-f7f5-4f6e-9b9e-b1ffeebf1b6a.pdf#page=10">${t("Diyanet API guide","Diyanet API kılavuzu")}</a></p></section>
     <section class="panel" id="reference-points">
-      <h2>${t("† Reference points","† Referans noktaları")}</h2>
+      <h2>${t("³ Reference points","³ Referans noktaları")}</h2>
       <p>${t("The 445-place study includes 13 locations with differences above one minute after clock alignment. We compared Diyanet’s geographic Qibla angle and distance to the Kaaba with the catalog and a point inferred from January and February times. All 13 remain in the totals.","445 konumluk çalışmada saat uyarlamasından sonra 13 konumda bir dakikayı aşan farklar kaldı. Diyanet’in coğrafi kıble açısı ve Kâbe uzaklığını hem katalog noktasından hem de ocak ve şubat vakitlerinden tahmin ettiğimiz noktadan hesaplanan değerlerle karşılaştırdık. 13 konum da toplama dahil.")}</p>
       <p>${t("In Sevastopol the service reports 2,684 km. We calculate 2,640 km from the catalog point and 2,684 km from the winter estimate. In Amangeldy the corresponding distances are 4,345, 4,355 and 4,345 km. These comparisons suggest different reference points. The service did not supply coordinates.","Sivastopol için servis 2.684 km bildiriyor. Katalog noktasından 2.640 km, kış vakitlerinden tahmin edilen noktadan 2.684 km hesapladık. Amangeldy için bu uzaklıklar sırasıyla 4.345, 4.355 ve 4.345 km. Bulgular farklı referans noktalarına işaret ediyor. Servis koordinat vermedi.")}</p>
       <p class="note">${t("The winter estimate gives a closer distance in 11 of 13 places on both a sphere and WGS84. In Bugt and Hoshoot the comparison depends on the Earth model.","13 konumun 11’inde hem küre hem de WGS84 elipsoidi kullanıldığında kış tahmininin uzaklığı servis değerine daha yakın. Bugt ve Hoshoot’ta sonuç Dünya modeline göre değişiyor.")}</p>
@@ -118,7 +118,7 @@ mount(()=>{
       </details>
       <p class="note">${t("These comparisons do not establish why a reference was chosen. No coordinate or agreement rate was adjusted.","Bu karşılaştırma referans noktasının neden seçildiğini göstermiyor. Koordinatları veya uyum oranlarını değiştirmedik.")} <a href="https://awqatsalah.diyanet.gov.tr/files/56d83ac4-f7f5-4f6e-9b9e-b1ffeebf1b6a.pdf#page=10">${t("Diyanet API guide","Diyanet API kılavuzu")} · §6.3.6</a></p>
     </section>
-    <section id="clock-sources" class="panel"><h2>${t("* Which local clock?","* Hangi yerel saat?")}</h2>
+    <section id="clock-sources" class="panel"><h2>${t("¹ Which local clock?","¹ Hangi yerel saat?")}</h2>
     <p>${t("Only the archived readings change in this view. All six events must agree within one minute after the same daily shift for the entire year. Dates and zones follow 2027 rules in IANA 2026e. The raw view preserves every difference.","Bu görünümde yalnızca arşiv saatlerini karşılaştırma için uyarlıyoruz. Yılın her gününde altı vaktin tamamı, o gün için aynı saat farkı uygulandıktan sonra ±1 dakika içinde kalmalı. 2027 kurallarını IANA 2026e ile kontrol ettik. Ham görünüm tüm farkları korur.")}</p>
     <h3>Winnipeg</h3>
     <p>${t("Manitoba kept UTC−5. Add one hour to 762 archived readings on January 1–March 13 and November 7–December 31.","Manitoba UTC−5’te kaldı. 1 Ocak–13 Mart ve 7 Kasım–31 Aralık arasındaki 762 arşiv vaktine bir saat eklendi.")} <a href="https://www.gov.mb.ca/timechange/index.html">Manitoba</a></p>
