@@ -49,7 +49,7 @@ function home() {
  ${link("map.html", t("Explore the map", "Haritayı keşfet"))}</div></div>
  <img src="dusk.svg" alt="" width="360" height="360"></section>
  <div class="shelf">${packages.map(([id,name,desc,v])=>`<a href="libraries.html?lang=${t("en","tr")}#${id}"><small>v${v}</small><h2>${name} <span>↗</span></h2><p>${desc}</p></a>`).join("")}</div>
- <p class="study-link">${link("accuracy.html",t("2027 · Compare times with Diyanet calendars by continent →","2027 · Kıtalara göre Diyanet takvimiyle uyumu incele →"))}</p>
+ <p class="study-link">${link("accuracy.html",t("2027 · AzanAir vs. Diyanet — Prayer Time Comparison by Continent →","2027 · Kıtalara göre Diyanet takvimiyle uyumu incele →"))}</p>
  ${sample(examples.find((r) => r.method === "mwl"))}
  <section class="dev"><small>TypeScript · MIT</small><h2>${t("Calculate a day in Istanbul", "İstanbul için bir günlük hesaplama")}</h2>
  <p>${t("Pass a date, coordinates, time zone and method. The library returns local times without contacting a server.", "Tarih, koordinatlar, saat dilimi ve yöntemi seçin. Kütüphane bir sunucuya bağlanmadan yerel saatleri hesaplar.")}</p>
