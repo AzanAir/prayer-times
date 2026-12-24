@@ -190,3 +190,41 @@ test("the API guide and search list only the two GitHub releases",()=>{
   assert.deepEqual(Array.from(links,row=>row[0]).filter(path=>path.startsWith("libraries.html#")),
     expected.map(name=>"libraries.html#"+name));
 });
+
+test("package guides pin GitHub release archives for npm and keep offline downloads in both languages",()=>{
+  for(const [name,version] of [["prayer-times","0.2.0"],["location-catalog","1.0.0"]]){
+    for(const tr of [false,true]){
+      const main={};
+      runInNewContext(read("libraries.js"),{
+        location:{hash:"#"+name},window:{addEventListener(){}},main,
+        mount:render=>render(),t:(en,turkish)=>tr?turkish:en,
+        heading:()=>"",urlFor:path=>path,byId:()=>({})
+      });
+      const file="azanair-"+name+"-"+version+".tgz";
+      const archive="https://github.com/AzanAir/"+name+"/releases/download/v"+version+"/"+file;
+      assert.ok(main.innerHTML.includes("npm install --save-exact "+archive));
+      assert.ok(main.innerHTML.includes('href="'+archive+'"'));
+      assert.ok(main.innerHTML.includes("npm install ./"+file));
+      assert.ok(!main.innerHTML.includes("npm install --save-exact @azanair/"));
+    }
+  }
+});
+
+test("Darh Obası is a separate Asia footnote in both languages and clock views",()=>{
+  const scripts=["annual","coverage","supplement","accuracy"].map(name=>read(name+".js"));
+  for(const tr of [false,true]){
+    const render=runInNewContext(scripts.join("\n")+
+      "\n(mode,local)=>{localClocks=local;return figures(mode,continents)}",
+      {mount(){},t:(en,translated)=>tr?translated:en,fmt:String});
+    for(const local of [false,true]){
+      for(const mode of ["expanded","trial"]){
+        const html=render(mode,local);
+        assert.match(html,/AS[^<]*(?:<sup>.*?<\/sup>)?<sup>.*?href="#darh-obasi"[^>]*>5<\/a>/);
+        const note=html.split('id="darh-obasi"')[1];
+        assert.match(note,tr?/yıllık oranları etkilemiyor/:/does not affect the annual totals/);
+        assert.match(note,/13–15.*?Al Ghurrah.*?96/s);
+      }
+      for(const mode of ["solar","raw"])assert.doesNotMatch(render(mode,local),/darh-obasi/);
+    }
+  }
+});

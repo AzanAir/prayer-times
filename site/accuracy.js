@@ -47,11 +47,14 @@ function figures(mode,names){
   const total=sum(stats);
   const rate=(v,n,mark)=>`<td>${pct(v,n)}${mark}<br><small>${fmt(v)}</small></td>`;
   const placeNote=stats.AF?`<sup><a href="#hargeisa" aria-label="${t("Hargeisa comparison","Hargeisa karşılaştırması")}">2</a></sup>`:"";
+  const darhNote=mode==="expanded"||mode==="trial";
   function referenceMark(code){
     if(code==="AF")return placeNote;
     const relevant=code==="EU"&&(mode==="expanded"||mode==="trial")||
       code==="AS"&&(mode==="solar"||mode==="trial");
-    return relevant?`<sup><a href="#reference-points" aria-label="${t("Reference point comparison","Referans noktası karşılaştırması")}">3</a></sup>`:"";
+    const mark=relevant?`<sup><a href="#reference-points" aria-label="${t("Reference point comparison","Referans noktası karşılaştırması")}">3</a></sup>`:"";
+    if(code!=="AS"||!darhNote)return mark;
+    return mark+`<sup>${mark?", ":""}<a href="#darh-obasi" aria-label="${t("Separate Darh Obası comparison","Ayrı Darh Obası karşılaştırması")}">5</a></sup>`;
   }
   const line=(name,values,before)=>{
     const mark=before&&values[2]!==before[2]?clockNote:"";
@@ -79,7 +82,16 @@ function figures(mode,names){
     <div class="metrics">${[[t("Places","Konum"),total[0]],[t("Readings","Vakit"),fmt(total[0]*2190)],[t("Within ±1 min","±1 dk içinde"),pct(total[2],total[0]*2190)+(localClocks?clockNote:"")]].map(([label,v])=>`<div>${label}<b>${v}</b></div>`).join("")}</div>
     <div class="scroll"><table><thead><tr>${labels.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${continents.map((key,i)=>line(names[i]+referenceMark(key),stats[key],raw[key])).join("")}</tbody><tfoot>${line(t("Total","Toplam")+(fitNote?'<sup><a href="#fit-study">4</a></sup>':""),total,sum(raw))}</tfoot></table></div>
     ${localClocks?`<p class="note">${clockNote} ${t("Clock differences removed for comparison only. Raw total","Saat farkları yalnızca karşılaştırmada giderildi. Ham toplam")} · ${pct(sum(raw)[1],total[0]*2190)} ${labels[2]} · ${pct(sum(raw)[2],total[0]*2190)} ${labels[3]} · ${labels[4]} ${sum(raw)[3]}. <a href="#clock-sources">${t("Sources","Kaynaklar")}</a></p>`:""}
-    ${fitNote?`<div id="fit-study">${fitNote}</div>`:""}`;
+    ${fitNote?`<div id="fit-study">${fitNote}</div>`:""}
+    ${darhNote?`<div id="darh-obasi" class="note">
+      <strong>⁵ Darh Obası · ${t("Syria","Suriye")}</strong>
+      ${t("This separate 32-day check does not affect the annual totals. From 21 December 2026 to 21 January 2027, calculated sunrise, noon and sunset at the village near Afrin were 13–15 minutes later than Diyanet’s archived times.",
+      "Bu 32 günlük ayrı çalışma yıllık oranları etkilemiyor. 21 Aralık 2026–21 Ocak 2027 arasında Afrin yakınındaki köyün koordinatlarıyla hesapladığımız güneş, öğle ve akşam vakitleri, Diyanet arşivindeki saatlerden 13–15 dakika sonrasına denk geldi.")}
+      <a href="https://www.geonames.org/11806079/al-ghurrah.html">Al Ghurrah</a>
+      ${t("lies about 315 km east. Its coordinates reproduced all 96 times to the minute. The geographic Qibla bearing and distance to the Kaaba also suggest a different reference point. Diyanet’s exact coordinates remain unconfirmed.",
+      "yaklaşık 315 km doğuda. Bu noktayla 96 vaktin tamamı dakika düzeyinde birebir eşleşti. Coğrafi kıble açısı ve Kâbe uzaklığı da farklı bir referans noktası kullanılmış olabileceğini gösteriyor. Diyanet’in kullandığı kesin koordinatı doğrulayamadık.")}
+      <a href="https://mapcarta.com/12687664">${t("Village near Afrin","Afrin yakınındaki köy")}</a>
+    </div>`:""}`;
 }
 function renderResults(){
   const names=t(["Africa","Antarctica","Asia","Europe","North America","South America","Oceania"],["Afrika","Antarktika","Asya","Avrupa","Kuzey Amerika","Güney Amerika","Okyanusya"]);
