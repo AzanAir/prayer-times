@@ -61,9 +61,9 @@ const docsIndex = [
   ],
   [
     "accuracy.html",
-    "Agreement with Diyanet calendars by continent",
+    "AzanAir vs. Diyanet — Prayer Time Comparison by Continent",
     "Kıtalara göre Diyanet takvimiyle uyum",
-    "Compare calculated prayer times with published Diyanet calendars by continent. See exact matches, agreement within one minute and gaps in coverage."
+    "See how often AzanAir’s calculated prayer times match Diyanet’s published times exactly or within one minute. Explore results by continent and see where data is missing."
   ],
   [
     "status.html",

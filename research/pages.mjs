@@ -46,5 +46,5 @@ for (const method of methods)
     method + " prayer times",
     method,
   );
-page("accuracy.html","accuracy","Agreement with Diyanet calendars by continent","",["coverage","annual","supplement"]);
+page("accuracy.html","accuracy","AzanAir vs. Diyanet — Prayer Time Comparison by Continent","",["coverage","annual","supplement"]);
 await import("./metadata.mjs");
