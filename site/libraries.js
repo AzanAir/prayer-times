@@ -43,9 +43,9 @@ function renderLibrary(){
     ["src/index.ts#L71","src/index.ts#L57","src/index.ts#L114","src/index.ts#L301","src/index.ts#L386","src/ramadan.ts#L7","src/methods.ts#L38","src/index.ts#L76","src/index.ts#L93"],
     ["index.mjs#L1","country.mjs#L53"],
   ];
-  const file = (selected ? "" : "azanair-") + name + "-" + version + ".tgz";
-  const archive = selected ? `https://registry.npmjs.org/@azanair/${name}/-/${file}` : `https://github.com/AzanAir/${name}/releases/download/v${version}/${file}`;
-  const sourceUrl = i => "https://github.com/AzanAir/"+name+"/blob/"+(selected ? "11767bebd918e0484953d7a9677d13675e408691" : "v"+version)+"/"+sources[selected][i];
+  const file = "azanair-" + name + "-" + version + ".tgz";
+  const archive = `https://github.com/AzanAir/${name}/releases/download/v${version}/${file}`;
+  const sourceUrl = i => "https://github.com/AzanAir/"+name+"/blob/"+"v"+version+"/"+sources[selected][i];
   main.innerHTML=heading("AzanAir · API",t("Library guide","Kütüphane rehberi"),t("Choose a package to see its inputs, example and return values.","Girdileri, örneği ve dönüş değerlerini görmek için bir paket seçin."))+
     `<div class="library"><aside>${titles.map((n,i)=>`<a href="#${packages[i]}" ${i===selected?'aria-current="page"':""}>${n}</a>`).join("")}</aside>
     <article><small>@azanair/${name} · ${version}</small><h2>${titles[selected]}</h2><p>${descriptions[selected]}</p>
