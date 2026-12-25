@@ -1,7 +1,7 @@
 {
   "name": "@azanair/prayer-times",
   "version": "0.2.0",
-  "description": "Offline prayer times for a civil date, coordinates and time zone",
+  "description": "Calculate Islamic prayer times offline with 21 methods, local time zones and Standard or Hanafi Asr.",
   "homepage": "https://azanair.github.io/prayer-times/",
   "repository": {
     "type": "git",
@@ -23,7 +23,8 @@
     "docs",
     "CHANGELOG.md",
     "CONTRIBUTING.md",
-    "SECURITY.md"
+    "SECURITY.md",
+    "README.tr.md"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
@@ -48,10 +49,17 @@
     "node": ">=22.12.0"
   },
   "keywords": [
-    "azanair",
-    "offline",
     "prayer-times",
+    "salah",
+    "salat",
+    "namaz",
+    "namaz-vakitleri",
     "adhan",
-    "islam"
+    "islamic-prayer-times",
+    "hanafi",
+    "diyanet",
+    "offline",
+    "typescript",
+    "azanair"
   ]
 }

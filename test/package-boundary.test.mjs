@@ -8,8 +8,8 @@ import cities from "../research/cities.json" with { type: "json" };
 test("npm files exclude research identifiers and provider-specific location links", () => {
   const root = fileURLToPath(new URL("../", import.meta.url));
   const pkg = JSON.parse(readFileSync(resolve(root, "package.json"), "utf8"));
-  assert.deepEqual(pkg.files, ["dist", "THIRD_PARTY_NOTICES.md", "docs", "CHANGELOG.md", "CONTRIBUTING.md", "SECURITY.md"]);
-  const inputs = ["CHANGELOG.md", "CONTRIBUTING.md", "SECURITY.md", "README.md", "LICENSE", "package.json", "THIRD_PARTY_NOTICES.md"];
+  assert.deepEqual(pkg.files, ["dist", "THIRD_PARTY_NOTICES.md", "docs", "CHANGELOG.md", "CONTRIBUTING.md", "SECURITY.md", "README.tr.md"]);
+  const inputs = ["CHANGELOG.md", "CONTRIBUTING.md", "SECURITY.md", "README.tr.md", "README.md", "LICENSE", "package.json", "THIRD_PARTY_NOTICES.md"];
   for (const dir of ["docs", "dist"]) {
     for (const entry of readdirSync(resolve(root, dir), { recursive: true, withFileTypes: true })) {
       if (entry.isFile()) inputs.push(resolve(entry.parentPath, entry.name));

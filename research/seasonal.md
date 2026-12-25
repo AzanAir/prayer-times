@@ -1,5 +1,12 @@
 # Why do European summer times diverge?
 
+[Research guide](README.md) · [Türkçe özet](README.tr.md)
+
+- [What the entries show](#what-the-entries-show)
+- [A model that explains the pattern](#a-model-that-explains-the-pattern)
+- [What the score means](#what-the-score-means)
+- [Can one coordinate pair explain every Turkish minute?](#can-one-coordinate-pair-explain-every-turkish-minute)
+
 This is a reconstruction of six 2027 calendars, not an official description
 of Diyanet practice. The [offline experiment](seasonal.mjs) and
 [report](https://azanair.github.io/prayer-times/diyanet/comparison.html) use the same local snapshots as the

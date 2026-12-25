@@ -1,5 +1,13 @@
 # Testing the summer transition near 44° N
 
+[Research guide](README.md) · [Türkçe özet](README.tr.md)
+
+- [2027 holdout](#2027-holdout)
+- [What remains uncertain](#what-remains-uncertain)
+- [Separate country classification check](#separate-country-classification-check)
+- [Archive-wide replay of the 22.20° hypothesis](#archive-wide-replay-of-the-2220-hypothesis)
+- [Residuals and limitations](#residuals-and-limitations)
+
 The earlier [regional comparison](regional-validation.md) ruled out the
 44.25° switch. Before reading eight new annual calendars we recorded three
 latitude cutoffs and two solar-depth cutoffs. The coordinates remained

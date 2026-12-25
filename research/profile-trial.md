@@ -1,5 +1,15 @@
 # Regional profile trial · 2027
 
+[Research guide](README.md) · [Türkçe özet](README.tr.md)
+
+- [Same-place comparison](#same-place-comparison)
+- [Separating clocks from angles](#separating-clocks-from-angles)
+- [Threshold replay](#threshold-replay)
+- [Clock review](#clock-review)
+- [Other regions and years](#other-regions-and-years)
+- [Polar and overnight checks](#polar-and-overnight-checks)
+- [Reproduction](#reproduction)
+
 This offline study reuses the [annual archive](annual-2027.md) and the
 [additional sample](site.md#calendar-agreement-and-coverage). The follow-up revises the experimental
 threshold without changing coordinates or zones. Rates use raw local clocks

@@ -1,5 +1,15 @@
 # Last dawn and reference coordinates · 2027
 
+[Research guide](README.md) · [Türkçe özet](README.tr.md)
+
+- [Thirteen locations](#thirteen-locations)
+- [Independent signals from the city detail service](#independent-signals-from-the-city-detail-service)
+- [Reference-night experiment](#reference-night-experiment)
+- [New calendars and years](#new-calendars-and-years)
+- [Replay](#replay)
+- [Eleven estimated reference points · sensitivity only](#eleven-estimated-reference-points--sensitivity-only)
+- [Does changing the last dawn date generalize?](#does-changing-the-last-dawn-date-generalize)
+
 **Decision.** Keep the last physically occurring 18° dawn as the reference
 and retain the catalog points. None of six alternative fractions matched
 the current result across Europe. No city overrides or fitted coordinates
@@ -45,7 +55,7 @@ can imply geographically implausible locations.
 
 ## Independent signals from the city detail service
 
-Diyanet’s [API guide, §6.3.6](https://awqatsalah.diyanet.gov.tr/files/56d83ac4-f7f5-4f6e-9b9e-b1ffeebf1b6a.pdf#page=10)
+Diyanet’s [API guide, `6.3.6](https://awqatsalah.diyanet.gov.tr/files/56d83ac4-f7f5-4f6e-9b9e-b1ffeebf1b6a.pdf#page=10)
 describes the city detail response. The first three responses were
 reused. Ten additional responses were obtained once each, at least
 15 seconds apart. All 13 returned a geographic Qibla angle and a

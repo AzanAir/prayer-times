@@ -1,5 +1,12 @@
 > Historical experiment. See [current seasonal validation](seasonal-validation.md).
 
+[Research guide](README.md) · [Türkçe özet](README.tr.md)
+
+- [Türkiye](#türkiye)
+- [Europe](#europe)
+- [Reproduction](#reproduction)
+- [Summer twilight, isolated from daytime events](#summer-twilight-isolated-from-daytime-events)
+
 # Predicting times without a local timetable
 
 [Interactive comparison](https://azanair.github.io/prayer-times/diyanet/comparison.html) · [Calculations](blind.mjs) · [Offline analysis](compare.mjs)

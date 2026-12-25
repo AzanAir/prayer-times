@@ -1,5 +1,13 @@
 # Global validation
 
+[Research guide](README.md) · [Türkçe özet](README.tr.md)
+
+- [What the tests measure](#what-the-tests-measure)
+- [Date line](#date-line)
+- [Independent comparison against Diyanet](#independent-comparison-against-diyanet)
+- [Coverage results](#coverage-results)
+- [Follow-up on regional Isha conventions](#follow-up-on-regional-isha-conventions)
+
 ## What the tests measure
 
 The offline sweep checks six consecutive UTC instants per local date,

@@ -1,5 +1,7 @@
 # Validation
 
+[API](api.md) · [Türkçe](validation.tr.md) · [Research reports](https://github.com/AzanAir/prayer-times/tree/main/research)
+
 Run `npm test` to compile the package and test the public exports. The test
 suite covers all 21 methods and both shadow rules, the PR 243 London regression,
 fixed intervals, bad input, date-line handling, fractional offsets and daylight
@@ -26,7 +28,7 @@ specific timetable.
 
 ## Annual study
 
-The 2027 Diyanet study uses 13 cities and 28,470 observations. It compares
+The earlier 2027 Diyanet study used 13 cities and 28,470 observations. It compares
 the published dawn slot to Fajr. The AlAdhan archive above compares Imsak.
 Do not pool these two samples. The research directory in the source tree
 contains the analysis, a browser report and the input specification.
@@ -48,9 +50,11 @@ continues to reject unsupported regions.
 
 ## Annual integration audit
 
+The following figures describe the historical beta.2 input set. For the current catalog count, check the [catalog manifest](https://github.com/AzanAir/location-catalog/blob/main/manifest.json).
+
 The 2027 beta.2 replay included 8,529 districts, 21 local methods and two
 Asr rules. It also checked 1,529 historical inputs separately. Of 358,218
-current district/method/Asr combinations, 338,194 passed civil-day checks,
+district/method/Asr combinations, 338,194 passed civil-day checks,
 19,250 more passed with overnight support and 774 had at least one exception
 across 40 districts. This is coverage under a specific client's rules. It
 does not guarantee local-authority agreement. See [catalog usage](catalog.md).

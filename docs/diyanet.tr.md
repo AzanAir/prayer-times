@@ -2,7 +2,7 @@
 
 [Hangi kural hangi kaynağa dayanıyor?](rules.tr.md)
 
-[English](diyanet.md) · [Yöntem ayrıntıları](methods.md)
+[English](diyanet.md) · [Yöntem ayrıntıları](methods.tr.md)
 
 Bu işlev bir yerel tarih, bir koordinat çifti, bir IANA saat dilimi ve bir ülke koduyla çevrimdışı tahmin üretir. Resmî takvim gerektiğinde [Diyanet’in yayımladığı vakitleri](https://namazvakitleri.diyanet.gov.tr/) kullanın. AzanAir sunucusundaki resmî Diyanet akışı ayrıdır.
 
@@ -74,7 +74,7 @@ Altı vakit sırasıyla `fajr`, `sunrise`, `dhuhr`, `asr`, `maghrib`, `isha` ala
 
 ## Sorun giderme
 
-Eksik veya tanınmayan ülke kodu hata verir. TR ile Türkiye saat diliminin birlikte kullanılmasına dikkat edin. Diğer kodlarda ülke ile noktanın coğrafi uyumunu uygulama doğrular. Desteklenen bölgeyi, mezhep kısıtını ve kutup tarihlerini [yöntem belgesinden](methods.md) kontrol edin. Ülke kodu mevcut coğrafi kapsamı genişletmez. Çözümsüz bir günü önceki günün saatleriyle doldurmayın.
+Eksik veya tanınmayan ülke kodu hata verir. TR ile Türkiye saat diliminin birlikte kullanılmasına dikkat edin. Diğer kodlarda ülke ile noktanın coğrafi uyumunu uygulama doğrular. Desteklenen bölgeyi, mezhep kısıtını ve kutup tarihlerini [yöntem belgesinden](methods.tr.md) kontrol edin. Ülke kodu mevcut coğrafi kapsamı genişletmez. Çözümsüz bir günü önceki günün saatleriyle doldurmayın.
 
 ## AzanAir kataloğuyla tek çağrı
 
