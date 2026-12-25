@@ -8,7 +8,7 @@
 
 Calculate local prayer times for a date, coordinates and time zone. Choose from 21 methods. Works offline in Node.js, browsers and Workers.
 
-[Try the calculator](https://docs.azanair.com/calculator.html?lang=en) · [Compare methods](https://docs.azanair.com/compare.html?lang=en) · [Learn how it works](https://docs.azanair.com/guide.html?lang=en)
+[Try the calculator](https://docs.azanair.com/calculator?lang=en) · [Compare methods](https://docs.azanair.com/compare?lang=en) · [Learn how it works](https://docs.azanair.com/guide?lang=en)
 
 ## Install
 
@@ -63,7 +63,7 @@ console.log(day.asr); // "18:31"
 - [API, Ramadan, polar regions and errors](docs/api.md)
 - [Diyanet usage](docs/diyanet.md) and [rule sources](docs/rules.md)
 - [All 21 methods](docs/methods.md) and [location catalog inputs](docs/catalog.md)
-- [Calendar comparison](https://docs.azanair.com/accuracy.html?lang=en) and [research guide](https://github.com/AzanAir/prayer-times/tree/main/research)
+- [Calendar comparison](https://docs.azanair.com/accuracy?lang=en) and [research guide](https://github.com/AzanAir/prayer-times/tree/main/research)
 
 Code is licensed under [MIT](LICENSE). See [calculation engine credits and licenses](THIRD_PARTY_NOTICES.md).
 

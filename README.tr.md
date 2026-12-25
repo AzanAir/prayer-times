@@ -8,7 +8,7 @@
 
 Bir günün namaz vakitlerini tarih, koordinat ve saat dilimiyle hesaplayın. 21 yöntem arasından seçim yapın. Hesaplama Node.js, tarayıcı ve Workers üzerinde çevrimdışı çalışır.
 
-[Hesaplayıcıyı aç](https://docs.azanair.com/calculator.html?lang=tr) · [Yöntemleri karşılaştır](https://docs.azanair.com/compare.html?lang=tr) · [Hesaplama rehberi](https://docs.azanair.com/guide.html?lang=tr)
+[Hesaplayıcıyı aç](https://docs.azanair.com/calculator?lang=tr) · [Yöntemleri karşılaştır](https://docs.azanair.com/compare?lang=tr) · [Hesaplama rehberi](https://docs.azanair.com/guide?lang=tr)
 
 ## Kurulum
 
@@ -63,7 +63,7 @@ console.log(day.asr); // "18:31"
 - [API, Ramazan, kutup bölgeleri ve hata durumları](docs/api.tr.md)
 - [Diyanet kullanım kılavuzu](docs/diyanet.tr.md) ve [kural kaynakları](docs/rules.tr.md)
 - [21 yöntemin ayarları](docs/methods.tr.md) ve [konum kataloğuyla hesaplama](docs/catalog.tr.md)
-- [Diyanet takvimiyle karşılaştırma](https://docs.azanair.com/accuracy.html?lang=tr) ve [araştırma rehberi](https://github.com/AzanAir/prayer-times/blob/main/research/README.tr.md)
+- [Diyanet takvimiyle karşılaştırma](https://docs.azanair.com/accuracy?lang=tr) ve [araştırma rehberi](https://github.com/AzanAir/prayer-times/blob/main/research/README.tr.md)
 
 Kod [MIT](LICENSE) lisanslıdır. [Hesaplama motorunun kaynakları ve lisansları](THIRD_PARTY_NOTICES.md).
 

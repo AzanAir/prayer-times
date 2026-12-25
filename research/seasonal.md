@@ -9,7 +9,7 @@
 
 This is a reconstruction of six 2027 calendars, not an official description
 of Diyanet practice. The [offline experiment](seasonal.mjs) and
-[report](https://docs.azanair.com/diyanet/comparison.html) use the same local snapshots as the
+[report](https://docs.azanair.com/diyanet/comparison) use the same local snapshots as the
 [annual study](README.md). No calibration is applied to the library or backend.
 
 ## What the entries show

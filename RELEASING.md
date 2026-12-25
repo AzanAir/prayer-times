@@ -28,4 +28,4 @@ Run `npm run build:site` and commit the regenerated files in `site/` with
 their sources. The build runs tests, rebuilds the site, checks the package
 and rejects changes to tracked generated files. Check the commit at
 https://docs.azanair.com/version.json against the deployed Git revision.
-The legacy GitHub Pages branch is independent of this deployment.
+Keep the legacy Pages branches for redirects only. Do not copy site builds there.

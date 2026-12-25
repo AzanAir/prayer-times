@@ -11,7 +11,7 @@ const place = { latitude: 41.007107, longitude: 28.972182, timezone: "Europe/Ist
 const events = calculatePrayerEvents({ ...place, date: "2027-03-15", method: "mwl" });
 ```
 
-[Tarayıcıdaki hesaplayıcı](https://docs.azanair.com/calculator.html?lang=tr) UTF-8 biçiminde, en fazla 5 MB ve 20.000 konum içeren yerel JSON dizilerini açar. Her satırda beş karakterli `id`, ekranda gösterilecek `city` ve yukarıdaki `place` alanları bulunur.
+[Tarayıcıdaki hesaplayıcı](https://docs.azanair.com/calculator?lang=tr) UTF-8 biçiminde, en fazla 5 MB ve 20.000 konum içeren yerel JSON dizilerini açar. Her satırda beş karakterli `id`, ekranda gösterilecek `city` ve yukarıdaki `place` alanları bulunur.
 
 Katalog bir hesap yöntemi veya ikindi kuralı belirlemez. Resmî takvim için ayrı bir kaynak gerekir. Eksik resmî vakitlerin yerine deneysel tahmin koymayın.
 

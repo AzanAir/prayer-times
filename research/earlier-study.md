@@ -1,6 +1,6 @@
 # Diyanet comparison in 13 cities · 2027
 
-[All studies](README.md) · [Interactive results](https://docs.azanair.com/diyanet/comparison.html) · [Calibration](#how-much-can-calibration-explain) · [Reproduction](#reproduce-the-report-offline)
+[All studies](README.md) · [Interactive results](https://docs.azanair.com/diyanet/comparison) · [Calibration](#how-much-can-calibration-explain) · [Reproduction](#reproduce-the-report-offline)
 
 We measure how closely a calculation reproduces a published calendar. Agreement
 alone cannot establish astronomical accuracy or determine local religious practice.
@@ -124,8 +124,7 @@ TZ=UTC node research/compare.mjs /path/to/annual-pages
 node research/examples.mjs
 ```
 
-Open `site/diyanet/comparison.html` locally. The self-contained static directory can also
-be used as a GitHub Pages artifact. There is no automatic publishing workflow.
+Open `site/diyanet/comparison.html` locally or view the [published comparison](https://docs.azanair.com/diyanet/comparison).
 
 - The parser checks the city title, duplicate dates, six clock values, 365
   dates, the 29 printed Ramadan dates and DST transitions. Local civil

@@ -76,7 +76,6 @@ canonical links and social tags with `npm run build:site`. Capture
 [the share card](share.html) at 1200 by 630 CSS pixels at scale 1 for
 `site/share.png`. Verify links to source files against the target branches.
 
-The default URL is the GitHub Pages project path. Preview a future domain
-in a separate checkout with `DOCS_BASE=https://docs.azanair.com/ npm run build:site`.
-This sets metadata only. Switch it for publication only after the domain,
-HTTPS and Pages configuration are ready.
+The canonical site is https://docs.azanair.com/. Cloudflare builds and publishes
+from `main` after verification. See [deployment instructions](../RELEASING.md#documentation-hosting).
+Set `DOCS_BASE` only to preview alternate metadata in a separate checkout.

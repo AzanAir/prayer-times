@@ -13,7 +13,7 @@ const place = { latitude: 41.007107, longitude: 28.972182, timezone: "Europe/Ist
 const events = calculatePrayerEvents({ ...place, date: "2027-03-15", method: "mwl" });
 ```
 
-The [browser calculator](https://docs.azanair.com/calculator.html)
+The [browser calculator](https://docs.azanair.com/calculator)
 also accepts local UTF-8 JSON arrays of up to 20,000 locations in a 5 MB
 file. Each row has a five-character AzanAir string `id`, a display label `city`, and the three
 fields shown in `place`. The ID is only used for local selection.

@@ -1,6 +1,6 @@
 # Hesaplama yöntemleri
 
-[Başlangıç](../README.tr.md) · [English](methods.md) · [API](api.tr.md) · [Yöntemleri karşılaştır](https://docs.azanair.com/compare.html?lang=tr)
+[Başlangıç](../README.tr.md) · [English](methods.md) · [API](api.tr.md) · [Yöntemleri karşılaştır](https://docs.azanair.com/compare?lang=tr)
 
 Açılar Güneş’in ufkun kaç derece altında olduğunu gösterir. Yatsı sütunundaki süreler gün batımından başlar. Son sütundaki dakikalar belirtilen vakte eklenir. Yerel takvimler ek düzeltmeler uygulayabilir.
 
