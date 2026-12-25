@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2 (2026-12-25)
+
+- Update documentation links and the npm homepage to docs.azanair.com. Prayer calculations and the public API are unchanged.
+
 ## 0.2.1
 
 - Add English and Turkish quick starts, API examples, method guides and validation notes.
