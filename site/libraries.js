@@ -43,7 +43,7 @@ function renderLibrary(){
     ["createLocationSearch(locale)",t("Build a search function for IDs, local names, translations and older spellings.","Kimlik, yerel ad, çeviri ve eski yazımlarla arama yapacak bir işlev oluşturur.")],
     ["createCountryLookup(rows, boundaries?)",t("Exact catalog points take priority. For other coordinates, supply your own GeoJSON or expect null.","Öncelik katalogla tam eşleşen koordinatlardadır. Diğer noktalar için kendi GeoJSON verinizi sağlayın. Aksi halde sonuç null olur.")]],
   ];
-  const name=packages[selected], version=["0.2.0","1.3.0"][selected];
+  const name=packages[selected], version=["0.2.1","1.3.0"][selected];
   const sources=[
     ["src/index.ts#L71","src/index.ts#L57","src/index.ts#L114","src/index.ts#L301","src/index.ts#L386","src/ramadan.ts#L7","src/methods.ts#L38","src/index.ts#L76","src/index.ts#L93"],
     ["index.mjs#L1","localize.mjs#L8","localize.mjs#L21","localize.mjs#L32","search.mjs#L9","country.mjs#L53"],

@@ -92,4 +92,4 @@ node examples/london.mjs
 npm pack
 ```
 
-Başka bir projede `npm install /path/to/azanair-prayer-times-0.2.0.tgz` çalıştırın veya [hazır arşivi indirin](https://github.com/AzanAir/prayer-times/releases/download/v0.2.0/azanair-prayer-times-0.2.0.tgz).
+Başka bir projede `npm install /path/to/azanair-prayer-times-0.2.1.tgz` çalıştırın veya [hazır arşivi indirin](https://github.com/AzanAir/prayer-times/releases/download/v0.2.1/azanair-prayer-times-0.2.1.tgz).

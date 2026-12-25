@@ -194,7 +194,7 @@ test("the API guide and search list only the two package releases",()=>{
 });
 
 test("package guides pin npm versions and keep offline downloads in both languages",()=>{
-  for(const [name,version] of [["prayer-times","0.2.0"],["location-catalog","1.3.0"]]){
+  for(const [name,version] of [["prayer-times","0.2.1"],["location-catalog","1.3.0"]]){
     for(const tr of [false,true]){
       const main={};
       runInNewContext(read("libraries.js"),{

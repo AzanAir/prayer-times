@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1
+
+- Add English and Turkish quick starts, API examples, method guides and validation notes.
+- Update the npm description and search keywords.
+- Improve the responsive documentation and navigation. Prayer calculations and the public API are unchanged.
+
 ## 0.2.0
 
 - Add country-aware offline estimates and the checked overnight API.

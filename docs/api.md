@@ -121,7 +121,7 @@ location list to the calculator. This package contains no district database.
 Use Node.js 24 for development. Run `npm ci`, `npm test` and
 `node examples/london.mjs`. To install the built package in another project,
 run `npm pack` and install the archive with
-`npm install /path/to/azanair-prayer-times-0.2.0.tgz`.
+`npm install /path/to/azanair-prayer-times-0.2.1.tgz`.
 
 ## Research
 
@@ -132,4 +132,4 @@ The earlier 13-city study remains in `site/diyanet/comparison.html`.
 Both reports use local aggregates and require no provider requests.
 
 
-[Download v0.2.0](https://github.com/AzanAir/prayer-times/releases/download/v0.2.0/azanair-prayer-times-0.2.0.tgz) · [Release notes](https://github.com/AzanAir/prayer-times/releases/tag/v0.2.0)
+[Download v0.2.1](https://github.com/AzanAir/prayer-times/releases/download/v0.2.1/azanair-prayer-times-0.2.1.tgz) · [Release notes](https://github.com/AzanAir/prayer-times/releases/tag/v0.2.1)
