@@ -13,8 +13,19 @@
 5. Push only the reviewed branch and approved tag. Avoid mirror pushes
    and keep local backup refs private. Verify public artifacts after release.
 
-CI performs read-only checks. It has no deploy or publish job.
+GitHub Actions runs read-only checks. It does not publish to npm.
 
 ## Documentation hosting
 
-Run `npm run build:site` and review `site/` before running `wrangler deploy --config wrangler.docs.jsonc` from the repository root. This publishes static files to https://docs.azanair.com/ independently of the legacy GitHub Pages branch.
+Cloudflare Workers Builds configuration for `azanair-open-source-docs`:
+
+- Connect only `AzanAir/prayer-times` and deploy production from `main`.
+- Disable preview builds. Use the repository root and Node 24.
+- Build with `node scripts/docs-build.mjs` after dependency installation.
+- Deploy with `npx --yes wrangler@4.114.0 deploy --config wrangler.docs.jsonc`.
+
+Run `npm run build:site` and commit the regenerated files in `site/` with
+their sources. The build runs tests, rebuilds the site, checks the package
+and rejects changes to tracked generated files. Check the commit at
+https://docs.azanair.com/version.json against the deployed Git revision.
+The legacy GitHub Pages branch is independent of this deployment.

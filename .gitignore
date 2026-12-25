@@ -8,3 +8,4 @@ coverage/
 *.log
 
 .wrangler/
+/site/version.json
