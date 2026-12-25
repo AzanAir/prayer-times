@@ -32,7 +32,7 @@ test("atlas uses public five-character IDs, distinct points and only display geo
   assert.equal(points.length,8490);
   assert.equal(new Set(points.map(p=>p[0])).size,8490);
   assert.equal(new Set(points.map(p=>p.slice(3,5).join(","))).size,8490);
-  assert.deepEqual([...points.find(p=>p[0]==="KVNCX")], ["KVNCX","DARH OBASI · SYRIA","SY",36.65784,36.77634,"Asia/Damascus"]);
+  assert.deepEqual([...points.find(p=>p[0]==="KVNCX")], ["KVNCX","Darh Obası · Syria","SY",36.65784,36.77634,"Asia/Damascus"]);
   assert.equal(shapes.length,282);
   for(const [id,city,code,lat,lon,tz] of points){
     assert.match(id,/^[A-HJ-NP-Z2-9]{5}$/);
@@ -55,8 +55,8 @@ test("static entry points keep heavy assets local to explorer pages",()=>{
   }
 });
 
-test("Diyanet pages use the Methods menu item in both languages", () => {
-  for (const section of ["methods","diyanet","chart"]) for (const lang of ["tr","en"]) {
+test("Diyanet uses Methods and the catalog uses Libraries in both languages", () => {
+  for (const section of ["methods","diyanet","chart","catalog"]) for (const lang of ["tr","en"]) {
     const links = {};
     const nav = {querySelector:selector=>selector===".links"?links:{}};
     const document = {body:{dataset:{section,root:"../"}},documentElement:{},
@@ -65,7 +65,8 @@ test("Diyanet pages use the Methods menu item in both languages", () => {
       document, URLSearchParams, location:{search:"?lang="+lang,protocol:"file:"}
     });
     assert.doesNotMatch(links.innerHTML,/diyanet/i);
-    assert.ok(links.innerHTML.includes('aria-current="page" href="../methods/index.html?lang='+lang+'"'));
+    const parent=section==="catalog"?"libraries.html":"methods/index.html";
+    assert.ok(links.innerHTML.includes('aria-current="page" href="../'+parent+'?lang='+lang+'"'));
   }
 });
 
@@ -193,7 +194,7 @@ test("the API guide and search list only the two package releases",()=>{
 });
 
 test("package guides pin npm versions and keep offline downloads in both languages",()=>{
-  for(const [name,version] of [["prayer-times","0.2.0"],["location-catalog","1.1.0"]]){
+  for(const [name,version] of [["prayer-times","0.2.0"],["location-catalog","1.2.0"]]){
     for(const tr of [false,true]){
       const main={};
       runInNewContext(read("libraries.js"),{
@@ -228,4 +229,27 @@ test("Darh Obası is a separate Asia footnote in both languages and clock views"
       for(const mode of ["solar","raw"])assert.doesNotMatch(render(mode,local),/darh-obasi/);
     }
   }
+});
+
+test("the catalog review reconciles 1.2.0 with the published atlas", () => {
+  const rows = runInNewContext(read("catalog-data.js")+"\ncatalogReview");
+  const {points} = runInNewContext(read("atlas.js")+"\natlas");
+  const baseline = new Map(points.map(p => [p[0],p]));
+  assert.equal(rows.length,8490);
+  assert.equal(new Set(rows.map(r=>r.id)).size,8490);
+  assert.equal(rows.filter(r=>r.days).length,4);
+  assert.equal(rows.filter(r=>r.zone!==r.was).length,10);
+  assert.equal(rows.filter(r=>r.prev).length,129);
+  assert.equal(rows.filter(r=>r.distance>10).length,8);
+  assert.equal(rows.filter(r=>r.initialKm>10).length,67);
+  assert.equal(rows.filter(r=>r.initialKm && r.prev).length,59);
+  assert.doesNotMatch(read("catalog-data.js")+read("catalog.js"),/diyanet|calendar|takvim/i);
+  assert.equal(rows.filter(r=>r.kind==="review").length,23);
+  for (const r of rows) {
+    const [id, label, code, lat, lon, tz] = baseline.get(r.id);
+    assert.deepEqual([r.id,r.label,r.code,...r.xy,r.zone],[id,label,code,lat,lon,tz],id);
+    assert.ok(r.sources.length && r.sources.every(s=>new URL(s).protocol==="https:"),id);
+  }
+  assert.ok(read("libraries.js").includes("catalog.html") && read("pages.js").includes("id=R42R9"));
+  assert.ok(read("catalog.html").includes("catalog-data.js"));
 });

@@ -1,0 +1,68 @@
+"""Refresh the catalog review from a local checkout, without network access."""
+import csv
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+catalog = Path(sys.argv[1])
+site = Path(__file__).resolve().parents[1] / "site"
+
+def release(tag):
+    data = subprocess.check_output(["git", "show", tag+":locations.json"], cwd=catalog)
+    return {row["id"]: row for row in json.loads(data)}
+
+def review(file):
+    with (catalog/"research"/file).open() as stream:
+        return {r["id"]: r for r in csv.DictReader(stream)}
+
+old = release("v1.1.0")
+first = release("v1.0.0")
+assert first.keys() < old.keys() and old.keys()-first.keys() == {"KVNCX"}
+assert all(old[k] == v for k,v in first.items())
+audit = review("point-audit.csv")
+distances = review("distance-review.csv")
+assert len(distances) == 67
+coords = review("coordinate-review.csv")
+notes = review("name-review.csv")
+translations = json.loads((catalog/"translations.json").read_text())
+rows = []
+for r in json.loads((catalog/"locations.json").read_text()):
+    k = r["id"]
+    b, a = old[k], audit[k]
+    assert r["countryCode"] == b["countryCode"] == a["country"]
+    assert a["name"] == r["city"] and a["zone"] == r["timezone"] and a["old_zone"] == b["timezone"]
+    xy = [r["latitude"], r["longitude"]]
+    prev = [b["latitude"], b["longitude"]]
+    assert xy == [float(a["latitude"]),float(a["longitude"])]
+    assert (prev != xy) == (k in coords)
+    point = coords.get(k,{})
+    if point:
+        assert xy == [float(point["candidate_"+field]) for field in ("latitude","longitude")]
+        assert prev == [float(point["previous_"+field]) for field in ("latitude","longitude")]
+    sources = []
+    check = distances.get(k)
+    if check:
+        assert xy == [float(check["latitude"]),float(check["longitude"])]
+        assert prev == [float(check["old_lat"]),float(check["old_lon"])]
+        assert (xy != prev) == (check["decision"] == "corrected")
+        sources.append(check["check_source"])
+    if a["geonames_id"] and not check:
+        sources.append("https://www.geonames.org/"+a["geonames_id"]+"/")
+    for record in [point,notes.get(k,{})]:
+        for field in ["point_source","supporting_source","additional_source","follow_up_source","geonames_source"]:
+            url = record.get(field)
+            if url and url.startswith("https://") and url not in sources:
+                sources.append(url)
+    assert sources
+
+    rows.append(dict(id=k,code=a["country"],label=r["city"],old=b["city"],xy=xy,
+                     prev=prev if prev!=xy else None,zone=a["zone"],was=a["old_zone"],
+                     days=int(a["changed_days_2027"]),kind=a["name_evidence"],
+                     distance=float(a["km"]) if a["km"] else None,
+                     translations=translations.get(k,{}),sources=sources,
+                     initialKm=float(check["initial_km"]) if check else None))
+assert len(rows) == len(audit) == len(old) == 8490
+assert {row["id"] for row in rows} == set(old)
+out = "const catalogReview = [\n" + ",\n".join(json.dumps(r,ensure_ascii=False,separators=(",",":")) for r in rows) + "\n];\n"
+(site/"catalog-data.js").write_text(out)

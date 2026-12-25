@@ -869,3 +869,34 @@ details summary {cursor:pointer;font-weight:600;padding:12px 0}
  [data-section=accuracy] .panel {padding:12px}
  [data-section=accuracy] th:first-child {overflow-wrap:anywhere}
 }
+
+/* Location catalog review */
+.review-filters {
+  display:grid;
+  grid-template-columns:2fr 1fr;
+  gap:14px;
+  margin-top:22px;
+}
+.review-filters label {font-size:14px;font-weight:600;min-width:0}
+.review-filters input {display:block;width:100%;min-width:0;margin-top:5px;height:46px;padding:8px 14px;border:1px solid #bdcfc5;border-radius:9px;font:400 16px system-ui;color:var(--ink)}
+#review table {table-layout:fixed;white-space:normal;margin:0 0 20px}
+#review :is(th,td) {text-align:start;vertical-align:top;border-bottom:1px solid var(--line);padding:16px 10px}
+#review th:first-child {width:24%}
+#review th:nth-child(2) {width:31%}
+#review td :is(span,strong,small) {display:block;margin:2px 0}
+#review td:first-child strong {font-size:17px}
+#review td:first-child span,#review .prior {color:var(--muted)}
+#review td small {font-size:13px;font-weight:600;letter-spacing:normal;color:var(--ink);text-transform:none}
+#review summary {cursor:pointer;font-size:14px;font-weight:600;margin:8px 0}
+#review details {padding:0;border:0}
+#review button:disabled {opacity:.55;cursor:default}
+.review-links {display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px}
+.review-links a {min-width:0;overflow-wrap:anywhere}
+@media(max-width:720px) {
+  .review-filters {grid-template-columns:1fr}
+  #review table,#review tbody,#review tr,#review td {display:block;width:100%}
+  #review thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #review tr {border-top:1px solid var(--line);padding:12px 0}
+  #review td {padding:4px 0;border:none}
+  #review .tools button {font-size:13px;padding:8px 10px}
+}

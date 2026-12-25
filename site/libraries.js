@@ -36,12 +36,14 @@ function renderLibrary(){
     ["createCatalogCalculator(locations, countryAt?)",t("Build a reusable calculator for an ID or point.","Kimlik veya koordinatla çalışan bir hesaplayıcı oluşturur.")],
     ["calculateDiyanetEstimate(options)",t("Experimental. Include countryCode. Some regions are unsupported.","Deneysel. countryCode gerektirir. Bazı bölgeler desteklenmez.")]],
     [["locations",t("Array of { id, city, latitude, longitude, countryCode, timezone }. Keep the five-character ID as a string.","{ id, city, latitude, longitude, countryCode, timezone } dizisi. Beş karakterli kimliği metin olarak saklayın.")],
+    ["localizedCity(row, locale)",t("Use a translated place name when available, otherwise keep the catalog spelling.","Varsa çevrilmiş yer adını, yoksa katalogdaki yazımı kullanır.")],
+    ["createLocationSearch(locale)",t("Build a search function for IDs, local names, translations and older spellings.","Kimlik, yerel ad, çeviri ve eski yazımlarla arama yapacak bir işlev oluşturur.")],
     ["createCountryLookup(rows, boundaries?)",t("Exact catalog points take priority. For other coordinates, supply your own GeoJSON or expect null.","Öncelik katalogla tam eşleşen koordinatlardadır. Diğer noktalar için kendi GeoJSON verinizi sağlayın. Aksi halde sonuç null olur.")]],
   ];
-  const name=packages[selected], version=["0.2.0","1.1.0"][selected];
+  const name=packages[selected], version=["0.2.0","1.2.0"][selected];
   const sources=[
     ["src/index.ts#L71","src/index.ts#L57","src/index.ts#L114","src/index.ts#L301","src/index.ts#L386","src/ramadan.ts#L7","src/methods.ts#L38","src/index.ts#L76","src/index.ts#L93"],
-    ["index.mjs#L1","country.mjs#L53"],
+    ["index.mjs#L1","localize.mjs#L7","search.mjs#L8","country.mjs#L53"],
   ];
   const file = "azanair-" + name + "-" + version + ".tgz";
   const archive = `https://github.com/AzanAir/${name}/releases/download/v${version}/${file}`;
@@ -49,6 +51,7 @@ function renderLibrary(){
   main.innerHTML=heading("AzanAir · API",t("Library guide","Kütüphane rehberi"),t("Choose a package to see how to install it, what to pass in and what you get back.","Kurulumu, örnek kodu, gerekli bilgileri ve sonuçları görmek için bir paket seçin."))+
     `<div class="library"><aside>${titles.map((n,i)=>`<a href="#${packages[i]}" ${i===selected?'aria-current="page"':""}>${n}</a>`).join("")}</aside>
     <article><small>@azanair/${name} · ${version}</small><h2>${titles[selected]}</h2><p>${descriptions[selected]}</p>
+    ${selected === 1 ? `<p><a href="${urlFor("catalog.html")}">${t("Changes since 1.1.0 and sources →","1.1.0 sonrası değişiklikler ve kaynaklar →")}</a></p>` : ""}
     <h3>${t("Install with npm","npm ile kurulum")}</h3>
     <p><a href="https://www.npmjs.com/package/@azanair/${name}/v/${version}">@azanair/${name} · npm ↗</a></p>
     <pre><code>npm install --save-exact @azanair/${name}@${version}</code></pre>

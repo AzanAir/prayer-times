@@ -48,6 +48,12 @@ const docsIndex = [
     "Study country profiles, high latitude rules, and the 78-city Diyanet calendar comparison."
   ],
   [
+    "catalog.html",
+    "Location catalog review",
+    "Konum kataloğu incelemesi",
+    "Compare names, coordinates and time zones for 8,490 locations with sources and release history."
+  ],
+  [
     "diyanet/chart.html",
     "Monthly differences by city",
     "Şehirlere göre aylık farklar",

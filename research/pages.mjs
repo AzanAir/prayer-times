@@ -35,6 +35,7 @@ page("index.html", "home", "Open source documentation");
 page("libraries.html","libraries","Libraries and API","",[]);
 page("map.html","map","Location atlas","",["atlas"]);
 page("compare.html","compare","Compare methods","",["engine","atlas"]);
+page("catalog.html","catalog","Location catalog review","",["catalog-data"]);
 page("diyanet/chart.html","chart","Monthly differences by city","",["months"]);
 page("status.html","status","Versions and limits","",[]);
 page("methods/index.html", "methods", "Calculation methods");

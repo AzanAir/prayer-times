@@ -40,7 +40,7 @@ function sample(row) {
 function home() {
   const packages = [
     ["prayer-times","Prayer Times",t("Choose from 21 methods, calculate six prayer times and see each adjustment.","21 yöntemden birini seçin. Altı vakti hesaplayın ve her düzeltmenin etkisini görün."),"0.2.0"],
-    ["location-catalog","Location Catalog",t("Find coordinates, country codes and IANA time zones for 8,490 places.","8.490 yerin koordinatlarına, ülke koduna ve IANA saat dilimine ulaşın."),"1.1.0"],
+    ["location-catalog","Location Catalog",t("Find coordinates, country codes and IANA time zones for 8,490 places.","8.490 yerin koordinatlarına, ülke koduna ve IANA saat dilimine ulaşın."),"1.2.0"],
   ];
   return `<section class="welcome"><div><small>AzanAir · ${t("Open source","Açık kaynak")}</small>
  <h1>${t("Prayer times, offline","Çevrimdışı namaz vakitleri")}</h1>
@@ -305,6 +305,9 @@ function diyanet() {
   <p>${t("Winnipeg’s archived winter times differ by about an hour from the year-round UTC−5 clock. Across all 37 cities, 79,216 of 81,030 events were within a minute before the catalog update and 80,268 afterwards. This comparison reuses the 2027 study data.", "Winnipeg kış arşivi ile yıl boyu UTC−5 kullanan yerel saat arasında yaklaşık bir saat fark var. 37 şehirdeki 81.030 vaktin güncelleme öncesinde 79.216’sı, sonrasında 80.268’i ±1 dakika içindeydi. Karşılaştırmada aynı 2027 verileri tekrar kullanıldı.")}</p>
   </details>
   </section>
+  <details class="panel"><summary>${t("Why is Khoilik one hour apart?","Khoilik’te neden bir saat fark var?")}</summary>
+  <p>${t("In 2027 the published times in Khoilik are 60–61 minutes later than our estimates across all six daily events. The gap persists throughout the year. Nearby Ölgii agrees within one minute. Both use UTC+7, so we apply no regional adjustment. The reason for the published offset is unknown.", "Khoilik’te 2027 boyunca yayımlanan altı vakit hesaplarımızdan 60–61 dakika ileride. Fark yıl boyunca sürüyor. Yakındaki Ölgii’de ise fark en fazla bir dakika. İkisi de UTC+7 kullandığı için bölge genelinde bir düzeltme uygulamıyoruz. Yayımlanan saatlerdeki farkın nedeni kesin olarak bilinmiyor.")}</p>
+  <a href="${root}catalog.html?lang=${t("en","tr")}&amp;id=R42R9">${t("Khoilik time zone and IANA sources →","Khoilik saat dilimi ve IANA kaynakları →")}</a></details>
   ${ruleSources()}
   <p><a href="https://dergipark.org.tr/tr/download/article-file/410252">${t("Further reading on dawn observations","Fecr gözlemleri için ek okuma")} · Özdemir &amp; Aşıkkaya (2016)</a></p>
   ${link("diyanet/comparison.html",t("Earlier 13-city comparison →","Önceki 13 şehir karşılaştırması →"))}`;
