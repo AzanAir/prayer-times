@@ -39,8 +39,8 @@ function sample(row) {
 }
 function home() {
   const packages = [
-    ["prayer-times","Prayer Times",t("Choose from 21 methods, calculate six prayer times and see each adjustment.","21 yöntemden birini seçin. Altı vakti hesaplayın ve her düzeltmenin etkisini görün."),"0.2.1"],
-    ["location-catalog","Location Catalog",t("Find coordinates, country codes and IANA time zones for 8,490 places.","8.490 yerin koordinatlarına, ülke koduna ve IANA saat dilimine ulaşın."),"1.3.0"],
+    ["prayer-times","Prayer Times",t("Choose from 21 methods, calculate six prayer times and see each adjustment.","21 yöntemden birini seçin. Altı vakti hesaplayın ve her düzeltmenin etkisini görün."),"0.2.2"],
+    ["location-catalog","Location Catalog",t("Find coordinates, country codes and IANA time zones for 8,490 places.","8.490 yerin koordinatlarına, ülke koduna ve IANA saat dilimine ulaşın."),"1.3.1"],
   ];
   return `<section class="welcome"><div><small>AzanAir · ${t("Open source","Açık kaynak")}</small>
  <h1>${t("Prayer times, offline","Çevrimdışı namaz vakitleri")}</h1>
