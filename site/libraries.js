@@ -48,10 +48,10 @@ function renderLibrary(){
     ["src/index.ts#L71","src/index.ts#L57","src/index.ts#L114","src/index.ts#L301","src/index.ts#L386","src/ramadan.ts#L7","src/methods.ts#L38","src/index.ts#L76","src/index.ts#L93"],
     ["index.mjs#L1","localize.mjs#L8","localize.mjs#L21","localize.mjs#L32","search.mjs#L9","country.mjs#L53"],
   ];
-  const file = name + "-" + version + ".tgz";
-  const archive = `https://registry.npmjs.org/@azanair/${name}/-/${file}`;
-  const revision = ["b8addda1b6f5ea548ae74cabb222eea3e47734bc","7b40820a56eeea11efdf633f7cd824c5b1a891b2"][selected];
-  const sourceUrl = i => "https://github.com/AzanAir/"+name+"/blob/"+revision+"/"+sources[selected][i];
+  const repo = `https://github.com/AzanAir/${name}`;
+  const downloads = `${repo}/releases/download/v${version}`;
+  const file = `azanair-${name}-${version}.tgz`;
+  const sourceUrl = i => `${repo}/blob/v${version}/${sources[selected][i]}`;
   main.innerHTML=heading("AzanAir · API",t("Library guide","Kütüphane rehberi"),t("Choose a package to see how to install it, what to pass in and what you get back.","Kurulumu, örnek kodu, gerekli bilgileri ve sonuçları görmek için bir paket seçin."))+
     `<div class="library"><aside>${titles.map((n,i)=>`<a href="#${packages[i]}" ${i===selected?'aria-current="page"':""}>${n}</a>`).join("")}</aside>
     <article><small>@azanair/${name} · ${version}</small><h2>${titles[selected]}</h2><p>${descriptions[selected]}</p>
@@ -60,7 +60,10 @@ function renderLibrary(){
     <p><a href="https://www.npmjs.com/package/@azanair/${name}/v/${version}">@azanair/${name} · npm ↗</a></p>
     <pre><code>npm install --save-exact @azanair/${name}@${version}</code></pre>
     <details><summary>${t("Offline installation","Çevrimdışı kurulum")}</summary>
-    <p><a href="${archive}">${t("Download the package","Paketi indir")} (.tgz)</a> · ${t("Run this command in the folder containing the file.","Komutu dosyanın bulunduğu dizinde çalıştırın.")}</p>
+    <p><a href="${downloads}/${file}">${t("Download the package","Paketi indir")} (.tgz)</a>
+    ${name === "location-catalog" ? ` · <a href="${downloads}/locations.json">${t("Download locations.json","locations.json dosyasını indir")}</a>` : ""}
+    · <a href="${repo}/releases/tag/v${version}">${t("Release notes and checksums","Sürüm notları ve dosya özetleri")}</a></p>
+    <p>${t("Run this command in the folder containing the file.","Komutu dosyanın bulunduğu dizinde çalıştırın.")}</p>
     <pre><code>npm install ./${file}</code></pre></details>
     <div class="tools"><button id="js" aria-pressed="${!ts}">JavaScript</button><button id="ts" aria-pressed="${ts}">TypeScript</button><button id="copy">${t("Copy","Kopyala")}</button></div>
     <pre><code id="snippet"></code></pre>

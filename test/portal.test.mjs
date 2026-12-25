@@ -202,8 +202,12 @@ test("package guides pin npm versions and keep offline downloads in both languag
         mount:render=>render(),t:(en,turkish)=>tr?turkish:en,
         heading:()=>"",urlFor:path=>path,byId:()=>({})
       });
-      const file=name+"-"+version+".tgz";
-      const archive="https://registry.npmjs.org/@azanair/"+name+"/-/"+file;
+      const file="azanair-"+name+"-"+version+".tgz";
+      const releases="https://github.com/AzanAir/"+name+"/releases/";
+      const downloads=releases+"download/v"+version+"/";
+      const archive=downloads+file;
+      assert.ok(main.innerHTML.includes('href="'+releases+'tag/v'+version+'"'));
+      assert.equal(main.innerHTML.includes('href="'+downloads+'locations.json"'),name==="location-catalog");
       assert.ok(main.innerHTML.includes("npm install --save-exact @azanair/"+name+"@"+version));
       assert.ok(main.innerHTML.includes('href="'+archive+'"'));
       assert.ok(main.innerHTML.includes("npm install ./"+file));
