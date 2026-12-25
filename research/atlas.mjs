@@ -2,9 +2,10 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { createCountryLookup, locations } from "../../location-catalog/index.mjs";
 import translations from "../../location-catalog/translations.json" with {type:"json"};
+import latin from "../../location-catalog/latin.json" with {type:"json"};
 import aliases from "../../location-catalog/search-aliases.json" with {type:"json"};
-const names = Object.fromEntries([...new Set([...Object.keys(translations),...Object.keys(aliases)])]
-  .map(id=>[id,[...Object.values(translations[id] ?? {}),aliases[id]].filter(Boolean).join(" ")]));
+const names = Object.fromEntries([...new Set([...Object.keys(translations),...Object.keys(aliases),...Object.keys(latin)])]
+  .map(id=>[id,[...Object.values(translations[id] ?? {}),aliases[id],latin[id]].filter(Boolean).join(" ")]));
 const map = JSON.parse(readFileSync(process.argv[2],"utf8"));
 const lookup = createCountryLookup(locations);
 const points = locations.map(({id, city, countryCode, latitude, longitude, timezone})=>{

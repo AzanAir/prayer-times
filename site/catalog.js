@@ -9,10 +9,11 @@ const foldReview = value => value.toLowerCase().normalize("NFD")
   .replace(/\p{M}/gu, "").replaceAll("ı", "i").replaceAll("ł","l").replaceAll("ø","o")
   .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 const reviewRows = catalogReview.map(r => ({
-  ...r, search: foldReview([r.id,r.code,r.old,r.label,r.zone,r.was,
+  ...r, search: foldReview([r.id,r.code,r.old,r.prior,r.latin,r.label,r.zone,r.was,
     regionNames.tr.of(r.code),regionNames.en.of(r.code),...Object.values(r.translations)].join(" "))
 })).sort((a,b) => b.days-a.days || a.label.localeCompare(b.label,"en"));
 const contains = {
+  names: r => !!r.prior,
   zone: r => r.zone !== r.was,
   clock: r => r.days > 0,
   point: r => !!r.prev,
@@ -24,6 +25,7 @@ const counts = Object.fromEntries(Object.entries(contains).map(([k,f])=>[k,revie
 const ianaTable = "https://data.iana.org/time-zones/tzdb-2026f/zone1970.tab";
 const ianaAsia = "https://data.iana.org/time-zones/tzdb-2026f/asia";
 const zoneEvidence = () => ({
+  "5RGVA": [t("The Almaty region identifies Aqshi in Ile District. The previous point was in Kostanay. Both zones use UTC+5 in 2027.", "Almatı bölgesi bilgisi İle ilçesindeki Aqshi köyünü işaret ediyor. Önceki nokta Kostanay’daydı. İki bölge de 2027’de UTC+5 kullanıyor."), "https://www.gov.kz/org/ile-kurti/press/news/details/1310742"],
   "7X5UZ": [t("Allende, Coahuila follows the seasonal border rule. In 2027 the clock is one hour ahead from March 14 to November 7.", "Coahuila’daki Allende sınır bölgesinin yaz saati kuralına tabi. 2027’de 14 Mart’ta saat bir saat ileri alınır, 7 Kasım’da geri döner."), "https://www.diputados.gob.mx/LeyesBiblio/pdf/LHHEUM.pdf#page=2"],
   AP9XQ: [t("Govi-Altai follows Ulaanbaatar time (UTC+8).", "Govi-Altay, Ulan Batur saatini (UTC+8) kullanıyor."), ianaAsia],
   SCQ3F: [t("Zavkhan follows UTC+8. The two Uliastai points have separate IDs.", "Zavhan UTC+8 kullanıyor. İki Uliastay noktası ayrı kimliklerle korunuyor."), ianaAsia],
@@ -66,7 +68,7 @@ const pointReasons = () => ({
 });
 const requested = new URLSearchParams(location.search).get("id");
 let query = reviewRows.some(r=>r.id===requested) ? requested : "";
-let view = query ? "all" : "zone", country = "", page = 0;
+let view = query ? "all" : "names", country = "", page = 0;
 const pageSize = 12;
 const countryName = code => regionNames[tr ? "tr" : "en"].of(code);
 const source = (url,text) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(text)} ↗</a>`;
@@ -84,8 +86,9 @@ function reviewItem(r, reasons, zones) {
     : r.kind === "review" ? t("Checked separately using local sources.", "Yerel kaynaklarla ayrıca incelendi.")
     : t("Display spelling and regional labels reviewed.", "Yazım ve bölge adları gözden geçirildi."));
   return `<tr><td><strong><bdi>${esc(r.label.split(" · ")[0])}</bdi></strong>
+    ${r.latin !== r.label.split(" · ")[0] ? `<span><bdi>${esc(r.latin)}</bdi></span>` : ""}
     <span>${esc(countryName(r.code))} · ${r.id}</span></td>
-    <td>${view === "all" ? change(r.old,r.label) : ""}
+    <td>${view === "names" ? change(r.prior,r.label) : view === "all" ? change(r.old,r.label) : ""}
     ${contains.zone(r) ? change(r.was,r.zone) : esc(r.zone)}
     ${contains.zone(r) ? `<small>${r.days ? t("+1 hour on "+r.days+" days",r.days+" gün +1 saat") : t("No clock change","Saat farkı yok")} · 2027</small>` : ""}
     ${r.prev ? change(coords(r.prev),coords(r.xy)) : `<span>${coords(r.xy)}</span>`}</td>
@@ -93,17 +96,17 @@ function reviewItem(r, reasons, zones) {
     ${r.initialKm ? `<span>${t("Initial name match","İlk ad eşleşmesi")} · ${fmt(r.initialKm)} km</span>` : ""}
     ${r.initialKm ? `<small>${r.prev ? t("Point updated","Konum güncellendi") : t("Point retained","Konum korundu")}</small>` : ""}
     <details><summary>${t("Names and sources","Adlar ve kaynaklar")}</summary>
-    ${view === "all" ? "" : change(r.old,r.label)}${translated.join("")}
+    ${["all","names"].includes(view) ? "" : change(r.old,r.label)}${translated.join("")}
     <div class="review-links">${[...new Set(links)].map(url=>source(url,new URL(url).hostname.replace(/^www\./,""))).join(" ")}</div>
     </details></td></tr>`;
 }
 mount(()=>{
-  const categories = {zone:t("Time zones","Saat dilimleri"),clock:t("Clock changes","Saati değişenler"),point:t("Coordinates","Koordinatlar"),translation:t("Translations","Çeviriler"),far:t("Distance review","Mesafe incelemesi"),all:t("All names","Tüm adlar")};
+  const categories = {names:t("Names changed in 1.3.0","1.3.0’da değişen adlar"),zone:t("Time zones","Saat dilimleri"),clock:t("Clock changes","Saati değişenler"),point:t("Coordinates","Koordinatlar"),translation:t("Translations","Çeviriler"),far:t("Distance review","Mesafe incelemesi"),all:t("All names","Tüm adlar")};
   const countries = [...new Set(reviewRows.map(r=>r.code))].sort((a,b)=>countryName(a).localeCompare(countryName(b),tr?"tr":"en"));
   main.innerHTML=heading(`<a href="${urlFor("libraries.html")}#location-catalog">← Location Catalog</a> · ${t("Release notes","Sürüm notları")}`,
     t("Location catalog review","Konum kataloğu incelemesi"),
-    t("Compare Location Catalog 1.2.0 with 1.1.0. All 8,490 IDs and country codes are preserved. No records were deleted.",
-      "Konum kataloğunun 1.2.0 ve 1.1.0 sürümlerini karşılaştırın. 8.490 kaydın kimliği ve ülke kodu korundu. Silinen kayıt yok."))+
+    t("Version 1.3.0 updates 443 names and corrects the coordinates and time zone for Aqshi. All 8,490 IDs and country codes are preserved. No records were deleted.",
+      "1.3.0 sürümünde 443 adı ve Aqshi köyünün koordinatlarıyla saat dilimini düzelttik. 8.490 kaydın kimliği ve ülke kodu korundu. Silinen kayıt yok."))+
     `<section class="panel" id="review">
     <div class="tools">${Object.entries(categories).map(([k,label])=>`<button data-filter="${k}">${label} · ${fmt(counts[k])}</button>`).join("")}</div>
     <div class="review-filters">
@@ -117,10 +120,10 @@ mount(()=>{
     <p>${t("Version 1.0.0 contained 8,489 records. Version 1.1.0 added Darh Obası in Syria (KVNCX). All earlier records stayed unchanged.", "1.0.0 sürümünde 8.489 kayıt vardı. 1.1.0’da Suriye’deki Darh Obası (KVNCX) eklendi. Önceki kayıtların tümü aynı kaldı.")}</p>
     <p>${t("The ambiguous Villefranche entry was never counted as a third city. Villefranche-sur-Saône (BLH9T) and Villefranche-de-Rouergue (6SWT6) are both retained.", "Hangi şehri belirttiği belirsiz olan Villefranche için üçüncü bir kayıt açılmadı. Villefranche-sur-Saône (BLH9T) ve Villefranche-de-Rouergue (6SWT6) korundu.")} ${source("https://github.com/AzanAir/location-catalog/blob/v1.1.0/LOCATION-REVIEW.md",t("Release notes","Sürüm notları"))}</p>
     <h2>${t("Reading the results","Sonuçları yorumlarken")}</h2>
-    <p>${t("The first value is from 1.1.0 and the bold value is from 1.2.0. Name edits include capitalization and spelling. Filters overlap. Coordinates are latitude, longitude. A district point can differ from a town center.", "İlk değer 1.1.0’a, kalın değer 1.2.0’a ait. Ad düzenlemeleri büyük harf ve yazım değişikliklerini de kapsıyor. Bir kayıt birden çok filtrede görünebilir. Koordinatlar enlem, boylam sırasıyla veriliyor. İlçe noktası şehir merkezinden farklı olabilir.")}</p>
-    <p>${t("For 8,467 records a current name, translation or old spelling matched a GeoNames entry in the same country within about 65 km. We checked the other 23 separately. We reviewed 67 initial matches over 10 km away. We updated 59 points and kept eight. The distance is to the original name match.", "8.467 kaydın güncel adı, çevirisi veya eski yazımı aynı ülkede yaklaşık 65 km içinde bir GeoNames kaydıyla eşleşti. Kalan 23 kaydı ayrıca inceledik. İlk eşleşmesi 10 km’den uzak olan 67 noktayı inceledik. 59’unu güncelledik, sekizini koruduk. Mesafe ilk ad eşleşmesine göre ölçüldü.")}</p>
-    <p>${t("We compared local UTC offsets at noon UTC every day in 2027. Four records change clocks. Six only change zone identifiers. In overlapping areas we retained Beijing time in Xinjiang and the observed UTC+3 in Abkhazia.", "2027’nin her günü UTC 12.00’de yerel saat farklarını karşılaştırdık. Dört kayıtta yerel saat, altısında yalnızca saat dilimi kimliği değişiyor. Çakışan bölgelerde Sincan’da Pekin saatini, Abhazya’da fiilen kullanılan UTC+3’ü koruduk.")}</p>
-    <div class="review-links">${source(ianaTable,"IANA 2026f")} ${source("https://github.com/evansiroky/timezone-boundary-builder/releases/tag/2026f","Timezone Boundary Builder")} ${source("https://www.openstreetmap.org/copyright","© OpenStreetMap · ODbL")} ${source("https://www.geonames.org/","GeoNames · CC BY 4.0")}</div></section>`;
+    <p>${t("The names filter compares labels with 1.2.0. Other comparisons start at 1.1.0. Bold values show 1.3.0. Name edits include capitalization and spelling. Filters overlap. Coordinates are latitude, longitude. A district point can differ from a town center.", "Değişen adlar filtresi adları 1.2.0 ile karşılaştırır. Diğer karşılaştırmalar 1.1.0’dan başlar. Kalın değerler 1.3.0’a ait. Ad düzenlemeleri büyük harf ve yazım değişikliklerini de kapsıyor. Bir kayıt birden çok filtrede görünebilir. Koordinatlar enlem, boylam sırasıyla veriliyor. İlçe noktası şehir merkezinden farklı olabilir.")}</p>
+    <p>${t("In the 1.2.0 review, for 8,467 records a current name, translation or old spelling matched a GeoNames entry in the same country within about 65 km. We checked the other 23 separately. We reviewed 67 initial matches over 10 km away. We updated 59 points and kept eight. The distance is to the original name match.", "1.2.0 incelemesinde 8.467 kaydın güncel adı, çevirisi veya eski yazımı aynı ülkede yaklaşık 65 km içinde bir GeoNames kaydıyla eşleşti. Kalan 23 kaydı ayrıca inceledik. İlk eşleşmesi 10 km’den uzak olan 67 noktayı inceledik. 59’unu güncelledik, sekizini koruduk. Mesafe ilk ad eşleşmesine göre ölçüldü.")}</p>
+    <p>${t("We compared local UTC offsets at noon UTC every day in 2027. Four records change clocks. Seven only change zone identifiers. In overlapping areas we retained Beijing time in Xinjiang and the observed UTC+3 in Abkhazia.", "2027’nin her günü UTC 12.00’de yerel saat farklarını karşılaştırdık. Dört kayıtta yerel saat, yedisinde yalnızca saat dilimi kimliği değişiyor. Çakışan bölgelerde Sincan’da Pekin saatini, Abhazya’da fiilen kullanılan UTC+3’ü koruduk.")}</p>
+    <div class="review-links">${source("https://github.com/AzanAir/location-catalog/blob/v1.3.0/research/names-1.3.csv",t("Name sources","Ad kaynakları"))} ${source(ianaTable,"IANA 2026f")} ${source("https://github.com/evansiroky/timezone-boundary-builder/releases/tag/2026f","Timezone Boundary Builder")} ${source("https://www.openstreetmap.org/copyright","© OpenStreetMap · ODbL")} ${source("https://www.geonames.org/","GeoNames · CC BY 4.0")}</div></section>`;
   const reasons = pointReasons(), zones = zoneEvidence();
   const search = byId("findRecord"), select = byId("reviewCountry");
   search.value=query;

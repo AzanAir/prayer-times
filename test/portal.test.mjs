@@ -32,7 +32,7 @@ test("atlas uses public five-character IDs, distinct points and only display geo
   assert.equal(points.length,8490);
   assert.equal(new Set(points.map(p=>p[0])).size,8490);
   assert.equal(new Set(points.map(p=>p.slice(3,5).join(","))).size,8490);
-  assert.deepEqual([...points.find(p=>p[0]==="KVNCX")], ["KVNCX","Darh Obası · Syria","SY",36.65784,36.77634,"Asia/Damascus"]);
+  assert.deepEqual([...points.find(p=>p[0]==="KVNCX")], ["KVNCX","الجبلية · Syria","SY",36.65784,36.77634,"Asia/Damascus"]);
   assert.equal(shapes.length,282);
   for(const [id,city,code,lat,lon,tz] of points){
     assert.match(id,/^[A-HJ-NP-Z2-9]{5}$/);
@@ -194,7 +194,7 @@ test("the API guide and search list only the two package releases",()=>{
 });
 
 test("package guides pin npm versions and keep offline downloads in both languages",()=>{
-  for(const [name,version] of [["prayer-times","0.2.0"],["location-catalog","1.2.0"]]){
+  for(const [name,version] of [["prayer-times","0.2.0"],["location-catalog","1.3.0"]]){
     for(const tr of [false,true]){
       const main={};
       runInNewContext(read("libraries.js"),{
@@ -231,15 +231,17 @@ test("Darh Obası is a separate Asia footnote in both languages and clock views"
   }
 });
 
-test("the catalog review reconciles 1.2.0 with the published atlas", () => {
+test("the catalog review reconciles 1.3.0 with the published atlas", () => {
   const rows = runInNewContext(read("catalog-data.js")+"\ncatalogReview");
   const {points} = runInNewContext(read("atlas.js")+"\natlas");
   const baseline = new Map(points.map(p => [p[0],p]));
   assert.equal(rows.length,8490);
   assert.equal(new Set(rows.map(r=>r.id)).size,8490);
+  assert.equal(rows.filter(r=>r.prior).length,443);
+  assert.equal(rows.find(r=>r.id==="5RGVA").latin,"Aqshi");
   assert.equal(rows.filter(r=>r.days).length,4);
-  assert.equal(rows.filter(r=>r.zone!==r.was).length,10);
-  assert.equal(rows.filter(r=>r.prev).length,129);
+  assert.equal(rows.filter(r=>r.zone!==r.was).length,11);
+  assert.equal(rows.filter(r=>r.prev).length,130);
   assert.equal(rows.filter(r=>r.distance>10).length,8);
   assert.equal(rows.filter(r=>r.initialKm>10).length,67);
   assert.equal(rows.filter(r=>r.initialKm && r.prev).length,59);

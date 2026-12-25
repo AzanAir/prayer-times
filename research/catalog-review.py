@@ -26,9 +26,13 @@ assert len(distances) == 67
 coords = review("coordinate-review.csv")
 notes = review("name-review.csv")
 translations = json.loads((catalog/"translations.json").read_text())
+previous = release("v1.2.0")
+with (catalog/"research/names-1.3.csv").open() as stream:
+    names = {r["location_id"]: r for r in csv.DictReader(stream)}
 rows = []
-for r in json.loads((catalog/"locations.json").read_text()):
-    k = r["id"]
+for current in json.loads((catalog/"locations.json").read_text()):
+    k = current["id"]
+    r = previous[k]
     b, a = old[k], audit[k]
     assert r["countryCode"] == b["countryCode"] == a["country"]
     assert a["name"] == r["city"] and a["zone"] == r["timezone"] and a["old_zone"] == b["timezone"]
@@ -54,10 +58,27 @@ for r in json.loads((catalog/"locations.json").read_text()):
             url = record.get(field)
             if url and url.startswith("https://") and url not in sources:
                 sources.append(url)
+    name = names[k]
+    assert current["city"].split(" · ")[0] == name["local"]
+    assert current["countryCode"] == r["countryCode"]
+    if k == "5RGVA":
+        xy = [43.97549, 76.33596]
+        assert current["timezone"] == "Asia/Almaty" and not int(a["changed_days_2027"])
+        sources = []
+    else:
+        assert current["timezone"] == r["timezone"]
+    assert xy == [current["latitude"], current["longitude"]]
+    if name["geonames"]:
+        sources.append("https://www.geonames.org/"+name["geonames"]+"/")
+    if name["reference"].startswith("https://"):
+        sources.append(name["reference"])
+    if name["wikidata"]:
+        sources.append("https://www.wikidata.org/wiki/"+name["wikidata"])
+    sources = list(dict.fromkeys(sources))
     assert sources
 
-    rows.append(dict(id=k,code=a["country"],label=r["city"],old=b["city"],xy=xy,
-                     prev=prev if prev!=xy else None,zone=a["zone"],was=a["old_zone"],
+    rows.append(dict(id=k,code=a["country"],label=current["city"],latin=name["latin"],prior=r["city"] if current["city"]!=r["city"] else None,old=b["city"],xy=xy,
+                     prev=prev if prev!=xy else None,zone=current["timezone"],was=a["old_zone"],
                      days=int(a["changed_days_2027"]),kind=a["name_evidence"],
                      distance=float(a["km"]) if a["km"] else None,
                      translations=translations.get(k,{}),sources=sources,
