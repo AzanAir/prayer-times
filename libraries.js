@@ -12,10 +12,11 @@ const day = calculatePrayerEvents({
   method: "mwl"
 });
 console.log(day.asr.time, day.asr.dayOffset);`,
-`import { locations, createCountryLookup } from "@azanair/location-catalog";
+`import { locations, locationNames, displayCity, createCountryLookup } from "@azanair/location-catalog";
 
 const city = locations.find(row => row.id === "BJU89");
 if (!city) throw new Error("Unknown location");
+console.log(locationNames(city), displayCity(city, "tr"));
 const countryAt = createCountryLookup(locations);
 console.log(city.timezone, countryAt(city.latitude, city.longitude));`
 ];
@@ -36,14 +37,16 @@ function renderLibrary(){
     ["createCatalogCalculator(locations, countryAt?)",t("Build a reusable calculator for an ID or point.","Kimlik veya koordinatla çalışan bir hesaplayıcı oluşturur.")],
     ["calculateDiyanetEstimate(options)",t("Experimental. Include countryCode. Some regions are unsupported.","Deneysel. countryCode gerektirir. Bazı bölgeler desteklenmez.")]],
     [["locations",t("Array of { id, city, latitude, longitude, countryCode, timezone }. Keep the five-character ID as a string.","{ id, city, latitude, longitude, countryCode, timezone } dizisi. Beş karakterli kimliği metin olarak saklayın.")],
+    ["locationNames(row)",t("Get the local name, Latin spelling and available translations.","Yerel adı, Latin yazımını ve mevcut çevirileri alın.")],
+    ["displayCity(row, locale)",t("Show a translation when available. Otherwise use the local name or its Latin spelling for the selected language.","Varsa çeviriyi gösterir. Yoksa seçilen dile göre yerel adı veya Latin yazımını kullanır.")],
     ["localizedCity(row, locale)",t("Use a translated place name when available, otherwise keep the catalog spelling.","Varsa çevrilmiş yer adını, yoksa katalogdaki yazımı kullanır.")],
     ["createLocationSearch(locale)",t("Build a search function for IDs, local names, translations and older spellings.","Kimlik, yerel ad, çeviri ve eski yazımlarla arama yapacak bir işlev oluşturur.")],
     ["createCountryLookup(rows, boundaries?)",t("Exact catalog points take priority. For other coordinates, supply your own GeoJSON or expect null.","Öncelik katalogla tam eşleşen koordinatlardadır. Diğer noktalar için kendi GeoJSON verinizi sağlayın. Aksi halde sonuç null olur.")]],
   ];
-  const name=packages[selected], version=["0.2.0","1.2.0"][selected];
+  const name=packages[selected], version=["0.2.0","1.3.0"][selected];
   const sources=[
     ["src/index.ts#L71","src/index.ts#L57","src/index.ts#L114","src/index.ts#L301","src/index.ts#L386","src/ramadan.ts#L7","src/methods.ts#L38","src/index.ts#L76","src/index.ts#L93"],
-    ["index.mjs#L1","localize.mjs#L7","search.mjs#L8","country.mjs#L53"],
+    ["index.mjs#L1","localize.mjs#L8","localize.mjs#L21","localize.mjs#L32","search.mjs#L9","country.mjs#L53"],
   ];
   const file = "azanair-" + name + "-" + version + ".tgz";
   const archive = `https://github.com/AzanAir/${name}/releases/download/v${version}/${file}`;
