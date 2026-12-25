@@ -226,33 +226,38 @@ function annualTable(mode, data = annual) {
 function ruleSources() {
   const {intro, sources, rules} = ruleGuide;
   const lang = tr ? 1 : 0;
-  return `<section id="rules"><h2>${t("Which sources support each rule?", "Hangi kural hangi kaynağa dayanıyor?")}</h2>
+  return `<section class="panel" id="rules"><h2>${t("Which sources support each rule?", "Hangi kural hangi kaynağa dayanıyor?")}</h2>
     <p>${intro[lang]}</p>
-    ${rules.map(([id, refs, label, body]) => {
+    <div class="diyanet-grid">${rules.map(([id, refs, label, body]) => {
       const links = [...refs].map(key => {
         const source = sources[key];
         return `<a href="${source[2]}">${source[lang]}</a>`;
       });
-      return `<h3 id="rule-${id}">${label[lang]}</h3><p>${body[lang]}</p><p>${links.join(" · ")}</p>`;
-    }).join("")}</section>`;
+      return `<div class="entry"><h3 id="rule-${id}">${label[lang]}</h3><p>${body[lang]}</p><p>${links.join(" · ")}</p></div>`;
+    }).join("")}</div></section>`;
 }
 function diyanet() {
-  return `<section class="hero"><small>${t("Experimental model", "Deneysel model")}</small>
+  return `<section class="intro"><small>${t("Experimental model", "Deneysel model")}</small>
   <h1>Diyanet</h1>
   <p>${t("Calculate six local times offline with a date, one coordinate pair and a time zone. These are research estimates. For official times use Diyanet’s calendar.", "Bir tarih, tek koordinat çifti ve saat dilimiyle altı vakti çevrimdışı hesaplayın. Bunlar deneysel tahminlerdir. Resmî vakitler için Diyanet takvimini kullanın.")}</p>
   <div class="actions">${link("calculator.html",t("Open calculator →","Hesaplayıcıyı aç →"),"primary")}
   <a href="#rules">${t("Rule sources ↓","Kural kaynakları ↓")}</a>
   <a href="https://namazvakitleri.diyanet.gov.tr/">${t("Official calendar ↗","Resmî takvim ↗")}</a></div></section>
-  <div class="reading">
+  <div class="diyanet-grid">
+  <section class="panel"><h2>${t("Country profiles","Ülke profilleri")}</h2>
   <p>${t("The calculator fills the country code for known catalog groups. A group whose northernmost catalog point is below 45° N uses 17° for Isha. Other groups keep the northern 16° model. This experimental rule uses the full catalog, even when you import a subset.", "Hesaplayıcı tanıdığı katalog gruplarında ülke kodunu doldurur. Ülke grubunun katalogdaki en kuzey noktası 45° kuzeyin altındaysa yatsı için 17° kullanılır. Diğer gruplarda 16° kuzey modeli korunur. Bu deneysel kural, dosyanızda tek şehir olsa bile tam kataloğa dayanır.")}</p>
-  <h2>${t("How a short night changes the calculation","Kısa gecelerde hesap nasıl değişiyor?")}</h2>
   <p>${t("Türkiye uses 18° for dawn and 17° for nightfall, rounding to seconds first. The northern seasonal profile uses 18° and 16°. At high latitudes the Sun can stay above the dawn angle all night.", "Türkiye’de imsak için 18°, yatsı için 17° kullanıp önce saniyeye yuvarlıyoruz. Kuzeydeki mevsimsel modelde açılar 18° ve 16°. Yüksek enlemlerde Güneş gece boyunca imsak açısına ulaşamayabilir.")}</p>
+  </section>
+  <section class="panel"><h2>${t("How a short night changes the calculation","Kısa gecelerde hesap nasıl değişiyor?")}</h2>
   <p>${t("On the last day with astronomical dawn, measure the portion of the night from sunset to dawn. One third of that fraction sets the evening interval on short nights. Dawn uses 18/16 of this interval. If dawn still occurs, the northern model uses the shortest night when the annual minimum night depth is at most 22.18°.", "Astronomik fecrin oluştuğu son günde akşamdan fecre geçen sürenin tüm geceye oranını buluyoruz. Kısa gecelerde bu oranın üçte biri akşam ile yatsı arasındaki payı belirliyor. İmsak için aynı süreyi 18/16 ile çarpıyoruz. Fecr hâlâ oluşuyorsa ve yılın en düşük gece derinliği 22,18° veya altındaysa kuzey modelinde en kısa geceyi referans alıyoruz.")}</p>
   <p>${t("We interpolate a 20-minute change across the transition days. A five-hour minimum protects both day and night. From 60° N, June 21 also limits summer estimates. A missing physical horizon can leave dates unresolved.", "Geçiş günlerine 20 dakikalık değişimi doğrusal dağıtıyoruz. Gece ve gündüzü en az beş saat kabul ediyoruz. 60° kuzeyden itibaren yaz tahminlerinde 21 Haziran sınırı da var. Güneşin doğmadığı veya batmadığı günler çözümsüz kalabilir.")}</p>
+  </section>
+  </div>
+  <section class="panel">
   <h2 id="annual">${t("2027 · 78 cities, 365 days","2027 · 78 şehir, 365 gün")}</h2>
   <p>${t("We compared six local clock readings per day against archived Diyanet calendars. After aligning Winnipeg winter times to UTC−5, every reading in all 78 cities was within one minute. The sample includes 28 cities with coordinates estimated from winter calendars and checked against geographic records. It measures agreement on this archive and includes data used to develop the model.", "Her gün altı yerel saati Diyanet takvim arşiviyle karşılaştırdık. Winnipeg kış saatlerini UTC−5’e uyarladığımızda 78 şehrin tamamında fark en fazla bir dakika. 28 şehrin koordinatını kış takvimlerinden tahmin edip coğrafi kayıtlarla kontrol ettik. Sonuçlar bu arşivle uyumu ölçüyor ve modeli geliştirirken kullandığımız verileri de içeriyor.")}</p>
-  <p>${link("diyanet/chart.html",t("Explore monthly differences by city →","Şehirlere göre aylık farkları incele →"))}</p>
-  <p>${link("accuracy.html",t("Calendar agreement by continent →","Kıtalara göre takvim uyumu →"))}</p>
+  <div class="actions">${link("diyanet/chart.html",t("Explore monthly differences by city →","Şehirlere göre aylık farkları incele →"))}
+  ${link("accuracy.html",t("Calendar agreement by continent →","Kıtalara göre takvim uyumu →"))}</div>
   <label for="annualMode">${t("Group by","Gruplama")}</label>
   <select id="annualMode"><option value="slots">${t("Event","Vakit")}</option><option value="regions">${t("Region","Bölge")}</option><option value="cities">${t("City","Şehir")}</option><option value="countries">${t("Country","Ülke")}</option></select>
   <div id="annualTable" class="scroll" tabindex="0" role="region" aria-label="${t("2027 agreement","2027 eşleşmeleri")}">${annualTable("slots")}</div>
@@ -262,8 +267,12 @@ function diyanet() {
   <p>${t("Raw archive · US and Canada matched exactly for 92.30% of readings and within one minute for 98.49%. Overall, these rates were 93.95% and 99.55%. The raw maximum was 60 minutes.", "Ham arşivde ABD ve Kanada için birebir eşleşme %92,30, ±1 dakika içinde eşleşme %98,49. Genel oranlar sırasıyla %93,95 ve %99,55. En büyük ham fark 60 dakika.")}</p>
   <details><summary>${t("Raw results for the selected grouping","Seçili gruplamanın ham sonuçları")}</summary>
   <div id="rawAnnualTable" class="scroll" tabindex="0">${annualTable("slots", annualRaw)}</div></details>
-  <h2>${t("Using the estimate","Tahmin nasıl kullanılır?")}</h2>
+  </section>
+  <section class="panel">
+  <div class="diyanet-grid">
+  <div><h2>${t("Using the estimate","Tahmin nasıl kullanılır?")}</h2>
   <p>${t("Pass the local calendar date, decimal coordinates, an IANA time zone and the two-letter country code to calculateDiyanetEstimate. Confirm the country near borders. Read dayOffset with time when a prayer crosses midnight. An unsupported profile or missing sunrise requires another source.", "calculateDiyanetEstimate işlevine yerel tarihi, ondalık koordinatları, IANA saat dilimini ve iki harfli ülke kodunu verin. Sınıra yakın konumlarda ülkeyi doğrulayın. Gece yarısını aşan vakitlerde time ile birlikte dayOffset değerini okuyun. Profil desteklenmiyorsa veya güneş doğmuyorsa başka bir kaynağa başvurun.")}</p>
+  </div>
   <pre class="scroll"><code>calculateDiyanetEstimate({
   date: "2027-06-21",
   latitude: 40.43489,
@@ -271,15 +280,17 @@ function diyanet() {
   timezone: "Europe/Madrid",
   countryCode: "ES"
 })</code></pre>
+  </div>
   <details><summary>${t("Earlier study · 37 cities","Önceki çalışma · 37 şehir")}</summary>
   <p>${t("The first 29 cities informed the model. We revised the winter rule after testing eight more cities. The table uses the revised catalog. For 27 cities, the single stored point was estimated from local calendar times and checked against a nearby geographic record. These results include calibration.", "Modeli ilk 29 şehirle geliştirdik. Sekiz yeni şehirdeki testten sonra kış kuralını güncelledik. Tabloda güncel katalog kullanılıyor. 27 şehrin tek kayıtlı noktası, takvimden tahmin edilip coğrafi kayıtlarla karşılaştırıldı. Sonuçlar bu kalibrasyonu içeriyor.")}</p>
   <select id="studyMode" aria-label="${t("Sample","Örneklem")}"><option value="new">${t("Eight added cities · March–December","Sekiz yeni şehir · Mart–Aralık")}</option><option value="all">${t("All 37 cities · full year","37 şehrin tamamı · tüm yıl")}</option></select>
   <div id="studyTable" style="overflow:auto">${studyTable("new")}</div>
   <p>${t("Winnipeg’s archived winter times differ by about an hour from the year-round UTC−5 clock. Across all 37 cities, 79,216 of 81,030 events were within a minute before the catalog update and 80,268 afterwards. This comparison reuses the 2027 study data.", "Winnipeg kış arşivi ile yıl boyu UTC−5 kullanan yerel saat arasında yaklaşık bir saat fark var. 37 şehirdeki 81.030 vaktin güncelleme öncesinde 79.216’sı, sonrasında 80.268’i ±1 dakika içindeydi. Karşılaştırmada aynı 2027 verileri tekrar kullanıldı.")}</p>
   </details>
+  </section>
   ${ruleSources()}
   <p><a href="https://dergipark.org.tr/tr/download/article-file/410252">${t("Further reading on dawn observations","Fecr gözlemleri için ek okuma")} · Özdemir &amp; Aşıkkaya (2016)</a></p>
-  ${link("diyanet/comparison.html",t("Earlier 13-city comparison →","Önceki 13 şehir karşılaştırması →"))}</div>`;
+  ${link("diyanet/comparison.html",t("Earlier 13-city comparison →","Önceki 13 şehir karşılaştırması →"))}`;
 }
 function show() {
   navigation(tr);
