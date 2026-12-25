@@ -20,7 +20,7 @@ function mount(render) {
 function picker(current,select) {
   const box=byId("search"), results=byId("matches");
   const fold=s=>s.toLowerCase().normalize("NFD").replace(/\p{M}/gu,"").replaceAll("ı","i");
-  const index=atlas.points.map(p=>[fold(p[1]+" "+p[0]+" "+p[2]+" "+p[5]),p]);
+  const index=atlas.points.map(p=>[fold(p[1]+" "+p[0]+" "+p[2]+" "+p[5]+" "+(atlas.names[p[0]]??"")),p]);
   box.placeholder=t("City, country code or ID","Şehir, ülke kodu veya kimlik");
   box.value=current[1].split(" · ")[0];
   box.onfocus=()=>box.select();
