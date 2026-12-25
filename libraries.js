@@ -22,12 +22,12 @@ console.log(city.timezone, countryAt(city.latitude, city.longitude));`
 function renderLibrary(){
   const titles=["Prayer Times","Location Catalog"];
   const descriptions=[
-    t("Compute dated events in the location’s own time zone. No map or network connection is required.","Vakitleri konumun yerel saat diliminde, harita veya ağ bağlantısı olmadan hesaplayın."),
+    t("Calculate prayer times with dates in the local time zone. Works offline without a map.","Vakitleri tarihleriyle birlikte yerel saate göre hesaplayın. Harita veya internet gerekmez."),
     t("Search 8,490 places by stable ID. Each row supplies a name, coordinates, a two-letter code and an IANA zone.","Sabit kimliklerle 8.490 yer arasından seçim yapın. Her kayıtta ad, koordinat, iki harfli ülke kodu ve IANA saat dilimi bulunur."),
   ];
   const entries=[
     [["calculatePrayerEvents(options)",t("Returns time, dayOffset, utcMinute and estimation flags. Preserve the day when scheduling.","Saat, gün farkı, UTC dakikası ve tahmin bilgisini döndürür. Alarm kurarken gün farkını koruyun.")],
-    ["calculatePrayerTimes(options)",t("HH:mm strings for a single day. Throws if an event crosses midnight.","Tek güne ait SS:dd değerleri. Gün sınırı aşıldığında hata verir.")],
+    ["calculatePrayerTimes(options)",t("HH:mm strings for a single day. Throws if an event crosses midnight.","Saatleri HH:mm biçiminde verir. Bir vakit gece yarısını aşarsa hata verir.")],
     ["explainPrayerEvents(options)",t("Inspect adjustments and rounding for stable methods.","Kararlı yöntemlerde düzeltmeleri ve yuvarlamayı inceleyin.")],
     ["calculateOvernightEvents(options)",t("Keep dates and adjust short nights across midnight.","Gece yarısını aşan kısa geceleri gün bilgisiyle hesaplar.")],
     ["calculateCheckedOvernightEvents(options, previousRamadanNight)",t("Pass the previous evening’s Ramadan status. Read events and imsakAtFajr when the advance reminder cannot fit.","Önceki akşamın Ramazan durumunu verin. Hatırlatma sığmadığında events ve imsakAtFajr alanlarını okuyun.")],
@@ -46,7 +46,7 @@ function renderLibrary(){
   const file = "azanair-" + name + "-" + version + ".tgz";
   const archive = `https://github.com/AzanAir/${name}/releases/download/v${version}/${file}`;
   const sourceUrl = i => "https://github.com/AzanAir/"+name+"/blob/"+"v"+version+"/"+sources[selected][i];
-  main.innerHTML=heading("AzanAir · API",t("Library guide","Kütüphane rehberi"),t("Choose a package to see its inputs, example and return values.","Girdileri, örneği ve dönüş değerlerini görmek için bir paket seçin."))+
+  main.innerHTML=heading("AzanAir · API",t("Library guide","Kütüphane rehberi"),t("Choose a package to see how to install it, what to pass in and what you get back.","Kurulumu, örnek kodu, gerekli bilgileri ve sonuçları görmek için bir paket seçin."))+
     `<div class="library"><aside>${titles.map((n,i)=>`<a href="#${packages[i]}" ${i===selected?'aria-current="page"':""}>${n}</a>`).join("")}</aside>
     <article><small>@azanair/${name} · ${version}</small><h2>${titles[selected]}</h2><p>${descriptions[selected]}</p>
     <h3>${t("Install with npm","npm ile kurulum")}</h3>
@@ -59,7 +59,7 @@ function renderLibrary(){
     <pre><code id="snippet"></code></pre>
     <p>${t("Output","Çıktı")} · <code>${["16:34 0","Europe/Istanbul TR"][selected]}</code></p>
     <h3>API</h3>${entries[selected].map(([key,desc],i)=>`<div class="entry"><code>${key}</code><a class="source" href="${sourceUrl(i)}">${t("Source","Kaynak")} ↗</a><p>${desc}</p></div>`).join("")}
-    <div class="actions"><a class="primary" href="${urlFor(selected?"map.html":"calculator.html")}">${t("Try it","Dene")} →</a><a href="${urlFor("status.html")}">${t("Limits & releases","Sınırlar ve sürümler")}</a></div></article></div>`;
+    <div class="actions"><a class="primary" href="${urlFor(selected?"map.html":"calculator.html")}">${t("Try it","Dene")} →</a><a href="${urlFor("status.html")}">${t("Versions and limits","Sürümler ve sınırlar")}</a></div></article></div>`;
   const snippet=byId("snippet");
   snippet.textContent=ts ? snippets[selected].replace(/const (day|city) =/,(_,key)=>"const "+key+": "+({day:"ReturnType<typeof calculatePrayerEvents>",city:"(typeof locations)[number] | undefined"})[key]+" =") : snippets[selected];
   byId("js").onclick=()=>{ts=false;renderLibrary()};

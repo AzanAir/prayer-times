@@ -31,8 +31,8 @@ const docsIndex = [
   ],
   [
     "guide.html",
-    "How prayer times work",
-    "Vakitler nasıl hesaplanır",
+    "Why do prayer times differ?",
+    "Namaz vakitleri neden değişir?",
     "Explore twilight angles, shadows, seasonal changes and rounding."
   ],
   [
@@ -49,26 +49,26 @@ const docsIndex = [
   ],
   [
     "diyanet/chart.html",
-    "Monthly city results",
-    "Şehir bazında aylık farklar",
+    "Monthly differences by city",
+    "Şehirlere göre aylık farklar",
     "Compare raw and adjusted monthly differences for six daily events in 78 cities."
   ],
   [
     "diyanet/comparison.html",
-    "Earlier study",
-    "Önceki araştırma",
+    "Earlier study · 13 cities",
+    "Önceki çalışma · 13 şehir",
     "Explore the historical 13-city Diyanet comparison."
   ],
   [
     "accuracy.html",
-    "AzanAir vs. Diyanet — Prayer Time Comparison by Continent",
+    "Diyanet calendar comparison by continent",
     "Kıtalara göre Diyanet takvimiyle uyum",
     "See how often AzanAir’s calculated prayer times match Diyanet’s published times exactly or within one minute. Explore results by continent and see where data is missing."
   ],
   [
     "status.html",
-    "Limits and releases",
-    "Sınırlar ve sürümler",
+    "Versions and limits",
+    "Sürümler ve sınırlar",
     "Review package releases, polar limitations and map coverage."
   ],
   [

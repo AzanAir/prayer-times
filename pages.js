@@ -39,17 +39,18 @@ function sample(row) {
 }
 function home() {
   const packages = [
-    ["prayer-times","Prayer Times",t("Calculate six local times with 21 methods and inspect each adjustment.","21 yöntemle altı vakti hesaplayın, her düzeltmenin etkisini inceleyin."),"0.2.0"],
+    ["prayer-times","Prayer Times",t("Choose from 21 methods, calculate six prayer times and see each adjustment.","21 yöntemden birini seçin. Altı vakti hesaplayın ve her düzeltmenin etkisini görün."),"0.2.0"],
     ["location-catalog","Location Catalog",t("Find coordinates, country codes and IANA time zones for 8,490 places.","8.490 yerin koordinatlarına, ülke koduna ve IANA saat dilimine ulaşın."),"1.1.0"],
   ];
   return `<section class="welcome"><div><small>AzanAir · ${t("Open source","Açık kaynak")}</small>
  <h1>${t("Prayer times, offline","Çevrimdışı namaz vakitleri")}</h1>
- <p>${t("Choose a place from the catalog or enter coordinates. Calculate local prayer times on your device, even without an internet connection.","Katalogdan bir yer seçin veya koordinat girin. İnternet bağlantısı olmadan da namaz vakitlerini cihazınızda yerel saate göre hesaplayın.")}</p>
- <div class="actions">${link("libraries.html", t("Get started →", "Kullanmaya başla →"), "primary")}
+ <p>${t("Choose a place or enter coordinates. Your device calculates local prayer times, even offline.","Bir yer seçin veya koordinat girin. Cihazınız namaz vakitlerini internet olmadan da yerel saate göre hesaplar.")}</p>
+ <div class="actions">${link("calculator.html", t("Calculate prayer times →", "Vakitleri hesapla →"), "primary")}
+ ${link("libraries.html", t("Library guide", "Kütüphane rehberi"))}
  ${link("map.html", t("Explore the map", "Haritayı keşfet"))}</div></div>
  <img src="dusk.svg" alt="" width="360" height="360"></section>
  <div class="shelf">${packages.map(([id,name,desc,v])=>`<a href="libraries.html?lang=${t("en","tr")}#${id}"><small>v${v}</small><h2>${name} <span>↗</span></h2><p>${desc}</p></a>`).join("")}</div>
- <p class="study-link">${link("accuracy.html",t("2027 · AzanAir vs. Diyanet — Prayer Time Comparison by Continent →","2027 · Kıtalara göre Diyanet takvimiyle uyumu incele →"))}</p>
+ <p class="study-link">${link("accuracy.html",t("2027 · Compare prayer times with Diyanet by continent →","2027 · Kıtalara göre Diyanet takvimiyle uyumu incele →"))}</p>
  ${sample(examples.find((r) => r.method === "mwl"))}
  <section class="dev"><small>TypeScript · MIT</small><h2>${t("Calculate a day in Istanbul", "İstanbul için bir günlük hesaplama")}</h2>
  <p>${t("Pass a date, coordinates, time zone and method. The library returns local times without contacting a server.", "Tarih, koordinatlar, saat dilimi ve yöntemi seçin. Kütüphane bir sunucuya bağlanmadan yerel saatleri hesaplar.")}</p>
@@ -67,11 +68,11 @@ console.log(day.asr); // ${examples.find((r) => r.method === "mwl").times[3]}</c
  <a href="${repo}#readme">${t("Build from source on GitHub ↗", "GitHub’da kaynak kodu ve kurulum ↗")}</a></section>`;
 }
 function methodsList() {
-  return `<section class="hero"><small>AzanAir · ${examples.length + 1} ${t("profiles", "profil")}</small>
+  return `<section class="intro"><small>AzanAir · ${examples.length + 1} ${t("profiles", "profil")}</small>
  <h1>${t("Calculation methods", "Hesaplama yöntemleri")}</h1>
- <p>${t("Choose a method to see how it sets dawn and nightfall. Angles measure how far the Sun is below the horizon. Minutes count from sunset. Local calendars may apply further corrections.", "Sabah ve yatsı vakitlerinin nasıl belirlendiğini görmek için bir yöntem seçin. Açılar Güneş’in ufkun kaç derece altında olduğunu, dakikalar gün batımından sonra geçen süreyi gösterir. Yerel takvimler ek düzeltmeler uygulayabilir.")}</p></section>
+ <p>${t("Choose a method to see an example. Degrees show how far the Sun is below the horizon. Minutes count from sunset. Local calendars may adjust these times.", "Örnek vakitleri görmek için bir yöntem seçin. Dereceler Güneş’in ufkun ne kadar altında olduğunu, dakikalar gün batımından sonra geçen süreyi gösterir. Yerel takvimlerde vakitler değişebilir.")}</p></section>
  <div class="profiles">${examples.map(({ method, policy: p }) => link("methods/" + method + ".html", `<b>${names()[method]} ↗</b><span>${t("Fajr", "Sabah")} ${angle(p.fajr)} · ${t("Isha", "Yatsı")} ${p.isha ? angle(p.isha) : p.afterSunset + t(" min", " dk")}</span>`)).join("")}
- ${link("diyanet/index.html", `<b>Diyanet ↗ <span class="experimental-label">Experimental</span></b><span>${t("Fajr", "Sabah")} ${angle(18)} · ${t("Isha", "Yatsı")} ${angle(16)} / ${angle(17)}</span>`)}
+ ${link("diyanet/index.html", `<b>Diyanet ↗ <span class="experimental-label">${t("Experimental","Deneysel")}</span></b><span>${t("Fajr", "Sabah")} ${angle(18)} · ${t("Isha", "Yatsı")} ${angle(16)} / ${angle(17)}</span>`)}
  </div>`;
 }
 function profile(row) {
@@ -125,18 +126,29 @@ function profile(row) {
         "Mevsimsel sınırlar, enlem ve gündönümünden itibaren geçen gün sayısına göre sabah ve yatsı vakitlerini düzenler.",
       ),
     );
-  return `<section class="hero">${link("methods/index.html", t("← All methods", "← Tüm yöntemler"))}
- <h1>${names()[method]}</h1><code>method: "${method}"</code></section>
- <div class="reading"><h2>${t("Dawn and nightfall", "Sabah ve yatsı")}</h2>
- <p>${t(`Before sunrise, this profile uses the moment the rising Sun reaches ${dawn} below the horizon for Fajr.`, `Bu yöntemde sabah vakti için Güneş’in doğmadan önce ufkun ${dawn} altına kadar yükseldiği an esas alınır.`)}
- ${p.isha ? t(`For Isha, the evening Sun must descend ${night} below the horizon.`, `Yatsı için Güneş’in akşam ufkun ${night} altına inmesi beklenir.`) : t(`Isha follows sunset by a fixed ${night} minutes.`, `Yatsı vakti gün batımına sabit ${night} dakika eklenerek bulunur.`)}</p>
- ${extra.map((x) => "<p>" + x + "</p>").join("")}
+  return `<section class="intro">${link("methods/index.html", t("← All methods", "← Tüm yöntemler"))}
+ <h1>${names()[method]}</h1>
+ <p>${t(`In this example, Fajr is ${lead} minutes before sunrise and Isha is ${lag} minutes after Maghrib. The time from Fajr to sunrise varies by latitude and season.`, `Bu örnekte sabah vakti güneş doğmadan ${lead} dakika önce, yatsı ise akşam vaktinden ${lag} dakika sonra başlar. Sabah ile güneşin doğuşu arasındaki süre enleme ve mevsime göre değişir.`)}</p></section>
  ${sample(row)}
- <p>${t(`On this date, Fajr falls ${lead} minutes before sunrise and Isha falls ${lag} minutes after Maghrib. The interval from Fajr to sunrise changes with latitude and season.`, `Bu örnekte sabah vakti güneşin doğuşundan ${lead} dakika önce, yatsı ise akşam vaktinden ${lag} dakika sonra başlar. Sabah ile güneşin doğuşu arasındaki süre enleme ve mevsime göre değişir.`)}</p>
- <h2>${t("Which shadow rule?", "Hangi gölge kuralı?")}</h2>
- <p>${t(`At ${times[3]}, the shadow has grown by one object length since solar noon. The Hanafi rule waits for two lengths, giving ${hanafi} in this example.`, `Bu örnekte saat ${times[3]} olduğunda gölge, güneş öğlesindeki uzunluğuna ek olarak cismin bir boyu kadar uzar. Hanefî kuralında iki boy beklendiği için ikindi ${hanafi} olur.`)}</p>
- <p>${t("These times illustrate the library’s settings. Twilight limits at high latitudes and local calendar adjustments can change the result.", "Bu saatler kütüphanenin ayarlarını örnekler. Yüksek enlemlerdeki alacakaranlık sınırları ve yerel takvim düzeltmeleri sonucu değiştirebilir.")}</p>
- <a href="../guide.html?method=${method}&amp;lang=${t("en", "tr")}">${t("Try this method in the guide →", "Bu yöntemi rehberde deneyin →")}</a></div>`;
+ <div class="content-grid">
+ <section class="panel"><h2>${t("Fajr and Isha", "Sabah ve yatsı")}</h2>
+ <p><strong>${t("Fajr", "Sabah")}</strong> · ${t(`Before sunrise, when the Sun rises to ${dawn} below the horizon.`, `Güneş doğmadan önce ufkun ${dawn} altındayken başlar.`)}</p>
+ <p><strong>${t("Isha", "Yatsı")}</strong> · ${p.isha ? t(`When the Sun sinks to ${night} below the horizon.`, `Güneş ufkun ${night} altına indiğinde başlar.`) : t(`${night} minutes after sunset.`, `Gün batımından ${night} dakika sonra başlar.`)}</p>
+ ${extra.map((x) => "<p>" + x + "</p>").join("")}
+ </section>
+ <section class="panel"><h2>${t("Why does Asr change?", "İkindi neden değişir?")}</h2>
+ <dl class="asr-times">
+ <div><dt>${t("Standard", "Standart")}</dt><dd>${times[3]}</dd></div>
+ <div><dt>${t("Hanafi", "Hanefî")}</dt><dd>${hanafi}</dd></div>
+ <div><dt>${t("Difference", "Fark")}</dt><dd>${minutes(hanafi) - minutes(times[3])} ${t("min", "dk")}</dd></div>
+ </dl>
+ <p>${t("Start with the shadow of a 1 m pole at solar noon. Standard Asr starts when the shadow grows another metre. The Hanafi rule waits for 2 m of extra shadow.", "Güneş en yüksek noktadayken 1 metrelik bir çubuğun gölgesini ölçün. Standart hesapta gölge 1 metre daha uzadığında ikindi başlar. Hanefî hesabında gölgenin 2 metre daha uzaması beklenir.")}</p>
+ </section></div>
+ <p class="note">${t("These times use the library settings shown here. Local calendars and twilight limits at high latitudes can change the results.", "Bu saatler kütüphanenin örnek ayarlarına göredir. Yerel takvimler ve yüksek enlemlerdeki alacakaranlık sınırları sonucu değiştirebilir.")}</p>
+ <div class="actions">
+ <a class="primary" href="../guide.html?method=${method}&amp;lang=${t("en", "tr")}">${t("Try this method →", "Rehberde dene →")}</a>
+ <a href="../compare.html?method=${method}&amp;lang=${t("en", "tr")}">${t("Compare methods", "Yöntemleri karşılaştır")}</a>
+ <code>method: "${method}"</code></div>`;
 }
 const validation = {
   "THUNDER BAY": {"year": [2190, 2128, 2190, 1], "march": [1836, 1774, 1836, 1]},
@@ -228,7 +240,7 @@ function ruleSources() {
   const lang = tr ? 1 : 0;
   return `<section class="panel" id="rules"><h2>${t("Which sources support each rule?", "Hangi kural hangi kaynağa dayanıyor?")}</h2>
     <p>${intro[lang]}</p>
-    <div class="diyanet-grid">${rules.map(([id, refs, label, body]) => {
+    <div class="content-grid">${rules.map(([id, refs, label, body]) => {
       const links = [...refs].map(key => {
         const source = sources[key];
         return `<a href="${source[2]}">${source[lang]}</a>`;
@@ -239,23 +251,28 @@ function ruleSources() {
 function diyanet() {
   return `<section class="intro"><small>${t("Experimental model", "Deneysel model")}</small>
   <h1>Diyanet</h1>
-  <p>${t("Calculate six local times offline with a date, one coordinate pair and a time zone. These are research estimates. For official times use Diyanet’s calendar.", "Bir tarih, tek koordinat çifti ve saat dilimiyle altı vakti çevrimdışı hesaplayın. Bunlar deneysel tahminlerdir. Resmî vakitler için Diyanet takvimini kullanın.")}</p>
+  <p>${t("Enter a date, coordinates and a time zone to estimate six local prayer times offline. This model is experimental. For official times use Diyanet’s calendar.", "Tarih, koordinat ve saat dilimiyle altı vakti çevrimdışı hesaplayın. Sonuçlar deneysel tahminlerdir. Resmî vakitler için Diyanet takvimini kullanın.")}</p>
   <div class="actions">${link("calculator.html",t("Open calculator →","Hesaplayıcıyı aç →"),"primary")}
   <a href="#rules">${t("Rule sources ↓","Kural kaynakları ↓")}</a>
   <a href="https://namazvakitleri.diyanet.gov.tr/">${t("Official calendar ↗","Resmî takvim ↗")}</a></div></section>
-  <div class="diyanet-grid">
-  <section class="panel"><h2>${t("Country profiles","Ülke profilleri")}</h2>
-  <p>${t("The calculator fills the country code for known catalog groups. A group whose northernmost catalog point is below 45° N uses 17° for Isha. Other groups keep the northern 16° model. This experimental rule uses the full catalog, even when you import a subset.", "Hesaplayıcı tanıdığı katalog gruplarında ülke kodunu doldurur. Ülke grubunun katalogdaki en kuzey noktası 45° kuzeyin altındaysa yatsı için 17° kullanılır. Diğer gruplarda 16° kuzey modeli korunur. Bu deneysel kural, dosyanızda tek şehir olsa bile tam kataloğa dayanır.")}</p>
-  <p>${t("Türkiye uses 18° for dawn and 17° for nightfall, rounding to seconds first. The northern seasonal profile uses 18° and 16°. At high latitudes the Sun can stay above the dawn angle all night.", "Türkiye’de imsak için 18°, yatsı için 17° kullanıp önce saniyeye yuvarlıyoruz. Kuzeydeki mevsimsel modelde açılar 18° ve 16°. Yüksek enlemlerde Güneş gece boyunca imsak açısına ulaşamayabilir.")}</p>
+  <div class="content-grid">
+  <section class="panel"><h2>${t("Which angles apply?", "Hangi açılar kullanılır?")}</h2>
+  <p>${t("In Türkiye the model uses 18° for dawn and 17° for Isha. It rounds to seconds first. The northern seasonal model uses 18° and 16°.", "Türkiye’de model imsak için 18°, yatsı için 17° kullanır. Önce saniyeye yuvarlar. Kuzeydeki mevsimsel modelde bu açılar 18° ve 16° olur.")}</p>
+  <details><summary>${t("How the model selects a country profile","Ülkeye göre model nasıl seçilir?")}</summary>
+  <p>${t("The calculator fills in the country code for known catalog groups. If the northernmost point in the group is south of 45° N, Isha uses 17°. All other groups use 16°. This experimental rule checks the full catalog even if you import a single city.", "Hesaplayıcı tanıdığı grupların ülke kodunu otomatik doldurur. Grubun en kuzey noktası 45° kuzey enleminin güneyindeyse yatsı açısı 17°, diğer gruplarda 16° olur. Bu deneysel kural tek şehir yükleseniz bile tüm kataloğu dikkate alır.")}</p></details>
   </section>
-  <section class="panel"><h2>${t("How a short night changes the calculation","Kısa gecelerde hesap nasıl değişiyor?")}</h2>
+  <section class="panel"><h2>${t("What happens on short nights?", "Kısa gecelerde ne olur?")}</h2>
+  <p>${t("Far north, the Sun may never reach the dawn angle at night. The model then estimates times from earlier nights. If the Sun never rises or sets, some dates may have no result.", "Kuzeyde Güneş gece boyunca imsak açısına ulaşmayabilir. Bu durumda model önceki gecelerden yararlanır. Güneşin doğmadığı veya batmadığı günlerde sonuç alınamayabilir.")}</p>
+  <details><summary>${t("Night length and seasonal limits", "Gece süresi ve mevsimsel sınırlar")}</summary>
   <p>${t("On the last day with astronomical dawn, measure the portion of the night from sunset to dawn. One third of that fraction sets the evening interval on short nights. Dawn uses 18/16 of this interval. If dawn still occurs, the northern model uses the shortest night when the annual minimum night depth is at most 22.18°.", "Astronomik fecrin oluştuğu son günde akşamdan fecre geçen sürenin tüm geceye oranını buluyoruz. Kısa gecelerde bu oranın üçte biri akşam ile yatsı arasındaki payı belirliyor. İmsak için aynı süreyi 18/16 ile çarpıyoruz. Fecr hâlâ oluşuyorsa ve yılın en düşük gece derinliği 22,18° veya altındaysa kuzey modelinde en kısa geceyi referans alıyoruz.")}</p>
-  <p>${t("We interpolate a 20-minute change across the transition days. A five-hour minimum protects both day and night. From 60° N, June 21 also limits summer estimates. A missing physical horizon can leave dates unresolved.", "Geçiş günlerine 20 dakikalık değişimi doğrusal dağıtıyoruz. Gece ve gündüzü en az beş saat kabul ediyoruz. 60° kuzeyden itibaren yaz tahminlerinde 21 Haziran sınırı da var. Güneşin doğmadığı veya batmadığı günler çözümsüz kalabilir.")}</p>
+  <p>${t("We interpolate a 20-minute change across the transition days. A five-hour minimum protects both day and night. From 60° N, June 21 also limits summer estimates.", "Geçiş günlerine 20 dakikalık değişimi doğrusal dağıtıyoruz. Gece ve gündüzü en az beş saat kabul ediyoruz. 60° kuzeyden itibaren yaz tahminlerinde 21 Haziran sınırı da var.")}</p>
+  </details>
   </section>
   </div>
   <section class="panel">
   <h2 id="annual">${t("2027 · 78 cities, 365 days","2027 · 78 şehir, 365 gün")}</h2>
-  <p>${t("We compared six local clock readings per day against archived Diyanet calendars. After aligning Winnipeg winter times to UTC−5, every reading in all 78 cities was within one minute. The sample includes 28 cities with coordinates estimated from winter calendars and checked against geographic records. It measures agreement on this archive and includes data used to develop the model.", "Her gün altı yerel saati Diyanet takvim arşiviyle karşılaştırdık. Winnipeg kış saatlerini UTC−5’e uyarladığımızda 78 şehrin tamamında fark en fazla bir dakika. 28 şehrin koordinatını kış takvimlerinden tahmin edip coğrafi kayıtlarla kontrol ettik. Sonuçlar bu arşivle uyumu ölçüyor ve modeli geliştirirken kullandığımız verileri de içeriyor.")}</p>
+  <p>${t("We checked six prayer times per day against Diyanet’s archive. After adjusting Winnipeg’s winter clock to UTC−5, every time in all 78 cities was within one minute.", "Her gün altı vakti Diyanet arşiviyle karşılaştırdık. Winnipeg’in kış saatlerini UTC−5’e uyarladıktan sonra 78 şehrin tamamında fark en fazla bir dakika oldu.")}</p>
+  <p class="note">${t("This measures agreement with the archive. Some records also helped us develop the model. For 28 cities we estimated coordinates from winter calendars and checked them against geographic records.", "Sonuçlar bu arşivle uyumu gösterir. Bazı kayıtları modeli geliştirirken de kullandık. 28 şehrin koordinatlarını kış takvimlerinden tahmin edip coğrafi kayıtlarla kontrol ettik.")}</p>
   <div class="actions">${link("diyanet/chart.html",t("Explore monthly differences by city →","Şehirlere göre aylık farkları incele →"))}
   ${link("accuracy.html",t("Calendar agreement by continent →","Kıtalara göre takvim uyumu →"))}</div>
   <label for="annualMode">${t("Group by","Gruplama")}</label>
@@ -269,7 +286,7 @@ function diyanet() {
   <div id="rawAnnualTable" class="scroll" tabindex="0">${annualTable("slots", annualRaw)}</div></details>
   </section>
   <section class="panel">
-  <div class="diyanet-grid">
+  <div class="content-grid">
   <div><h2>${t("Using the estimate","Tahmin nasıl kullanılır?")}</h2>
   <p>${t("Pass the local calendar date, decimal coordinates, an IANA time zone and the two-letter country code to calculateDiyanetEstimate. Confirm the country near borders. Read dayOffset with time when a prayer crosses midnight. An unsupported profile or missing sunrise requires another source.", "calculateDiyanetEstimate işlevine yerel tarihi, ondalık koordinatları, IANA saat dilimini ve iki harfli ülke kodunu verin. Sınıra yakın konumlarda ülkeyi doğrulayın. Gece yarısını aşan vakitlerde time ile birlikte dayOffset değerini okuyun. Profil desteklenmiyorsa veya güneş doğmuyorsa başka bir kaynağa başvurun.")}</p>
   </div>

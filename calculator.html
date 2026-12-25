@@ -27,12 +27,12 @@
   <body data-section="calculator" data-root="">
     <header></header>
     <main class="guide">
-      <section class="hero">
+      <section class="intro">
         <small>@azanair/prayer-times</small>
         <h1 id="title"></h1>
         <p id="lead"></p>
       </section>
-      <form class="block" id="settings">
+      <form class="panel" id="settings">
         <div class="fieldgrid">
           <label
             ><span id="cityLabel"></span
@@ -49,32 +49,6 @@
               max="9999-12-31"
           /></label>
           <label
-            ><span id="zoneLabel"></span><input type="text" id="zone" required
-          /></label>
-          <label hidden><span id="countryLabel"></span>
-            <input id="country" type="text" placeholder="ES" maxlength="2" pattern="[A-Za-z]{2}" disabled />
-          </label>
-          <label
-            ><span id="latLabel"></span
-            ><input
-              id="lat"
-              type="number"
-              step="any"
-              min="-90"
-              max="90"
-              required
-          /></label>
-          <label
-            ><span id="lonLabel"></span
-            ><input
-              id="lon"
-              type="number"
-              step="any"
-              min="-180"
-              max="180"
-              required
-          /></label>
-          <label
             ><span id="methodLabel"></span
             ><select id="method"></select
           ></label>
@@ -82,15 +56,47 @@
             ><span id="ruleLabel"></span
             ><select id="rule"></select
           ></label>
-          <label
-            ><span id="polarLabel"></span
-            ><select id="polar"></select
-          ></label>
-          <label
-            ><span id="limitLabel"></span
-            ><select id="limit"></select
-          ></label>
         </div>
+        <details id="advanced">
+          <summary id="advancedLabel"></summary>
+          <p id="zoneHint"></p>
+          <div class="fieldgrid">
+            <label
+              ><span id="zoneLabel"></span><input type="text" id="zone" required
+            /></label>
+            <label hidden><span id="countryLabel"></span>
+              <input id="country" type="text" placeholder="ES" maxlength="2" pattern="[A-Za-z]{2}" disabled />
+            </label>
+            <label
+              ><span id="latLabel"></span
+              ><input
+                id="lat"
+                type="number"
+                step="any"
+                min="-90"
+                max="90"
+                required
+            /></label>
+            <label
+              ><span id="lonLabel"></span
+              ><input
+                id="lon"
+                type="number"
+                step="any"
+                min="-180"
+                max="180"
+                required
+            /></label>
+            <label
+              ><span id="polarLabel"></span
+              ><select id="polar"></select
+            ></label>
+            <label
+              ><span id="limitLabel"></span
+              ><select id="limit"></select
+            ></label>
+          </div>
+        </details>
         <label id="ramadanField" hidden
           ><input type="checkbox" id="ramadan" /><span id="ramadanLabel"></span
         ></label>
@@ -118,13 +124,13 @@
             </table>
           </div>
         </details>
-        <section class="dev">
+        <details class="dev">
+          <summary id="codeLabel"></summary>
           <div class="heading">
-            <h2>TypeScript</h2>
             <button id="copy" type="button"></button>
           </div>
           <pre><code id="source"></code></pre>
-        </section>
+        </details>
       </section>
     </main>
     <footer>

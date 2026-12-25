@@ -118,12 +118,12 @@ function render() {
       "Namaz vakitleri   /   Araştırma   /   2027",
     ),
     title: t(
-      "How closely do prayer times match?",
-      "Vakitler ne kadar örtüşüyor?",
+      "How close are the times in 13 cities?",
+      "13 şehirde vakitler ne kadar örtüşüyor?",
     ),
     lead: t(
-      "Historical study · Compare calculated times with Diyanet’s 2027 calendar across 13 cities. Explore 28,470 observations by season and prayer.",
-      "Önceki çalışma · 13 şehirde hesaplanan vakitleri Diyanet’in 2027 takvimiyle karşılaştırın. 28.470 gözlemi mevsime ve vakte göre inceleyin.",
+      "In this earlier study, we compared 28,470 prayer times with Diyanet’s 2027 calendar. Filter by city, season or model.",
+      "Önceki çalışmamızda 28.470 vakti Diyanet’in 2027 takvimiyle karşılaştırdık. Şehir, dönem veya model seçerek her vakti inceleyin.",
     ),
     where: t("Location", "Konum"),
     when: t("Period", "Dönem"),
@@ -332,9 +332,9 @@ function render() {
   const heading = [
     copy.what,
     labels[0],
-    "±1 min",
-    t("Mean |Δ|", "Ort. |Δ|"),
-    t("Max |Δ|", "En büyük |Δ|"),
+    t("Within ±1 min", "±1 dk içinde"),
+    t("Mean absolute gap (min)", "Ort. mutlak fark (dk)"),
+    t("Largest gap (min)", "En büyük fark (dk)"),
     t("Early", "Erken"),
     t("Late", "Geç"),
     labels[3],
@@ -364,14 +364,14 @@ function render() {
     .join("");
   const notes = t(
     [
-      "This measures agreement with a published calendar. It does not establish astronomical accuracy or provide a timetable for worship. The sample covers seven Turkish and six other European cities.",
-      "Each city contributes six local minutes per day. We compare Fajr with the published Imsak, without subtracting ten minutes. Percentages include missing results in the denominator. Absolute errors use only available results, in minutes.",
+      "We checked seven cities in Türkiye and six elsewhere in Europe. The results show agreement with the published calendar. They cannot establish astronomical accuracy. Do not use this study as a prayer timetable.",
+      "We checked six local prayer times per city each day. We compared Fajr directly with the published Imsak, without subtracting ten minutes. Percentages include missing times in the total. We calculated absolute differences in minutes only for available times.",
       "Winter covers December, January and February of 2027. Ramadan follows the 29 printed dates. DST covers March 28 and October 31. Seasonal and religious periods overlap.",
       "The baseline uses the vendored adhan-js Turkey profile with the Asr correction from #243. The daily solar experiment follows #244. Research candidates have no effect on published schedules.",
     ],
     [
-      "Ölçülen değer yayımlanmış takvimle uyumdur. Astronomik doğruluğu kanıtlamaz. Bu sayfa ibadet takvimi olarak kullanılmamalıdır. Örneklem Türkiye’den yedi, Avrupa’nın diğer ülkelerinden altı şehri kapsar.",
-      "Her gün altı yerel vakit karşılaştırıldı. Sabah vaktinden on dakika çıkarılmadan Diyanet imsak saati esas alındı. Eksikler yüzde hesabının paydasına dahildir. Mutlak farklar yalnızca hesaplanabilen vakitler için dakika cinsindendir.",
+      "Türkiye’den yedi, Avrupa’nın diğer ülkelerinden altı şehri inceledik. Sonuçlar yayımlanmış takvimle uyumu gösterir. Astronomik doğruluğu kanıtlamaz. Bu çalışmayı ibadet takvimi olarak kullanmayın.",
+      "Her şehirde günde altı vakti karşılaştırdık. Sabah vaktini on dakika çıkarmadan Diyanet’in imsak saatiyle karşılaştırdık. Yüzdeleri hesaplarken eksik vakitleri de toplama kattık. Mutlak farkı yalnızca hesaplanabilen vakitler için dakika olarak verdik.",
       "Kış, 2027’nin aralık, ocak ve şubat aylarını kapsar. Ramazan takvimdeki 29 gündür. Saat değişimi 28 Mart ve 31 Ekim günlerini kapsar. Mevsimler ve Ramazan örtüşebilir.",
       "Temel model, adhan-js Turkey profili ve #243 ikindi düzeltmesini kullanır. Günlük güneş modeli #244 önerisine dayanır. Araştırma modelleri yayımlanmış takvimleri değiştirmez.",
     ],

@@ -23,7 +23,7 @@ function navigation(turkish) {
   };
   const path = file => root + file + "?lang=" + lang;
   const footer = document.querySelector("footer");
-  if (footer) footer.innerHTML = `<strong>AzanAir</strong> · <a href="${path("libraries.html")}">API</a> · <a href="${path("accuracy.html")}">${turkish?"Diyanet takvimiyle uyum":"Diyanet calendar agreement"}</a> · <a href="${path("status.html")}">${turkish?"Sınırlar ve sürümler":"Limits & releases"}</a> · <a href="https://github.com/AzanAir">GitHub ↗</a>`;
+  if (footer) footer.innerHTML = `<strong>AzanAir</strong> · <a href="${path("libraries.html")}">API</a> · <a href="${path("accuracy.html")}">${turkish?"Diyanet takvimiyle uyum":"Diyanet calendar agreement"}</a> · <a href="${path("status.html")}">${turkish?"Sürümler ve sınırlar":"Versions and limits"}</a> · <a href="https://github.com/AzanAir">GitHub ↗</a>`;
   const activeSection = ["diyanet", "chart"].includes(section) ? "methods" : section;
   nav.querySelector(".links").innerHTML = [
     ["libraries","libraries.html","Libraries","Kütüphaneler"],

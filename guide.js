@@ -37,11 +37,11 @@ function update() {
     .map((name, i) => `<div>${name}<b>${row[i]}</b></div>`)
     .join("");
   const rules = [
-    t("Fajr", "Sabah") + " " + p.fajr + "°",
+    t("Fajr", "Sabah") + " " + p.fajr.toLocaleString(t("en","tr")) + "°",
     t("Isha", "Yatsı") +
       " " +
       (p.isha
-        ? p.isha + "°"
+        ? p.isha.toLocaleString(t("en","tr")) + "°"
         : t(
             p.afterSunset + " min after sunset",
             "gün batımından " + p.afterSunset + " dk sonra",
@@ -54,7 +54,7 @@ function update() {
       t("Maghrib", "Akşam") + " +" + p.maghribDelay + t(" min", " dk"),
     );
   if (p.maghribAngle)
-    rules.push(t("Maghrib", "Akşam") + " " + p.maghribAngle + "°");
+    rules.push(t("Maghrib", "Akşam") + " " + p.maghribAngle.toLocaleString(t("en","tr")) + "°");
   if (method === "moonsighting")
     rules.push(t("Seasonal limits", "Mevsimsel sınırlar"));
   el("policy").textContent = rules.join(" · ");
@@ -73,12 +73,12 @@ function render() {
     "Hesaplama rehberi  /  21 yöntem",
   );
   el("title").textContent = t(
-    "One sky, different times",
-    "Aynı gökyüzü, farklı vakitler",
+    "Why do prayer times differ?",
+    "Namaz vakitleri neden değişir?",
   );
   el("lead").textContent = t(
-    "Keep the date and place fixed. Change the method or the shadow rule to see which times move. These calculations are examples for study.",
-    "Tarih ve yer aynı kalsın. Hesap yöntemini veya gölge kuralını değiştirerek hangi vakitlerin kaydığını gözlemleyin. Saatler eğitim amaçlı örneklerdir.",
+    "Try different methods and Asr rules for the same day in Istanbul. The times are examples for learning.",
+    "İstanbul’da aynı gün için farklı yöntemleri ve ikindi kurallarını deneyin. Vakitler eğitim amaçlı örneklerdir.",
   );
   el("example").textContent = t(
     "Istanbul · 15 March 2027",
@@ -106,8 +106,8 @@ function render() {
         "Sabah vakti neden 16 dakika değişti?",
       ),
       t(
-        "In the example above, MWL gives 05:45 and ISNA gives 06:01. The Sun reaches 18° below the horizon before it reaches 15° on its way up. Both calculations give the same sunrise.",
-        "Yukarıdaki örnekte MWL sabahı 05.45, ISNA ise 06.01 olarak hesaplıyor. Güneş yükselirken ufkun 18° altından, 15° altına göre daha önce geçiyor. İki yöntemde de güneş aynı saatte doğuyor.",
+        "MWL gives 05:45 and ISNA gives 06:01. As the Sun rises, it reaches the MWL angle (18° below the horizon) before the ISNA angle (15°). Sunrise stays the same.",
+        "MWL’ye göre sabah 05:45’te, ISNA’ya göre 06:01’de başlar. Güneş yükselirken önce ufkun 18° altından (MWL), sonra 15° altından (ISNA) geçer. Güneşin doğuş saati aynıdır.",
       ),
       t(
         "For solar altitude h, latitude φ and solar declination δ, the hour angle H satisfies cos H = (sin h − sin φ sin δ) / (cos φ cos δ). One degree of hour angle represents four minutes. A degree of altitude has no fixed duration. If the ratio falls outside [−1, 1], the Sun never reaches that altitude that day.",
@@ -115,10 +115,10 @@ function render() {
       ),
     ],
     [
-      t("Which dawn time is being compared?", "İmsak ve sabah aynı alan mı?"),
+      t("Why can Imsak be 10 minutes earlier?", "İmsak ve sabah neden 10 dakika farklı olabilir?"),
       t(
-        "A timetable may label the dawn event Imsak. The library also has an optional-use early reminder field. Comparing these two fields directly can introduce a ten-minute difference.",
-        "Bir takvim sabah vaktinin başlangıcını imsak olarak gösterebilir. Kütüphanedeki erken hatırlatma alanını bu vakitle karşılaştırırsanız on dakikalık yapay bir fark oluşabilir.",
+        "Some calendars call the start of Fajr “Imsak”. In the 21 standard methods, the library uses “Imsak” for an optional reminder 10 minutes earlier.",
+        "Takvimlerde imsak, sabah vaktinin başlangıcını gösterebilir. Kütüphanenin 21 standart yönteminde ise imsak, sabah vaktinden 10 dakika önceki isteğe bağlı hatırlatmadır.",
       ),
       t(
         "In the 21 profiles, imsak = fajr − 10 min. The table shows fajr. The Türkiye experiment assigns both fields to dawn. The Diyanet study compares published Imsak to fajr.",
@@ -129,7 +129,7 @@ function render() {
       t("What changes in the afternoon?", "İkindi neden daha geç çıkabiliyor?"),
       t(
         "Imagine a one-metre pole. Measure its shadow at solar noon. The two rules wait for one or two more metres of shadow. In the MWL example, Asr moves from 16:34 to 17:24.",
-        "Bir metrelik dik bir çubuğun güneş öğlesindeki gölgesini ölçün. İki hesap kuralı bu gölgeye bir ya da iki metre daha eklenmesini bekler. MWL örneğinde ikindi 16.34’ten 17.24’e kayar.",
+        "Bir metrelik dik bir çubuğun güneş öğlesindeki gölgesini ölçün. İki hesap kuralı bu gölgeye bir ya da iki metre daha eklenmesini bekler. MWL örneğinde ikindi 16:34’ten 17:24’e kayar.",
       ),
       t(
         "For a noon shadow of s metres per metre of height, the target solar altitude is arctan(1 / (s + n)), with n = 1 or 2. Compare the same shadow rule before evaluating differences between engines.",
@@ -140,7 +140,7 @@ function render() {
       t("Why can Isha fall after midnight?", "Yatsı nasıl ertesi güne sarkar?"),
       t(
         "If sunset is 23:10, a 90-minute interval puts Isha at 00:40 the following day. In northern summers the sky may stay too bright for a chosen twilight angle. The method then needs a stated estimation rule.",
-        "Gün batımı 23.10 ise 90 dakika sonraki yatsı ertesi gün 00.40 olur. Kuzeyde yazın gökyüzü seçilen alacakaranlık açısına ulaşacak kadar kararmayabilir. Bu durumda tahmin için hangi kuralın kullanıldığı belirtilmelidir.",
+        "Gün batımı 23:10 ise 90 dakika sonraki yatsı ertesi gün 00:40 olur. Kuzeyde yazın gökyüzü seçilen alacakaranlık açısına ulaşacak kadar kararmayabilir. Bu durumda tahmin için hangi kuralın kullanıldığı belirtilmelidir.",
       ),
       t(
         "Umm al-Qura uses 90 minutes here, or 120 on a designated Ramadan evening. These durations start at sunset. Dated events preserve UTC minutes and the local day offset. Check that Isha precedes the next Imsak.",
@@ -162,7 +162,7 @@ function render() {
   el("chapters").innerHTML = chapters
     .map(
       ([title, text, detail]) =>
-        `<article class="block"><h2>${title}</h2><p>${text}</p><details><summary>${t("Calculation details", "Hesabın ayrıntıları")}</summary><p>${detail}</p></details></article>`,
+        `<article class="panel"><h2>${title}</h2><p>${text}</p><details><summary>${t("Calculation details", "Hesabın ayrıntıları")}</summary><p>${detail}</p></details></article>`,
     )
     .join("");
   update();
@@ -226,7 +226,7 @@ function drawSky() {
   el("skyText").textContent =
     t(
       `At solar midnight the Sun is at ${low.toFixed(1)}°. `,
-      `Güneş gece yarısında ${low.toFixed(1)}° yükseklikte. `,
+      `Güneşin gece yarısındaki yüksekliği ${low.toFixed(1).replace(".", ",")}°. `,
     ) +
     (low >= -angle || high <= -angle
       ? t(
@@ -243,7 +243,7 @@ function drawSky() {
     high > 0
       ? t(
           `A 1 m pole casts a ${noon.toFixed(2)} m shadow at solar noon. The selected Asr rule adds ${extra} m, giving a target of ${(noon + extra).toFixed(2)} m.`,
-          `1 m’lik çubuğun güneş öğlesindeki gölgesi ${noon.toFixed(2)} m. Seçili ikindi kuralı buna ${extra} m ekler. Hedef gölge uzunluğu ${(noon + extra).toFixed(2)} m olur.`,
+          `Güneş en yüksek noktadayken 1 metrelik çubuğun gölgesi ${noon.toFixed(2).replace(".", ",")} m olur. Seçtiğiniz kurala göre gölge ${extra} m daha uzayıp ${(noon + extra).toFixed(2).replace(".", ",")} m olduğunda ikindi başlar.`,
         )
       : t(
           "The Sun does not rise above the horizon in this model.",
