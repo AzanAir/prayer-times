@@ -14,3 +14,7 @@
    and keep local backup refs private. Verify public artifacts after release.
 
 CI performs read-only checks. It has no deploy or publish job.
+
+## Documentation hosting
+
+Run `npm run build:site` and review `site/` before running `wrangler deploy --config wrangler.docs.jsonc` from the repository root. This publishes static files to https://docs.azanair.com/ independently of the legacy GitHub Pages branch.

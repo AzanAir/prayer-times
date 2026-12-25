@@ -1,7 +1,7 @@
 import {readFileSync,writeFileSync} from "node:fs";
 import {methods} from "../dist/index.js";
 const site=new URL("../site/",import.meta.url);
-const base=new URL(process.env.DOCS_BASE || "https://azanair.github.io/prayer-times/");
+const base=new URL(process.env.DOCS_BASE || "https://docs.azanair.com/");
 if(base.protocol!=="https:" || !base.href.endsWith("/"))throw Error("Expected an HTTPS base ending in /");
 const pages=[
  ["index.html","AzanAir open source","AzanAir açık kaynak","Open source tools for offline prayer times, location search and time zones."],
@@ -32,7 +32,9 @@ const entries=pages.concat([
 writeFileSync(new URL("search.js",site),"const docsIndex = "+JSON.stringify(entries,null,2)+";\n");
 const xml=[];
 for(const [file,title,,description] of pages){
- const url=new URL(file.replace(/index\.html$/,""),base).href;
+ const pathName=file.replace(/index\.html$/,"");
+ // Cloudflare redirects .html requests to extensionless URLs.
+ const url=new URL(base.hostname==="docs.azanair.com" ? pathName.replace(/\.html$/,"") : pathName,base).href;
  const prefix=file.includes("/")?"../":"";
  const path=new URL(file,site);
  const source=readFileSync(path,"utf8").replace(/\s*<!-- metadata -->[\s\S]*?<!-- end metadata -->/,"").replace(/\s*<meta\s+name="description"[^>]+>/,"");
