@@ -1,110 +1,12 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>How prayer times work · AzanAir</title>
-  <!-- metadata -->
-  <meta name="description" content="Explore twilight angles, shadows, seasonal changes and rounding.">
-  <link rel="canonical" href="https://azanair.github.io/prayer-times/guide.html">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Why do prayer times differ? · AzanAir">
-  <meta property="og:description" content="Explore twilight angles, shadows, seasonal changes and rounding.">
-  <meta property="og:url" content="https://azanair.github.io/prayer-times/guide.html">
-  <meta property="og:image" content="https://azanair.github.io/prayer-times/share.png">
-  <meta property="og:image:alt" content="AzanAir offline prayer times and location catalog">
-  <meta name="twitter:card" content="summary_large_image">
-  <script src="tools.js"></script>
-  <script defer src="search.js"></script>
-  <!-- end metadata -->
-    <link rel="stylesheet" href="style.css" />
-
-    <link rel="icon" href="favicon.svg" />
-    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-    <script defer src="navigation.js"></script>
-    <script defer src="examples.js"></script>
-    <script defer src="guide.js"></script>
-  </head>
-  <body data-section="guide" data-root="">
-    <header></header>
-    <main class="guide">
-      <section class="intro">
-        <small id="issue"></small>
-        <h1 id="title"></h1>
-        <p id="lead"></p>
-      </section>
-      <section class="panel">
-        <h2 id="example"></h2>
-        <div class="filters">
-          <label
-            ><span id="method"></span
-            ><select id="profile"></select
-          ></label>
-          <label
-            ><span id="shadow"></span
-            ><select id="rule"></select
-          ></label>
-        </div>
-        <div aria-live="polite">
-          <div id="times"></div>
-          <p id="policy"></p>
-        </div>
-      </section>
-      <section class="panel solar">
-        <h2 id="skyTitle"></h2>
-        <p id="skyIntro"></p>
-        <div class="filters">
-          <label
-            ><span id="latitudeLabel"></span
-            ><input
-              type="range"
-              min="-80"
-              max="80"
-              step="1"
-              value="41"
-              id="latitude"
-          /></label>
-          <label
-            ><span id="seasonLabel"></span
-            ><select id="season"></select
-          ></label>
-        </div>
-        <svg
-          id="sky"
-          viewBox="0 0 640 290"
-          role="img"
-          aria-labelledby="skyTitle skyText"
-        ></svg>
-        <p id="skyText" aria-live="polite"></p>
-        <p id="shadowText"></p>
-        <p id="skyNote"></p>
-      </section>
-      <section id="chapters" class="content-grid"></section>
-      <section class="panel">
-        <h2 id="references"></h2>
-        <ul>
-          <li>
-            Jean Meeus, <i>Astronomical Algorithms</i> ·
-            <a
-              id="geometry"
-              href="https://github.com/AzanAir/prayer-times/blob/main/src/vendor/adhan/Astronomical.ts"
-            ></a>
-          </li>
-          <li>
-            <a href="https://github.com/batoulapps/adhan-js/pull/243"
-              >Batoul Apps · adhan-js #243</a
-            >
-          </li>
-          <li>
-            <a
-              id="policies"
-              href="https://github.com/AzanAir/prayer-times/blob/main/docs/methods.md"
-            ></a>
-          </li>
-        </ul>
-      </section>
-      <a href="methods/index.html" id="back"></a>
-    </main>
-    <footer>AzanAir · @azanair/prayer-times · 0.1.0</footer>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AzanAir documentation</title>
+<link rel="canonical" href="https://docs.azanair.com/guide">
+<script>location.replace("https://docs.azanair.com/guide" + location.search + (location.hash || ""))</script>
+<noscript><meta http-equiv="refresh" content="0;url=https://docs.azanair.com/guide"></noscript>
+</head>
+<body><a href="https://docs.azanair.com/guide">Open AzanAir documentation</a></body>
 </html>
