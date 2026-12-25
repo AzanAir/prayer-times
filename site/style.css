@@ -224,7 +224,6 @@ tr.active {
   margin: 38px 0;
 }
 #details {
-  max-width: 82ch;
   font-size: 15px;
 }
 #sources {
@@ -423,7 +422,6 @@ body {
 .welcome p {
   font-size: 18px;
   line-height: 1.7;
-  max-width: 56ch;
 }
 .actions {
   gap: 24px;
@@ -671,7 +669,6 @@ body {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: 24px;
 }
-.panel p, .library p, .dev p { max-width: 82ch; }
 [data-section="diyanet"] .panel .actions { margin: 16px 0 24px; }
 [data-section="diyanet"] .panel a { font-weight: 600; }
 .content-grid pre, .dev pre {
@@ -713,7 +710,7 @@ body {
 .shelf p {margin:0;font-size:15px}
 .intro {padding:48px 0 18px}
 .intro h1 {text-wrap:balance;font-size:clamp(34px,5vw,62px);max-width:100%;margin:12px 0}
-.intro p {font-size:18px;max-width:82ch}
+.intro p {font-size:18px}
 .library {grid-template-columns:225px minmax(0,1fr);gap:38px;align-items:start}
 .library aside {display:grid;gap:5px;position:sticky;top:15px}
 .library aside a {padding:12px;font-weight:600;text-decoration:none;border-radius:9px}
