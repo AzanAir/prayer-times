@@ -125,7 +125,7 @@ run `npm pack` and install the archive with
 
 ## Research
 
-The [Diyanet overview](https://azanair.github.io/prayer-times/diyanet/)
+The [Diyanet overview](https://docs.azanair.com/diyanet/)
 covers the experimental model. In the source checkout open
 `site/diyanet/index.html` for the 78-city comparison in English or Turkish.
 The earlier 13-city study remains in `site/diyanet/comparison.html`.

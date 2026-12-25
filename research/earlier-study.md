@@ -1,6 +1,6 @@
 # Diyanet comparison in 13 cities · 2027
 
-[All studies](README.md) · [Interactive results](https://azanair.github.io/prayer-times/diyanet/comparison.html) · [Calibration](#how-much-can-calibration-explain) · [Reproduction](#reproduce-the-report-offline)
+[All studies](README.md) · [Interactive results](https://docs.azanair.com/diyanet/comparison.html) · [Calibration](#how-much-can-calibration-explain) · [Reproduction](#reproduce-the-report-offline)
 
 We measure how closely a calculation reproduces a published calendar. Agreement
 alone cannot establish astronomical accuracy or determine local religious practice.

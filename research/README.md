@@ -1,6 +1,6 @@
 # Prayer time research
 
-[Package](../README.md) · [Türkçe](README.tr.md) · [Interactive comparison](https://azanair.github.io/prayer-times/accuracy.html?lang=en) · [Calculation guide](https://azanair.github.io/prayer-times/guide.html?lang=en)
+[Package](../README.md) · [Türkçe](README.tr.md) · [Interactive comparison](https://docs.azanair.com/accuracy.html?lang=en) · [Calculation guide](https://docs.azanair.com/guide.html?lang=en)
 
 These reports measure agreement with published calendars. They cannot establish astronomical accuracy or determine local religious practice. Use the published calendar when official times are required.
 
@@ -23,7 +23,7 @@ These reports measure agreement with published calendars. They cannot establish 
 
 ## Earlier 13-city Diyanet study · 2027
 
-[Read the report](earlier-study.md) · [Interactive results](https://azanair.github.io/prayer-times/diyanet/comparison.html) · [Study locations](cities.json) · [Analysis](compare.mjs)
+[Read the report](earlier-study.md) · [Interactive results](https://docs.azanair.com/diyanet/comparison.html) · [Study locations](cities.json) · [Analysis](compare.mjs)
 
 - [How much can calibration explain?](earlier-study.md#how-much-can-calibration-explain)
 - [Reproduce the report offline](earlier-study.md#reproduce-the-report-offline)
