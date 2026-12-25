@@ -4,7 +4,7 @@ const paths=atlas.shapes.map(s=>new Path2D(s));
 let scale=initial?7:1, cx=initial?point[4]:10, cy=initial?point[3]:19;
 let observer;
 mount(()=>{
-  main.innerHTML=heading("Location Catalog",t("Explore the map","Konum haritası"),t("Search 8,490 places or select a dot. Zoom in to separate nearby locations.","8.490 konumda arama yapın veya bir noktayı seçin. Yakın yerleri ayırmak için haritayı büyütün."))+
+  main.innerHTML=heading("Location Catalog",t("Explore the map","Konum haritası"),t("Search 8,490 places by name or select a dot. Zoom in to see nearby places.","8.490 konum arasında adla arama yapın veya haritada bir nokta seçin. Yakın yerleri ayırt etmek için haritayı büyütün."))+
   `<section class="atlas"><div class="plot"><canvas id="earth" aria-label="${t("Location map","Konum haritası")}"></canvas>
   <div class="zoom"><button id="plus" aria-label="${t("Zoom in","Büyüt")}">+</button><button id="minus" aria-label="${t("Zoom out","Küçült")}">−</button><button id="reset">${t("World","Dünya")}</button></div></div>
   <aside>${searchField()}<div id="place" aria-live="polite"></div></aside></section>
@@ -35,7 +35,8 @@ mount(()=>{
     point=p;
     if(center){scale=Math.max(scale,9);cx=p[4];cy=p[3]}
     byId("search").value=p[1].split(" · ")[0];
-    byId("place").innerHTML=`<small>${p[2]} · ${p[0]}</small><h2></h2><p>${p[3]}°, ${p[4]}°<br>${p[5]}</p>
+    const degrees = value => value.toLocaleString(t("en","tr"), {maximumFractionDigits: 12});
+    byId("place").innerHTML=`<small>${p[2]} · ${p[0]}</small><h2></h2><p>${degrees(p[3])}° · ${degrees(p[4])}°<br>${p[5]}</p>
     <a class="primary" href="${urlFor("compare.html")}&id=${p[0]}">${t("Compare times","Vakitleri karşılaştır")} →</a>`;
     byId("place").querySelector("h2").textContent=p[1].split(" · ").slice(0,-1).join(" · ");
     paint();

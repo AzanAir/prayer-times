@@ -35,8 +35,8 @@ page("index.html", "home", "Open source documentation");
 page("libraries.html","libraries","Libraries and API","",[]);
 page("map.html","map","Location atlas","",["atlas"]);
 page("compare.html","compare","Compare methods","",["engine","atlas"]);
-page("diyanet/chart.html","chart","2027 city results","",["months"]);
-page("status.html","status","Limits and releases","",[]);
+page("diyanet/chart.html","chart","Monthly differences by city","",["months"]);
+page("status.html","status","Versions and limits","",[]);
 page("methods/index.html", "methods", "Calculation methods");
 page("diyanet/index.html", "diyanet", "Diyanet");
 for (const method of methods)
@@ -46,5 +46,5 @@ for (const method of methods)
     method + " prayer times",
     method,
   );
-page("accuracy.html","accuracy","AzanAir vs. Diyanet — Prayer Time Comparison by Continent","",["coverage","annual","supplement"]);
+page("accuracy.html","accuracy","Diyanet calendar comparison by continent","",["coverage","annual","supplement"]);
 await import("./metadata.mjs");

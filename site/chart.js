@@ -1,7 +1,7 @@
 let city="ISTANBUL · TR",slot="all",mode="aligned";
 mount(()=>{
   const cities=Object.keys(months).sort();
-  main.innerHTML=heading("Diyanet · 2027",t("A year of differences","Bir yıllık vakit farkları"),t("Compare experimental estimates with 365 days of archived Diyanet times in 78 cities. Each bar shows the month’s mean absolute difference in minutes.","78 şehirdeki deneysel tahminleri 365 günlük Diyanet arşiviyle karşılaştırın. Sütunlar her ayın ortalama mutlak farkını dakika cinsinden gösterir."))+
+  main.innerHTML=heading("Diyanet · 2027",t("Monthly differences by city","Şehirlere göre aylık farklar"),t("Choose one of 78 cities. We compared experimental estimates with 365 days of Diyanet records. Each bar shows the average gap in minutes, counting both early and late times as positive.","78 şehirden birini seçin. Deneysel tahminleri Diyanet’in 365 günlük arşiviyle karşılaştırdık. Her çubuk o ayın ortalama farkını dakika olarak gösterir. Erken ve geç vakitlerde farkın mutlak değerini aldık."))+
   `<section class="panel"><div class="inputs three">
   <label>${t("City","Şehir")}<select id="city">${cities.map(c=>`<option>${c}</option>`).join("")}</select></label>
   <label>${t("Event","Vakit")}<select id="slot"><option value="all">${t("All six","Altı vakit")}</option>${eventLabels().map((name,i)=>`<option value="${i}">${name}</option>`).join("")}</select></label>
@@ -23,7 +23,7 @@ mount(()=>{
     const max=Math.max(.001,...data.map(d=>d.mean));
     byId("series").innerHTML=`<div class="metrics">${[[t("Readings","Vakit"),fmt(total("n"))],[t("Exact","Birebir"),new Intl.NumberFormat(t("en","tr"),{style:"percent",maximumFractionDigits:2}).format(total("exact")/total("n"))],[t("Mean absolute error","Ort. mutlak fark"),fmt(total("sum")/total("n"))+t(" min"," dk")]].map(([k,v])=>`<div>${k}<b>${v}</b></div>`).join("")}</div>
     <div class="scroll"><div class="bars">${data.map(d=>`<div><b>${fmt(d.mean)}</b><i style="--share:${d.mean/max}"></i>${d.name}</div>`).join("")}</div></div>
-    <details><summary>${t("Monthly values","Aylık değerler")}</summary><div class="scroll"><table><thead><tr><th>${t("Month","Ay")}</th><th>${t("Readings","Vakit")}</th><th>${t("Exact","Birebir")}</th><th>MAE (${t("min","dk")})</th></tr></thead><tbody>${data.map(d=>`<tr><th scope="row">${d.name}</th><td>${d.n}</td><td>${d.exact}</td><td>${fmt(d.mean)}</td></tr>`).join("")}</tbody></table></div></details>`;
+    <details><summary>${t("Monthly values","Aylık değerler")}</summary><div class="scroll"><table><thead><tr><th>${t("Month","Ay")}</th><th>${t("Readings","Vakit")}</th><th>${t("Exact","Birebir")}</th><th>${t("Mean absolute error (min)","Ort. mutlak fark (dk)")}</th></tr></thead><tbody>${data.map(d=>`<tr><th scope="row">${d.name}</th><td>${d.n}</td><td>${d.exact}</td><td>${fmt(d.mean)}</td></tr>`).join("")}</tbody></table></div></details>`;
   }
   draw();
 });

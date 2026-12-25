@@ -55,9 +55,12 @@ function translate() {
   const text = {
     title: t("Prayer time calculator", "Namaz vakitlerini hesapla"),
     lead: t(
-      "Choose a city or enter coordinates and an IANA time zone. Calculations and imported files stay in your browser.",
-      "Bir şehir seçin veya koordinatları ve IANA saat dilimini girin. Hesaplamalar ve açtığınız dosyalar tarayıcınızda kalır.",
+      "Choose a city, date and method. Calculations and files stay in your browser.",
+      "Şehir, tarih ve yöntem seçin. Hesaplamalar ve dosyalarınız tarayıcınızda kalır.",
     ),
+    advancedLabel: t("Advanced settings and coordinates", "Gelişmiş ayarlar ve koordinatlar"),
+    zoneHint: t("For a custom location, enter coordinates and an IANA time zone such as Europe/Istanbul.", "Farklı bir konum için koordinatları ve IANA saat dilimini girin. İstanbul için Europe/Istanbul yazın."),
+    codeLabel: t("TypeScript example", "TypeScript örneği"),
     cityLabel: t("Find a city", "Şehir ara"),
     dateLabel: t("Local date", "Yerel tarih"),
     countryLabel: t("Country code (optional)", "Ülke kodu (isteğe bağlı)"),
@@ -78,8 +81,8 @@ function translate() {
     run: t("Calculate", "Hesapla"),
     traceLabel: t("Calculation details", "Hesaplama ayrıntıları"),
     units: t(
-      "Base UTC time includes any twilight or polar adjustment. Add the minute offset and rounding in seconds to obtain the final UTC time. Local times above use the selected time zone.",
-      "Temel UTC saati, varsa alacakaranlık ve kutup düzeltmelerini içerir. Dakika farkını ve saniye cinsinden yuvarlamayı eklediğinizde son UTC saatini bulursunuz. Yukarıdaki saatler seçili saat dilimindedir.",
+      "The times above use your selected time zone. The table starts with UTC after twilight and polar adjustments. Add the offset in minutes and the rounding in seconds to get the final UTC time.",
+      "Yukarıdaki vakitler seçtiğiniz saat dilimine göredir. Tablodaki temel UTC saati alacakaranlık ve kutup düzeltmelerini içerir. Son UTC saatini bulmak için dakika farkını ve yuvarlama süresini (saniye) ekleyin.",
     ),
     copy: t("Copy code", "Kodu kopyala"),
   };
@@ -113,8 +116,8 @@ function draw() {
   if (!ui("settings").checkValidity()) return;
   if (ui("city").value && !points.has(ui("city").value)) {
     ui("error").textContent = t(
-      "Select a city from the list or clear the search and enter coordinates.",
-      "Listeden bir şehir seçin veya aramayı temizleyip koordinatları girin.",
+      "Select a city from the list or clear the search and enter coordinates in advanced settings.",
+      "Listeden bir şehir seçin veya aramayı temizleyip gelişmiş ayarlarda koordinatları girin.",
     );
     return;
   }
@@ -196,9 +199,9 @@ function draw() {
             : d.sunsetIntervalMinutes
               ? d.sunsetIntervalMinutes + t(" min", " dk")
               : d.solarDepressionDegrees
-                ? Number(d.solarDepressionDegrees.toFixed(3)) + "°"
+                ? d.solarDepressionDegrees.toLocaleString(t("en","tr"), { maximumFractionDigits: 3 }) + "°"
                 : t("Solar noon", "Güneş öğlesi");
-        return `<tr><td>${labels[i]}</td><td>${rule}${d.polarSubstitution ? t(" · polar", " · kutup") : ""}</td><td>${new Date(d.baseUtcMs).toISOString().slice(0, 23).replace("T", " ")}</td><td>${d.adjustmentMinutes}</td><td>${d.roundingMs / 1000}</td></tr>`;
+        return `<tr><td>${labels[i]}</td><td>${rule}${d.polarSubstitution ? t(" · polar", " · kutup") : ""}</td><td>${new Date(d.baseUtcMs).toISOString().slice(0, 23).replace("T", " ")}</td><td>${d.adjustmentMinutes}</td><td>${(d.roundingMs / 1000).toLocaleString(t("en", "tr"), {maximumFractionDigits: 9})}</td></tr>`;
       })
       .join("");
     ui("source").textContent =
@@ -232,6 +235,7 @@ select(
   "method",
   [...AzanAir.methods.map((m) => [m, m.toUpperCase()]), ["diyanet-experimental","Diyanet · Experimental"]],
 );
+ui("advanced").addEventListener("invalid", () => { ui("advanced").open = true; }, true);
 ui("settings").onsubmit = (e) => {
   e.preventDefault();
   draw();
