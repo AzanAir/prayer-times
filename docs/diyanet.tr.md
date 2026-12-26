@@ -74,7 +74,7 @@ Altı vakit sırasıyla `fajr`, `sunrise`, `dhuhr`, `asr`, `maghrib`, `isha` ala
 
 ## Sorun giderme
 
-Eksik veya tanınmayan ülke kodu hata verir. TR ile Türkiye saat diliminin birlikte kullanılmasına dikkat edin. Diğer kodlarda ülke ile noktanın coğrafi uyumunu uygulama doğrular. Desteklenen bölgeyi, mezhep kısıtını ve kutup tarihlerini [yöntem belgesinden](methods.tr.md) kontrol edin. Ülke kodu mevcut coğrafi kapsamı genişletmez. Çözümsüz bir günü önceki günün saatleriyle doldurmayın.
+Eksik veya tanınmayan ülke kodu hata verir. TR ile Türkiye saat diliminin birlikte kullanılmasına dikkat edin. Diğer kodlarda ülke ile noktanın coğrafi uyumunu uygulama doğrular. Desteklenen bölgeyi, mezhep kısıtını ve kutup tarihlerini [yöntem belgesinden](methods.tr.md) kontrol edin. [Asya bölgeleri](seasonal-model.tr.md) için ülke ve saat dilimi eşleşmesi gerekir. Çözümsüz bir günü önceki günün saatleriyle doldurmayın.
 
 ## AzanAir kataloğuyla tek çağrı
 
@@ -98,3 +98,61 @@ verebilirsiniz. Noktanın kendi ülke kodu varsa öncelik onundur. Aksi halde
 Diyanet hesabı için yerel arama çalışır. Katalog yalnızca birebir koordinatları
 çözer. Diğer noktalar için `createCountryLookup(locations, boundaries)` ile kendi GeoJSON verinizi sağlayın.
 Ülke kodu belirlenemezse hesaplama hata verir. IANA saat dilimini ayrıca belirtin.
+
+## Dünya genelinde deneysel hesaplama
+
+Katalogdaki altı yerleşik kıtada aynı ülke kuralını denemek için
+`diyanetProfile: "world"` seçeneğini kullanın. Varsayılan bölge kapsamı değişmez.
+
+```ts
+const capeTown = calculateDiyanetEstimate({
+  date: "2027-12-22",
+  latitude: -33.92584,
+  longitude: 18.42322,
+  timezone: "Africa/Johannesburg",
+  countryCode: "ZA",
+  diyanetProfile: "world",
+});
+```
+
+`calculatePrayerEvents` veya katalog hesaplayıcısında ayrıca
+`method: "diyanet-experimental"` verin. Ülke ve saat dilimi çifti katalogda
+bulunmalıdır. Koordinatların bu bölgeye ait olduğunu uygulama doğrular.
+Türkiye sınırları ve yuvarlaması ile kuzey modelinin katalog eşiği korunur.
+Güney Yarımküre’de imsak için 18°, yatsı için 17° kullanılır. Gerekli güneş
+olayları gerçekleşmezse `local_prayer_unresolved` hatası döner. Tarih
+değiştirme çizgisi çevresinde öğleyi istenen yerel tarihe yerleştiren
+UTC günü üzerinden hesap yapılır.
+
+Tüm sonuçlar tahminidir. Genişletilmiş 2027 karşılaştırmasında 204 ülke
+veya bölge kodundan 725 konum incelendi. Bir konumda yalnızca 308 gün
+kullanılabildi. Bazı vakitlerde bir saati aşan farklar görüldü.
+Resmî uyum gerektiğinde yayımlanmış takvimi kullanın.
+
+### Kutup günleri için isteğe bağlı tahmin
+
+`world` profilinde `polar: "nearest-latitude"` yalnızca gün çözülemediğinde
+devreye girer. Aynı tarih, boylam, saat dilimi ve ülkenin yatsı açısıyla
+ekvatora doğru birer derece ilerler. Altı güneş vakti sıralı olarak
+hesaplanabilen ilk enlemi tüm gün için kullanır. Bu durumda her vakitte
+`proxyLatitude` kullanılan enlemi gösterir. Normal günlerde bu alan yoktur.
+
+Varsayılan davranış ve `polar: "unresolved"` çözümsüz günlerde hata verir.
+Alternatif enlemdeki doğuş ve batış saatleri gerçek konumdaki gözlemi
+temsil etmez. Günler arasında büyük sıçramalar olabilir. Bildirimlerde
+bu ayrımı gösterin ve bitişik geceleri kontrol edin.
+
+Kuzeyde 16° modelini kullanan yerlerde `diyanetProfile: "world", polar: "seasonal"`
+seçimi, güneşin doğmadığı veya batmadığı günler içeren yıllarda deneysel
+takdiri etkinleştirir. O yılın **herhangi bir gününü** etkileyebilir.
+Enlem değişmez. `proxyLatitude` olmasa da doğuş ve batış saatleri takdirî
+olabilir. İkindi oluşmazsa veya öğleyle aynı dakikaya denk gelirse vakit
+sırasını korumak için öğleden bir dakika sonraya alınır. Bazı günlerde
+`local_prayer_unresolved` hatası yine mümkündür. [Modelin sınırları](rules.tr.md#polar)
+
+`world` profilinde `polar: "seasonal-horizon"` kuzeyde doğuş veya batışın
+eksik olduğu yıllarda Güneş’in konumunu her olayın kendi anında hesaplar.
+Son fiziksel imsak için önceki akşamın batışı esas alınır. Sonbahar
+geçişinde imsak için doğuş, yatsı için batış varsa 20 günlük sınır
+aşılabilir. Tahminler yıl boyunca farklılaşabilir. İki seçenek de
+koordinatları korur. Takvimle uyum astronomik doğruluğun ölçüsü değildir.

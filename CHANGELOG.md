@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.3.0 (2026-12-27)
+
+- Use event-time solar positions, separate rise and set checks and the previous evening for the last dawn in the opt-in northern seasonal-horizon trial.
+
+- Add opt-in seasonal and seasonal-horizon polar estimates for the experimental world profile. Existing defaults and latitude substitution stay unchanged.
+
+- Detect outdated 2026 Canadian and Moroccan clock rules before applying the IANA offset changes.
+
+- Allow explicit nearest-latitude estimates on unresolved world dates. Each substituted event exposes proxyLatitude.
+
+- Apply the IANA 2026f Cuba correction for November 2026 through March 2027 on hosts that still apply the cancelled clock change.
+
+- Add opt-in `diyanetProfile: "world"` for catalog country and zone pairs, with civil-date handling across the international date line. These offline estimates can differ from the published calendar.
+
+- Validate final UTC minutes and local noon by default. Skip tied polar candidates and fail explicitly if the selected policy cannot resolve the day. Support experimental CN, KZ and Asia/Tbilisi estimates with matching country codes. Regenerate country groups from stable catalog codes.
+
 ## 0.2.2 (2026-12-25)
 
 - Update documentation links and the npm homepage to docs.azanair.com. Prayer calculations and the public API are unchanged.

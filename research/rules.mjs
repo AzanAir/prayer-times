@@ -6,7 +6,9 @@ const sources = {
   B: ["2021 congress announcement", "2021 kongresi duyurusu", "https://erzurum.diyanet.gov.tr/askale/sayfalar/contentdetail.aspx?ContentId=840&MenuCategory=Kurumsal"],
   C: ["TRT report of congress decisions", "TRT’nin aktardığı kongre kararları", "https://www.trthaber.com/haber/guncel/uluslararasi-namaz-vakitleri-kongresi-sona-erdi-612071.html"],
   D: ["IGMG statement, items 3–6", "İGMG açıklaması, 3–6. maddeler", "https://camiahaber.com/2022/12/08/igmg-din-istisare-kurulundan-ortak-takvim-aciklamasi/"],
-  E: ["Diyanet calendar used for comparison", "Karşılaştırmada kullanılan Diyanet takvimi", "https://namazvakitleri.diyanet.gov.tr/"]
+  E: ["Diyanet calendar used for comparison", "Karşılaştırmada kullanılan Diyanet takvimi", "https://namazvakitleri.diyanet.gov.tr/"],
+  F: ["US Naval Observatory solar definitions", "ABD Deniz Gözlemevi’nin astronomik tanımları", "https://aa.usno.navy.mil/faq/RST_defs"],
+  G: ["AMJA on polar estimates", "AMJA’nın kutup bölgelerinde takdir değerlendirmesi", "https://www.amjaonline.org/fatwa/en/21730/polar-prayer-times-fasting"]
 };
 const rules = [
   ["solar", "A", ["Türkiye", "Türkiye"],
@@ -26,7 +28,13 @@ const rules = [
     "TRT, öğle merkezli beş saatlik alt sınırı ve 21 Haziran sınırlarını aktarıyor. Modelimiz temkinli öğleyi merkez alıyor ve 21 Haziran sınırını 60° kuzeyden itibaren uyguluyor. Bu eşik bizim tercihimiz. Doğuş veya batış yoksa bazı günler çözümsüz kalabilir."]],
   ["transition", "E", ["Summer transition", "Yaz geçişi"],
    ["AzanAir inferred the 22.18° annual minimum night depth, shortest-night reference and linear 20-minute transition from archived times. Calendar agreement does not establish an official formula.",
-    "Yıllık en düşük gece derinliği için 22,18° eşiğini, en kısa gece referansını ve 20 dakikalık doğrusal geçişi arşivden çıkardık. Takvimle eşleşme bu formüllerin resmî olduğunu kanıtlamaz."]]
+    "Yıllık en düşük gece derinliği için 22,18° eşiğini, en kısa gece referansını ve 20 dakikalık doğrusal geçişi arşivden çıkardık. Takvimle eşleşme bu formüllerin resmî olduğunu kanıtlamaz."]],
+  ["polar", "CD", ["Northern polar estimates", "Kuzey kutup bölgelerinde takdir"],
+   ["For a year with a missing sunrise or sunset, the northern 16° world model offers two experimental estimates. Both use adjusted noon ±150 minutes on polar nights and ±570 minutes during midnight sun. Estimated Maghrib can precede physical sunset. When Asr is missing or tied with noon, we place it one minute later for scheduling. The June 21 bounds and seasonal direction apply before clock changes.",
+    "Kuzeydeki 16° dünya modelinde yılın bir bölümünde Güneş doğmuyor veya batmıyorsa iki deneysel seçenek vardır. Kutup gecesinde doğuş ve akşam düzeltilmiş öğleden 150 dakika önce ve sonra, gece yarısı güneşinde 570 dakika önce ve sonra takdir edilebilir. Takdir edilen akşam fiziksel gün batımından önce olabilir. İkindi oluşmazsa veya öğleyle çakışırsa sıralamayı korumak için öğleden bir dakika sonraya alınır. Mevsim yönü ve 21 Haziran sınırları saat değişimlerinden önce uygulanır."]],
+  ["horizon", "FG", ["Seasonal and horizon options", "Mevsim ve ufuk seçenekleri"],
+   ["The seasonal option uses a daily solar approximation and caps the autumn transition at 20 days. The seasonal-horizon option uses event-time solar positions with a horizon of −50 arcminutes, checks rise and set separately and uses the preceding sunset for the last dawn. The transition can exceed 20 days if sunrise exists at the dawn crossover or sunset at the Isha crossover. These are experimental choices. Abrupt changes are possible. The original seasonal model used Longyearbyen 2027 for calibration.",
+    "seasonal seçeneği günlük Güneş yaklaşımını kullanır ve sonbahar geçişini 20 günle sınırlar. seasonal-horizon seçeneği −50 yay dakikası ufuk açısıyla her olayın kendi anındaki Güneş konumunu kullanır. Doğuş ve batış ayrı hesaplanır. Son fiziksel imsak için önceki akşamın batışı esas alınır. İmsak geçişinde doğuş, yatsı geçişinde batış varsa geçiş 20 günü aşabilir. Bunlar deneysel tercihlerdir ve ani değişimler görülebilir. İlk seasonal modeli Longyearbyen’in 2027 takvimiyle geliştirildi."]]
 ];
 const intro = ["The congress announcement confirms publication. For the decisions we cite TRT’s account. The IGMG statement describes the joint calendar. These sources have different scopes.",
   "Kongre duyurusu bildirgenin yayımlandığını doğruluyor. Kararların içeriği için TRT’nin aktarımına başvurduk. İGMG açıklaması ortak takvimi anlatıyor. Bu kaynakların kapsamları farklı."];

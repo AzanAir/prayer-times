@@ -26,11 +26,23 @@ try {
   writeFileSync(join(temp,"package.json"), JSON.stringify({private:true,type:"module"}));
   npm(temp,"install",join(temp,tar.filename));
   writeFileSync(join(temp,"check.mjs"), `import assert from "node:assert/strict";
-import { calculatePrayerEvents, methods } from "@azanair/prayer-times";
+import { calculatePrayerEvents, calculateDiyanetEstimate, methods } from "@azanair/prayer-times";
 assert.equal(methods.length,21);
 const events = calculatePrayerEvents({date:"2027-03-15",latitude:51.5,longitude:-0.12,timezone:"Europe/London",method:"mwl"});
 assert.ok(events.fajr.utcMinute < events.sunrise.utcMinute);
+const polar = { date:"2027-06-21", latitude:78.2186, longitude:15.64007,
+  timezone:"Arctic/Longyearbyen", countryCode:"SJ", diyanetProfile:"world" };
+assert.throws(() => calculateDiyanetEstimate(polar), /local_prayer_unresolved/);
+for (const policy of ["seasonal", "seasonal-horizon"]) {
+  const times = calculateDiyanetEstimate({...polar, polar:policy});
+  assert.equal(times.maghrib.utcMinute - times.sunrise.utcMinute, 1140);
+  assert.equal(times.fajr.estimated, true);
+}
 `);
+  for (const guide of ["rules.md", "rules.tr.md"]) {
+    const rules = readFileSync(join(temp,"node_modules",pkg.name,"docs",guide),"utf8");
+    assert.ok(rules.includes('<a id="polar"></a>') && rules.includes("seasonal-horizon"), guide);
+  }
   for (const file of files.filter(path => path.endsWith(".md"))) {
     const path = join(temp,"node_modules",pkg.name,file);
     for (const [,link] of readFileSync(path,"utf8").matchAll(/\]\(([^)#]+)[^)]*\)/g)) {

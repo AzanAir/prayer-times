@@ -26,3 +26,17 @@ jobs:
       - run: npm run check
       - run: git diff --exit-code
       - run: test -z "$(git ls-files --others --exclude-standard)"
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        if: matrix.node == 24 && matrix.timezone == 'UTC'
+        with:
+          repository: AzanAir/location-catalog
+          path: catalog-check
+          persist-credentials: false
+      - name: Verify the current catalog and regenerate country groups
+        if: matrix.node == 24 && matrix.timezone == 'UTC'
+        env:
+          AZANAIR_CATALOG_URL: file://${{ github.workspace }}/catalog-check/index.mjs
+        run: |
+          node --test test/catalog-integration.test.mjs
+          node research/build-country-groups.mjs catalog-check/locations.json
+          git diff --exit-code -- src/country.ts research/calculator-cities.json

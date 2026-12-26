@@ -7,12 +7,20 @@
 - `date` için konumun yerel takvim gününü `YYYY-MM-DD` biçiminde verin. Tarihi UTC’ye dönüştürmeyin.
 - `latitude` ve `longitude` ondalık derecedir. Kuzey ve doğu pozitiftir.
 - `timezone` için çalışma ortamındaki Intl verisinin desteklediği bir IANA adı kullanın. Kendi kurallarınızı uygulamak için Unix dakikası alıp UTC’nin doğusundaki dakika farkını tam sayı olarak döndüren bir işlev de verebilirsiniz. İşlev komşu UTC günleri için de çağrılabilir.
+  Küba için eski sistemlerin uyguladığı iptal edilmiş Kasım 2026 saat değişimi 14 Mart 2027 tarihine kadar düzeltilir. Özel saat farkı işlevleri aynen kullanılır. [IANA 2026f](https://www.iana.org/time-zones/releases/2026f)
+  Kütüphane ayrıca eski Intl verilerinde Winnipeg, Edmonton, Inuvik, Vancouver, Kazablanka ve El Aaiun için 2026 saat değişikliklerini uygular. Güncel sistemlerde ortamın kendi kuralları geçerlidir. [IANA](https://www.iana.org/time-zones/releases)
 - `method` bir [yöntem kodu](methods.tr.md) veya büyük harfli karşılığıdır. `methods` kodları listeler. `isMethod` standart yazımı doğrular.
 - `madhab` varsayılan olarak `standard` değerini alır. Hanefî ikindi hesabı için `hanafi` seçin.
 
 `calculatePrayerTimes` yedi yerel saati 24 saatlik `HH:mm` biçiminde verir. 21 standart yöntemde `imsak` sabah vaktinden 10 dakika önceki hatırlatmadır. Sabah vakti için `fajr` kullanın.
 
 Geçersiz girişlerde veya hesaplanamayan vakitlerde `RangeError` oluşur. Vakit yerel günün dışına çıkarsa `local_prayer_outside_day` hatasını ele alın. Bu durum özellikle yüksek enlemlerde görülür.
+
+## Yuvarlama sonrası denetim
+
+Kütüphane düzeltmeleri ve yuvarlamayı uyguladıktan sonra altı vaktin UTC dakikalarını kontrol eder. İki vakit aynı dakikaya düşerse seçili kutup kuralına göre sıradaki enlemi veya günü dener. Alternatif vakitlerde `estimated` doğru olur. `polar: "unresolved"` alternatif aramayı kapatır. Geçerli sıra bulunamazsa `local_prayer_unresolved`, öğle başka bir yerel güne düşerse `local_prayer_outside_day` hatası döner. İmsak hatırlatması bu altı vaktin dışındadır.
+
+Bildirimler için `calculateCheckedOvernightEvents(options, previousRamadanNight)` kullanın. Önceki ve bugünkü çizelgeler ile aralarındaki gece kontrol edilir. Önceki yatsı sabahla aynı dakikaya veya daha geç bir saate denk gelirse `local_prayer_night_collision` hatası oluşur. Yalnızca hatırlatma çakışırsa `imsakAtFajr` doğru olur ve tek bildirim yeterlidir.
 
 ## Ramazan ve gece yarısını aşan vakitler
 
@@ -92,4 +100,4 @@ node examples/london.mjs
 npm pack
 ```
 
-Başka bir projede `npm install /path/to/azanair-prayer-times-0.2.2.tgz` çalıştırın veya [hazır arşivi indirin](https://github.com/AzanAir/prayer-times/releases/download/v0.2.2/azanair-prayer-times-0.2.2.tgz).
+Başka bir projede `npm install /path/to/azanair-prayer-times-0.3.0.tgz` çalıştırın veya [yayımlanmış arşivleri inceleyin](https://github.com/AzanAir/prayer-times/releases).

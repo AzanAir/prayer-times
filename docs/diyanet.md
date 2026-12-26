@@ -60,5 +60,62 @@ night using UTC minutes.
 
 Missing or unknown codes raise a RangeError. TR requires a Türkiye
 time zone and vice versa. For other countries the caller is responsible
-for matching coordinates, code and time zone. The code does not expand
-[regional coverage](methods.md). Handle unavailable polar dates explicitly.
+for matching coordinates, code and time zone. See [regional pairs](seasonal-model.md) for supported Asian zones. Handle unavailable polar dates explicitly.
+
+## Opting into world estimates
+
+Pass `diyanetProfile: "world"` to try the same country rule across the
+catalog’s six inhabited continents. The default regional scope is unchanged.
+
+```ts
+const capeTown = calculateDiyanetEstimate({
+  date: "2027-12-22",
+  latitude: -33.92584,
+  longitude: 18.42322,
+  timezone: "Africa/Johannesburg",
+  countryCode: "ZA",
+  diyanetProfile: "world",
+});
+```
+
+With `calculatePrayerEvents` or the catalog calculator also set
+`method: "diyanet-experimental"`. Only country and zone pairs present in
+the catalog are accepted. Callers must still check the coordinates.
+Türkiye retains its existing boundaries and rounding. The northern
+model uses the same catalog threshold. Southern locations use direct
+18° dawn and 17° Isha. Where the required solar events do not occur,
+expect `local_prayer_unresolved`. On the international date line the
+solar calculation uses the UTC day that places noon on the local date.
+
+Every returned event is an estimate. The expanded 2027 comparison covers
+725 locations across 204 country or territory codes. One calendar provides
+308 usable days. Some differences exceed an hour. Use the published
+calendar when agreement matters.
+
+### Optional estimates for polar dates
+
+In the world profile, `polar: "nearest-latitude"` takes effect only on
+unresolved dates. The search moves one degree at a time toward the equator,
+keeping date, longitude, time zone and the country's Isha angle. It uses
+the first latitude with six ordered solar events for the entire schedule.
+Each event then exposes `proxyLatitude`. Ordinary days omit that field.
+
+Omitting the policy or choosing `polar: "unresolved"` preserves the error
+on unresolved dates. Proxy sunrise and sunset describe the substitute
+latitude. Large changes between days are possible. Label substitutions
+and check adjacent nights before scheduling notifications.
+
+For the northern 16° model, `diyanetProfile: "world", polar: "seasonal"`
+opts into an experimental reconstruction for years with a missing sunrise
+or sunset. It can change **any date in that year**, including dates with
+a physical horizon. It uses the original latitude. Sunrise and sunset can
+be synthetic even without a `proxyLatitude`. A missing or tied Asr is placed
+one minute after noon to keep events ordered. The model can still return
+`local_prayer_unresolved`. See [assumptions and limits](rules.md#polar).
+
+Use `polar: "seasonal-horizon"` with the world profile for event-time
+solar positions in northern years with a missing rise or set. The last
+physical dawn uses the preceding sunset. The autumn transition may exceed
+20 days if the corresponding rise or set exists at the crossover.
+Times may differ throughout the year. Both policies keep the original
+coordinates. The same estimation, ordering and uncertainty limits apply.

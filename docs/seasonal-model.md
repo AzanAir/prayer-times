@@ -14,6 +14,8 @@ longitude and corrected obliquity. Both regions use a horizon altitude
 of −0.833°, a seven-minute lead at sunrise, five minutes added at noon,
 four at Asr and seven at sunset.
 
+This section describes the daily model. In a northern polar year, the [seasonal-horizon option](rules.md#polar) of the world profile uses event-time solar positions instead.
+
 - **Türkiye** uses Europe/Istanbul or Asia/Istanbul, with the original
   approximate bounds of 35.5–42.5° N and 25.5–45° E. Dawn and dusk use
   18° and 17°. Round to seconds, then to minutes.
@@ -22,6 +24,7 @@ four at Asr and seven at sunset.
   and `America/*` north of the equator and west of Greenwich. Pass an IANA
   zone matching the point. The library uses only the supplied coordinates.
   No calendar, location adjustments or network connection are required.
+- **Asia** supports these country and time zone pairs — `CN` (`Asia/Shanghai`), `GE` (`Asia/Tbilisi`), `KZ` (`Asia/Almaty`, `Asia/Atyrau`, `Asia/Qyzylorda`, `Asia/Aqtau`, `Asia/Aqtobe`, `Asia/Qostanay`, `Asia/Oral`). China and Kazakhstan use the northern model. Georgia uses direct 17° Isha. These experimental estimates have limited calendar comparisons.
 
 ## Summer transition
 
@@ -63,3 +66,6 @@ override is intended for northern latitudes where the transition has been
 verified. It cannot supply a missing polar horizon. No country or city is
 inferred from a time zone. These overrides do not apply to Türkiye or to
 the 21 standard methods.
+
+The separate [world option](diyanet.md#opting-into-world-estimates) expands
+country and zone coverage without overriding the Türkiye or northern rules.

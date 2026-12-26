@@ -18,6 +18,8 @@ npm install @azanair/prayer-times
 
 Use Node.js 22.12 or later. This ESM package includes TypeScript declarations and has no runtime dependencies.
 
+**Upgrading to 0.3.0** — Handle `local_prayer_unresolved` for unordered events and `local_prayer_outside_day` for noon outside the selected local day. The [experimental world profile and polar estimates](docs/diyanet.md) require explicit selection. Estimated sunrise and sunset can differ from physical crossings.
+
 ## One day in London
 
 Use the Muslim World League (MWL) method and the Hanafi Asr rule for 1 June 2026.

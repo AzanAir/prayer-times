@@ -9,6 +9,8 @@
 - `timezone` accepts an IANA zone supported by the host's Intl data. To pin
   your own transition rules, pass a function from Unix minutes to integer
   minutes east of UTC. It may receive instants on adjacent UTC days.
+  For Cuba, the library corrects the cancelled November 2026 clock change on older hosts through March 14, 2027. Custom offset functions are unchanged. [IANA 2026f](https://www.iana.org/time-zones/releases/2026f)
+  The library also detects stale Canadian and Moroccan offsets in older Intl data. It applies the 2026 changes in Winnipeg, Edmonton, Inuvik, Vancouver, Casablanca and El Aaiun. Updated hosts keep their own rules. [IANA](https://www.iana.org/time-zones/releases)
 - `method` accepts a [profile slug](methods.md) or its uppercase form.
   Import `methods` to enumerate slugs and `isMethod` to validate a canonical slug.
 - `madhab` defaults to `"standard"`. Use `"hanafi"` for the double shadow rule.
@@ -19,6 +21,12 @@ minutes before Fajr. Use Fajr when you need the dawn prayer time.
 Invalid inputs and unresolved events raise a RangeError. A schedule that crosses
 the civil-day boundary raises `local_prayer_outside_day`. Applications should
 handle this case explicitly, especially at high latitudes.
+
+## Validation after rounding
+
+The library checks all six UTC minutes after adjustments and rounding. For ties, the selected polar policy tries the next latitude or day and marks substitute events as `estimated`. Use `polar: "unresolved"` to disallow substitution. Failure to establish increasing order raises `local_prayer_unresolved`. Noon on another local date raises `local_prayer_outside_day`. The reminder is excluded from the six events.
+
+For notifications use `calculateCheckedOvernightEvents(options, previousRamadanNight)`. This checks both schedules and the intervening night. Isha at or after the next Fajr raises `local_prayer_night_collision`. When only the reminder overlaps, `imsakAtFajr` is true and one notification suffices.
 
 ## How it works
 
@@ -121,7 +129,7 @@ location list to the calculator. This package contains no district database.
 Use Node.js 24 for development. Run `npm ci`, `npm test` and
 `node examples/london.mjs`. To install the built package in another project,
 run `npm pack` and install the archive with
-`npm install /path/to/azanair-prayer-times-0.2.2.tgz`.
+`npm install /path/to/azanair-prayer-times-0.3.0.tgz`.
 
 ## Research
 
@@ -132,4 +140,4 @@ The earlier 13-city study remains in `site/diyanet/comparison.html`.
 Both reports use local aggregates and require no provider requests.
 
 
-[Download v0.2.2](https://github.com/AzanAir/prayer-times/releases/download/v0.2.2/azanair-prayer-times-0.2.2.tgz) · [Release notes](https://github.com/AzanAir/prayer-times/releases/tag/v0.2.2)
+[Published archives and release notes](https://github.com/AzanAir/prayer-times/releases)

@@ -55,3 +55,12 @@ test("the dedicated estimate requires a code without breaking older entry points
   assert.deepEqual(calculateDiyanetEstimate(coded), events({ ...coded, method }));
   assert.deepEqual(events(point), events({ ...point, method: "turkey-experimental" }));
 });
+
+test("country groups prefer stable codes over translated or obsolete labels", () => {
+  const groups = classify([
+    { city: "Madrid · Spain", countryCode: "ES", latitude: 40 },
+    { city: "Ankara · SPAIN", countryCode: "TR", latitude: 39 },
+    { city: "X · SPAIN", countryCode: "ZZ", latitude: 60 },
+  ]);
+  assert.deepEqual([...groups], [["ES", 40], ["TR", 39]]);
+});

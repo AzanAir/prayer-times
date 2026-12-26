@@ -43,3 +43,16 @@ test("the browser bundle and the offline seasonal profile agree", () => {
     }
   }
 });
+
+test("browser validates rounded schedules and supports reviewed Asian zones", () => {
+  const bundle = readFileSync(new URL("../site/engine.js", import.meta.url), "utf8");
+  const browser = runInNewContext(bundle + "\nAzanAir", {});
+  const beijing = { date: "2027-06-21", latitude: 39.937967, longitude: 116.417592,
+    timezone: "Asia/Shanghai", countryCode: "CN", method: "diyanet-experimental" };
+  assert.deepEqual(structuredClone(browser.calculatePrayerEvents(beijing)), calculatePrayerEvents(beijing));
+  const murmansk = { date: "2027-12-21", latitude: 69.016856, longitude: 33.115506,
+    timezone: "Europe/Moscow", method: "portugal" };
+  const result = browser.explainPrayerEvents(murmansk);
+  assert.deepEqual(structuredClone(result), explainPrayerEvents(murmansk));
+  assert.ok(result.events.dhuhr.utcMinute < result.events.asr.utcMinute);
+});

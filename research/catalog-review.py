@@ -29,6 +29,15 @@ translations = json.loads((catalog/"translations.json").read_text())
 previous = release("v1.2.0")
 with (catalog/"research/names-1.3.csv").open() as stream:
     names = {r["location_id"]: r for r in csv.DictReader(stream)}
+# Keep the 1.2 evidence checks above independent of subsequent point changes.
+revised = {
+    "3Y23L": [47.60621, -122.33207],
+    "NJCPV": [68.79833, 16.54165],
+    "ERCVS": [66.10856, 28.17186],
+    "NU4FZ": [-7.75854, 147.59593],
+    "QWGZH": [1.28967, 103.85007],
+    "QXCX7": [49.04839, 8.9975],
+}
 rows = []
 for current in json.loads((catalog/"locations.json").read_text()):
     k = current["id"]
@@ -67,6 +76,9 @@ for current in json.loads((catalog/"locations.json").read_text()):
         sources = []
     else:
         assert current["timezone"] == r["timezone"]
+    if k in revised:
+        xy = revised[k]
+        sources = ["https://github.com/AzanAir/location-catalog/blob/main/LOCATION-REVIEW.md"]
     assert xy == [current["latitude"], current["longitude"]]
     if name["geonames"]:
         sources.append("https://www.geonames.org/"+name["geonames"]+"/")

@@ -227,7 +227,7 @@ export function computePrayerTimesForDay(
     return { isValid: false };
   }
 
-  return {
+  const result: ValidPrayerTimesResult = {
     isValid: true, estimatedFajr, estimatedIsha,
     fajr: roundedMinute(
       dateByAddingMinutes(fajrTime, fajrAdjustment),
@@ -255,6 +255,18 @@ export function computePrayerTimesForDay(
       calculationParameters.rounding,
     ),
   };
+
+  // AzanAir: reject a rounded tie before accepting a polar candidate.
+  // Explanation replay uses unrounded times but must select the same candidate.
+  const minute = calculationParameters.rounding === 'none'
+    ? (date: Date) => roundedMinute(date).getTime()
+    : (date: Date) => date.getTime();
+  const ordered = [result.fajr, result.sunrise, result.dhuhr, result.asr,
+    result.maghrib, result.isha].map(minute);
+  if (ordered.some((time, i) => i > 0 && time <= ordered[i - 1])) {
+    return { isValid: false };
+  }
+  return result;
 }
 
 /**

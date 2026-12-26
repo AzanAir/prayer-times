@@ -3,7 +3,8 @@
 The solar engine in `src/vendor/adhan` and its compiled output derive from
 [Batoul Apps adhan-js](https://github.com/batoulapps/adhan-js/tree/42f9e64c00b32866485fad369bb74edf4e03674b/src).
 The snapshot includes both commits in PR 243. AzanAir changed calendar date
-access to UTC to isolate the calculation from the host time zone.
+access to UTC to isolate the calculation from the host time zone and checks
+the order of adjusted, rounded events before selecting a polar substitute.
 
 The MIT License (MIT)
 

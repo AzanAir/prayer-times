@@ -235,20 +235,20 @@ test("Darh Obası is a separate Asia footnote in both languages and clock views"
   }
 });
 
-test("the catalog review reconciles 1.3.0 with the published atlas", () => {
+test("the catalog review reconciles 1.4.0 with the published atlas", () => {
   const rows = runInNewContext(read("catalog-data.js")+"\ncatalogReview");
   const {points} = runInNewContext(read("atlas.js")+"\natlas");
   const baseline = new Map(points.map(p => [p[0],p]));
   assert.equal(rows.length,8490);
   assert.equal(new Set(rows.map(r=>r.id)).size,8490);
-  assert.equal(rows.filter(r=>r.prior).length,443);
+  assert.equal(rows.filter(r=>r.prior).length,444);
   assert.equal(rows.find(r=>r.id==="5RGVA").latin,"Aqshi");
   assert.equal(rows.filter(r=>r.days).length,4);
   assert.equal(rows.filter(r=>r.zone!==r.was).length,11);
-  assert.equal(rows.filter(r=>r.prev).length,130);
+  assert.equal(rows.filter(r=>r.prev).length,136);
   assert.equal(rows.filter(r=>r.distance>10).length,8);
   assert.equal(rows.filter(r=>r.initialKm>10).length,67);
-  assert.equal(rows.filter(r=>r.initialKm && r.prev).length,59);
+  assert.equal(rows.filter(r=>r.initialKm && r.prev).length,60);
   assert.doesNotMatch(read("catalog-data.js")+read("catalog.js"),/diyanet|calendar|takvim/i);
   assert.equal(rows.filter(r=>r.kind==="review").length,23);
   for (const r of rows) {

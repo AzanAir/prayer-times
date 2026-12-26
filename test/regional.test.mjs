@@ -58,3 +58,20 @@ test("the 22.18° boundary keeps direct and seasonal clocks on opposite sides",(
     }
   }
 });
+
+test("Asian estimates require reviewed country and zone pairs and preserve the model", () => {
+  for (const [countryCode, timezone, latitude, longitude, profile] of [
+    ["CN", "Asia/Shanghai", 39.937967, 116.417592, "solar-16"],
+    ["kz", "Asia/Almaty", 43.25249, 76.9115, "solar-16"],
+    ["GE", "Asia/Tbilisi", 41.69411, 44.83368, "solar-17"],
+  ]) {
+    const input = { ...base, latitude, longitude, timezone, countryCode };
+    const result = events(input);
+    assert.deepEqual(result, events({ ...input, diyanetProfile: profile }));
+    assert.ok(Object.values(result).every(e => e.estimated));
+    assert.throws(() => events({ ...input, countryCode: undefined }), /unsupported_profile/);
+    assert.throws(() => events({ ...input, countryCode: "US" }), /unsupported_profile/);
+    assert.throws(() => events({ ...input, timezone: "Asia/Hovd" }), /unsupported_profile/);
+  }
+  assert.throws(() => events({ ...base, countryCode: "CN" }), /unsupported_profile/);
+});
