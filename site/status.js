@@ -30,7 +30,7 @@ mount(()=>{
     const id=name.toLowerCase().replace(" ","-");
     return `<article id="${id}" class="panel"><small><a href="https://www.npmjs.com/package/@azanair/${id}/v/${v}">npm · v${v} ↗</a></small><h2>${name}</h2>
     <a href="https://github.com/AzanAir/${id}/blob/main/CHANGELOG.md">${t("Full changelog","Tüm sürüm notları")} ↗</a>
-    ${logs[i].map(([version,en,tr])=>`<h3>v${version}</h3>${version===logs[i][0][0] && version!==v ? `<small>${t("Unreleased","Henüz yayımlanmadı")}</small>` : ""}<p>${t(en,tr)}</p>`).join("")}
+    ${logs[i].map(([version,en,tr])=>`<h3>v${version}</h3>${version===logs[i][0][0] ? `<a href="https://github.com/AzanAir/${id}/releases/tag/v${version}">GitHub Releases ↗</a>` : ""}<p>${t(en,tr)}</p>`).join("")}
     <h3>${t("Scope and limits","Kapsam ve sınırlar")}</h3><p>${news}</p><p>${limit}</p><a href="${urlFor(path)}">${t("Explore","İncele")} →</a></article>`;
   }).join("")+
   `</div><p class="note">MIT · <a href="https://github.com/batoulapps/adhan-js">adhan-js</a> · <a href="https://www.geonames.org/">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) · <a href="https://www.naturalearthdata.com/">Natural Earth</a></p>`;

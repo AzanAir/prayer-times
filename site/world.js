@@ -229,7 +229,7 @@ function worldStudy(t, detailed) {
       <div class="scroll" tabindex="0"><table>${head(t("Country or territory","Ülke veya bölge"))}<tbody>
       ${countries.map(c=>line(names.of(c)+" · "+c,worldResults[c].slice(1),i)).join("")}</tbody></table></div></details>`;
   }
-  return `<section class="panel" id="world"><small>${t("Preview","Önizleme")} · Prayer Times 0.4.0 · Location Catalog 1.4.1</small>
+  return `<section class="panel" id="world"><small>Prayer Times 0.4.0 · Location Catalog 1.4.1</small>
     <h2>${t("2027 · 750 places across six continents","2027 · Altı kıtada 750 konum")}</h2>
     <p>${t("We compared six daily times using the experimental world profile with the seasonal option. For northern polar years, it estimates missing events at the original latitude.","Deneysel world profilinin seasonal seçeneğiyle günde altı vakti karşılaştırdık. Kuzeyde kutup koşullarının görüldüğü yıllarda bu seçenek eksik vakitleri aynı enlemde takdir eder.")}</p>
     <div class="scroll" tabindex="0"><table>${head(t("Polar option","Kutup seçeneği"))}<tbody>${line("seasonal",counts,2)}</tbody></table></div>

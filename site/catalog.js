@@ -105,8 +105,8 @@ mount(()=>{
   const countries = [...new Set(reviewRows.map(r=>r.code))].sort((a,b)=>countryName(a).localeCompare(countryName(b),tr?"tr":"en"));
   main.innerHTML=heading(`<a href="${urlFor("libraries.html")}#location-catalog">← Location Catalog</a> · ${t("Release notes","Sürüm notları")}`,
     t("Location catalog review","Konum kataloğu incelemesi"),
-    t("The 1.4.1 preview updates the points for Bodø and Murmansk. All 8,490 IDs, names, country codes and time zones are unchanged from 1.4.0.",
-      "1.4.1 önizlemesinde Bodø ve Murmansk koordinatları güncellendi. 1.4.0 sürümündeki 8.490 kimlik, ad, ülke kodu ve saat dilimi korundu."))+
+    t("Version 1.4.1 updates the points for Bodø and Murmansk. All 8,490 IDs, names, country codes and time zones are unchanged from 1.4.0.",
+      "1.4.1 sürümünde Bodø ve Murmansk koordinatları güncellendi. 1.4.0 sürümündeki 8.490 kimlik, ad, ülke kodu ve saat dilimi korundu."))+
     `<section class="panel" id="review">
     <div class="tools">${Object.entries(categories).map(([k,label])=>`<button data-filter="${k}">${label} · ${fmt(counts[k])}</button>`).join("")}</div>
     <div class="review-filters">

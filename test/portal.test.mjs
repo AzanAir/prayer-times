@@ -194,7 +194,7 @@ test("the API guide and search list only the two package releases",()=>{
 });
 
 test("package guides pin npm versions and keep offline downloads in both languages",()=>{
-  for(const [name,version] of [["prayer-times","0.3.0"],["location-catalog","1.4.0"]]){
+  for(const [name,version,npmVersion] of [["prayer-times","0.4.0","0.3.0"],["location-catalog","1.4.1","1.4.0"]]){
     for(const tr of [false,true]){
       const main={};
       runInNewContext(read("libraries.js"),{
@@ -208,10 +208,10 @@ test("package guides pin npm versions and keep offline downloads in both languag
       const archive=downloads+file;
       assert.ok(main.innerHTML.includes('href="'+releases+'tag/v'+version+'"'));
       assert.equal(main.innerHTML.includes('href="'+downloads+'locations.json"'),name==="location-catalog");
-      assert.ok(main.innerHTML.includes("npm install --save-exact @azanair/"+name+"@"+version));
+      assert.ok(main.innerHTML.includes("npm install --save-exact @azanair/"+name+"@"+npmVersion));
       assert.ok(main.innerHTML.includes('href="'+archive+'"'));
       assert.ok(main.innerHTML.includes("npm install ./"+file));
-      assert.ok(main.innerHTML.includes("https://www.npmjs.com/package/@azanair/"+name+"/v/"+version));
+      assert.ok(main.innerHTML.includes("https://www.npmjs.com/package/@azanair/"+name+"/v/"+npmVersion));
     }
   }
 });
@@ -290,7 +290,8 @@ test("release history stays accessible for both libraries",()=>{
     const log=readFileSync(new URL("../CHANGELOG.md",import.meta.url),"utf8");
     for(const [,v] of log.matchAll(/^## (\d\S*)/gm))assert.ok(main.innerHTML.includes(">v"+v+"<"));
     assert.ok(main.innerHTML.includes(">v1.4.1<"));
-    assert.equal(main.innerHTML.split(tr?"Henüz yayımlanmadı":"Unreleased").length,3);
+    assert.ok(main.innerHTML.includes("prayer-times/releases/tag/v0.4.0"));
+    assert.ok(main.innerHTML.includes("location-catalog/releases/tag/v1.4.1"));
     assert.doesNotMatch(main.innerHTML,/npmjs.com[^"]+\/v\/(0\.4\.0|1\.4\.1)"/);
   }
 });
