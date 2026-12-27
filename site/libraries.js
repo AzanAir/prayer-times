@@ -45,7 +45,6 @@ function renderLibrary(){
     ["createCountryLookup(rows, boundaries?)",t("Exact catalog points take priority. For other coordinates, supply your own GeoJSON or expect null.","Öncelik katalogla tam eşleşen koordinatlardadır. Diğer noktalar için kendi GeoJSON verinizi sağlayın. Aksi halde sonuç null olur.")]],
   ];
   const name=packages[selected], version=["0.4.0","1.4.1"][selected];
-  const npmVersion=["0.3.0","1.4.0"][selected];
   const sources=[
     ["src/index.ts#L85","src/index.ts#L59","src/index.ts#L130","src/index.ts#L317","src/index.ts#L412","src/ramadan.ts#L7","src/methods.ts#L38","src/index.ts#L90","src/index.ts#L109"],
     ["index.mjs#L1","localize.mjs#L8","localize.mjs#L21","localize.mjs#L32","search.mjs#L9","search.mjs#L37","country.mjs#L53"],
@@ -58,10 +57,9 @@ function renderLibrary(){
     `<div class="library"><aside>${titles.map((n,i)=>`<a href="#${packages[i]}" ${i===selected?'aria-current="page"':""}>${n}</a>`).join("")}</aside>
     <article><small>@azanair/${name} · ${version}</small><h2>${titles[selected]}</h2><a href="${urlFor("status.html")}#${name}">${t("Changelog","Sürüm geçmişi")} →</a><p>${descriptions[selected]}</p>
     ${selected === 1 ? `<p><a href="${urlFor("catalog.html")}">${t("Changes since 1.1.0 and sources →","1.1.0 sonrası değişiklikler ve kaynaklar →")}</a></p>` : ""}
-    ${npmVersion!==version ? `<p><a href="${downloads}/${file}">${t("Download from GitHub","GitHub’dan indir")} · v${version} (.tgz)</a></p><pre><code>npm install ./${file}</code></pre>` : ""}
     <h3>${t("Install with npm","npm ile kurulum")}</h3>
-    <p><a href="https://www.npmjs.com/package/@azanair/${name}/v/${npmVersion}">@azanair/${name} · npm v${npmVersion} ↗</a></p>
-    <pre><code>npm install --save-exact @azanair/${name}@${npmVersion}</code></pre>
+    <p><a href="https://www.npmjs.com/package/@azanair/${name}/v/${version}">@azanair/${name} · npm v${version} ↗</a></p>
+    <pre><code>npm install --save-exact @azanair/${name}@${version}</code></pre>
     <details><summary>${t("Offline installation","Çevrimdışı kurulum")}</summary>
     <p><a href="${downloads}/${file}">${t("Download the package","Paketi indir")} (.tgz)</a>
     ${name === "location-catalog" ? ` · <a href="${downloads}/locations.json">${t("Download locations.json","locations.json dosyasını indir")}</a>` : ""}
