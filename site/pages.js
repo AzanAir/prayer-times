@@ -47,7 +47,8 @@ function home() {
  <p>${t("Choose a place or enter coordinates. Your device calculates local prayer times, even offline.","Bir yer seçin veya koordinat girin. Cihazınız namaz vakitlerini internet olmadan da yerel saate göre hesaplar.")}</p>
  <div class="actions">${link("calculator.html", t("Calculate prayer times →", "Vakitleri hesapla →"), "primary")}
  ${link("libraries.html", t("Library guide", "Kütüphane rehberi"))}
- ${link("map.html", t("Explore the map", "Haritayı keşfet"))}</div></div>
+ ${link("map.html", t("Explore the map", "Haritayı keşfet"))}
+ ${link("status.html",t("Changelog","Sürüm geçmişi"))}</div></div>
  <img src="dusk.svg" alt="" width="360" height="360"></section>
  <div class="shelf">${packages.map(([id,name,desc,v])=>`<a href="libraries.html?lang=${t("en","tr")}#${id}"><small>v${v}</small><h2>${name} <span>↗</span></h2><p>${desc}</p></a>`).join("")}</div>
  <p class="study-link">${link("accuracy.html",t("2027 · Compare prayer times with Diyanet by continent →","2027 · Kıtalara göre Diyanet takvimiyle uyumu incele →"))}</p>
@@ -255,6 +256,7 @@ function diyanet() {
   <div class="actions">${link("calculator.html",t("Open calculator →","Hesaplayıcıyı aç →"),"primary")}
   <a href="#rules">${t("Rule sources ↓","Kural kaynakları ↓")}</a>
   <a href="https://namazvakitleri.diyanet.gov.tr/">${t("Official calendar ↗","Resmî takvim ↗")}</a></div></section>
+  ${worldStudy(t,false)}
   <div class="content-grid">
   <section class="panel"><h2>${t("Which angles apply?", "Hangi açılar kullanılır?")}</h2>
   <p>${t("In Türkiye the model uses 18° for dawn and 17° for Isha. It rounds to seconds first. The northern seasonal model uses 18° and 16°.", "Türkiye’de model imsak için 18°, yatsı için 17° kullanır. Önce saniyeye yuvarlar. Kuzeydeki mevsimsel modelde bu açılar 18° ve 16° olur.")}</p>
@@ -270,7 +272,7 @@ function diyanet() {
   </section>
   </div>
   <section class="panel">
-  <h2 id="annual">${t("2027 · 78 cities, 365 days","2027 · 78 şehir, 365 gün")}</h2>
+  <h2 id="annual">${t("Earlier study · 78 cities in 2027","Önceki çalışma · 2027’de 78 şehir")}</h2>
   <p>${t("We checked six prayer times per day against Diyanet’s archive. After adjusting Winnipeg’s winter clock to UTC−5, every time in all 78 cities was within one minute.", "Her gün altı vakti Diyanet arşiviyle karşılaştırdık. Winnipeg’in kış saatlerini UTC−5’e uyarladıktan sonra 78 şehrin tamamında fark en fazla bir dakika oldu.")}</p>
   <p class="note">${t("This measures agreement with the archive. Some records also helped us develop the model. For 28 cities we estimated coordinates from winter calendars and checked them against geographic records.", "Sonuçlar bu arşivle uyumu gösterir. Bazı kayıtları modeli geliştirirken de kullandık. 28 şehrin koordinatlarını kış takvimlerinden tahmin edip coğrafi kayıtlarla kontrol ettik.")}</p>
   <div class="actions">${link("diyanet/chart.html",t("Explore monthly differences by city →","Şehirlere göre aylık farkları incele →"))}
@@ -288,14 +290,16 @@ function diyanet() {
   <section class="panel">
   <div class="content-grid">
   <div><h2>${t("Using the estimate","Tahmin nasıl kullanılır?")}</h2>
-  <p>${t("Pass the local calendar date, decimal coordinates, an IANA time zone and the two-letter country code to calculateDiyanetEstimate. Confirm the country near borders. Read dayOffset with time when a prayer crosses midnight. An unsupported profile or missing sunrise requires another source.", "calculateDiyanetEstimate işlevine yerel tarihi, ondalık koordinatları, IANA saat dilimini ve iki harfli ülke kodunu verin. Sınıra yakın konumlarda ülkeyi doğrulayın. Gece yarısını aşan vakitlerde time ile birlikte dayOffset değerini okuyun. Profil desteklenmiyorsa veya güneş doğmuyorsa başka bir kaynağa başvurun.")}</p>
+  <p>${t("Pass the local calendar date, decimal coordinates, an IANA time zone and the two-letter country code to calculateDiyanetEstimate. Confirm the country near borders. Read dayOffset with time when a prayer crosses midnight. If the selected policy cannot resolve the day, use another source.", "calculateDiyanetEstimate işlevine yerel tarihi, ondalık koordinatları, IANA saat dilimini ve iki harfli ülke kodunu verin. Sınıra yakın konumlarda ülkeyi doğrulayın. Gece yarısını aşan vakitlerde time ile birlikte dayOffset değerini okuyun. Seçilen yöntem o gün için sonuç vermezse başka bir kaynağa başvurun.")}</p>
   </div>
   <pre class="scroll"><code>calculateDiyanetEstimate({
   date: "2027-06-21",
   latitude: 40.43489,
   longitude: -3.678245,
   timezone: "Europe/Madrid",
-  countryCode: "ES"
+  countryCode: "ES",
+  diyanetProfile: "world",
+  polar: "seasonal"
 })</code></pre>
   </div>
   <details><summary>${t("Earlier study · 37 cities","Önceki çalışma · 37 şehir")}</summary>

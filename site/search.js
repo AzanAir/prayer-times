@@ -45,7 +45,7 @@ const docsIndex = [
     "diyanet/index.html",
     "Experimental Diyanet",
     "Deneysel Diyanet",
-    "Study country profiles, high latitude rules, and the 78-city Diyanet calendar comparison."
+    "Study country profiles, high latitude rules, and the 750-place Diyanet calendar comparison."
   ],
   [
     "catalog.html",
@@ -55,8 +55,8 @@ const docsIndex = [
   ],
   [
     "diyanet/chart.html",
-    "Monthly differences by city",
-    "Şehirlere göre aylık farklar",
+    "Earlier study · Monthly differences by city",
+    "Önceki çalışma · Şehirlere göre aylık farklar",
     "Compare raw and adjusted monthly differences for six daily events in 78 cities."
   ],
   [
@@ -69,13 +69,13 @@ const docsIndex = [
     "accuracy.html",
     "Diyanet calendar comparison by continent",
     "Kıtalara göre Diyanet takvimiyle uyum",
-    "See how often AzanAir’s calculated prayer times match Diyanet’s published times exactly or within one minute. Explore results by continent and see where data is missing."
+    "Compare 750 places across 204 country and territory codes under two experimental polar policies. Explore exact matches and one-minute differences."
   ],
   [
     "status.html",
-    "Versions and limits",
-    "Sürümler ve sınırlar",
-    "Review package releases, polar limitations and map coverage."
+    "Changelog",
+    "Sürüm geçmişi",
+    "Prayer Times and Location Catalog releases, changes and limitations."
   ],
   [
     "methods/mwl.html",

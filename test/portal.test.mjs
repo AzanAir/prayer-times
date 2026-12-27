@@ -259,3 +259,35 @@ test("the catalog review reconciles 1.4.0 with the published atlas", () => {
   assert.ok(read("libraries.js").includes("catalog.html") && read("pages.js").includes("id=R42R9"));
   assert.ok(read("catalog.html").includes("catalog-data.js"));
 });
+
+test("both current comparison pages share the 750-place raw calendar totals",()=>{
+  const {worldResults,worldStudy}=runInNewContext(read("world.js")+"\n;({worldResults,worldStudy})");
+  const rows=Object.values(worldResults);
+  assert.equal(rows.length,204);
+  assert.equal(new Set(rows.map(r=>r[0])).size,6);
+  assert.deepEqual([1,2,3,4,6,7].map(i=>rows.reduce((n,r)=>n+r[i],0)),
+    [750,1641522,1480622,1597514,1459049,1582322]);
+  for(const [,n,total,a,b,,c,d] of rows){
+    assert.ok(a<=b && b<=total && c<=d && d<=total && total<=n*2190);
+  }
+  for(const path of ["accuracy.html","diyanet/index.html"])assert.match(read(path),/world\.js/);
+  for(const tr of [false,true]){
+    const html=worldStudy((a,b)=>tr?b:a,true);
+    assert.ok(html.includes(tr?"1.641.522":"1,641,522"));
+    assert.equal((html.match(/<tr>/g)||[]).length,427);
+  }
+});
+
+test("release history stays accessible for both libraries",()=>{
+  for(const tr of [true,false]){
+    const main={};
+    runInNewContext(read("status.js"),{main,mount:f=>f(),t:(a,b)=>tr?b:a,heading:()=>"",urlFor:p=>p});
+    for(const id of ["prayer-times","location-catalog"]){
+      assert.ok(main.innerHTML.includes('id="'+id+'"'));
+      assert.ok(main.innerHTML.includes(id+"/blob/main/CHANGELOG.md"));
+    }
+    const log=readFileSync(new URL("../CHANGELOG.md",import.meta.url),"utf8");
+    for(const [,v] of log.matchAll(/^## (\S+)/gm))assert.ok(main.innerHTML.includes(">v"+v+"<"));
+    assert.ok(main.innerHTML.includes(">v1.4.0<"));
+  }
+});

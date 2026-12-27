@@ -79,3 +79,19 @@ canonical links and social tags with `npm run build:site`. Capture
 The canonical site is https://docs.azanair.com/. Cloudflare builds and publishes
 from `main` after verification. See [deployment instructions](../RELEASING.md#documentation-hosting).
 Set `DOCS_BASE` only to preview alternate metadata in a separate checkout.
+
+### Before publishing either library
+
+- Compare both changelogs with the bilingual summaries in status.js. Check
+  home, navigation, package versions, download URLs and tagged API source
+  lines. Exercise the calculator and its copied example with new options.
+- Review map, catalog, guide, method pages and examples against the release.
+  Rebuild generated assets, metadata and search. Check every route in both
+  languages at mobile and laptop widths.
+- For a new calendar study, replay each policy with the tagged library and
+  catalog. Count six readings per available day using absolute circular
+  clock differences. Update only grouped totals in world.js and their tests.
+  Verify both accuracy and Diyanet pages, retain earlier study labels and
+  document missing days and location ambiguities. Keep raw calendars private.
+- Run npm run check, review the generated diff, then verify the deployed
+  version.json commit and the changed pages after an authorized docs push.

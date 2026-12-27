@@ -11,12 +11,12 @@ const pages=[
  ["compare.html","Compare methods","Yöntemleri karşılaştır","Compare two prayer time methods at one place and date. See differences in minutes."],
  ["guide.html","Why do prayer times differ?","Namaz vakitleri neden değişir?","Explore twilight angles, shadows, seasonal changes and rounding."],
  ["methods/index.html","Calculation methods","Hesaplama yöntemleri","Learn the rules of 21 prayer time profiles and the experimental Diyanet estimate."],
- ["diyanet/index.html","Experimental Diyanet","Deneysel Diyanet","Study country profiles, high latitude rules, and the 78-city Diyanet calendar comparison."],
+ ["diyanet/index.html","Experimental Diyanet","Deneysel Diyanet","Study country profiles, high latitude rules, and the 750-place Diyanet calendar comparison."],
  ["catalog.html","Location catalog review","Konum kataloğu incelemesi","Compare names, coordinates and time zones for 8,490 locations with sources and release history."],
- ["diyanet/chart.html","Monthly differences by city","Şehirlere göre aylık farklar","Compare raw and adjusted monthly differences for six daily events in 78 cities."],
+ ["diyanet/chart.html","Earlier study · Monthly differences by city","Önceki çalışma · Şehirlere göre aylık farklar","Compare raw and adjusted monthly differences for six daily events in 78 cities."],
  ["diyanet/comparison.html","Earlier study · 13 cities","Önceki çalışma · 13 şehir","Explore the historical 13-city Diyanet comparison."],
- ["accuracy.html","Diyanet calendar comparison by continent","Kıtalara göre Diyanet takvimiyle uyum","See how often AzanAir’s calculated prayer times match Diyanet’s published times exactly or within one minute. Explore results by continent and see where data is missing."],
- ["status.html","Versions and limits","Sürümler ve sınırlar","Review package releases, polar limitations and map coverage."],
+ ["accuracy.html","Diyanet calendar comparison by continent","Kıtalara göre Diyanet takvimiyle uyum","Compare 750 places across 204 country and territory codes under two experimental polar policies. Explore exact matches and one-minute differences."],
+ ["status.html","Changelog","Sürüm geçmişi","Prayer Times and Location Catalog releases, changes and limitations."],
 ];
 const labels={mwl:"Muslim World League · Dünya İslam Birliği",isna:"Islamic Society of North America · Kuzey Amerika İslam Topluluğu",egypt:"Egypt · Mısır",france:"France · Fransa",jakim:"JAKIM Malaysia · Malezya",kemenag:"Kemenag Indonesia · Endonezya",russia:"Russia · Rusya",tehran:"Tehran · Tahran",karachi:"Karachi · Karaçi",qatar:"Qatar · Katar",kuwait:"Kuwait · Kuveyt",gulf:"Gulf · Körfez",jordan:"Jordan · Ürdün",singapore:"Singapore · Singapur",morocco:"Morocco · Fas",portugal:"Portugal · Portekiz",algeria:"Algeria · Cezayir",tunisia:"Tunisia · Tunus",moonsighting:"Moonsighting Committee",dubai:"Dubai","umm-al-qura":"Umm al-Qura · Ümmü’l-Kurâ"};
 for(const method of methods){

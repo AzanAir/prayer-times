@@ -1,8 +1,8 @@
 let city="ISTANBUL · TR",slot="all",mode="aligned";
 mount(()=>{
   const cities=Object.keys(months).sort();
-  main.innerHTML=heading("Diyanet · 2027",t("Monthly differences by city","Şehirlere göre aylık farklar"),t("Choose one of 78 cities. We compared experimental estimates with 365 days of Diyanet records. Each bar shows the average gap in minutes, counting both early and late times as positive.","78 şehirden birini seçin. Deneysel tahminleri Diyanet’in 365 günlük arşiviyle karşılaştırdık. Her çubuk o ayın ortalama farkını dakika olarak gösterir. Erken ve geç vakitlerde farkın mutlak değerini aldık."))+
-  `<section class="panel"><div class="inputs three">
+  main.innerHTML=heading(t("Earlier study · 2027","Önceki çalışma · 2027"),t("Monthly differences by city","Şehirlere göre aylık farklar"),t("Choose one of 78 cities. We compared experimental estimates with 365 days of Diyanet records. Each bar shows the average gap in minutes, counting both early and late times as positive.","78 şehirden birini seçin. Deneysel tahminleri Diyanet’in 365 günlük arşiviyle karşılaştırdık. Her çubuk o ayın ortalama farkını dakika olarak gösterir. Erken ve geç vakitlerde farkın mutlak değerini aldık."))+
+  `<p><a href="${urlFor("accuracy.html")}#world">${t("See the 750-place comparison","750 konumluk karşılaştırmaya git")} →</a></p><section class="panel"><div class="inputs three">
   <label>${t("City","Şehir")}<select id="city">${cities.map(c=>`<option>${c}</option>`).join("")}</select></label>
   <label>${t("Event","Vakit")}<select id="slot"><option value="all">${t("All six","Altı vakit")}</option>${eventLabels().map((name,i)=>`<option value="${i}">${name}</option>`).join("")}</select></label>
   <label>${t("Clock","Saat farkı")}<select id="mode"><option value="aligned">${t("Aligned","Düzeltilmiş")}</option><option value="raw">${t("Raw archive","Ham arşiv")}</option></select></label></div>

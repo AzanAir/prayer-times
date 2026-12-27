@@ -16,6 +16,7 @@ function page(path, section, title, method = "", assets) {
   <link rel="stylesheet" href="${root}style.css">
   <script defer src="${root}navigation.js"></script>
   ${assets ? [...assets,"portal",section].map(file=>`<script defer src="${root}${file}.js"></script>`).join("\n  ") : section === "diyanet" ? `<script defer src="${root}annual.js"></script>
+  <script defer src="${root}world.js"></script>
   <script defer src="${root}rules.js"></script>` : `<script defer src="${root}examples.js"></script>`}
   ${assets ? "" : `<script defer src="${root}pages.js"></script>`}
 </head>
@@ -37,7 +38,7 @@ page("map.html","map","Location atlas","",["atlas"]);
 page("compare.html","compare","Compare methods","",["engine","atlas"]);
 page("catalog.html","catalog","Location catalog review","",["catalog-data"]);
 page("diyanet/chart.html","chart","Monthly differences by city","",["months"]);
-page("status.html","status","Versions and limits","",[]);
+page("status.html","status","Changelog","",[]);
 page("methods/index.html", "methods", "Calculation methods");
 page("diyanet/index.html", "diyanet", "Diyanet");
 for (const method of methods)
@@ -47,5 +48,5 @@ for (const method of methods)
     method + " prayer times",
     method,
   );
-page("accuracy.html","accuracy","Diyanet calendar comparison by continent","",["coverage","annual","supplement"]);
+page("accuracy.html","accuracy","Diyanet calendar comparison by continent","",["coverage","annual","supplement","world"]);
 await import("./metadata.mjs");

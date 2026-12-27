@@ -10,7 +10,7 @@ test("annual comparison reconciles all four views in both languages", () => {
     navigation() {}, language: false, section: "diyanet", root: "../",
     document: {body:{dataset:{}}, querySelector:()=>main, getElementById:id=>controls[id]}
   };
-  const source = ["annual","rules","pages"].map(name =>
+  const source = ["annual","world","rules","pages"].map(name =>
     readFileSync(new URL("../site/"+name+".js",import.meta.url),"utf8")).join("\n");
   const data = runInNewContext(source+"\nannual",context);
   assert.match(main.innerHTML,/id="rule-transition"/);

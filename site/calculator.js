@@ -67,6 +67,7 @@ function translate() {
     zoneLabel: t("Time zone", "Saat dilimi"),
     latLabel: t("Latitude", "Enlem"),
     lonLabel: t("Longitude", "Boylam"),
+    profileLabel: t("Experimental profile", "Deneysel profil"),
     methodLabel: t("Method", "Yöntem"),
     ruleLabel: t("Asr", "İkindi"),
     polarLabel: t("Polar policy", "Kutup kuralı"),
@@ -88,6 +89,10 @@ function translate() {
   };
   for (const [id, value] of Object.entries(text)) ui(id).textContent = value;
   document.title = text.title + " · AzanAir";
+  select("worldPolicy", [
+    ["", t("Default", "Varsayılan")],
+    ...["seasonal","seasonal-horizon","nearest-latitude","unresolved"].map(key=>[key,"world · "+key]),
+  ]);
   select("rule", [
     ["standard", t("Standard · 1×", "Standart · 1×")],
     ["hanafi", t("Hanafi · 2×", "Hanefî · 2×")],
@@ -109,6 +114,8 @@ function draw() {
   ui("error").textContent = "";
   ui("ramadanField").hidden = ui("method").value !== "umm-al-qura";
   const experimental = ui("method").value === "diyanet-experimental";
+  ui("worldPolicy").closest("label").hidden = !experimental;
+  ui("countryLabel").textContent = ui("worldPolicy").value ? t("Country code","Ülke kodu") : t("Country code (optional)", "Ülke kodu (isteğe bağlı)");
   ui("country").disabled = !experimental;
   ui("country").closest("label").hidden = !experimental;
   for (const id of ["rule","polar","limit"]) ui(id).closest("label").hidden = experimental;
@@ -138,6 +145,10 @@ function draw() {
       delete options.madhab;
       delete options.highLatitude;
       delete options.polar;
+      if (ui("worldPolicy").value) {
+        options.diyanetProfile = "world";
+        options.polar = ui("worldPolicy").value;
+      }
       const code = ui("country").value.trim().toUpperCase();
       if (code) options.countryCode = code;
     }
