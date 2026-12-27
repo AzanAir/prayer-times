@@ -1,8 +1,9 @@
 // Run after npm run build. Input is a local catalog followed by optional,
 // private 2027 arrays of {id,days:[[date,fajr,rise,noon,asr,set,isha],...]}.
 import { readFileSync } from "node:fs";
+import { calendarPoint } from "./calendar-point.mjs";
 import assert from "node:assert/strict";
-import { calculateDiyanetEstimate } from "../dist/index.js";
+import { estimate as calculateDiyanetEstimate } from "./replay-estimate.mjs";
 import { byCode } from "./continent-groups.mjs";
 
 const read = file => JSON.parse(readFileSync(file, "utf8"));
@@ -55,9 +56,9 @@ for (const point of locations) {
 
 const seen = new Map();
 for (const archive of archives) {
-  for (const { id, days } of read(archive)) {
-    const point = byId.get(id);
-    assert(point, id);
+  for (const record of read(archive)) {
+    const { id, days } = record;
+    const point = calendarPoint(byId, record);
     if (seen.has(id)) {
       assert.deepEqual(days, seen.get(id), "Conflicting reference days for " + id);
       continue;

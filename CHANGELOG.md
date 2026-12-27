@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 (unreleased)
+
+- Breaking change. Removed the experimental `seasonal-horizon` option.
+  For northern polar estimates, explicitly choose `polar: "seasonal"` with
+  `diyanetProfile: "world"` and review the resulting schedules. Existing
+  seasonal calculations and defaults are unchanged.
+
 ## 0.3.0 (2026-12-27)
 
 - Use event-time solar positions, separate rise and set checks and the previous evening for the last dawn in the opt-in northern seasonal-horizon trial.

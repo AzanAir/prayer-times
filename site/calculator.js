@@ -91,7 +91,7 @@ function translate() {
   document.title = text.title + " · AzanAir";
   select("worldPolicy", [
     ["", t("Default", "Varsayılan")],
-    ...["seasonal","seasonal-horizon","nearest-latitude","unresolved"].map(key=>[key,"world · "+key]),
+    ...["seasonal","nearest-latitude","unresolved"].map(key=>[key,"world · "+key]),
   ]);
   select("rule", [
     ["standard", t("Standard · 1×", "Standart · 1×")],

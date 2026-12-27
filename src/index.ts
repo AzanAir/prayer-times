@@ -25,7 +25,7 @@ export interface PrayerOptions {
   longitude: number;
   timezone: string | OffsetResolver;
   method: Method | Uppercase<Method> | ExperimentalMethod;
-  polar?: "seasonal" | "seasonal-horizon" | "nearest-latitude" | "nearest-day" | "unresolved" | "civil-day";
+  polar?: "seasonal" | "nearest-latitude" | "nearest-day" | "unresolved" | "civil-day";
   highLatitude?: "angle" | "seventh" | "half";
   ramadanNight?: boolean;
   /** Optional two-letter catalog country code for experimental Diyanet. */
@@ -101,7 +101,7 @@ export interface DiyanetEstimateOptions {
   timezone: string;
   countryCode: string;
   /** World mode can opt into northern seasonal estimates or a substitute latitude. */
-  polar?: "seasonal" | "seasonal-horizon" | "nearest-latitude" | "unresolved";
+  polar?: "seasonal" | "nearest-latitude" | "unresolved";
   diyanetProfile?: DiyanetProfile | "world";
 }
 
@@ -318,8 +318,18 @@ export function calculateOvernightEvents(options: PrayerOptions): PrayerEvents {
   return validateSchedule(overnightEvents(options, true));
 }
 
+const polarOptions = new Set<NonNullable<PrayerOptions["polar"]>>([
+  "seasonal", "nearest-latitude", "nearest-day", "unresolved", "civil-day",
+]);
+
+function validatePolarOption(options: PrayerOptions) {
+  if (options.polar !== undefined && !polarOptions.has(options.polar))
+    throw new RangeError("Invalid polar policy");
+}
+
 function overnightEvents(options: PrayerOptions, checkReminder: boolean): PrayerEvents {
   if (isExperimental(options.method)) return calculatePrayerEvents(options);
+  validatePolarOption(options);
   const civil = { ...options, polar: "civil-day" as const };
   const start = calendarDay(options.date);
   const zone = offsetResolver(options.timezone);
@@ -445,8 +455,8 @@ function experimentalEvents(options: PrayerOptions): PrayerEvents {
     : world || (latitude > 0 && (regional || european || (typeof timezone === "string" &&
         timezone.startsWith("America/") && longitude < 0)));
 
-  const seasonal = options.polar === "seasonal" || options.polar === "seasonal-horizon"
-    ? options.polar : undefined;
+  validatePolarOption(options);
+  const seasonal = options.polar === "seasonal" ? options.polar : undefined;
   if (!world && seasonal) throw new RangeError("Invalid world polar policy");
   if (world && !seasonal && options.polar !== undefined && options.polar !== "unresolved" &&
       options.polar !== "nearest-latitude") throw new RangeError("Invalid world polar policy");

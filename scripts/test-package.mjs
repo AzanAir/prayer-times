@@ -25,6 +25,8 @@ try {
     assert.ok(files.some(f => f === entry || f.startsWith(entry + "/")), entry);
   writeFileSync(join(temp,"package.json"), JSON.stringify({private:true,type:"module"}));
   npm(temp,"install",join(temp,tar.filename));
+  for (const file of files.filter(path => path.startsWith("dist/") && path.endsWith(".d.ts")))
+    assert.ok(!readFileSync(join(temp,"node_modules",pkg.name,file), "utf8").includes("seasonal-horizon"), file);
   writeFileSync(join(temp,"check.mjs"), `import assert from "node:assert/strict";
 import { calculatePrayerEvents, calculateDiyanetEstimate, methods } from "@azanair/prayer-times";
 assert.equal(methods.length,21);
@@ -33,15 +35,16 @@ assert.ok(events.fajr.utcMinute < events.sunrise.utcMinute);
 const polar = { date:"2027-06-21", latitude:78.2186, longitude:15.64007,
   timezone:"Arctic/Longyearbyen", countryCode:"SJ", diyanetProfile:"world" };
 assert.throws(() => calculateDiyanetEstimate(polar), /local_prayer_unresolved/);
-for (const policy of ["seasonal", "seasonal-horizon"]) {
-  const times = calculateDiyanetEstimate({...polar, polar:policy});
+assert.throws(() => calculateDiyanetEstimate({...polar, polar:"seasonal-horizon"}), /polar policy/);
+{
+  const times = calculateDiyanetEstimate({...polar, polar:"seasonal"});
   assert.equal(times.maghrib.utcMinute - times.sunrise.utcMinute, 1140);
   assert.equal(times.fajr.estimated, true);
 }
 `);
   for (const guide of ["rules.md", "rules.tr.md"]) {
     const rules = readFileSync(join(temp,"node_modules",pkg.name,"docs",guide),"utf8");
-    assert.ok(rules.includes('<a id="polar"></a>') && rules.includes("seasonal-horizon"), guide);
+    assert.ok(rules.includes('<a id="polar"></a>') && !rules.includes("seasonal-horizon"), guide);
   }
   for (const file of files.filter(path => path.endsWith(".md"))) {
     const path = join(temp,"node_modules",pkg.name,file);

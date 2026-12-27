@@ -5,6 +5,7 @@ mount(()=>{
   ];
   const logs=[
     [
+      ["0.4.0","Removed seasonal-horizon. Choose seasonal explicitly for the daily polar model. Existing seasonal times are unchanged.","seasonal-horizon kaldırıldı. Günlük kutup modeli için seasonal seçin. Mevcut seasonal vakitleri değişmedi."],
       ["0.3.0","Worldwide estimates, two polar options, updated clock rules and default UTC validation.","Dünya genelinde tahmin, iki kutup seçeneği, güncel saat kuralları ve varsayılan UTC doğrulaması."],
       ["0.2.2","Updated documentation links and npm homepage.","Dokümantasyon bağlantıları ve npm ana sayfası güncellendi."],
       ["0.2.1","Bilingual quick starts, examples and validation notes.","İki dilde başlangıç rehberi, örnekler ve doğrulama notları eklendi."],
@@ -14,6 +15,7 @@ mount(()=>{
       ["0.1.0-beta.1","Initial methods, time zones and experimental Türkiye model.","İlk yöntemler, saat dilimleri ve deneysel Türkiye modeli yayımlandı."]
     ],
     [
+      ["1.4.1","Updated the points for Bodø and Murmansk. All IDs, names and time zones are unchanged.","Bodø ve Murmansk koordinatları güncellendi. Tüm kimlikler, adlar ve saat dilimleri korundu."],
       ["1.4.0","Six coordinate updates, the full name of Tuxtla Gutiérrez and better search labels. All IDs retained.","Altı konumun koordinatları güncellendi. Tuxtla Gutiérrez’in tam adı geri geldi. Arama etiketleri iyileştirildi ve tüm kimlikler korundu."],
       ["1.3.1","Updated documentation links and npm homepage.","Dokümantasyon bağlantıları ve npm ana sayfası güncellendi."],
       ["1.3.0","Revised 443 labels and corrected Aqshi’s time zone. Added Latin spellings.","443 etiket ve Aqshi’nin saat dilimi düzeltildi. Latin harfli adlar eklendi."],
@@ -28,7 +30,7 @@ mount(()=>{
     const id=name.toLowerCase().replace(" ","-");
     return `<article id="${id}" class="panel"><small><a href="https://www.npmjs.com/package/@azanair/${id}/v/${v}">npm · v${v} ↗</a></small><h2>${name}</h2>
     <a href="https://github.com/AzanAir/${id}/blob/main/CHANGELOG.md">${t("Full changelog","Tüm sürüm notları")} ↗</a>
-    ${logs[i].map(([version,en,tr])=>`<h3>v${version}</h3><p>${t(en,tr)}</p>`).join("")}
+    ${logs[i].map(([version,en,tr])=>`<h3>v${version}</h3>${version===logs[i][0][0] && version!==v ? `<small>${t("Unreleased","Henüz yayımlanmadı")}</small>` : ""}<p>${t(en,tr)}</p>`).join("")}
     <h3>${t("Scope and limits","Kapsam ve sınırlar")}</h3><p>${news}</p><p>${limit}</p><a href="${urlFor(path)}">${t("Explore","İncele")} →</a></article>`;
   }).join("")+
   `</div><p class="note">MIT · <a href="https://github.com/batoulapps/adhan-js">adhan-js</a> · <a href="https://www.geonames.org/">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) · <a href="https://www.naturalearthdata.com/">Natural Earth</a></p>`;

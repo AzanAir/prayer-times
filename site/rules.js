@@ -122,20 +122,20 @@ const ruleGuide = {
         "Kuzey kutup bölgelerinde takdir"
       ],
       [
-        "For a year with a missing sunrise or sunset, the northern 16° world model offers two experimental estimates. Both use adjusted noon ±150 minutes on polar nights and ±570 minutes during midnight sun. Estimated Maghrib can precede physical sunset. When Asr is missing or tied with noon, we place it one minute later for scheduling. The June 21 bounds and seasonal direction apply before clock changes.",
-        "Kuzeydeki 16° dünya modelinde yılın bir bölümünde Güneş doğmuyor veya batmıyorsa iki deneysel seçenek vardır. Kutup gecesinde doğuş ve akşam düzeltilmiş öğleden 150 dakika önce ve sonra, gece yarısı güneşinde 570 dakika önce ve sonra takdir edilebilir. Takdir edilen akşam fiziksel gün batımından önce olabilir. İkindi oluşmazsa veya öğleyle çakışırsa sıralamayı korumak için öğleden bir dakika sonraya alınır. Mevsim yönü ve 21 Haziran sınırları saat değişimlerinden önce uygulanır."
+        "For a year with a missing sunrise or sunset, the northern 16° world model uses the experimental seasonal policy. It applies adjusted noon ±150 minutes on polar nights and ±570 minutes during midnight sun. Estimated Maghrib can precede physical sunset. When Asr is missing or tied with noon, we place it one minute later for scheduling. The June 21 bounds and seasonal direction apply before clock changes.",
+        "Kuzeydeki 16° dünya modelinde yılın bir bölümünde Güneş doğmuyor veya batmıyorsa seasonal seçeneğiyle takdir yapılabilir. Kutup gecesinde doğuş ve akşam düzeltilmiş öğleden 150 dakika önce ve sonra, gece yarısı güneşinde 570 dakika önce ve sonra takdir edilebilir. Takdir edilen akşam fiziksel gün batımından önce olabilir. İkindi oluşmazsa veya öğleyle çakışırsa sıralamayı korumak için öğleden bir dakika sonraya alınır. Mevsim yönü ve 21 Haziran sınırları saat değişimlerinden önce uygulanır."
       ]
     ],
     [
       "horizon",
       "FG",
       [
-        "Seasonal and horizon options",
-        "Mevsim ve ufuk seçenekleri"
+        "Seasonal transition",
+        "Mevsim geçişi"
       ],
       [
-        "The seasonal option uses a daily solar approximation and caps the autumn transition at 20 days. The seasonal-horizon option uses event-time solar positions with a horizon of −50 arcminutes, checks rise and set separately and uses the preceding sunset for the last dawn. The transition can exceed 20 days if sunrise exists at the dawn crossover or sunset at the Isha crossover. These are experimental choices. Abrupt changes are possible. The original seasonal model used Longyearbyen 2027 for calibration.",
-        "seasonal seçeneği günlük Güneş yaklaşımını kullanır ve sonbahar geçişini 20 günle sınırlar. seasonal-horizon seçeneği −50 yay dakikası ufuk açısıyla her olayın kendi anındaki Güneş konumunu kullanır. Doğuş ve batış ayrı hesaplanır. Son fiziksel imsak için önceki akşamın batışı esas alınır. İmsak geçişinde doğuş, yatsı geçişinde batış varsa geçiş 20 günü aşabilir. Bunlar deneysel tercihlerdir ve ani değişimler görülebilir. İlk seasonal modeli Longyearbyen’in 2027 takvimiyle geliştirildi."
+        "The seasonal policy uses a daily solar approximation. In polar years it limits autumn interpolation to 20 days. The return to solar times can be abrupt. The model was calibrated using Longyearbyen’s 2027 calendar.",
+        "seasonal seçeneği günlük Güneş yaklaşımını kullanır. Kutup koşullarının görüldüğü yıllarda sonbahar geçişini 20 günle sınırlar. Astronomik vakitlere dönüşte ani değişimler olabilir. Modeli Longyearbyen’in 2027 takvimiyle geliştirdik."
       ]
     ]
   ]

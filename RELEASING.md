@@ -1,7 +1,7 @@
-# Preparing 0.3.0
+# Preparing 0.4.0
 
 1. Start from a clean checkout of main. Inspect the release range, authors,
-   third-party notices and changelog. Review the intended tag `v0.3.0`.
+   third-party notices and changelog. Review the intended tag `v0.4.0`.
 2. Run `npm ci --ignore-scripts` and `npm run check`. Confirm that CI passed
    for the release commit and generated files match the source.
 3. Run `npm pack --dry-run` and inspect the file list. Review the license

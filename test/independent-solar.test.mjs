@@ -29,7 +29,7 @@ test("solar crossings agree with independent event times across hemispheres", ()
   }
 });
 
-test("polar horizon trial preserves UTC order and day lengths through a leap year", () => {
+test("seasonal policy preserves UTC order and day lengths through a leap year", () => {
   for (const [latitude, longitude, countryCode, timezone] of [
     [68.79833, 16.54165, "NO", "Europe/Oslo"],
     [78.2186, 15.64007, "SJ", "Arctic/Longyearbyen"],
@@ -38,7 +38,7 @@ test("polar horizon trial preserves UTC order and day lengths through a leap yea
     for (let ms = Date.UTC(2027, 0, 1); ms < Date.UTC(2029, 0, 1); ms += 86400000) {
       const date = new Date(ms).toISOString().slice(0, 10);
       const events = calculateDiyanetEstimate({ latitude, longitude, countryCode, timezone,
-        date, diyanetProfile: "world", polar: "seasonal-horizon" });
+        date, diyanetProfile: "world", polar: "seasonal" });
       for (const key of ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"]) {
         assert.ok(events[key].utcMinute > last, date + " " + key);
         last = events[key].utcMinute;

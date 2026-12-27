@@ -113,9 +113,10 @@ be synthetic even without a `proxyLatitude`. A missing or tied Asr is placed
 one minute after noon to keep events ordered. The model can still return
 `local_prayer_unresolved`. See [assumptions and limits](rules.md#polar).
 
-Use `polar: "seasonal-horizon"` with the world profile for event-time
-solar positions in northern years with a missing rise or set. The last
-physical dawn uses the preceding sunset. The autumn transition may exceed
-20 days if the corresponding rise or set exists at the crossover.
-Times may differ throughout the year. Both policies keep the original
-coordinates. The same estimation, ordering and uncertainty limits apply.
+## Polar transitions
+
+The 20-day autumn limit can cause a sudden change when the model returns
+to astronomical dawn. In Sveagruva on 29 October 2027, the estimate was
+05:00 and the published time was 05:21. In Narvik, the largest difference
+in 2027 was four minutes. The model uses the same rules in both places.
+Check the published local calendar before scheduling alerts on these dates.

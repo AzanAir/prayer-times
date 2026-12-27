@@ -14,8 +14,6 @@ longitude and corrected obliquity. Both regions use a horizon altitude
 of −0.833°, a seven-minute lead at sunrise, five minutes added at noon,
 four at Asr and seven at sunset.
 
-This section describes the daily model. In a northern polar year, the [seasonal-horizon option](rules.md#polar) of the world profile uses event-time solar positions instead.
-
 - **Türkiye** uses Europe/Istanbul or Asia/Istanbul, with the original
   approximate bounds of 35.5–42.5° N and 25.5–45° E. Dawn and dusk use
   18° and 17°. Round to seconds, then to minutes.

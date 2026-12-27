@@ -72,6 +72,6 @@ retains its legacy daily approximation for comparison.
 
 The external archive supplied 1,641,522 clocks after excluding 163
 incomplete days. Within one minute, the old trial had 1,597,692 and the
-new trial had 1,582,322. This includes the unresolved Kirovsk pairing.
+new trial had 1,582,322. This historical run includes the former Kirovsk mismatch.
 All 724 other locations were unchanged. Both seasonal and nearest-latitude
 replays matched their pre-change outputs on the same inputs.

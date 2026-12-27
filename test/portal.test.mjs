@@ -235,7 +235,7 @@ test("Darh Obası is a separate Asia footnote in both languages and clock views"
   }
 });
 
-test("the catalog review reconciles 1.4.0 with the published atlas", () => {
+test("the catalog review reconciles 1.4.1 with the published atlas", () => {
   const rows = runInNewContext(read("catalog-data.js")+"\ncatalogReview");
   const {points} = runInNewContext(read("atlas.js")+"\natlas");
   const baseline = new Map(points.map(p => [p[0],p]));
@@ -245,7 +245,7 @@ test("the catalog review reconciles 1.4.0 with the published atlas", () => {
   assert.equal(rows.find(r=>r.id==="5RGVA").latin,"Aqshi");
   assert.equal(rows.filter(r=>r.days).length,4);
   assert.equal(rows.filter(r=>r.zone!==r.was).length,11);
-  assert.equal(rows.filter(r=>r.prev).length,136);
+  assert.equal(rows.filter(r=>r.prev).length,138);
   assert.equal(rows.filter(r=>r.distance>10).length,8);
   assert.equal(rows.filter(r=>r.initialKm>10).length,67);
   assert.equal(rows.filter(r=>r.initialKm && r.prev).length,60);
@@ -265,16 +265,17 @@ test("both current comparison pages share the 750-place raw calendar totals",()=
   const rows=Object.values(worldResults);
   assert.equal(rows.length,204);
   assert.equal(new Set(rows.map(r=>r[0])).size,6);
-  assert.deepEqual([1,2,3,4,6,7].map(i=>rows.reduce((n,r)=>n+r[i],0)),
-    [750,1641522,1480622,1597514,1459049,1582322]);
-  for(const [,n,total,a,b,,c,d] of rows){
-    assert.ok(a<=b && b<=total && c<=d && d<=total && total<=n*2190);
+  assert.deepEqual([1,2,3,4].map(i=>rows.reduce((n,r)=>n+r[i],0)),
+    [750,1641522,1483215,1599745]);
+  for(const [,n,total,a,b] of rows){
+    assert.ok(a<=b && b<=total && total<=n*2190);
   }
   for(const path of ["accuracy.html","diyanet/index.html"])assert.match(read(path),/world\.js/);
   for(const tr of [false,true]){
     const html=worldStudy((a,b)=>tr?b:a,true);
     assert.ok(html.includes(tr?"1.641.522":"1,641,522"));
-    assert.equal((html.match(/<tr>/g)||[]).length,427);
+    assert.equal((html.match(/<tr>/g)||[]).length,3+1+6+rows.length);
+    assert.ok(!html.includes("seasonal-horizon"));
   }
 });
 
@@ -287,7 +288,9 @@ test("release history stays accessible for both libraries",()=>{
       assert.ok(main.innerHTML.includes(id+"/blob/main/CHANGELOG.md"));
     }
     const log=readFileSync(new URL("../CHANGELOG.md",import.meta.url),"utf8");
-    for(const [,v] of log.matchAll(/^## (\S+)/gm))assert.ok(main.innerHTML.includes(">v"+v+"<"));
-    assert.ok(main.innerHTML.includes(">v1.4.0<"));
+    for(const [,v] of log.matchAll(/^## (\d\S*)/gm))assert.ok(main.innerHTML.includes(">v"+v+"<"));
+    assert.ok(main.innerHTML.includes(">v1.4.1<"));
+    assert.equal(main.innerHTML.split(tr?"Henüz yayımlanmadı":"Unreleased").length,3);
+    assert.doesNotMatch(main.innerHTML,/npmjs.com[^"]+\/v\/(0\.4\.0|1\.4\.1)"/);
   }
 });

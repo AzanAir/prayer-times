@@ -2,12 +2,9 @@
 // Rule evidence: [solar angles](../docs/rules.md#solar) and [margins](../docs/rules.md#margins).
 // Diyanet proceedings, Aşıkkaya, pp. 222–223 (historical account):
 // https://www2.diyanet.gov.tr/dinisleriyuksekkurulu/Documents/G%C3%9CNCEL%20D%C4%B0N%C4%B0%20MESELELER%20V.pdf#page=112
-import SolarTime from "./vendor/adhan/SolarTime.js";
 import A from "./vendor/adhan/Astronomical.js";
 
 export type DiyanetProfile = "solar-16" | "solar-17" | "seasonal-16";
-
-type PolarSeason = "seasonal" | "seasonal-horizon";
 
 const deg = Math.PI / 180;
 const dayMs = 86_400_000;
@@ -50,41 +47,12 @@ function solar(day: number, lat: number, lon: number, ishaAngle: number) {
   };
 }
 
-// The horizon trial uses event-time declination. At a polar boundary the
-// Sun can rise without setting on the same solar day, or vice versa.
-function horizonSolar(day: number, latitude: number, longitude: number) {
-  const sun = new SolarTime(new Date(day * dayMs), { latitude, longitude });
-  const declination = A.interpolate(
-    sun.solar.declination, sun.prevSolar.declination, sun.nextSolar.declination,
-    sun.transit / 24,
-  );
-  return {
-    depth: 90 - latitude - declination,
-    times: [
-      sun.hourAngle(-18, false) * 60,
-      sun.sunrise * 60 - 7,
-      sun.transit * 60 + 5,
-      sun.afternoon(1) * 60 + 4,
-      sun.sunset * 60 + 7,
-      sun.hourAngle(-16, true) * 60,
-    ],
-  };
-}
-
 // Northern seasonal model, calibrated against the 2027 study. All values
 // remain fractional UTC minutes until the final event conversion.
-function seasonalYear(year: number, lat: number, lon: number, forceSeasonal: boolean, policy?: PolarSeason) {
+function seasonalYear(year: number, lat: number, lon: number, forceSeasonal: boolean, policy?: "seasonal") {
   const start = Date.UTC(year, 0, 1) / dayMs;
   const days = Date.UTC(year + 1, 0, 1) / dayMs - start;
-  // Check both crossings at their own times before deciding whether this
-  // is a polar year. Below 65° N there is no northern midnight sun.
-  const physical = policy === "seasonal-horizon" && lat >= 65
-    ? Array.from({ length: days }, (_, i) => horizonSolar(start + i, lat, lon))
-    : undefined;
-  const horizonTrial = physical?.some(({ times }) =>
-    !Number.isFinite(times[1]) || !Number.isFinite(times[4]));
-  const raw = physical && horizonTrial ? physical :
-    Array.from({ length: days }, (_, i) => solar(start + i, lat, lon, 16));
+  const raw = Array.from({ length: days }, (_, i) => solar(start + i, lat, lon, 16));
   const rows = raw.map(({ times }) => times.slice());
   const missingHorizon = rows.some(t => !Number.isFinite(t[1]) || !Number.isFinite(t[4]));
   const polar = missingHorizon && policy !== undefined && lat > 0;
@@ -117,7 +85,7 @@ function seasonalYear(year: number, lat: number, lon: number, forceSeasonal: boo
   const depth = raw[peak].depth;
   // [Empirical summer threshold](../docs/rules.md#transition), tested in research/summer-cutoffs.md.
   if (!forceSeasonal && depth > 22.18) return result;
-  const shallow = horizonTrial ? rows.every(t => Number.isFinite(t[0])) : depth >= 18;
+  const shallow = depth >= 18;
   const first = shallow ? peak : rows.findIndex(t => !Number.isFinite(t[0]));
   if (first < 1) return result;
   let last = first;
@@ -129,10 +97,7 @@ function seasonalYear(year: number, lat: number, lon: number, forceSeasonal: boo
   // Preserve the fraction of the night from sunset to the last physical
   // dawn. Where dawn always occurs, use the shortest night instead.
   const reference = shallow ? peak : first - 1;
-  const [fajr, rise] = raw[reference].times;
-  // A dawn belongs to the night that began the previous evening.
-  const evening = horizonTrial ? raw[reference - 1] ?? horizonSolar(start - 1, lat, lon) : raw[reference];
-  const set = evening.times[4];
+  const [fajr, rise, , , set] = raw[reference].times;
   const divisor = 48 * (1440 + rise - set) / (1440 + fajr - set);
   function estimate(t: number[]) {
     t[1] = Math.max(t[1], t[2] - 570);
@@ -178,12 +143,8 @@ function seasonalYear(year: number, lat: number, lon: number, forceSeasonal: boo
       while (raw[end] && !(direction * (raw[end].times[slot] - anchor) >= 20))
         end += sign;
       if (!raw[end]) throw new RangeError("local_prayer_unresolved");
-      // Longyearbyen loses its horizon before the autumn crossover.
-      // Where sunrise still occurs on that date, the horizon trial lets
-      // the ramp meet the solar clock instead of cutting it short.
       const distance = Math.abs(end - edge) - 1;
-      const extend = policy === "seasonal-horizon" && Number.isFinite(raw[end].times[slot === 0 ? 1 : 4]);
-      const span = polar && sign > 0 && !extend ? Math.min(20, distance) : distance;
+      const span = polar && sign > 0 ? Math.min(20, distance) : distance;
       for (let n = 1; n <= span; n++)
         rows[edge + sign * n][slot] = anchor + direction * 20 * (n / span);
     }
@@ -199,7 +160,7 @@ export function experimentalMinutes(
   lon: number,
   turkey: boolean,
   profile?: DiyanetProfile,
-  policy?: PolarSeason,
+  policy?: "seasonal",
 ) {
   let times: number[];
   let polar = false;
@@ -212,7 +173,7 @@ export function experimentalMinutes(
     const forceSeasonal = profile === "seasonal-16";
     if (
       !cached ||
-      ((cached.missingHorizon || lat >= 65) && cached.policy !== policy) ||
+      (cached.missingHorizon && cached.policy !== policy) ||
       cached.forceSeasonal !== forceSeasonal ||
       cached.lat !== lat ||
       cached.lon !== lon ||

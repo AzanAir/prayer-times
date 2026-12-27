@@ -69,7 +69,7 @@ const docsIndex = [
     "accuracy.html",
     "Diyanet calendar comparison by continent",
     "Kıtalara göre Diyanet takvimiyle uyum",
-    "Compare 750 places across 204 country and territory codes under two experimental polar policies. Explore exact matches and one-minute differences."
+    "Compare 750 places across 204 country and territory codes using the experimental seasonal policy. Explore exact matches and one-minute differences."
   ],
   [
     "status.html",

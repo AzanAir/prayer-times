@@ -56,14 +56,14 @@ Yıllık en düşük gece derinliği için 22,18° eşiğini, en kısa gece refe
 
 ## Kuzey kutup bölgelerinde takdir
 
-Kuzeydeki 16° dünya modelinde yılın bir bölümünde Güneş doğmuyor veya batmıyorsa iki deneysel seçenek vardır. Kutup gecesinde doğuş ve akşam düzeltilmiş öğleden 150 dakika önce ve sonra, gece yarısı güneşinde 570 dakika önce ve sonra takdir edilebilir. Takdir edilen akşam fiziksel gün batımından önce olabilir. İkindi oluşmazsa veya öğleyle çakışırsa sıralamayı korumak için öğleden bir dakika sonraya alınır. Mevsim yönü ve 21 Haziran sınırları saat değişimlerinden önce uygulanır.
+Kuzeydeki 16° dünya modelinde yılın bir bölümünde Güneş doğmuyor veya batmıyorsa seasonal seçeneğiyle takdir yapılabilir. Kutup gecesinde doğuş ve akşam düzeltilmiş öğleden 150 dakika önce ve sonra, gece yarısı güneşinde 570 dakika önce ve sonra takdir edilebilir. Takdir edilen akşam fiziksel gün batımından önce olabilir. İkindi oluşmazsa veya öğleyle çakışırsa sıralamayı korumak için öğleden bir dakika sonraya alınır. Mevsim yönü ve 21 Haziran sınırları saat değişimlerinden önce uygulanır.
 
 [TRT’nin aktardığı kongre kararları](https://www.trthaber.com/haber/guncel/uluslararasi-namaz-vakitleri-kongresi-sona-erdi-612071.html) · [İGMG açıklaması, 3–6. maddeler](https://camiahaber.com/2022/12/08/igmg-din-istisare-kurulundan-ortak-takvim-aciklamasi/)
 
 <a id="horizon"></a>
 
-## Mevsim ve ufuk seçenekleri
+## Mevsim geçişi
 
-seasonal seçeneği günlük Güneş yaklaşımını kullanır ve sonbahar geçişini 20 günle sınırlar. seasonal-horizon seçeneği −50 yay dakikası ufuk açısıyla her olayın kendi anındaki Güneş konumunu kullanır. Doğuş ve batış ayrı hesaplanır. Son fiziksel imsak için önceki akşamın batışı esas alınır. İmsak geçişinde doğuş, yatsı geçişinde batış varsa geçiş 20 günü aşabilir. Bunlar deneysel tercihlerdir ve ani değişimler görülebilir. İlk seasonal modeli Longyearbyen’in 2027 takvimiyle geliştirildi.
+seasonal seçeneği günlük Güneş yaklaşımını kullanır. Kutup koşullarının görüldüğü yıllarda sonbahar geçişini 20 günle sınırlar. Astronomik vakitlere dönüşte ani değişimler olabilir. Modeli Longyearbyen’in 2027 takvimiyle geliştirdik.
 
 [ABD Deniz Gözlemevi’nin astronomik tanımları](https://aa.usno.navy.mil/faq/RST_defs) · [AMJA’nın kutup bölgelerinde takdir değerlendirmesi](https://www.amjaonline.org/fatwa/en/21730/polar-prayer-times-fasting)

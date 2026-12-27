@@ -60,7 +60,9 @@ console.log(day.isha.time, day.isha.estimated); // 22:52 true
 
 Türkiye profili Meeus hesabını kullanır ve önce saniyeye yuvarlar. Kuzey modeli son astronomik fecri, doğrusal geçişi ve asgari gece ve gündüz sürelerini kullanır. `turkey-experimental` adı da geçerlidir. Resmî vakitler için Diyanet takvimine başvurun.
 
-[2027 araştırmasında](https://github.com/AzanAir/prayer-times/blob/main/research/annual-2027.md) Winnipeg kış saatlerini UTC−5’e uyarladıktan sonra 78 şehirde 170.820 vaktin 161.239’u tam eşleşti. Tümü bir dakika içinde kaldı. Bazı konumlar takvimlerden tahmin edildi. Raporda ham sonuçlar da bulunur.
+[2027 karşılaştırmasında](https://docs.azanair.com/accuracy?lang=tr) 750 konumu `diyanetProfile: "world"` ve `polar: "seasonal"` ile inceledik. Saatleri düzeltmeden 1.641.522 vaktin 1.483.215’i birebir eşleşti, 1.599.745’i bir dakika içinde kaldı. Eksik 163 günü dışarıda bıraktık. [Kutup geçişi örnekleri](diyanet.tr.md#kutup-geçişleri)
+
+[Önceki 2027 araştırmasında](https://github.com/AzanAir/prayer-times/blob/main/research/annual-2027.md) Winnipeg kış saatlerini UTC−5’e uyarladıktan sonra 78 şehirde 170.820 vaktin 161.239’u tam eşleşti. Tümü bir dakika içinde kaldı. Bazı konumlar takvimlerden tahmin edildi. Raporda ham sonuçlar da bulunur.
 
 [37 şehirlik önceki çalışmada](https://github.com/AzanAir/prayer-times/blob/main/research/seasonal-validation.md) eklenen sekiz şehirde katalog noktalarını değiştirmeden 17.520 vaktin 17.130’unda fark en fazla bir dakika oldu. Kış verisine göre konum ayarlama deneyi kütüphanede uygulanmaz.
 
@@ -100,4 +102,4 @@ node examples/london.mjs
 npm pack
 ```
 
-Başka bir projede `npm install /path/to/azanair-prayer-times-0.3.0.tgz` çalıştırın veya [yayımlanmış arşivleri inceleyin](https://github.com/AzanAir/prayer-times/releases).
+Başka bir projede `npm install /path/to/azanair-prayer-times-0.4.0.tgz` çalıştırın veya [yayımlanmış arşivleri inceleyin](https://github.com/AzanAir/prayer-times/releases).

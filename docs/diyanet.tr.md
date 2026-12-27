@@ -150,9 +150,10 @@ olabilir. İkindi oluşmazsa veya öğleyle aynı dakikaya denk gelirse vakit
 sırasını korumak için öğleden bir dakika sonraya alınır. Bazı günlerde
 `local_prayer_unresolved` hatası yine mümkündür. [Modelin sınırları](rules.tr.md#polar)
 
-`world` profilinde `polar: "seasonal-horizon"` kuzeyde doğuş veya batışın
-eksik olduğu yıllarda Güneş’in konumunu her olayın kendi anında hesaplar.
-Son fiziksel imsak için önceki akşamın batışı esas alınır. Sonbahar
-geçişinde imsak için doğuş, yatsı için batış varsa 20 günlük sınır
-aşılabilir. Tahminler yıl boyunca farklılaşabilir. İki seçenek de
-koordinatları korur. Takvimle uyum astronomik doğruluğun ölçüsü değildir.
+## Kutup geçişleri
+
+Sonbahardaki 20 günlük sınır, astronomik imsağa dönüşte ani bir değişime
+yol açabilir. Sveagruva’da 29 Ekim 2027 için tahmin 05:00, takvimdeki
+imsak 05:21’di. Narvik’te 2027 boyunca en büyük fark dört dakikaydı.
+Model iki şehirde de aynı kuralları uygular. Geçiş günleri için bildirim
+planlamadan önce yayımlanmış yerel takvimi kontrol edin.

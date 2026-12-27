@@ -32,9 +32,12 @@ Neither the map nor study snapshots are included in the prayer-times npm package
 
 ## Calendar agreement and coverage
 
-[AzanAir vs. Diyanet — Prayer Time Comparison by Continent](../site/accuracy.html) separates three questions.
+[AzanAir vs. Diyanet — Prayer Time Comparison by Continent](../site/accuracy.html) shows the current comparison and earlier studies.
 
-* The 305-place comparison pools the original 78 raw city rows and 227
+* The current study uses 749 catalog points and the separate Leningrad
+  Kirovsk reference. See [world coverage](world-coverage.md). In the
+  2027 raw comparison, 163 partial-calendar days are excluded.
+* The historical 305-place comparison pools the original 78 raw city rows and 227
   additional successful estimates. The original adjusted sample remains
   selectable. Each sample has a raw view and a local-clock view marked ¹.
   See [clock evidence](profile-trial.md#clock-review) for the applicable records.

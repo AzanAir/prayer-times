@@ -87,7 +87,13 @@ uses the last astronomical dawn, a linear twilight transition and minimum
 day and night lengths. The alias `turkey-experimental` remains available.
 Use Diyanet’s published calendar when official times are required.
 
-The 2027 archive comparison covers 78 cities. See `research/annual-2027.md` in the source tree.
+The [2027 comparison](https://docs.azanair.com/accuracy?lang=en) used
+`diyanetProfile: "world"` and `polar: "seasonal"` for 750 places. Of
+1,641,522 readings, 1,483,215 matched exactly and 1,599,745 were within
+one minute without clock adjustments. We excluded 163 missing days.
+See [polar transition examples](diyanet.md#polar-transitions).
+
+The earlier 2027 archive comparison covers 78 cities. See `research/annual-2027.md` in the source tree.
 After aligning Winnipeg winter times to UTC−5, 161,239 of 170,820 readings
 matched exactly and all were within one minute. The report includes raw results. These results include calibrated points.
 
@@ -129,7 +135,7 @@ location list to the calculator. This package contains no district database.
 Use Node.js 24 for development. Run `npm ci`, `npm test` and
 `node examples/london.mjs`. To install the built package in another project,
 run `npm pack` and install the archive with
-`npm install /path/to/azanair-prayer-times-0.3.0.tgz`.
+`npm install /path/to/azanair-prayer-times-0.4.0.tgz`.
 
 ## Research
 

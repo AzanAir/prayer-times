@@ -18,7 +18,7 @@ npm install @azanair/prayer-times
 
 Node.js 22.12 veya üzerini kullanın. ESM paketi TypeScript türlerini içerir. Çalışırken ek paket gerektirmez.
 
-**0.3.0 geçişi** — Vakitler sıralı değilse `local_prayer_unresolved`, öğle seçilen yerel günün dışındaysa `local_prayer_outside_day` hatasını ele alın. [Deneysel dünya profili ve kutup seçenekleri](docs/diyanet.tr.md) yalnızca seçildiğinde çalışır. Takdir edilen doğuş ve batış saatleri fiziksel olaylardan farklı olabilir.
+**0.4.0 sürümüne geçiş** — Deneysel `seasonal-horizon` seçeneği kaldırıldı. Günlük model için `diyanetProfile: "world"` ve `polar: "seasonal"` seçin. Bildirimleri planlamadan önce yeni vakitleri kontrol edin. Mevcut seasonal sonuçları değişmedi. [Kutup takdiri ve sınırları](docs/diyanet.tr.md)
 
 ## Londra’da bir gün
 

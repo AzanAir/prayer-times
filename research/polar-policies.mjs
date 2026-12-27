@@ -1,7 +1,8 @@
 // Offline comparison. See polar-policies.md for reference selection and limitations.
 import { readFileSync } from "node:fs";
+import { calendarPoint } from "./calendar-point.mjs";
 import assert from "node:assert/strict";
-import { calculateDiyanetEstimate as estimate } from "../dist/index.js";
+import { estimate } from "./replay-estimate.mjs";
 import SolarTime from "../dist/vendor/adhan/SolarTime.js";
 import { offsetResolver } from "../dist/timezone.js";
 
@@ -59,8 +60,12 @@ function portions(i, base, raw, morning, evening) {
   return times;
 }
 console.log("id,date,sky,method,event,utcRelative,clock,reference,delta,jump,orderError,shortDay,earlySet");
-for (const {id,days} of calendars) {
-  const p = points.get(id), offset = offsetResolver(p.timezone);
+for (const record of calendars) {
+  const {id,days} = record;
+  const p = calendarPoint(points, record);
+  // Leningrad is outside this polar cohort. Its namesake's ephemeris is unrelated.
+  if (!p.id) continue;
+  const offset = offsetResolver(p.timezone);
   const observed = new Map(days.map(([date,...clocks]) => [date,clocks]));
   assert.deepEqual(days.map(d=>d[0]),dates.filter(d=>id!=="ETBMX" || d<"2027-05-01" || d>"2027-08-14"));
   const base = dates.map((_,i)=>publicTimes(p,i,"seasonal-horizon"));

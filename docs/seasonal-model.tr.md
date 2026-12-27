@@ -10,8 +10,6 @@ Standart ikindi kuralı ve adıyla belirtilmiş bir saat dilimi gerekir. Yüksek
 
 Model [adhan-js 244 numaralı öneriyi](https://github.com/batoulapps/adhan-js/issues/244) temel alır. Saat 00:00 UTC için Meeus denklemleriyle Güneş’in geometrik boylamını ve düzeltilmiş eksen eğikliğini hesaplar. Ufuk açısı −0,833° alınır. Güneşin doğuşundan 7 dakika çıkarılır. Öğleye 5, ikindiye 4, gün batımına 7 dakika eklenir.
 
-Bu bölüm günlük yaklaşımı anlatır. Dünya profilindeki [kutup seçeneklerinden](rules.tr.md#polar) `seasonal-horizon`, kutup yıllarında her olayın anındaki Güneş konumunu kullanır.
-
 - **Türkiye** için `Europe/Istanbul` veya `Asia/Istanbul` kullanılır. Yaklaşık sınırlar 35,5–42,5° K ve 25,5–45° D’dir. İmsak açısı 18°, yatsı açısı 17°’dir. Önce saniyeye, ardından dakikaya yuvarlanır.
 - **Kuzey modeli** diğer `Europe/*` bölgelerini, İzlanda, Faroe Adaları, Azorlar, Madeira ve Kanarya Adaları’nı kapsar. `America/*` için nokta ekvatorun kuzeyinde ve Greenwich’in batısında olmalıdır. Konumla uyumlu IANA saat dilimini verin. Hesap için takvim, konuma özel düzeltme veya ağ bağlantısı gerekmez.
 - **Asya** için şu ülke ve saat dilimi çiftleri desteklenir — `CN` (`Asia/Shanghai`), `GE` (`Asia/Tbilisi`), `KZ` (`Asia/Almaty`, `Asia/Atyrau`, `Asia/Qyzylorda`, `Asia/Aqtau`, `Asia/Aqtobe`, `Asia/Qostanay`, `Asia/Oral`). Çin ve Kazakistan kuzey modelini, Gürcistan 17° yatsı açısını kullanır. Bunlar deneysel tahminlerdir. Her yer için resmî takvim uyumu doğrulanmamıştır.

@@ -56,14 +56,14 @@ AzanAir inferred the 22.18° annual minimum night depth, shortest-night referenc
 
 ## Northern polar estimates
 
-For a year with a missing sunrise or sunset, the northern 16° world model offers two experimental estimates. Both use adjusted noon ±150 minutes on polar nights and ±570 minutes during midnight sun. Estimated Maghrib can precede physical sunset. When Asr is missing or tied with noon, we place it one minute later for scheduling. The June 21 bounds and seasonal direction apply before clock changes.
+For a year with a missing sunrise or sunset, the northern 16° world model uses the experimental seasonal policy. It applies adjusted noon ±150 minutes on polar nights and ±570 minutes during midnight sun. Estimated Maghrib can precede physical sunset. When Asr is missing or tied with noon, we place it one minute later for scheduling. The June 21 bounds and seasonal direction apply before clock changes.
 
 [TRT report of congress decisions](https://www.trthaber.com/haber/guncel/uluslararasi-namaz-vakitleri-kongresi-sona-erdi-612071.html) · [IGMG statement, items 3–6](https://camiahaber.com/2022/12/08/igmg-din-istisare-kurulundan-ortak-takvim-aciklamasi/)
 
 <a id="horizon"></a>
 
-## Seasonal and horizon options
+## Seasonal transition
 
-The seasonal option uses a daily solar approximation and caps the autumn transition at 20 days. The seasonal-horizon option uses event-time solar positions with a horizon of −50 arcminutes, checks rise and set separately and uses the preceding sunset for the last dawn. The transition can exceed 20 days if sunrise exists at the dawn crossover or sunset at the Isha crossover. These are experimental choices. Abrupt changes are possible. The original seasonal model used Longyearbyen 2027 for calibration.
+The seasonal policy uses a daily solar approximation. In polar years it limits autumn interpolation to 20 days. The return to solar times can be abrupt. The model was calibrated using Longyearbyen’s 2027 calendar.
 
 [US Naval Observatory solar definitions](https://aa.usno.navy.mil/faq/RST_defs) · [AMJA on polar estimates](https://www.amjaonline.org/fatwa/en/21730/polar-prayer-times-fasting)

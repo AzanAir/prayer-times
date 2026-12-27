@@ -183,14 +183,39 @@ calculation points remain unverified.
 
 The [Murmansk region Kirovsk](https://www.geonames.org/548391/) and
 [Leningrad region Kirovsk](https://www.geonames.org/548392/kirovsk.html)
-are different towns. The calendar labeled Kirovsk matches 57 clocks
-within a minute at the former and all 2,190 at the latter. The source label does not identify a region. The catalog retains the
-Murmansk point. The script flags the pairing and tests the namesake
-separately. A calendar match cannot establish geographic identity.
+are different towns. The [Diyanet 16010 calendar](https://namazvakitleri.diyanet.gov.tr/en-US/16010/prayer-time-for-kirovsk)
+uses the Leningrad comparison point in [the replay](calendar-point.mjs).
+The archive retains its original lookup key NMV5Q. Include the official
+district URL in this record so the replay can verify the source. No saved
+catalog ID is assigned to the Leningrad point.
 
-### Replay after the two point corrections
+On 27 December 2026 the provider showed astronomical sunrise at 09:58,
+sunset at 15:55 and the solar Qibla alignment at 12:00. An independent
+PyEphem calculation gave 09:58, 15:56 and 12:00 for Leningrad. At the
+catalog point in Murmansk Oblast the Sun stayed below the horizon.
+Both towns use Europe/Moscow. This distinguishes the towns without
+assuming the provider's exact coordinates.
 
-Pass `--seasonal-horizon` to `world-coverage.mjs` before the catalog path.
+### Current replay with reviewed Bodø and Murmansk points
+
+The raw 2027 comparison uses 749 catalog points plus the Leningrad
+reference. We checked 273,587 location-days. The two gaps below remain
+excluded. The catalog coverage pass still tests NMV5Q at its own position.
+
+| Policy | Exact | Within one minute | Total |
+| --- | ---: | ---: | ---: |
+| seasonal | 1,483,215 | 1,599,745 | 1,641,522 |
+| seasonal-horizon | 1,461,167 | 1,584,419 | 1,641,522 |
+
+Relative to the 0.3.0 and 1.4.0 replay, the Kirovsk correction accounts
+for 2,133 and 2,129 additional matches within one minute respectively.
+The two geographic changes alone add 98 matches for seasonal. For
+seasonal-horizon they gain 69 and lose 101. Settlement selection uses
+geographic evidence independently of that score.
+
+### Historical replay after Harstad and Posio
+
+Set up the [historical build](polar-policies.md) and pass `--seasonal-horizon` to `world-coverage.mjs` before the catalog path.
 Supply the original archives, the partial Nuuk calendar and the northern
 archive together. The only allowed gaps are the 57 dates in Nuuk and 106
 in Inuvik. The polar reference script also replays the historical points.
@@ -201,7 +226,7 @@ in Inuvik. The polar reference script also replays the historical points.
 | Additional 25 | 54,114 | 51,572 | 51,750 |
 | All 750 | 1,641,522 | 1,597,514 | 1,597,692 |
 
-The raw totals include the ambiguous Kirovsk pairing. Removing it leaves
+Those historical totals include the former Kirovsk mismatch. Removing it leaves
 1,597,635 of 1,639,332 clocks within one minute under the horizon trial.
 Agreement with the calendar is separate from calculation correctness.
 
@@ -212,4 +237,4 @@ now match exactly. At Bodø the 22-day interpolation puts dawn two
 minutes early on September 20–29. In Narvik the 21-day interpolation
 puts dawn three minutes late on October 5. The seasonal policy limits
 both transitions to 20 days. On the revised catalog the horizon trial
-gains 189 clocks and loses 11 against seasonal. The trial remains opt-in.
+gains 189 clocks and loses 11 against seasonal. That trial is now available only for historical research.

@@ -1,13 +1,16 @@
 // Run from the repository after building. Input: local catalog, polar archive.
-// Replay two previous points and a separate namesake alongside the current catalog.
+// Replay current references and historical controls.
+import { calendarPoint } from "./calendar-point.mjs";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { calculateDiyanetEstimate as estimate } from "../dist/index.js";
+import { estimate, policies } from "./replay-estimate.mjs";
 
 const read = file => JSON.parse(readFileSync(file, "utf8"));
 const [catalog, archive] = process.argv.slice(2);
 const points = new Map(read(catalog).map(p => [p.id, p]));
 const historical = new Map([
+  ["WP2YG", [67.277773, 14.394943]],
+  ["3EBFT", [69.016856, 33.115506]],
   ["NJCPV", [68.784817, 16.574323]],
   ["ERCVS", [66.08947, 28.120148]],
 ]);
@@ -20,24 +23,21 @@ const dates = Array.from({ length: 365 }, (_, i) =>
   new Date(Date.UTC(2027, 0, i + 1)).toISOString().slice(0, 10));
 const seen = new Set();
 console.log("archiveId,point,polar,clocks,exact,withinOne,maxDelta,fajrMiss,sunriseMiss,dhuhrMiss,asrMiss,maghribMiss,ishaMiss");
-for (const { id, days } of read(archive)) {
-  const point = points.get(id);
+for (const record of read(archive)) {
+  const { id, days } = record;
+  const point = calendarPoint(points, record);
   assert(point && !seen.has(id), id);
   seen.add(id);
   const expected = id === "ETBMX" && days.length === 259
     ? dates.filter(d => d < "2027-05-01" || d > "2027-08-14") : dates;
   assert.deepEqual(days.map(d => d[0]), expected, id);
-  const samples = [[id === "NMV5Q" ? "catalog-pairing-unconfirmed" : "catalog", point]];
-  if (id === "NMV5Q") {
-    // Separate city, used only to investigate ambiguous calendar metadata.
-    samples.push(["namesake-548392", { ...point, latitude: 59.88002, longitude: 30.99549 }]);
-  }
+  const samples = [[point.id ? "catalog" : "diyanet-16010-geonames-548392", point]];
   if (historical.has(id)) {
     const [latitude, longitude] = historical.get(id);
     samples.push(["historical", { ...point, latitude, longitude }]);
   }
   for (const [label, p] of samples) {
-    for (const polar of ["seasonal", "seasonal-horizon"]) {
+    for (const polar of policies) {
       let previous = -Infinity, exact = 0, within = 0, max = 0;
       const misses = keys.map(() => 0);
       for (const [date, ...reference] of days) {

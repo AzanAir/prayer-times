@@ -31,6 +31,8 @@ with (catalog/"research/names-1.3.csv").open() as stream:
     names = {r["location_id"]: r for r in csv.DictReader(stream)}
 # Keep the 1.2 evidence checks above independent of subsequent point changes.
 revised = {
+    "WP2YG": [67.28267, 14.37513],
+    "3EBFT": [68.96778, 33.09922],
     "3Y23L": [47.60621, -122.33207],
     "NJCPV": [68.79833, 16.54165],
     "ERCVS": [66.10856, 28.17186],
