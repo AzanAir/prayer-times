@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.4.0 (unreleased)
+## 0.4.0 (2026-12-27)
 
 - Breaking change. Removed the experimental `seasonal-horizon` option.
   For northern polar estimates, explicitly choose `polar: "seasonal"` with
