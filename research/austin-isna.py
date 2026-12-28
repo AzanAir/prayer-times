@@ -1,4 +1,4 @@
-"""Private extraction of ICGA 2025 sheets plus independent JPL checks."""
+"""Private extraction of ICGA sheets plus independent JPL checks."""
 import calendar
 import ephem
 import datetime as dt
@@ -17,15 +17,17 @@ kernel=Path(sys.argv[2])
 assert hashlib.sha256(kernel.read_bytes()).hexdigest()=='a20a7139da04cbc462454634918e9a9ca69127044e2cc9d4f9c16e238d2deedc'
 eph=load_file(kernel)
 ts=load.timescale(builtin=True)
-dates=[dt.date(2025,1,1)+dt.timedelta(days=i) for i in range(365)]
+year = int(sys.argv[3]) if len(sys.argv)>3 else 2025
+assert year in (2024,2025)
+dates=[dt.date(year,1,1)+dt.timedelta(days=i) for i in range(365+calendar.isleap(year))]
 start=ts.utc(*zip(*[(d.year,d.month,d.day) for d in dates]))
 zone=ZoneInfo('America/Chicago')
 observer=eph['earth']+wgs84.latlon(30.1678,-97.8225)
 def position(t):
     return observer.at(start+t).observe(eph['sun']).apparent()
 def solve(lo,hi,fn):
-    lo=np.broadcast_to(lo,(365,))
-    hi=np.broadcast_to(hi,(365,))
+    lo=np.broadcast_to(lo,(len(dates),))
+    hi=np.broadcast_to(hi,(len(dates),))
     assert np.all(fn(lo)<0) and np.all(fn(hi)>0)
     for _ in range(26):
         mid=(lo+hi)/2
@@ -48,19 +50,23 @@ site.horizon='-15'
 sheets=[]
 for month in range(1,13):
     file=folder/f'austin{month:02}.pdf'
+    if year==2024:
+        file=folder/(calendar.month_abbr[month].lower()+'24.pdf')
+        if not file.exists():
+            continue
     with pymupdf.open(file) as pdf:
         text=' '.join((' '.join(p.get_text() for p in pdf)).split())
-    for phrase in ['Monthly Prayer Times in Austin',calendar.month_name[month]+' 2025',
+    for phrase in ['Monthly Prayer Times in Austin',calendar.month_name[month]+' '+str(year),
                    'Fajr Sunrise Dhuhr Asr Maghrib Isha','Islamic Society of North America',
                    'Fajr 15.0 degrees, Isha 15.0 degrees','Hanbali, Maliki, Shafi','Daylight Saving Auto']:
         assert phrase in text,(file,phrase)
     printed='30.1678, -97.8225' in text
     assert printed or text.endswith('Latitude/Longitude'),(file,text[-120:])
     table=re.findall(r'\b(\d{2}) \d{1,2} (\w{3}) ((?:\d\d:\d\d [AP]M ){6})',text)
-    assert len(table)==calendar.monthrange(2025,month)[1],(file,len(table))
+    assert len(table)==calendar.monthrange(year,month)[1],(file,len(table))
     rows=[]
     for j,(day,weekday,values) in enumerate(table,1):
-        date=dt.date(2025,month,j)
+        date=dt.date(year,month,j)
         assert j==int(day) and date.strftime('%a')==weekday
         west=-dt.datetime.combine(date,dt.time(12),zone).utcoffset().total_seconds()/60
         times=[minute(c) for c in re.findall(r'\d\d:\d\d [AP]M',values)]

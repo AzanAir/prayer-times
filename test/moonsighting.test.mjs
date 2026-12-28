@@ -376,3 +376,90 @@ test("Every changed Asr in the four-year catalog check has a provider comparison
    assert.equal(s.changes,observed.find(o=>o.year===r.year&&o.id===s.id).local.changed);
  }
 });
+
+test("General twilight with standard Asr preserves the default except for the two explicit margins",async()=>{
+ const {createHash}=await import("node:crypto");
+ const report=JSON.parse(readFileSync(new URL("../site/calendar/review/canada-calendar.json",import.meta.url)));
+ const web=runInNewContext(readFileSync(new URL("../site/engine.js",import.meta.url),"utf8")+"\nAzanAir");
+ const profile={method:"moonsighting",moonsightingProfile:"general-standard",timezone:"America/Toronto"};
+ for(const [name,year] of Object.entries(report.years)){
+  const [latitude,longitude]=name.startsWith("ICC")?[43.52027,-79.65033]:[43.65332,-79.45448];
+  const y=Number(name.slice(-4)),start={2024:"2024-03-11",2025:"2025-03-01",2026:"2026-02-18"}[y];
+  const h=createHash("sha256");
+  for(let i=0;i<(y===2025?29:30);i++){
+   const date=new Date(Date.parse(start)+86400000*i).toISOString().slice(0,10);
+   const p={...profile,latitude,longitude,date};
+   const actual=calculate(p),defaultEvents=calculate({...p,moonsightingProfile:undefined});
+   assert.deepEqual(actual,explainPrayerEvents(p).events);
+   assert.equal(JSON.stringify(web.calculatePrayerEvents(p)),JSON.stringify(actual));
+   for(const k of Object.keys(defaultEvents)){
+    if(k==="dhuhr"||k==="maghrib")assert.equal(actual[k].utcMinute-defaultEvents[k].utcMinute,k==="dhuhr"?5:3);
+    else assert.deepEqual(actual[k],defaultEvents[k]);
+   }
+   h.update([date,...clocks(actual)].join(",")+"\n");
+  }
+  assert.equal(h.digest("hex"),report.digests[name]);
+  const count=year["general-standard"].map(c=>c.hits[1]);
+  assert.deepEqual(count,({ICC2024:[30,30,30,0,30,30],ICC2025:Array(6).fill(29),ICC2026:Array(6).fill(30),
+   Jami2024:[0,24,0,30,0,4],Jami2025:[29,1,29,29,29,29]})[name]);
+ }
+ assert.deepEqual(report.years.ICC2024["method-0"].map(c=>c.hits[1]),Array(6).fill(30));
+ for(const patch of [{method:"isna"},{madhab:"hanafi"},{method:"diyanet-experimental"}])
+  assert.throws(()=>calculate({...base,...profile,...patch}),RangeError);
+});
+
+test("Yellowknife retains both failed General dawn controls and the partial ISNA match",async()=>{
+ const {createHash}=await import("node:crypto");
+ const report=JSON.parse(readFileSync(new URL("../site/calendar/review/yellowknife.json",import.meta.url)));
+ const web=runInNewContext(readFileSync(new URL("../site/engine.js",import.meta.url),"utf8")+"\nAzanAir");
+ for(const [name,start,n,expected] of [
+  ["ICYK2024","2024-03-11",30,[0,30,30,29,30,26]],
+  ["ICYK2025","2025-03-01",29,[8,21,29,29,21,21]]
+ ]){
+  const year=report.years[name],h=createHash("sha256");
+  assert.deepEqual(year.isna.map(c=>c.hits[1]),expected);
+  assert.equal(year["general-standard"][0].hits[3],0);
+  assert.ok(year["general-standard"].every(c=>c.n===n));
+  for(let i=0;i<n;i++){
+   const date=new Date(Date.parse(start)+86400000*i).toISOString().slice(0,10);
+   const p={date,latitude:62.4536,longitude:-114.37,timezone:"America/Edmonton",method:"moonsighting",moonsightingProfile:"general-standard"};
+   const v=calculate(p);
+   assert.equal(JSON.stringify(web.calculatePrayerEvents(p)),JSON.stringify(v));
+   h.update([date,...clocks(v)].join(",")+"\n");
+  }
+  assert.equal(h.digest("hex"),report.digests[name]);
+ }
+});
+test("Chatham seasonal limits follow the civil day across the date line",()=>{
+ const browser=runInNewContext(readFileSync(new URL("../site/engine.js",import.meta.url),"utf8")+"\nAzanAir");
+ for(const date of ["2026-01-01","2028-01-01","2028-02-29","2028-12-31"]){
+  const day=new Date(date),n=dayOfYear(day),year=day.getUTCFullYear();
+  for(const moonsightingProfile of [undefined,"method-0","method-1","method-2","method-2-previous-night","method-2-local-asr","general-standard"]){
+   const p={date,method:"moonsighting",latitude:-43.95,longitude:-176.566667,timezone:"Pacific/Chatham",
+    moonsightingProfile,madhab:moonsightingProfile?.match(/-[01]$/)?"hanafi":"standard"};
+   const {events,details:d}=explainPrayerEvents(p);
+   assert.equal(JSON.stringify(browser.calculatePrayerEvents(p)),JSON.stringify(events));
+   const colour=moonsightingProfile==="method-1"?"abyad":moonsightingProfile?.startsWith("method-2")?"ahmer":"general";
+   if(d.isha.twilightLimited)assert.equal(d.isha.baseUtcMs,+solar.seasonAdjustedEveningTwilight(p.latitude,n,year,new Date(d.maghrib.baseUtcMs),colour));
+   if(d.fajr.twilightLimited)assert.equal(d.fajr.baseUtcMs,+solar.seasonAdjustedMorningTwilight(p.latitude,n,year,new Date(d.sunrise.baseUtcMs)));
+   if(date.endsWith("01-01"))assert.ok(d.fajr.twilightLimited&&d.isha.twilightLimited);
+  }
+ }
+});
+test("Pacific clock review retains printed misses and separates next-day and solar controls",()=>{
+ const data=JSON.parse(readFileSync(new URL("../site/calendar/review/moonsighting-date-line.json",import.meta.url)));
+ const total=(r,k)=>r[k].reduce((s,c)=>s+c[1],0);
+ assert.deepEqual(data.map(r=>r.file),["tonga","apia","waitangi","wellington"]);
+ assert.deepEqual(data.map(r=>total(r,"raw")),[2190,2190,1797,2178]);
+ assert.deepEqual(data.map(r=>total(r,"local")),[2190,2190,1805,2190]);
+ assert.deepEqual(data.map(r=>total(r,"next")),[2190,2190,2190,1855]);
+ assert.deepEqual(data[2].local.map(c=>c[1]),[249,264,365,365,284,278]);
+ for(const r of data){
+  assert.equal(total(r,"physical"),2190);
+  assert.equal(new URL(r.url).hostname,"www.moonsighting.com");
+  for(const [i,c] of r.local.entries())for(const [n,hits] of c.entries()){
+   assert.equal(hits,r.before[i][n]+r.gain[i][n]-r.loss[i][n]);
+   assert.ok(hits<=365&&hits>=(c[n-1]??0));
+  }
+ }
+});

@@ -1,0 +1,431 @@
+{
+  "regions": {
+    "EU": {
+      "checked": 62,
+      "regular": 60
+    },
+    "AS": {
+      "checked": 16,
+      "regular": 16
+    },
+    "NA": {
+      "checked": 24,
+      "regular": 24
+    }
+  },
+  "shortDays": [
+    {
+      "id": "HPZ6A",
+      "morning": 150,
+      "afternoon": 150,
+      "astroSpan": 248,
+      "date": "2026-12-24",
+      "region": "EU",
+      "sunrise": -21,
+      "maghrib": 31,
+      "midpoint": 5,
+      "linkedData": true
+    },
+    {
+      "id": "FAUHZ",
+      "morning": 150,
+      "afternoon": 150,
+      "astroSpan": 271,
+      "date": "2026-12-24",
+      "region": "EU",
+      "sunrise": -9,
+      "maghrib": 20,
+      "midpoint": 5.5,
+      "linkedData": true
+    }
+  ],
+  "paired": {
+    "petaling": [
+      365,
+      264,
+      365,
+      365,
+      365,
+      365
+    ],
+    "gombak": [
+      292,
+      200,
+      361,
+      331,
+      304,
+      301
+    ],
+    "hulu-langat": [
+      9,
+      77,
+      0,
+      0,
+      4,
+      3
+    ],
+    "hulu-selangor": [
+      151,
+      120,
+      212,
+      213,
+      151,
+      140
+    ],
+    "klang": [
+      73,
+      81,
+      67,
+      73,
+      86,
+      88
+    ],
+    "kuala-langat": [
+      164,
+      213,
+      146,
+      161,
+      168,
+      175
+    ],
+    "kuala-selangor": [
+      27,
+      47,
+      0,
+      3,
+      15,
+      19
+    ],
+    "sabak-bernam": [
+      0,
+      2,
+      0,
+      0,
+      0,
+      0
+    ],
+    "sepang": [
+      176,
+      258,
+      152,
+      173,
+      171,
+      159
+    ]
+  },
+  "results": {
+    "recent": {
+      "points": [
+        {
+          "latitude": 3.15534,
+          "longitude": 101.61347
+        },
+        {
+          "latitude": 3.19142,
+          "longitude": 101.75872
+        },
+        {
+          "latitude": 2.89906,
+          "longitude": 101.65841
+        },
+        {
+          "latitude": 2.92907,
+          "longitude": 101.73129
+        }
+      ],
+      "stats": {
+        "fajr": {
+          "exact": 248,
+          "within": 365,
+          "loss": 0,
+          "gain": 0
+        },
+        "sunrise": {
+          "exact": 361,
+          "within": 365,
+          "loss": 0,
+          "gain": 0
+        },
+        "dhuhr": {
+          "exact": 81,
+          "within": 365,
+          "loss": 0,
+          "gain": 0
+        },
+        "asr": {
+          "exact": 86,
+          "within": 365,
+          "loss": 0,
+          "gain": 0
+        },
+        "maghrib": {
+          "exact": 127,
+          "within": 365,
+          "loss": 0,
+          "gain": 0
+        },
+        "isha": {
+          "exact": 104,
+          "within": 365,
+          "loss": 0,
+          "gain": 0
+        },
+        "noon64": {
+          "exact": 107,
+          "within": 365,
+          "loss": 0,
+          "gain": 26
+        }
+      }
+    },
+    "plusPetaling": {
+      "points": [
+        {
+          "latitude": 3.15534,
+          "longitude": 101.61347
+        },
+        {
+          "latitude": 3.19142,
+          "longitude": 101.75872
+        },
+        {
+          "latitude": 2.89906,
+          "longitude": 101.65841
+        },
+        {
+          "latitude": 2.92907,
+          "longitude": 101.73129
+        },
+        {
+          "latitude": 3.19372,
+          "longitude": 101.42695
+        }
+      ],
+      "stats": {
+        "fajr": {
+          "exact": 17,
+          "within": 365,
+          "loss": 231,
+          "gain": 0
+        },
+        "sunrise": {
+          "exact": 361,
+          "within": 365,
+          "loss": 0,
+          "gain": 0
+        },
+        "dhuhr": {
+          "exact": 350,
+          "within": 365,
+          "loss": 0,
+          "gain": 269
+        },
+        "asr": {
+          "exact": 358,
+          "within": 365,
+          "loss": 4,
+          "gain": 276
+        },
+        "maghrib": {
+          "exact": 354,
+          "within": 365,
+          "loss": 7,
+          "gain": 234
+        },
+        "isha": {
+          "exact": 354,
+          "within": 365,
+          "loss": 7,
+          "gain": 257
+        },
+        "noon64": {
+          "exact": 362,
+          "within": 365,
+          "loss": 3,
+          "gain": 284
+        }
+      }
+    },
+    "petalingOldEast": {
+      "points": [
+        {
+          "latitude": 3.19372,
+          "longitude": 101.42695
+        },
+        {
+          "latitude": 3.188333333333333,
+          "longitude": 101.75694444444444
+        }
+      ],
+      "stats": {
+        "fajr": {
+          "exact": 17,
+          "within": 365,
+          "loss": 231,
+          "gain": 0
+        },
+        "sunrise": {
+          "exact": 331,
+          "within": 365,
+          "loss": 34,
+          "gain": 4
+        },
+        "dhuhr": {
+          "exact": 350,
+          "within": 365,
+          "loss": 0,
+          "gain": 269
+        },
+        "asr": {
+          "exact": 358,
+          "within": 365,
+          "loss": 4,
+          "gain": 276
+        },
+        "maghrib": {
+          "exact": 354,
+          "within": 365,
+          "loss": 7,
+          "gain": 234
+        },
+        "isha": {
+          "exact": 354,
+          "within": 365,
+          "loss": 7,
+          "gain": 257
+        },
+        "noon64": {
+          "exact": 362,
+          "within": 365,
+          "loss": 3,
+          "gain": 284
+        }
+      }
+    },
+    "plusGedangsa": {
+      "points": [
+        {
+          "latitude": 3.15534,
+          "longitude": 101.61347
+        },
+        {
+          "latitude": 3.19142,
+          "longitude": 101.75872
+        },
+        {
+          "latitude": 2.89906,
+          "longitude": 101.65841
+        },
+        {
+          "latitude": 2.92907,
+          "longitude": 101.73129
+        },
+        {
+          "latitude": 3.7416666666666667,
+          "longitude": 101.38416666666667
+        }
+      ],
+      "stats": {
+        "fajr": {
+          "exact": 70,
+          "within": 237,
+          "loss": 178,
+          "gain": 0
+        },
+        "sunrise": {
+          "exact": 361,
+          "within": 365,
+          "loss": 0,
+          "gain": 0
+        },
+        "dhuhr": {
+          "exact": 319,
+          "within": 365,
+          "loss": 46,
+          "gain": 284
+        },
+        "asr": {
+          "exact": 233,
+          "within": 364,
+          "loss": 37,
+          "gain": 184
+        },
+        "maghrib": {
+          "exact": 163,
+          "within": 357,
+          "loss": 51,
+          "gain": 87
+        },
+        "isha": {
+          "exact": 144,
+          "within": 354,
+          "loss": 48,
+          "gain": 88
+        },
+        "noon64": {
+          "exact": 292,
+          "within": 365,
+          "loss": 73,
+          "gain": 284
+        }
+      }
+    }
+  },
+  "solar": {
+    "federalMinusPetaling": [
+      {
+        "0": 365
+      },
+      {
+        "0": 365
+      },
+      {
+        "0": 264,
+        "1": 18,
+        "-1": 83
+      },
+      {
+        "0": 365
+      },
+      {
+        "0": 365
+      },
+      {
+        "0": 365
+      },
+      {
+        "0": 365
+      }
+    ],
+    "federal": {
+      "60": [
+        84,
+        365
+      ],
+      "64": [
+        109,
+        365
+      ]
+    },
+    "petaling": {
+      "60": [
+        353,
+        365
+      ],
+      "64": [
+        359,
+        365
+      ]
+    },
+    "gedangsa": {
+      "60": [
+        318,
+        365
+      ],
+      "64": [
+        286,
+        365
+      ]
+    }
+  }
+}

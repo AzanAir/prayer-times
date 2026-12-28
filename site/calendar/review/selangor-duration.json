@@ -1,0 +1,534 @@
+[
+  {
+    "year": 2020,
+    "days": 366,
+    "default": {
+      "inconsistent": 7,
+      "robust": 0,
+      "exact": 329,
+      "outsideOne": 0,
+      "rangeSeconds": [
+        -6.908,
+        124.816
+      ],
+      "byMonth": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        2,
+        0,
+        2,
+        0,
+        1
+      ]
+    },
+    "westernMinus2": {
+      "inconsistent": 156,
+      "robust": 125,
+      "exact": 91,
+      "outsideOne": 48,
+      "rangeSeconds": [
+        -82.039,
+        183.014
+      ],
+      "byMonth": [
+        21,
+        6,
+        2,
+        2,
+        18,
+        25,
+        22,
+        5,
+        1,
+        9,
+        17,
+        28
+      ]
+    },
+    "oneDegreeProbe": {
+      "inconsistent": 194,
+      "robust": 166,
+      "exact": 73,
+      "outsideOne": 112,
+      "rangeSeconds": [
+        -109.381,
+        195.522
+      ],
+      "byMonth": [
+        26,
+        9,
+        2,
+        4,
+        22,
+        28,
+        28,
+        13,
+        1,
+        9,
+        22,
+        30
+      ]
+    }
+  },
+  {
+    "year": 2021,
+    "days": 365,
+    "default": {
+      "inconsistent": 20,
+      "robust": 2,
+      "exact": 278,
+      "outsideOne": 0,
+      "rangeSeconds": [
+        3.587,
+        132.932
+      ],
+      "byMonth": [
+        0,
+        0,
+        3,
+        3,
+        0,
+        2,
+        2,
+        4,
+        4,
+        2,
+        0,
+        0
+      ]
+    },
+    "westernMinus2": {
+      "inconsistent": 146,
+      "robust": 105,
+      "exact": 100,
+      "outsideOne": 41,
+      "rangeSeconds": [
+        -41.533,
+        189.687
+      ],
+      "byMonth": [
+        22,
+        7,
+        6,
+        1,
+        13,
+        19,
+        11,
+        3,
+        4,
+        15,
+        16,
+        29
+      ]
+    },
+    "oneDegreeProbe": {
+      "inconsistent": 181,
+      "robust": 148,
+      "exact": 72,
+      "outsideOne": 98,
+      "rangeSeconds": [
+        -67.882,
+        202.989
+      ],
+      "byMonth": [
+        27,
+        7,
+        4,
+        2,
+        21,
+        23,
+        22,
+        7,
+        2,
+        15,
+        20,
+        31
+      ]
+    }
+  },
+  {
+    "year": 2022,
+    "days": 365,
+    "default": {
+      "inconsistent": 215,
+      "robust": 182,
+      "exact": 66,
+      "outsideOne": 108,
+      "rangeSeconds": [
+        -87.865,
+        206.069
+      ],
+      "byMonth": [
+        27,
+        14,
+        0,
+        12,
+        30,
+        26,
+        28,
+        16,
+        4,
+        3,
+        24,
+        31
+      ]
+    },
+    "westernMinus2": {
+      "inconsistent": 18,
+      "robust": 5,
+      "exact": 252,
+      "outsideOne": 0,
+      "rangeSeconds": [
+        -2.905,
+        138.012
+      ],
+      "byMonth": [
+        1,
+        0,
+        0,
+        3,
+        5,
+        2,
+        3,
+        2,
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    "oneDegreeProbe": {
+      "inconsistent": 1,
+      "robust": 0,
+      "exact": 323,
+      "outsideOne": 0,
+      "rangeSeconds": [
+        9.189,
+        121.414
+      ],
+      "byMonth": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "year": 2023,
+    "days": 365,
+    "default": {
+      "inconsistent": 7,
+      "robust": 0,
+      "exact": 316,
+      "outsideOne": 0,
+      "rangeSeconds": [
+        -7.317,
+        124.546
+      ],
+      "byMonth": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        1,
+        0,
+        3
+      ]
+    },
+    "westernMinus2": {
+      "inconsistent": 148,
+      "robust": 115,
+      "exact": 94,
+      "outsideOne": 36,
+      "rangeSeconds": [
+        -76.632,
+        186.971
+      ],
+      "byMonth": [
+        21,
+        8,
+        4,
+        1,
+        16,
+        27,
+        20,
+        6,
+        0,
+        9,
+        16,
+        20
+      ]
+    },
+    "oneDegreeProbe": {
+      "inconsistent": 189,
+      "robust": 156,
+      "exact": 80,
+      "outsideOne": 104,
+      "rangeSeconds": [
+        -103.834,
+        197.992
+      ],
+      "byMonth": [
+        24,
+        11,
+        4,
+        5,
+        21,
+        29,
+        27,
+        14,
+        1,
+        10,
+        20,
+        23
+      ]
+    }
+  },
+  {
+    "year": 2024,
+    "days": 366,
+    "default": {
+      "inconsistent": 5,
+      "robust": 0,
+      "exact": 331,
+      "outsideOne": 0,
+      "rangeSeconds": [
+        -6.738,
+        120.811
+      ],
+      "byMonth": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        3
+      ]
+    },
+    "westernMinus2": {
+      "inconsistent": 150,
+      "robust": 120,
+      "exact": 87,
+      "outsideOne": 46,
+      "rangeSeconds": [
+        -76.142,
+        183.248
+      ],
+      "byMonth": [
+        21,
+        6,
+        2,
+        2,
+        18,
+        26,
+        21,
+        6,
+        1,
+        8,
+        16,
+        23
+      ]
+    },
+    "oneDegreeProbe": {
+      "inconsistent": 192,
+      "robust": 162,
+      "exact": 70,
+      "outsideOne": 113,
+      "rangeSeconds": [
+        -103.333,
+        195.41
+      ],
+      "byMonth": [
+        26,
+        9,
+        2,
+        5,
+        23,
+        29,
+        28,
+        14,
+        2,
+        8,
+        20,
+        26
+      ]
+    }
+  },
+  {
+    "year": 2025,
+    "days": 365,
+    "default": {
+      "inconsistent": 1,
+      "robust": 0,
+      "exact": 330,
+      "outsideOne": 0,
+      "rangeSeconds": [
+        -4.65,
+        115.224
+      ],
+      "byMonth": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "westernMinus2": {
+      "inconsistent": 159,
+      "robust": 122,
+      "exact": 88,
+      "outsideOne": 46,
+      "rangeSeconds": [
+        -81.993,
+        183.229
+      ],
+      "byMonth": [
+        21,
+        6,
+        2,
+        2,
+        18,
+        27,
+        21,
+        7,
+        2,
+        8,
+        16,
+        29
+      ]
+    },
+    "oneDegreeProbe": {
+      "inconsistent": 194,
+      "robust": 162,
+      "exact": 69,
+      "outsideOne": 108,
+      "rangeSeconds": [
+        -109.333,
+        196.296
+      ],
+      "byMonth": [
+        27,
+        6,
+        2,
+        6,
+        23,
+        30,
+        27,
+        13,
+        1,
+        8,
+        20,
+        31
+      ]
+    }
+  },
+  {
+    "year": 2026,
+    "days": 365,
+    "default": {
+      "inconsistent": 1,
+      "robust": 0,
+      "exact": 331,
+      "outsideOne": 0,
+      "rangeSeconds": [
+        -3.878,
+        117.068
+      ],
+      "byMonth": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "westernMinus2": {
+      "inconsistent": 158,
+      "robust": 126,
+      "exact": 86,
+      "outsideOne": 45,
+      "rangeSeconds": [
+        -81.188,
+        190.387
+      ],
+      "byMonth": [
+        23,
+        6,
+        2,
+        3,
+        17,
+        27,
+        21,
+        8,
+        0,
+        7,
+        15,
+        29
+      ]
+    },
+    "oneDegreeProbe": {
+      "inconsistent": 194,
+      "robust": 166,
+      "exact": 71,
+      "outsideOne": 102,
+      "rangeSeconds": [
+        -108.521,
+        203.713
+      ],
+      "byMonth": [
+        27,
+        7,
+        2,
+        8,
+        22,
+        29,
+        27,
+        13,
+        1,
+        9,
+        18,
+        31
+      ]
+    }
+  }
+]

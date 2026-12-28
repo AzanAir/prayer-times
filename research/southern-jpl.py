@@ -16,7 +16,7 @@ for p in catalog:
     if p['latitude']>=-48:
         continue
     observer=earth+wgs84.latlon(p['latitude'],p['longitude'])
-    dates=[dt.date(2025,1,1)+dt.timedelta(days=i) for i in range(1461)]
+    dates=[dt.date(2025,1,1)+dt.timedelta(days=i) for i in range(4383 if "--extended" in sys.argv else 1461)]
     start=ts.utc([d.year for d in dates],[d.month for d in dates],[d.day for d in dates])
     def alt(t):
         return observer.at(start+t).observe(sun).apparent().altaz()[0].degrees

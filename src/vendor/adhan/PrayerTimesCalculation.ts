@@ -51,6 +51,10 @@ export function computePrayerTimesForDay(
   calculationParameters: CalculationParameters,
   substituteAsr?: Date,
 ): PrayerTimesResult {
+  // Twilight bounds follow the local calendar. Solar coordinates and UTC
+  // timestamps still use the day selected by the transit calculation.
+  const season = calculationParameters.seasonalDayOffset
+    ? dateByAddingDays(date, calculationParameters.seasonalDayOffset) : date;
   const { sunrise: sunriseElevation, sunset: sunsetElevation } =
     calculationParameters.horizonElevations();
   // Elevation only changes sunrise and sunset. Twilight angles for
@@ -117,8 +121,8 @@ export function computePrayerTimesForDay(
     if (calculationParameters.method === 'MoonsightingCommittee') {
       return Astronomical.seasonAdjustedMorningTwilight(
         coordinates.latitude,
-        dayOfYear(date),
-        date.getUTCFullYear(),
+        dayOfYear(season),
+        season.getUTCFullYear(),
         sunriseTime,
       );
     } else {
@@ -162,8 +166,8 @@ export function computePrayerTimesForDay(
       if (calculationParameters.method === 'MoonsightingCommittee') {
         return Astronomical.seasonAdjustedEveningTwilight(
           coordinates.latitude,
-          dayOfYear(date),
-          date.getUTCFullYear(),
+          dayOfYear(season),
+          season.getUTCFullYear(),
           sunsetTime,
           calculationParameters.shafaq,
         );

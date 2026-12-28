@@ -37,7 +37,7 @@ test("Bounded Austin print trial stays distinct from ordinary ISNA and agrees ac
   changed[+!p.months.includes(Number(date.slice(5,7)))]+=a.delayMinutes;
  }
  assert.deepEqual(changed,[20,42]);
- for(const date of ["2024-12-31","2026-01-01","2025-02-29"])assert.throws(()=>estimateAustinPrintedFajr({date}));
+ for(const date of ["2023-12-31","2024-02-30","2026-01-01","2025-02-29"])assert.throws(()=>estimateAustinPrintedFajr({date}));
  assert.deepEqual(p.bounded.counts,[82,148,148,148]);
  assert.deepEqual(p.bounded.recovered,["2025-09-02","2025-09-05","2025-09-13"]);
  assert.deepEqual(u.bounded.counts,[104,213,213,213]);
@@ -65,4 +65,34 @@ test("Austin March leaves a large residual even after the best per-day offset",(
   assert.deepEqual(g.trial,g.dawn);
   assert.equal(g.exactLost,0);
  }
+});
+
+test("Austin 2024 repeats the fixed 2025 print estimate without changing any solar event",()=>{
+ const engine=runInNewContext(readFileSync(new URL("../site/engine.js",import.meta.url),"utf8")+"\nAzanAir");
+ const {sources,groups}=JSON.parse(readFileSync(new URL("../site/calendar/review/austin-isna24.json",import.meta.url)));
+ assert.equal(new Set(sources.map(s=>s.sha256)).size,12);
+ assert.deepEqual(sources.filter(s=>s.printed).map(s=>s.month),[2,4,6,9,11]);
+ const counts={printed:0,unconfirmed:0};
+ for(let i=0;i<366;i++){
+  const date=new Date(Date.UTC(2024,0,i+1)).toISOString().slice(0,10);
+  const a=estimateAustinPrintedFajr({date});
+  assert.deepEqual(JSON.parse(JSON.stringify(engine.estimateAustinPrintedFajr({date}))),a);
+  const o={date,latitude:30.1678,longitude:-97.8225,timezone:"America/Chicago",method:"isna"};
+  const base=calculatePrayerEvents(o);
+  assert.equal(base.fajr.time,a.solarFajr);
+  assert.ok([0,1].includes(a.delayMinutes));
+  counts[sources[Number(date.slice(5,7))-1].printed?"printed":"unconfirmed"]+=a.delayMinutes;
+ }
+ assert.deepEqual(counts,{printed:25,unconfirmed:38});
+ for(const [key,g] of Object.entries(groups)){
+  assert.equal(g.bounded.changed,counts[key]);
+  assert.equal(g.bounded.lost+g.bounded.exactLost,0);
+  assert.ok(g.bounded.maxJpl<55&&g.bounded.maxEphem<55);
+  assert.ok(g.geometry.every(c=>c[1]===g.days));
+  assert.ok(g.paper.slice(1).every(c=>c[1]===g.days));
+ }
+ assert.deepEqual(groups.printed.paper[0],[64,143,149,149]);
+ assert.deepEqual(groups.printed.bounded.counts,[83,149,149,149]);
+ assert.deepEqual(groups.unconfirmed.paper[0],[82,206,217,217]);
+ assert.deepEqual(groups.unconfirmed.bounded.counts,[109,217,217,217]);
 });

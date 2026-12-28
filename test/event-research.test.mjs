@@ -94,7 +94,7 @@ test("Historical Malaysian zones are calendar limited and agree with three expli
    assert.deepEqual(historical(options),expected);
    assert.deepEqual(JSON.parse(JSON.stringify(browser.calculateJakimHistoricalZone(options))),expected);
   }
-  for(const date of [code==="WLY01"?"2019-12-31":"2022-12-31","2027-01-01","2026-02-29","2025-13-01"])
+  for(const date of [code==="WLY01"?"2013-12-31":"2022-12-31","2027-01-01","2026-02-29","2025-13-01"])
    assert.throws(()=>historical({zone:code,date}),RangeError);
  }
  assert.throws(()=>historical({zone:"SGR04",date:"2025-01-01"}),RangeError);
@@ -521,7 +521,7 @@ test("Additional 2026 zones use only their reference points and Kelantan convent
    assert.deepEqual(historical(options),expected);
    assert.deepEqual(JSON.parse(JSON.stringify(browser.calculateJakimHistoricalZone(options))),expected);
   }
-  for(const date of [code==="WLY02"?"2019-12-31":code.startsWith("KTN")?"2021-12-31":"2025-12-31","2026-02-29","2027-01-01"])
+  for(const date of [code==="WLY02"?"2018-12-31":code.startsWith("KTN")?"2021-12-31":"2024-12-31","2026-02-29","2027-01-01"])
    assert.throws(()=>historical({zone:code,date}),RangeError);
  }
  for(const zone of ["constructor","__proto__","KTN03","png01",["PNG01"]])
@@ -938,7 +938,7 @@ test("Singapore local trial uses MUIS fasting boundaries and isolates the 2025 A
   assert.equal(changed,row.changes);
   assert.equal(fastingCount,prior[year].fasting);
  }
- for(const date of ["2023-12-31","2028-01-01","2025-02-29","invalid"])assert.throws(()=>trial({date}));
+ for(const date of ["2022-12-31","2028-01-01","2025-02-29","invalid"])assert.throws(()=>trial({date}));
 });
 
 test("Singapore noon distinguishes a reference timetable from local transits",()=>{
@@ -1132,9 +1132,9 @@ test("World dawn inspection preserves the calendar and dates the separate solar 
 });
 test("Dawn inspection counts uncertain crossings as misses and records printed time regressions",()=>{
  const {full,changed,byYear,calendar}=review("dawn-inspection");
- assert.deepEqual([full.days,full.direct,full.uncertain,full.withheld],[13*1461,14315,15,7]);
- assert.deepEqual(changed.gain,[176,32,12]);
- assert.deepEqual([changed.days,changed.direct,changed.uncertain,changed.withheld],[836,800,8,4]);
+ assert.deepEqual([full.days,full.direct,full.uncertain,full.withheld],[13*1461,14315,1,0]);
+ assert.deepEqual(changed.gain,[180,36,16]);
+ assert.deepEqual([changed.days,changed.direct,changed.uncertain,changed.withheld],[836,800,1,0]);
  for(const r of [full,changed,...Object.values(byYear)]){
    assert.equal(r.spurious+r.missed,0);
    assert.deepEqual(r.loss,[0,0,0]);
@@ -1155,6 +1155,309 @@ test("Catalog geometry keeps summer uncertainties and southern scheduling failur
    assert.equal(r.matched+r.uncertain+r.absent+r.unresolved.length,r.days);
  }
  const total=k=>rows.reduce((s,r)=>s+r[k],0);
- assert.deepEqual(["direct","matched","uncertain","withheld"].map(total),[31170,31162,13,8]);
+ assert.deepEqual(["direct","matched","uncertain","withheld"].map(total),[31170,31170,1,0]);
  assert.deepEqual(rows.flatMap(r=>r.unresolved).sort(),["5RY4W","UDYLU","V2MSS"]);
+});
+
+test("MUIS 2023 uses the published fasting range without the 2025 Asr adjustment",async()=>{
+ const {calculateSingaporeTimetableTrial:trial}=await import("../dist/index.js");
+ for(let i=0;i<365;i++){
+  const date=new Date(Date.UTC(2023,0,i+1)).toISOString().slice(0,10);
+  const fasting=date>="2023-03-23"&&date<"2023-04-22";
+  const expected=calc({...singapore,date,singaporeProfile:fasting?"upward-iftar":"upward"});
+  if(fasting)expected.maghrib.estimated=true;
+  const p=trial({date});
+  assert.deepEqual(p,expected);
+  assert.deepEqual(JSON.parse(JSON.stringify(browser.calculateSingaporeTimetableTrial({date}))),p);
+ }
+ const {trial:rows,point}=review("transfer").singapore;
+ assert.deepEqual(point.map(r=>r.hits[1]),[357,352,117,363,352,365]);
+ assert.deepEqual(rows.map(r=>r.hits[1]),Array(6).fill(365));
+ assert.equal(rows.reduce((n,r)=>n+r.exactLoss,0),108);
+});
+
+test("Kingston transfer keeps held-out clocks separate from the fitted year and missing data",()=>{
+ const {isna,outside,tehran,lisbon,karachi}=review("transfer");
+ assert.equal(outside,158);
+ assert.deepEqual(isna["king2026-epochs"].map(r=>r.hits[1]),Array(6).fill(365));
+ const totals=suffix=>Object.entries(isna).filter(([id])=>!id.startsWith("king2026")&&id===id.split("-")[0]+suffix)
+  .flatMap(([,rows])=>rows).reduce(([n,h,l],r)=>[n+r.n,h+r.hits[1],l+r.loss],[0,0,0]);
+ assert.deepEqual(totals(""),[9825,9564,0]);
+ assert.deepEqual(totals("-epochs"),[9825,9029,630]);
+ assert.deepEqual(totals("-ceil"),[9825,9550,75]);
+ assert.deepEqual(tehran.UT.map(r=>r.hits[1]),[365,365,365,0,365,0]);
+ assert.deepEqual(tehran.UT.map(r=>r.n),[365,365,365,0,365,0]);
+ assert.deepEqual(lisbon.trial.map(r=>r.hits[1]),Array(6).fill(28));
+ for(const row of Object.values(karachi))assert.equal(row[2].hits[0],31);
+});
+
+test("ISNA independent dawn bounds separate city samples, forecasts and provider clocks",()=>{
+ const {groups,events,catalog,sources}=review("isna-limits");
+ assert.deepEqual(sources.map(s=>s.month),Array.from({length:12},(_,i)=>i+1));
+ assert.ok(sources.every(s=>new URL(s.url).hostname==="firstclevelandmasjid.org"));
+ assert.deepEqual(events.map(a=>a[0]),[360,365,0,128,365,357]);
+ assert.deepEqual(events.map(a=>a[1]),Array(6).fill(365));
+ assert.equal(catalog[3][1],354);
+ assert.equal(groups.king2026.possible,303);
+ assert.deepEqual(groups.king2026.thresholds.map(r=>[r.required,r.forcedBeyond60,r.minRadiusMs]),
+  [[329,26,74158],[347,44,83673],[362,59,101557],[365,62,106740]]);
+ for(const g of Object.values(groups)){
+  assert.deepEqual(g.thresholds.map(r=>r.percent),[90,95,99,100]);
+  for(const [i,t] of g.thresholds.entries()){
+   assert.equal(t.required,Math.ceil(t.percent*g.days/100));
+   assert.equal(t.forcedBeyond60,Math.max(0,t.required-g.possible));
+   assert.equal(t.minRadiusMs>60000,t.forcedBeyond60>0);
+   if(i)assert.ok(t.minRadiusMs>=g.thresholds[i-1].minRadiusMs);
+  }
+ }
+ assert.equal(groups.king2024.tooLate,10);
+ const totals=[0,0,0,0];
+ for(const g of Object.values(groups)){
+  assert.equal(g.days,g.possible+g.tooEarly+g.tooLate);
+  assert.ok(g.peak<=60&&g.disagreement<1);
+  for(const a of Object.values(g.models))assert.ok(a.hits[1]<=g.possible);
+  assert.equal(g.models.selected.loss,0);
+  assert.equal(g.models.selected.exactLoss,0);
+  [g.days,g.possible,g.models.base.hits[1],g.models.selected.hits[1]].forEach((n,j)=>totals[j]+=n);
+ }
+ assert.deepEqual(totals,[2673,2601,2458,2496]);
+});
+
+test("Selangor sunrise sensitivity counts all years, retaining the unsupported year",()=>{
+ const {years,single,pairs}=review("selangor-sensitivity");
+ assert.deepEqual(years.map(r=>r.standard[1]),[366,365,259,365,366,365,365]);
+ assert.equal(years.reduce((n,r)=>n+r.standard[0],0),2133);
+ assert.equal(years[2].lost,13);
+ assert.equal(years.filter(r=>r.year!==2022).reduce((n,r)=>n+r.n-r.west[1],0),261);
+ assert.deepEqual(single,{count:20,min:172,max:482});
+ assert.deepEqual(pairs.map(r=>[r.allowed,r.count,r.exact,r.leastExactLoss]),[[0,3256,1367,881],[3,4598,1433,816]]);
+});
+
+test("Three-noon print forecasts retain the Altay discrepancy and the Abuja counterexample",()=>{
+ const r=review("three-noons"),moving=review("moving-sun").groups;
+ assert.equal(r.residuals.length,7);
+ assert.deepEqual(r.residuals.find(d=>d.id==="AP9XQ").outside,Array(6).fill(365));
+ for(const k of ["AS","world"])for(const mode of ["year","monthly","rolling"]){
+  const sample=r[mode][k];
+  assert.equal(sample.days,moving[k].days);
+  assert.deepEqual(sample.base,moving[k].direct);
+ }
+ const sum=rows=>rows.reduce((s,v)=>s+v[1],0);
+ assert.equal(sum(r.year.world.gain),4087);
+ assert.equal(sum(r.monthly.world.gain),3714);
+ assert.equal(sum(r.year.world.loss)+sum(r.monthly.world.loss),0);
+ assert.equal(sum(r.rolling.world.loss),2);
+ assert.equal(sum(r.rolling.sites.M3M6P.loss),2);
+});
+
+test("ISNA and the multi-method bound keep separate table targets",()=>{
+ const js=file("research.js");
+ for(const id of ["limitTable","isnaLimitTable","clevelandYear","nightRemainder","noonControls","sgrBounds","sgrPaired"]){
+  assert.equal(js.split('id="'+id+'"').length,2,id);
+  assert.ok(js.includes('byId("'+id+'").innerHTML'),id);
+ }
+});
+
+test("Provider options are paired separately, with missing Asr and disputed Amman observations retained",()=>{
+ const {moon,kedah,confirmed,amman}=review("profile-controls");
+ assert.equal(moon.length,12);
+ const sum=(rows,f)=>rows.reduce((s,r)=>s+f(r),0);
+ for(const r of moon){
+  assert.equal(new URL(r.url).searchParams.get("method"),String(r.m));
+  assert.deepEqual(r.rows[r.m+1].map(s=>s[1]),Array(6).fill(365));
+  assert.equal(r.losses[1],0);
+ }
+ assert.equal(sum(moon,r=>sum(r.rows[r.m+1],v=>v[0])),24537);
+ assert.equal(sum(moon,r=>r.losses[0]),10);
+ assert.equal(sum(moon.find(r=>r.id==="5ZFPR"&&r.m===2).rows[0],v=>v[1]),1197);
+ assert.ok(kedah.every(r=>r.events[3]===null));
+ assert.equal(sum(kedah,r=>sum(r.events.filter(Boolean),v=>v[1])),14551);
+ assert.equal(confirmed,57);
+ assert.deepEqual(amman.map(r=>r.delta),[null,2,2,1,2,2,1]);
+});
+
+test("Selangor and federal sunrise pairs retain the raw order and independent print check",()=>{
+ const data=review("selangor-paired");
+ const {years}=data;
+ assert.deepEqual(years.map(r=>r.year),[2020,2021,2022,2023,2024,2025,2026]);
+ assert.equal(years.reduce((sum,r)=>sum+r.days,0),2557);
+ for(const r of years){
+  assert.ok(r.minSeparation>0 && r.maxSeparation<1);
+  assert.equal(r.later+r.earlierByTwo,r.impossible[0]);
+  assert.equal(r.months.reduce((a,b)=>a+b),r.impossible[0]);
+  assert.equal(r.robust[0],r.impossible[0]);
+ }
+ assert.deepEqual(years.map(r=>r.impossible[0]),[5,3,135,1,2,0,0]);
+ assert.deepEqual(years[1].federalPrint,{changed:2,impossible:1,misses:0});
+ assert.equal(years[1].federalMisses,2);
+ assert.deepEqual(years[2].same,[365,118,365,364,365,365]);
+ assert.equal(years[2].sameOtherFive,364);
+ assert.deepEqual(years[2].impossible,[135,3,16]);
+ assert.equal(years[2].later,48);
+ assert.equal(years[2].rawMisses,108);
+});
+
+test("ISNA prior-calendar forecasts reset at gaps and never override a zero or an outlier",async()=>{
+ const {priorFajrShift:shift}=await import("../research/prior-fajr.mjs");
+ for(const h of [[2,2,2,2],[2,1,0,1,2],[-1,1,2,2,2],[1,1,1,1,1],[4,2,2,2,2],[1,2,null,2,2],[1,2,1.5,2,2]])
+  assert.equal(shift(h),0);
+ assert.equal(shift([1,1,2,1,1]),1);
+ assert.equal(shift([3,3,3,2,2,0]),2);
+ assert.equal(shift([-1,-2,-2,-3,-1]),-2);
+ assert.equal(shift([-2,-1],2),-1);
+ assert.throws(()=>shift([],0),RangeError);
+ const r=review("isna-prior"),g=r.groups.king2026;
+ assert.deepEqual([g.base.within,g.five.within,g.five.outside60,g.local.within,g.siteTest.within],[227,363,154,285,360]);
+ const all=Object.values(r.groups);
+ const sum=(k,v)=>all.reduce((a,g)=>a+g[k][v],0);
+ assert.deepEqual(["base","five","local","siteTest","yearTest","forward"].map(k=>sum(k,"within")),[2458,2650,2559,2640,2650,2613]);
+ assert.equal(sum("five","days"),2673);
+ for(const key of ["five","local","siteTest","yearTest","forward"]){
+  assert.equal(sum(key,"exactLost")+sum(key,"lost"),0);
+ }
+ assert.equal(r.local.outside60,0);
+ assert.equal(r.grid[5].outside60,247);
+ assert.equal(r.grid[21].lost,1);
+ assert.equal(r.groups.king2022.earlier,0);
+ assert.equal(r.groups.king2026.otherSite,3);
+ assert.equal(r.groups.king2026.earlier,5);
+ assert.equal(r.controlLocal.days,251);
+ assert.deepEqual([r.control[0].within,r.control[5].within,r.controlLocal.within],[239,241,241]);
+ assert.equal(r.controlLocal.outside60,0);
+ assert.ok(file("research.js").includes('id="isnaPriorRows"'));
+});
+
+test("Asr epoch sensitivity reproduces the software comparison without filling institutional gaps",()=>{
+ const {rows,totals,days,year}=review("asr-epochs"),source=review("implementation");
+ assert.deepEqual([year,days,rows.length],[2027,365,21]);
+ assert.deepEqual(rows.map(r=>r.method),Object.keys(source));
+ for(const r of rows){
+  const h=source[r.method].hist[3];
+  assert.equal(r.point.exact,h[0]??0);
+  assert.equal(r.point.within,(h[0]??0)+(h[-1]??0)+(h[1]??0));
+  assert.equal(r.withinServiceRules+r.remaining,days-r.point.within);
+  assert.equal(r.estimated,r.method==="diyanet"?365:0);
+  assert.deepEqual(r.localTimes,{"09:01:01":365});
+  assert.equal(r.physical.within,days);
+  assert.equal(r.noonPhysical.within,days);
+  assert.equal(r.dated.within,days);
+  if(!["kemenag","jakim"].includes(r.method))assert.equal(r.policyGain+r.policyLoss,0);
+ }
+ for(const key of ["point","physical","servicePhysical","noonPhysical","datedPhysical","dated","noon"]){
+  for(const metric of ["within","exact"])assert.equal(totals[key][metric],rows.reduce((n,r)=>n+r[key][metric],0));
+  assert.equal(totals[key].peak,Math.max(...rows.map(r=>r[key].peak)));
+ }
+ assert.deepEqual([totals.point.within,totals.dated.exact,totals.datedPhysical.within,totals.noon.within],[6622,6362,6247,7183]);
+ assert.deepEqual([totals.policyGain,totals.policyLoss],[369,6]);
+});
+
+test("Kingston settings lose matches both locally and at the declared Cleveland point",()=>{
+ const {isna,cleveland}=review("transfer");
+ assert.deepEqual(cleveland.base.map(r=>r.hits[1]),Array(6).fill(365));
+ assert.deepEqual(cleveland.epochs.map(r=>r.loss),[32,0,0,8,0,0]);
+ assert.deepEqual(cleveland.epochs.map(r=>r.hits[2]),Array(6).fill(365));
+ const trial=isna["king2025-epochs"];
+ assert.equal(trial.reduce((n,r)=>n+r.loss,0),106);
+ assert.equal(trial.reduce((n,r,i)=>n+r.loss+r.hits[1]-isna.king2025[i].hits[1],0),24);
+});
+
+test("Alternative clock explanations retain displaced matches and distinct place IDs",()=>{
+ const {days,changes,candidates,selangor:s}=review("clock-identities");
+ assert.deepEqual([days,changes.length,candidates.length],[2151,11,61]);
+ assert.deepEqual(changes.filter(r=>r.date==="2025-03-09").map(r=>r.diff),[[-2.033,-1.873],[3.416,3.154]]);
+ assert.deepEqual(candidates.filter(r=>r.hits.includes(2190)),[{id:"AP9XQ",hits:[2190,0]}]);
+ for(const id of ["3A9RX","KhovdAltai"])assert.deepEqual(candidates.find(r=>r.id===id).hits,[0,0]);
+ assert.deepEqual(s.trials[1].map(r=>r[1]),[354,365,365,363,365,365]);
+ assert.deepEqual(s.trials[3].map(r=>r[1]),[365,259,365,365,365,365]);
+ assert.deepEqual([s.paperDays,s.paperMiss,s.zones,s.otherFive,s.fullOnMiss],[14,9,7,364,2]);
+});
+
+test("Selangor single-digit study separates zone sunrise from one point and leaves 2022 unsupported",async()=>{
+ const d=review("selangor-digits");
+ assert.deepEqual([d.count,d.at99,d.perfect],[164,1,0]);
+ assert.deepEqual(d.first,{point:1,digit:0,replacement:"3",hits:[266,364,365,365]});
+ assert.deepEqual(d.second,[152,320,365,365]);
+ assert.deepEqual(d.six.map(r=>r.base),review("selangor-rise-only").find(r=>r.year===2022).base);
+ assert.deepEqual(d.six.map(r=>r.changed),[0,251,0,0,0,0]);
+ assert.equal(d.six[1].exactLost,2);
+ assert.deepEqual(d.six[1].test,d.first.hits);
+ assert.deepEqual(d.de421Three,[267,363,365,365]);
+ assert.deepEqual(d.solo,[347,365,365,365]);
+ assert.deepEqual(d.de421,[348,365,365,365]);
+ const {calculateJakimHistoricalZone}=await import("../dist/index.js");
+ assert.throws(()=>calculateJakimHistoricalZone({zone:"SGR01",date:"2022-06-15"}),RangeError);
+});
+
+test("Singapore date choice remains separate from shadow geometry and the two Malaysian zones",()=>{
+ const studies=review("singapore-date-window");
+ assert.equal(studies.length,13);
+ assert.deepEqual(studies.map(s=>s.choice),[1,1,-1,1,1,0,0,0,0,0,0,0,0]);
+ let exact=0,lost=0,over=0,within=0;
+ for(const r of studies){
+  const best=r.trials.find(d=>d.shift===r.choice);
+  for(const d of r.trials){
+   assert.equal(d.early+d.rest,d.exact[3]);
+   assert.ok(d.early<=r.days-306&&d.rest<=306);
+   if(d!==best)assert.ok(d.early<best.early&&d.rest<best.rest);
+  }
+  assert.ok(best.within.every(n=>n===r.days));
+  if(r.zone!=="SG"){assert.equal(r.models,null);continue;}
+  for(const model of r.models){
+   assert.equal(model.within,model.otherHits);
+   assert.ok(model.maxSpread<0.22);
+   assert.equal(model.within+model.late.length,r.days);
+  }
+  exact+=best.exact.reduce((a,b)=>a+b);
+  lost+=best.lostExact.reduce((a,b)=>a+b);
+  within+=best.within.reduce((a,b)=>a+b);
+  over+=best.over60;
+ }
+ assert.deepEqual([exact,lost,within,over],[9241,689,10956,334]);
+ assert.deepEqual(studies[2].models.map(m=>m.within),[361,363,363]);
+ assert.deepEqual(studies[2].models[1].late,["2025-09-17","2025-09-18"]);
+});
+
+test("ISNA common shifts protect existing one-minute matches in all four centres",()=>{
+ const {names,months,annual,monthlyMax}=review("isna-same-day");
+ assert.deepEqual(names,["king","ocean","cleveland","newark"]);
+ assert.equal(months.length,12);
+ assert.deepEqual(annual.counts.map(c=>c.within),[227,365,365,364]);
+ for(const [k,c] of annual.counts.entries()){
+  for(const key of ["within","plus2","plus3"])assert.equal(months.reduce((n,m)=>n+m.counts[k][key],0),c[key]);
+ }
+ assert.deepEqual(annual.conflicts,{base:17,raw:3,jpl:3,py:3});
+ assert.equal(annual.best.within,264);
+ assert.equal(monthlyMax,357);
+ assert.equal(months.reduce((n,m)=>n+m.best.within,0),monthlyMax);
+ assert.ok(monthlyMax<Math.ceil(.99*annual.days));
+});
+
+test("Selangor fasting controls reverse the point preference between years",()=>{
+ const {days,results}=review("selangor-ramadan");
+ assert.equal(days,29);
+ assert.deepEqual(results.map(r=>r.points),[3,2]);
+ assert.deepEqual(results.map(r=>r.control[1]),[29,21]);
+ for(const [i,r] of results.entries()){
+  assert.deepEqual(r.scores.map(s=>s.key),["imsak20","imsak18","iftar"]);
+  for(const field of ["engine","independent"])assert.deepEqual(r.scores.map(s=>s[field][1]),[i?29:26,0,29]);
+ }
+});
+
+test("Distance agreement remains diagnostic after independent season and displacement checks",()=>{
+ const {sites}=review("distance-consensus");
+ assert.equal(new Set(sites.map(r=>r.id)).size,13);
+ assert.equal(sites.filter(r=>r.eligible).length,5);
+ assert.deepEqual(sites.filter(r=>r.stable).map(r=>r.id),["BUN4C"]);
+ const total=(key,field,n)=>sites.flatMap(r=>r[key][field]).reduce((s,c)=>s+c[n],0);
+ assert.equal(total("consensus","gain",1),35);
+ assert.equal(total("consensus","loss",1),0);
+ assert.equal(total("consensus","loss",0),231);
+ assert.equal(total("bounded","gain",1),5);
+ assert.equal(total("bounded","loss",0),33);
+ for(const r of sites){
+  assert.equal(r.stable,r.eligible&&!r.unstableYears.length&&!r.yearsOverOne.length);
+  for(const k of ["consensus","bounded"])for(const [i,row] of r[k].hits.entries()){
+   for(let j=0;j<4;j++)assert.equal(row[j],r.base.hits[i][j]+r[k].gain[i][j]-r[k].loss[i][j]);
+  }
+ }
 });

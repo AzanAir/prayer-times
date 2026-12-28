@@ -1,0 +1,1143 @@
+{
+  "samples": {
+    "2BYUJ": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/9117/thunder-bay-prayer-times",
+      "region": "NA",
+      "date": "2026-12-24",
+      "seconds": [
+        -12.124,
+        -19.424
+      ],
+      "shift": 0
+    },
+    "2TBEF": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/12943/turku-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        23.271,
+        -32.171
+      ],
+      "shift": 0
+    },
+    "2TPD2": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/15702/oslo-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        -15.175,
+        -43.969
+      ],
+      "shift": 0
+    },
+    "2WFPN": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/16685/atina-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        17.301,
+        -31.695
+      ],
+      "shift": 0
+    },
+    "3PHMH": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/9072/vancouver-prayer-times",
+      "region": "NA",
+      "date": "2026-12-24",
+      "seconds": [
+        -35.403,
+        -59.546
+      ],
+      "shift": 0
+    },
+    "3Y23L": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/9012/seattle-prayer-times",
+      "region": "NA",
+      "date": "2026-12-24",
+      "seconds": [
+        -7.405,
+        -61.158
+      ],
+      "shift": 0
+    },
+    "4DGK7": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/14875/podgorica-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        -22.33,
+        -36.24
+      ],
+      "shift": 0
+    },
+    "4KMRY": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/13230/st-andre-de-rosans-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        -6.568,
+        5.836
+      ],
+      "shift": 0
+    },
+    "4Z6EW": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/14124/edinburgh-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        -30.435,
+        -35.838
+      ],
+      "shift": 0
+    },
+    "4ZDE2": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/12237/sofya-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        3.691,
+        -31.305
+      ],
+      "shift": 0
+    },
+    "57DAP": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/14589/napoli-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        -20.991,
+        -50.916
+      ],
+      "shift": 0
+    },
+    "5NCED": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/15956/mecidiye-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        -36.081,
+        -19.146
+      ],
+      "shift": 0
+    },
+    "5ZFPR": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/14096/londra-prayer-times",
+      "region": "EU",
+      "date": "2026-12-23",
+      "seconds": [
+        19.25,
+        -18.943
+      ],
+      "shift": 0
+    },
+    "6HTFC": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/14262/barcelona-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        -25.61,
+        -28.811
+      ],
+      "shift": 0
+    },
+    "6SLH7": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/13382/paris-prayer-times",
+      "region": "EU",
+      "date": "2026-12-23",
+      "seconds": [
+        -17.969,
+        -5.963
+      ],
+      "shift": 0
+    },
+    "76FJ7": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/9066/kamloops-prayer-times",
+      "region": "NA",
+      "date": "2026-12-24",
+      "seconds": [
+        2.677,
+        -17.059
+      ],
+      "shift": 0
+    },
+    "7CVTD": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/9073/victoria-prayer-times",
+      "region": "NA",
+      "date": "2026-12-24",
+      "seconds": [
+        -44.368,
+        -41.933
+      ],
+      "shift": 0
+    },
+    "7G83P": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/12532/pingxiang-gzar-prayer-times",
+      "region": "AS",
+      "date": "2026-12-24",
+      "seconds": [
+        11.024,
+        2.695
+      ],
+      "shift": 0
+    },
+    "7KQC6": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/10894/aschaffenburg-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        -30.623,
+        -25.895
+      ],
+      "shift": 0
+    },
+    "7S8VH": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/15681/stavanger-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        9.521,
+        -30.819
+      ],
+      "shift": 0
+    },
+    "7U6V3": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/12029/saraybosnasarajevo-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        9.519,
+        -23.77
+      ],
+      "shift": 0
+    },
+    "7YLHL": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/9118/toronto-prayer-times",
+      "region": "NA",
+      "date": "2026-12-24",
+      "seconds": [
+        -11.922,
+        -12.984
+      ],
+      "shift": 0
+    },
+    "7Z46E": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/11002/berlin-prayer-times",
+      "region": "EU",
+      "date": "2026-12-23",
+      "seconds": [
+        1.667,
+        -8.064
+      ],
+      "shift": 0
+    },
+    "8LUZJ": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/15919/cernavoda-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        7.376,
+        4.582
+      ],
+      "shift": 0
+    },
+    "8ZQ2M": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/14693/palermo-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        17.863,
+        -42.966
+      ],
+      "shift": 0
+    },
+    "9AEZF": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/14907/shengeldyalmati-prayer-times",
+      "region": "AS",
+      "date": "2026-12-24",
+      "seconds": [
+        10.929,
+        -24.21
+      ],
+      "shift": 0
+    },
+    "9APAX": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/15170/riga-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        -10.373,
+        -1.496
+      ],
+      "shift": 0
+    },
+    "9CB25": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/9083/halifax-prayer-times",
+      "region": "NA",
+      "date": "2026-12-24",
+      "seconds": [
+        29.586,
+        -23.442
+      ],
+      "shift": 0
+    },
+    "9LGCM": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/13698/gracac-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        -29.379,
+        9.357
+      ],
+      "shift": 0
+    },
+    "A5593": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/13702/zadar-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        -19.136,
+        1.32
+      ],
+      "shift": 0
+    },
+    "A9PTY": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/8903/new-york-prayer-times",
+      "region": "NA",
+      "date": "2026-12-24",
+      "seconds": [
+        17.039,
+        -23.605
+      ],
+      "shift": 0
+    },
+    "AKV3C": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/11127/hamm-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        -9.604,
+        -24.022
+      ],
+      "shift": 0
+    },
+    "AWMPB": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/8586/juneau-prayer-times",
+      "region": "NA",
+      "date": "2026-12-24",
+      "seconds": [
+        8.213,
+        -61.051
+      ],
+      "shift": 0
+    },
+    "AX9N8": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/9078/winnipeg-prayer-times",
+      "region": "NA",
+      "date": "2026-12-24",
+      "seconds": [
+        -3628.73,
+        -3611.093
+      ],
+      "shift": 0
+    },
+    "B7JYM": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/13383/marseille-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        15.513,
+        -10.229
+      ],
+      "shift": 0
+    },
+    "BBV5B": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/15691/bergen-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        22.259,
+        -45.351
+      ],
+      "shift": 0
+    },
+    "BBXT7": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/8760/chicago-prayer-times",
+      "region": "NA",
+      "date": "2026-12-24",
+      "seconds": [
+        -19.645,
+        -20.407
+      ],
+      "shift": 0
+    },
+    "BJU89": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/9541/istanbul-prayer-times",
+      "region": "AS",
+      "date": "2026-12-23",
+      "seconds": [
+        -25.152,
+        8.649
+      ],
+      "shift": 0
+    },
+    "BMNWN": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/33275/mali-zvornik-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        17.158,
+        -31.283
+      ],
+      "shift": 0
+    },
+    "C3AEE": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/9101/kingston-prayer-times",
+      "region": "NA",
+      "date": "2026-12-24",
+      "seconds": [
+        3.227,
+        -36.187
+      ],
+      "shift": 0
+    },
+    "D777A": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/14920/akkol-taraz-prayer-times",
+      "region": "AS",
+      "date": "2026-12-24",
+      "seconds": [
+        21.514,
+        -6.01
+      ],
+      "shift": 0
+    },
+    "D8F7Q": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/12929/helsinki-prayer-times",
+      "region": "EU",
+      "date": "2026-12-23",
+      "seconds": [
+        16.364,
+        -49.346
+      ],
+      "shift": 0
+    },
+    "DRRWN": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/16223/smederevska-palanka-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        -17.431,
+        -7.159
+      ],
+      "shift": 0
+    },
+    "F42UN": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/13687/dubrovnik-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        11.482,
+        -36.96
+      ],
+      "shift": 0
+    },
+    "FA8J3": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/14983/ekibastuz-prayer-times",
+      "region": "AS",
+      "date": "2026-12-24",
+      "seconds": [
+        -18.39,
+        -2.948
+      ],
+      "shift": 0
+    },
+    "FAUHZ": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/15701/trondheim-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        -25.646,
+        -27.985
+      ],
+      "shift": 0
+    },
+    "FFLW9": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/8626/los-angeles-prayer-times",
+      "region": "NA",
+      "date": "2026-12-24",
+      "seconds": [
+        -8.251,
+        -22.678
+      ],
+      "shift": 0
+    },
+    "FRZNG": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/15298/uskup-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        -14.921,
+        -23.978
+      ],
+      "shift": 0
+    },
+    "FYNNG": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/11203/tiran-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        -25.91,
+        -15.481
+      ],
+      "shift": 0
+    },
+    "HEYYH": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/9451/erzurum-prayer-times",
+      "region": "AS",
+      "date": "2026-12-23",
+      "seconds": [
+        14.698,
+        -5.102
+      ],
+      "shift": 0
+    },
+    "HPZ6A": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/14694/reykjavik-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        -0.317,
+        -27.239
+      ],
+      "shift": 0
+    },
+    "HQM2Z": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/8726/miami-prayer-times",
+      "region": "NA",
+      "date": "2026-12-24",
+      "seconds": [
+        -32.451,
+        -29.221
+      ],
+      "shift": 0
+    },
+    "HTB7Q": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/15899/porto-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        19.381,
+        -22.331
+      ],
+      "shift": 0
+    },
+    "HWYEZ": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/14461/ruti-b-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        -10.701,
+        -43.218
+      ],
+      "shift": 0
+    },
+    "J7TC3": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/14929/akkol-ekibastuz-prayer-times",
+      "region": "AS",
+      "date": "2026-12-24",
+      "seconds": [
+        25.237,
+        5.671
+      ],
+      "shift": 0
+    },
+    "JDCMK": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/16129/cherkessk-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        -31.929,
+        1.647
+      ],
+      "shift": 0
+    },
+    "K2249": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/16261/koper-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        -32.195,
+        -43.219
+      ],
+      "shift": 0
+    },
+    "K8HMW": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/12906/hyvinkaa-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        -1.422,
+        -11.344
+      ],
+      "shift": 0
+    },
+    "KMBY9": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/14667/savona-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        -0.837,
+        -17.246
+      ],
+      "shift": 0
+    },
+    "KWM5Y": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/15922/ovidiu-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        -28.118,
+        -6.046
+      ],
+      "shift": 0
+    },
+    "LHE6J": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/14629/forli-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        -26.194,
+        -20.337
+      ],
+      "shift": 0
+    },
+    "M23YL": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/14622/cuneo-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        -0.895,
+        -43.865
+      ],
+      "shift": 0
+    },
+    "MA6VN": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/9139/regina-prayer-times",
+      "region": "NA",
+      "date": "2026-12-24",
+      "seconds": [
+        5.637,
+        -28.519
+      ],
+      "shift": 0
+    },
+    "MKG8K": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/9115/stayner-prayer-times",
+      "region": "NA",
+      "date": "2026-12-24",
+      "seconds": [
+        12.3,
+        -20.229
+      ],
+      "shift": 0
+    },
+    "MN8Z7": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/8797/augusta-prayer-times",
+      "region": "NA",
+      "date": "2026-12-24",
+      "seconds": [
+        -1.109,
+        -10.312
+      ],
+      "shift": 0
+    },
+    "NTEUS": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/11618/viyana-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        10.762,
+        -31.464
+      ],
+      "shift": 0
+    },
+    "NV2DL": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/9225/antalya-prayer-times",
+      "region": "AS",
+      "date": "2026-12-23",
+      "seconds": [
+        -20.177,
+        -8.675
+      ],
+      "shift": 0
+    },
+    "P3K9U": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/11130/andorra-la-vella-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        24.988,
+        -24.079
+      ],
+      "shift": 0
+    },
+    "PUDX5": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/13343/rodez-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        11.246,
+        -43.967
+      ],
+      "shift": 0
+    },
+    "PVQVT": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/15350/birkirkara-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        3.403,
+        -25.655
+      ],
+      "shift": 0
+    },
+    "QU2TK": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/14997/almati-prayer-times",
+      "region": "AS",
+      "date": "2026-12-24",
+      "seconds": [
+        -28.372,
+        -9.61
+      ],
+      "shift": 0
+    },
+    "R28VA": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/8966/pierre-prayer-times",
+      "region": "NA",
+      "date": "2026-12-24",
+      "seconds": [
+        -33.799,
+        -25.734
+      ],
+      "shift": 0
+    },
+    "R7NNP": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/9013/spokane-prayer-times",
+      "region": "NA",
+      "date": "2026-12-24",
+      "seconds": [
+        -40.916,
+        -65.108
+      ],
+      "shift": 0
+    },
+    "RETRA": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/13190/pierrelatte-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        -21.88,
+        -10.205
+      ],
+      "shift": 0
+    },
+    "S36C8": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/15905/lizbon-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        -24.385,
+        2.852
+      ],
+      "shift": 0
+    },
+    "STK4J": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/14263/madrid-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        18.602,
+        7.025
+      ],
+      "shift": 0
+    },
+    "SXHWY": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/12533/pingxiang-jiangxi-prayer-times",
+      "region": "AS",
+      "date": "2026-12-24",
+      "seconds": [
+        112.832,
+        128.515
+      ],
+      "shift": 2,
+      "replay": {
+        "before": [
+          [
+            0,
+            42,
+            365,
+            365
+          ],
+          [
+            0,
+            61,
+            365,
+            365
+          ],
+          [
+            0,
+            38,
+            365,
+            365
+          ],
+          [
+            0,
+            34,
+            365,
+            365
+          ],
+          [
+            0,
+            38,
+            365,
+            365
+          ],
+          [
+            0,
+            47,
+            365,
+            365
+          ]
+        ],
+        "after": [
+          [
+            323,
+            365,
+            365,
+            365
+          ],
+          [
+            304,
+            365,
+            365,
+            365
+          ],
+          [
+            327,
+            365,
+            365,
+            365
+          ],
+          [
+            331,
+            365,
+            365,
+            365
+          ],
+          [
+            327,
+            365,
+            365,
+            365
+          ],
+          [
+            318,
+            365,
+            365,
+            365
+          ]
+        ],
+        "loss": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "T9658": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/13976/amsterdam-prayer-times",
+      "region": "EU",
+      "date": "2026-12-23",
+      "seconds": [
+        -7.884,
+        4.415
+      ],
+      "shift": 0
+    },
+    "T96DY": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/13417/montelimar-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        11.138,
+        -20.156
+      ],
+      "shift": 0
+    },
+    "T98RR": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/9206/ankara-prayer-times",
+      "region": "AS",
+      "date": "2026-12-23",
+      "seconds": [
+        -35.998,
+        -42.417
+      ],
+      "shift": 0
+    },
+    "U3YA6": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/10200/hamm-marl-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        3.781,
+        -68.636
+      ],
+      "shift": 0
+    },
+    "U4QDW": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/14689/vicenza-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        -22.036,
+        -28.271
+      ],
+      "shift": 0
+    },
+    "U7V3B": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/14210/dublin-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        -35.872,
+        -40.878
+      ],
+      "shift": 0
+    },
+    "UAG8Z": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/8669/denver-prayer-times",
+      "region": "NA",
+      "date": "2026-12-24",
+      "seconds": [
+        6.026,
+        -24.91
+      ],
+      "shift": 0
+    },
+    "UUKNK": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/9090/barrie-prayer-times",
+      "region": "NA",
+      "date": "2026-12-24",
+      "seconds": [
+        -0.067,
+        -60.581
+      ],
+      "shift": 0
+    },
+    "UX9Q4": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/15866/radom-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        -50.316,
+        -61.739
+      ],
+      "shift": 0
+    },
+    "UZSZ6": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/14669/sestri-levante-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        -6.632,
+        -38.953
+      ],
+      "shift": 0
+    },
+    "VZNZJ": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/9402/diyarbakir-prayer-times",
+      "region": "AS",
+      "date": "2026-12-23",
+      "seconds": [
+        -6.748,
+        -12.738
+      ],
+      "shift": 0
+    },
+    "W5QDP": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/14351/stockholm-prayer-times",
+      "region": "EU",
+      "date": "2026-12-23",
+      "seconds": [
+        -26.179,
+        -21.295
+      ],
+      "shift": 0
+    },
+    "W7SZ8": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/8806/boston-prayer-times",
+      "region": "NA",
+      "date": "2026-12-24",
+      "seconds": [
+        -26.178,
+        -17.359
+      ],
+      "shift": 0
+    },
+    "WRLUH": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/8584/anchorage-prayer-times",
+      "region": "NA",
+      "date": "2026-12-24",
+      "seconds": [
+        -24.403,
+        -20.724
+      ],
+      "shift": 0
+    },
+    "X4F42": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/9689/kutahya-prayer-times",
+      "region": "AS",
+      "date": "2026-12-23",
+      "seconds": [
+        -20.093,
+        -33.726
+      ],
+      "shift": 0
+    },
+    "XHAFB": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/22201/valenton-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        15.103,
+        -42.678
+      ],
+      "shift": 0
+    },
+    "XVT6L": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/16234/belgrad-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        13.857,
+        -35.974
+      ],
+      "shift": 0
+    },
+    "YTM2R": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/9060/calgary-prayer-times",
+      "region": "NA",
+      "date": "2026-12-24",
+      "seconds": [
+        -36.344,
+        -23.781
+      ],
+      "shift": 0
+    },
+    "YWEXH": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/14659/ravenna-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        -30.55,
+        -1.556
+      ],
+      "shift": 0
+    },
+    "YZTQK": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/14486/ruti-z-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        10.194,
+        -29.378
+      ],
+      "shift": 0
+    },
+    "Z2W8K": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/9905/trabzon-prayer-times",
+      "region": "AS",
+      "date": "2026-12-23",
+      "seconds": [
+        -22.802,
+        10.384
+      ],
+      "shift": 0
+    },
+    "Z9DYF": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/15488/namir-prayer-times",
+      "region": "AS",
+      "date": "2026-12-24",
+      "seconds": [
+        3590.263,
+        3600.909
+      ],
+      "shift": 0
+    },
+    "ZEGYR": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/14938/maykain-ekibastuz-prayer-times",
+      "region": "AS",
+      "date": "2026-12-24",
+      "seconds": [
+        -2.396,
+        -28.707
+      ],
+      "shift": 0
+    },
+    "ZJBB6": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/15643/bjrkelangen-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        12.131,
+        -50.297
+      ],
+      "shift": 0
+    },
+    "ZP8L9": {
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/10541/wittenberge-prayer-times",
+      "region": "EU",
+      "date": "2026-12-24",
+      "seconds": [
+        -28.93,
+        -37.241
+      ],
+      "shift": 0
+    }
+  },
+  "excluded": {
+    "duplicate": 1
+  }
+}

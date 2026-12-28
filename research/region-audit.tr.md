@@ -265,11 +265,11 @@ Fas’ta varsayılan hesabın ±3 dakika dışındaki 274 doğuşu Beni Mellal (
 
 ### Gece boyunca değişen Güneş konumu
 
-[Ayrı astronomi kontrolü](../site/calendar/review/dawn-inspection.json) 13 konumdaki 18.993 günü kapsıyor. DE421’in geçiş bulduğu 14.315 gecenin 14.308’inde yuvarlanmış saat 60 saniye içinde kaldı. Sınırdaki 15 gecede saat vermedik. Bunların yedisinde geçiş vardı ve yedisini de kayıp saydık. Diğer sekizi geçiş olmayan gecelerdendi. İlk 836 vakitlik örneklemde ±3 dakika içindeki fiziksel eşleşme 784/800’den 796/800’e çıktı. Deneme için kullanılan konumlar geniş taramaya da dahil. Bu, Diyanet’in yayımladığı saatlere ilişkin bir puan değil. Aihui’de denemenin saatlerini bu 320 astronomik değerle değiştirmek ±3 dakikada 35 takvim eşleşmesini kaybettirirdi.
+[Ayrı astronomi kontrolü](../site/calendar/review/dawn-inspection.json) 13 konumdaki 18.993 günü kapsıyor. DE421’in geçiş bulduğu 14.315 gecenin tamamında yuvarlanmış saat 60 saniye içinde kaldı. Bir gecede sonuç belirsiz kaldı, DE421 o gece geçiş bulmadı. Diğer sekizi geçiş olmayan gecelerdendi. İlk 836 vakitlik örneklemde ±3 dakika içindeki fiziksel eşleşme 784/800’den 800/800’e çıktı. Deneme için kullanılan konumlar geniş taramaya da dahil. Bu, Diyanet’in yayımladığı saatlere ilişkin bir puan değil. Aihui’de denemenin saatlerini bu 320 astronomik değerle değiştirmek ±3 dakikada 35 takvim eşleşmesini kaybettirirdi.
 
 ### Güney yazı, 2025–28
 
-Punta Arenas, Ushuaia ve Río Gallegos için 4.383 şehir-günü tarandı. Mevcut 3.543 tam takvim korundu. Eksik 840 günde yerel dört gündüz vaktinin 3.360’ı da aynı paylar uygulandığında PyEphem ile ±3 dakika içinde kaldı. JPL DE421 ve PyEphem’in bulduğu 3 imsak ve 107 yatsı geçişinin sırasıyla 3 ve 104’ü eşleşti. Sınırda kalan 20 Ocak 2025 ve 20 Kasım 2027 Punta Arenas ile 27 Ocak 2026 Ushuaia yatsılarını başarı saymadık. Takdir edilen vakitlere resmî uyum puanı verilmedi. [Deneme](calendar-audit.md#southern-twilight-202528) · [Sayısal sonuçlar](../site/calendar/review/southern-twilight.json)
+Punta Arenas, Ushuaia ve Río Gallegos için 4.383 şehir-günü tarandı. Mevcut 3.543 tam takvim korundu. Eksik 840 günde yerel dört gündüz vaktinin 3.360’ı da aynı paylar uygulandığında PyEphem ile ±3 dakika içinde kaldı. JPL DE421 ve PyEphem’in bulduğu 3 imsak ve 107 yatsı geçişinin tamamı eşleşti. Sınırdaki 20 Ocak 2025 ve 20 Kasım 2027 Punta Arenas ile 27 Ocak 2026 Ushuaia yatsılarında fiziksel geçiş saptandı. Takdir edilen vakitlere resmî uyum puanı verilmedi. [Deneme](calendar-audit.md#southern-twilight-202528) · [Sayısal sonuçlar](../site/calendar/review/southern-twilight.json)
 
 ### Diyanet saatlerini iki yılda karşılaştırma
 
@@ -426,3 +426,365 @@ Bakanlığın [ekim](https://www.habous.gov.ma/data/horaires-2026-10.js), [kası
 ### Austin · Mart 2025 saat kontrolü
 
 [ICGA](https://austinmosque.org/wp-content/uploads/2025/01/Mar-2025.pdf) çizelgesinin 12, 14, 16 ve 17 Mart sabahları varsayılan noktadaki DE421 geçişinden 100, 97, 94 ve 93 dakika önce. Aynı satırlarda yatsı en fazla bir dakika farklı. [Saatler 9 Mart’ta ileri alındı](https://www.timeanddate.com/time/change/usa/austin?year=2025). Her bir günün altı vaktini birlikte kaydırınca bile bu dört günün en büyük hataları sırasıyla en az 60, 61, 48 ve 61 dakika. [North Austin](https://namcc.org/wp-content/uploads/2025/02/Ramadan-Calendar-2025.pdf) (dizin kopyası, doğrudan bağlantı 404 döndü) ve [Brushy Creek](https://icbrushycreek.org/timings/Ramadan_2025.pdf) çizelgeleri yalnızca bölgesel kontrol. [Altı günün farkları](../site/calendar/review/austin-march.json) asıl karşılaştırmada korundu.
+
+## 0.5.0 sonrasındaki ek kontroller
+
+[Kaynaklar ve tekrar testi](calendar-audit.md#supplemental-checks-after-050) · [Ek takvimler](../site/calendar/review/additional-calendars.json) · [Diyanet deneyi](../site/calendar/review/combined-forecast.json)
+
+Bu ölçümleri yukarıdaki sürüm tablosuna eklemedik. Oakbrook Terrace’ta iki adres tahmini aynı 61 günü temsil ediyor. 366 vaktin 122’si birebir, tamamı ±1 dakika içinde. Cakarta’da sekiz ek gün mevcut arşivi doğruluyor. Ramazan dahil 38 günü kontrol ettik. 327 günün doğrudan teyidi eksik.
+
+Malezya SGR01’de 2020 ve 2021 için açık bölge seçimiyle 4.386 vaktin tamamı ±1 dakika içinde. 2022’de 106 doğuş iki dakika farklı olduğu için o yıl deneme kapsamında kaldı. WLY01’de 2021 federal cetveli ile API arasındaki iki farkı API sonuçlarında koruduk.
+
+Diyanet’in 2027 takviminde 750 konumu ve 273.587 konum-günü yeniden hesapladık. Doğrulanmış saat dilimi düzeltmelerini her iki hesapta da uyguladık. Önceki takvim günlerini kullanan birleşik denemede 1.296 imsak ve 1.159 yatsı daha ±1 dakika içine girdi. Altı vakit arasında en düşük ±1 oranı Asya’da %99,20, Okyanusya’da %100 ve dünya örnekleminde %99,42 oldu. Aynı yıl üzerinde geliştirdiğimiz bu deneme için başka bir yılda doğrulama gerekiyor.
+
+### 2025 bölge karşılaştırması ve Kedah kontrolü
+
+[2025’te 12 bölge](../site/calendar/review/malaysia-annual25.json) için 26.280 vakti tekrar hesapladık. Şehir noktalarıyla 20.757, açık bölge seçimiyle 26.278 sonuç ±1 dakika içinde. Bölge hesabıyla her bölgenin her vaktinde en az 364/365 eşleşme var. Bağımsız PyEphem de Perlis’te aynı iki farkı buldu. 1 Mart’ta kaynak sabahı 18.23 veriyor. 21 Mart doğuşu üç dakika erken. Bu iki kaydı puanda tuttuk. Şehir yerine bölge seçmek 476 birebir eşleşmeyi değiştiriyor. Otomatik seçim ve katalog kimlikleri değişmedi.
+
+[Kedah’ta ikindi](../site/calendar/review/seasonal-controls.json) için 2025’te dört bölgede 1.460/1.460 eşleşme bulundu. Aynı aylık kural 2027’de KDH02 ve KDH05’te 678/730 verdi. 52 sapmanın 51’i KDH01 ile farkın ay içinde değiştiği dönemlerde. [Alternatiflerin](calendar-audit.md#kedah-monthly-controls) tamamında daha önce doğru olan vakitler kaybedildi.
+
+### Asya ve Kingston için ek kontroller
+
+2027 Asya örnekleminde önceki takvim günleri olmadan referans gecesi oranını üç konumda değiştiren denemede imsak 88.209/89.060, yatsı 88.266/89.060 oldu. Klyuchi için ek mesafe bilgisi gerekiyor. 50 aday konum-yılın 47’sinde takvim teyidi yok. Mesafe koşulunu kaldırıp 30 yay saniyesi eşiği kullandığımızda Asya dışında ±1 dakika içinde kalan 890 imsak ve 837 yatsı kayboldu. Bu deneme başarı tablosuna dahil edilmedi.
+
+[Kingston](https://kingstonmuslims.ca/prayer-timings/) takvimlerinde 26 PDF kaydını kontrol ettik. Birden çok sürümü olan 334 günün altı vakti değişmedi. Bu günler 138 sabah sapmasının 114’ünü kapsıyor. Ortak öğle merkezine göre simetrik iki çift varsayımı sabit paylarla bile en çok 346 günü birebir açıklayabiliyor. Bu, ±1 dakika uyumuna sınır koymuyor.
+
+### Hareketli Güneş ile referans gecesi
+
+[Yeni seçenek](../docs/regional-controls.md#moving-sun-reference-night) takvim saati, konum kimliği veya Kâbe uzaklığı kullanmıyor. Yalnız deneysel dünya profilinde seasonal ile seçiliyor. [750 konumun tamamında](../site/calendar/review/moving-sun.json) 2027’nin 273.587 konum-gününü yeniden hesapladık.
+
+| Örneklem | İmsak ±1 | Yatsı ±1 | Konum-gün |
+|---|---:|---:|---:|
+| Asya | 88.320 | 88.369 | 89.060 |
+| Okyanusya | 10.220 | 10.220 | 10.220 |
+| Dünya | 271.177 | 271.545 | 273.587 |
+
+Bugt, Klyuchi, Höshööt ve Namir’de 465 imsak ve 435 yatsı değişti. ±1 dakikada kazanım 461 imsak ve 427 yatsı. Birebir ve ±1/2/3 dakikada eşleşme kaybı yok. 2027 verilerini kural seçiminde de kullandık. [12 yıllık tarama](../site/calendar/review/moving-screen.json) ve [iki bağımsız Güneş hesabı](../site/calendar/review/moving-crossings.json) yalnız astronomik geçişleri ve vakit sırasını sınadı. Diğer yıllardaki kurum uyumu henüz bilinmiyor.
+
+### 2025 Malezya kapsamı
+
+[15 ek bölgede](../site/calendar/review/malaysia-extra25.json) 32.850 vaktin 32.849’u ±1 dakika içinde. 16 Eylül’de SGR03 ikindisi iki dakika erken. İlk 12 bölgeyle birlikte 27 bölgede 59.127/59.130 uyum var. Her bir bölgenin her vaktinde en az 364/365 eşleşme var. KDH02 ve KDH05 bu kapsama girmiyor. İkindi ay sınırını ekinoksta değiştirmek 13 bölge-yılda 35 eşleşme kazandırıp 41 eşleşme kaybettirdi.
+
+### Kingston aktarım kontrolü
+
+Her sütuna ayrı Güneş konumu seçmek, 2026’da bir ayı dışarıda bırakıp kalan 11 ayla tahmin ettiğimiz 12 denemede 2.190/2.190 uyum sağladı. Yılın tek sıra numaralı 183 gününde seçilen ayrı ayar 2025’te 64, 2022’de 21, Ocean County’de 88 sabah eşleşmesi kaybetti. Kingston’ın 2026 takviminde 157 sabah, geometrik 15° geçişine bir dakikadan uzaktı. Bu ayarları genel hesaba aktarmadık.
+
+### Aynı kural başka takvimlerde çalışıyor mu?
+
+[Vakit bazında karşılaştırma](../site/calendar/review/transfer.json) ve [kaynaklar](calendar-audit.md#testing-a-calendar-rule-on-other-dates-and-places) ana puandan ayrı tutulur. Kingston 2026 için seçilen altı hesap anı kütüphanenin Güneş konumlarıyla 1.715 birebir ve 2.190/2.190 ±1 verdi. Diğer yıl ve merkezlerde 9.825 vakitte 95 kazanım ve 630 kayıp nedeniyle genel ISNA değişmedi. Şubat 2025 Lizbon örneğinde iki hesap da 168/168. Tahran Üniversitesi 1405 tablosunun dört ortak sütununda 1.460/1.460. Karaçi’de iki ayrı yayıncıda 57 farklı öğle birebir tuttu. Kurumun eksik sütunları bu kaynaklardan doldurulmadı.
+
+Singapur 2023 takviminde aynı yerel kural 2.190/2.190 verdi. Bir dakika içinde 284 kazanım ve sıfır kayıp var. 108 birebir vakit bir dakika kaydı. 2025 ikindi gecikmesi yalnız 2025’te kalıyor.
+
+### Bölgesel kuralların sınırları
+
+- [Cleveland](https://firstclevelandmasjid.org/prayer-times) 2026 takviminde merkez noktasında altı vakit ayrı ayrı 365/365. Aynı takvim şehir noktasında 11 ikindiyi kaçırıyor. [Altı merkezdeki 2.673 sabahın](../site/calendar/review/isna-limits.json) 72'sinde seçilen noktada hem iki ayrı 15° geçişine 60 saniye hem de basılı saate bir dakika içinde kalan tam dakika bulunmuyor. Bu günlerin 62’si Kingston 2026, 10’u Kingston 2024. Önceki yedi sabahı kullanan deneme 38 yeni eşleşme verdi. Hepsi Kingston’da.
+- [SGR01](../site/calendar/review/selangor-sensitivity.json) için 4.598 nokta çifti her yıl ayrı %99’u tutturuyor. En az kayıp veren çift bile 816 birebir sonucu bozuyor. 2022 doğuş açığı sürüyor.
+- [Diyanet üç öğle denemesinde](../site/calendar/review/three-noons.json) 2027 başındaki üç öğle farkıyla Pingxiang ve Hargeisa’da 4.087 vakit ±1 içine girdi. Her gün yeniden seçmek Abuja’da iki kayıp verdi. Önceki basılı vakitlere bağlı tahminleri genel başarıya eklemedik. Altay’ın saat uyuşmazlığı açık.
+
+### Yerel seçeneklerin başka takvimlerde sınanması
+
+[Kingston](https://kingstonmuslims.ca/prayer-timings/) 15° bildiriyor. Yansıma denemesini kurum doğrulamadı. Bu deneme Ocean County’de 125 sabahı ±1 dakika dışına çıkardığı için genel kurala taşınmadı. [Moonsighting](https://www.moonsighting.com/pray.php) için dört şehirde üç seçeneği ayrı ayrı eşlediğimizde 1.460 farklı şehir-günde 26.280 vaktin tamamı ±1 dakikada kaldı. Önceden birebir eşleşen 10 vakit değişti. Bu sonuç varsayılan hesabın puanına eklenmedi.
+
+KDH02 ve KDH05’te ikindi dışındaki beş vakitte 14.551/14.610 eşleşme var. KDH05’te 2026 için yönlü yuvarlama altı vakti kurtarırken 38 eşleşmeyi bozdu. Amman’da [üniversite takvimi](https://www.aau.edu.jo/ar/node/9791) altı akşamda dizinden 8–9 dakika farklı. 17 Şubat yok. Yedi kaydı da açık bıraktık.
+
+[Güney denemesi](../site/calendar/review/southern-extended.json) 2025–36 arasında 10.631 tam günü korudu. Önceden eksik 2.518 günde altı yeni geçiş ve 52 komşu takdir vakti değişti. En kısa gece aralığı 58 dakikaya indi. [9.600 yapay sınır örneğinin](../site/calendar/review/tangent-grid.json) 2.400’ü belirsiz kaldı. 3.600 geçişin tamamı PyEphem’e göre 60 saniye içinde. Diğer 3.600 durumda geçiş yoktu. Bu sonuçlar resmî takvim uyumuna katılmadı.
+
+### SGR01 ve WLY01 doğuş sırası
+
+[2.557 günlük eşleştirmede](../site/calendar/review/selangor-paired.json) her bölgenin üç noktasındaki en erken doğuşu karşılaştırdık. [Selangor Müftülüğü](https://www.muftiselangor.gov.my/soalan-lazim/) doğuşun aşağı yuvarlandığını açıklıyor. Aynı işlem iki bölgede de uygulanırsa 2022’de SGR01’in 11–51 saniyelik önceliği yuvarlanınca sıfır veya bir dakikaya dönüşür. Ortak bir düzeltme her gün değişse de sonuç bu aralıkta kalır. Oysa SGR01 takviminde 48 gün daha geç, 87 gün iki dakika daha erken. Diğer beş vakit 364 gün aynı. 135 çelişki iki bölgenin farkında 10 saniye belirsizliğe izin verildiğinde de sürüyor. Bu sayı kütüphanenin tek bölgedeki 106 tolerans kaybıyla toplanamaz.
+
+Kalan altı yılda toplam 11 çelişki var. 2021’de [federal basılı takvimi](https://muftiwp.gov.my/images/falak/takwim/jadual-waktu-solat/KL-dan-Putrajaya/Jadual-Waktu-Solat-WPKL-PTJ-2021.pdf) kullanınca üç çelişki bire iniyor. Ham API verileri korundu. 2022’ye özgü bir koordinat ya da sabit süre değişikliği için kanıt yetersiz.
+
+### Güneş hareketi ve gece yarısı geçişi
+
+`moving-sun-first` seçiminde referans oranı değiştiğinde ikinci kural uygulanmıyor. [2027 takvimlerinde](../site/calendar/review/combined-transition.json) beş konumda toplam 499 imsak ve 427 yatsı daha ±1 dakikada. Önceki birebir veya ±1/2/3 eşleşmelerde kayıp yok. Asya’da 89.060 günde 88.358 imsak ve 88.369 yatsı, Okyanusya’da 10.220 günde her vakit 10.220 eşleşme verdi. Altay’ın tartışmalı farkını koruduk. Arşiv aynı yıl üzerinde geliştirilen kuralın başka yıllara aktarılabileceğini göstermiyor.
+
+[2025–36 kontrolü](../site/calendar/review/combined-screen.json) 3.060 kuzey konumunda 13.411.980 güneş gününü kapsıyor. İki kuralı üst üste uygulamak sekiz konum-yılda yeni bir saat üretti. Öncelik kuralıyla bu durum kalmadı. 31.782 gün değişti. Değişen günlere komşu yatsı ve imsak arasında en az 152 dakika kaldı. Sekiz çakışma için resmî takvim yok. Aihui’de 14 Temmuz 2027 imsak tahmini önceki akşam 23.43 ve fiziksel geçiş yok. Seçenek varsayılan değil.
+
+### ISNA için önceki beş sabah
+
+[Kingston](https://kingstonmuslims.ca/prayer-timings/) iki vakit için 15° bildiriyor. [FCNA](https://fiqhcouncil.org/the-suggested-calculation-method-for-fajr-and-isha/) ABD için 15°, Kanada için 13° öneriyor. Kingston hesabında kurumun beyanını esas aldık. İki kaynak da aşağıdaki tahmin kuralını önermiyor.
+
+[Altı merkezde 2.673 sabah](../site/calendar/review/isna-prior.json) için önceki beş basılı saatin hesapla farkına baktık. Beş fark aynı yöndeyse, hiçbiri üç dakikayı aşmıyorsa ve en az biri bir dakikadan büyükse ortancayı en çok iki dakika uyguladık. Gün atlandığında geçmiş sıfırlandı. Yaz saati değişimlerinde her gün kendi saat dilimi farkıyla karşılaştırıldı.
+
+Varsayılan 2.458 eşleşmeden 2.650’ye çıktık. Bu 192 ek eşleşmenin tamamı Kingston’da. Ancak 247 tahmin bağımsız 15° geçişine bir dakikadan fazla uzak. Pencere uzunluğunu diğer merkezlerle seçince toplam 2.640, yalnız önceki yıllarla seçince 2.613 oldu. Beş günlük denemeyi kütüphanenin ham geçişine 55 saniyeyle sınırlamak 2.559 eşleşme verdi. Birebir veya ±1 kayıp olmadı. 251 ek Austin sabahını koordinat ve açı teyidi bulunmadığı için ana puana katmadık. Bu çalışmayı varsayılan hesaplamaya taşımadık.
+
+### Malezya 2025 katalog karşılaştırması
+
+[29 konumu](../site/calendar/review/malaysia-catalog25.json) 24 bölge takvimiyle karşılaştırdık. Şehir noktası 46.083/63.510, açık katalog bölgesi 63.507/63.510 vakitte ±1 dakikada kaldı. 17.424 kazanç, bu eşikte sıfır kayıp var. 888 birebir eşleşme bir dakika değişti. Kuala Lumpur’da WLY01 ile 735 ek eşleşme elde ettik. Aynı takvim birden fazla kayıt için kullanılabildiğinden bu sayıları 27 bölge toplamına eklemiyoruz.
+
+Perlis’te 1 Mart sabahı kaynakta 18.23 görünüyor. 21 Mart doğuşunda şehir iki, bölge üç dakika geç. Klang’da 16 Eylül ikindisi iki hesapta da iki dakika erken. [WLY01](https://www.muftiwp.gov.my/images/falak/takwim/jadual-waktu-solat/KL-dan-Putrajaya/JADUAL-WAKTU-SOLAT-WPKLPTJ-2025.pdf), [SGR01](https://www.muftiselangor.gov.my/wp-content/uploads/2024/11/zon1-tahun2025.pdf) ve [SGR03](https://www.muftiselangor.gov.my/wp-content/uploads/2024/11/zon3-tahun2025.pdf) basılı takvimlerinin her biri [JAKIM](https://www.e-solat.gov.my/) ile 2.190 vakitte aynı. SGR01 yalnız açık bölge koduyla seçiliyor. 2027 ilçe ayrımı korundu.
+
+### Kingston ve Cleveland
+
+[Kingston](https://kingstonmuslims.ca/prayer-timings/) için 2026’da altı vakte ayrı hesap anı seçen model, aynı merkezin 2025 örnekleminde 24 eşleşme kazanıp 106 eşleşme kaybetti. [Cleveland](https://firstclevelandmasjid.org/prayer-times) merkezinin 2026 çizelgesinde standart ISNA her vakitte 365/365 verdi. Kingston ayarı 32 sabahı ve 8 ikindiyi iki dakika uzağa taşıdı. [Bu kontrol](../site/calendar/review/transfer.json) ilk 9.825 ölçümün dışında. Şehre bağlı otomatik geçiş eklemedik.
+
+### İkindi gölgesinin hesaplandığı an
+
+[21 yazılım profilinde](../site/calendar/review/asr-epochs.json) yerel pay ve yuvarlamaları koruyunca PyEphem ile 7.665 ikindinin tamamı bir dakika içinde. 7.376 sonuç birebir eşleşti. [Islamic Network](https://1x.ax/islamic-network/libraries/prayer-times) kodundaki iki tarih hesabını [USNO](https://aa.usno.navy.mil/faq/sun_approx) yaklaşımıyla sınadık. Öğle gölgesini arşiv yanıtındaki saatle hesaplayan deneme ertesi günün Güneş konumunu kullandı. AlAdhan ile tümü ±1 dakika içinde kalsa da bağımsız gölge hesabında 1.418 kayıp verdi. Sunucudaki giriş saatini ve kod sürümünü doğrulayamıyoruz. Kurum takvimi puanları değişmedi.
+
+### Kuala Lumpur ve Labuan kataloğu, 2020–24
+
+[İki kayıt için bölge hesabı](../site/research.html?lang=tr#federalStudy) toplam 21.924 vaktin 21.923’ünü ±1 dakikada karşıladı. Kuala Lumpur’da 3.781 kazanım var. Labuan’da ±1 dakika sonucu değişmedi. İki şehirde de bu eşikte kayıp yok, ancak 823 birebir eşleşme bir dakika değişti. [2021 Kuala Lumpur takvimine](https://muftiwp.gov.my/images/falak/takwim/jadual-waktu-solat/KL-dan-Putrajaya/Jadual-Waktu-Solat-WPKL-PTJ-2021.pdf) göre [e-Solat](https://www.e-solat.gov.my/) 11 Şubat ve 20 Mart doğuşlarını on ve altı dakika, 23–24 Ocak akşamını bir dakika erken gösteriyor. İki kaynağı ayrı değerlendirdik. [Labuan’da 28 Aralık 2020](https://muftiwp.gov.my/images/falak/takwim/jadual-waktu-solat/Labuan/Jadual-Waktu-Solat-LBN-2020.pdf#page=13) ikindi farkı tek vakitle sınırlı. Saat dilimini değiştirmedik, farkı koruduk. SGR01 için 2022 doğuş sorunu açık.
+
+### Diyanet için her şehirde ayrı %99 denetimi
+
+[Tam yıl karşılaştırmasında](../site/research.html?lang=tr#fullYearStudy) 365 günün her vakitte en az 362’si tutmalı. 750 konumun 748’i tam. Nuuk ve Inuvik’in mevcut günlerini bölge toplamında tuttuk. Varsayılan 708 konumda, moving-sun-first 713 konumda altı vakti birden ±1 dakika içinde %99’a taşıdı. Asya’da 235 konumdan 240’a çıkıldı. Altay ve Pingxiang 4.131 farkın 4.120’sini oluşturuyor. Okyanusya’da 28 konumun tamamı geçti. Ülke kodu NA olan Namibya ile aynı kısaltmayı kullanan Kuzey Amerika’yı saat düzeltmelerinde ayırdık.
+
+[Selangor’un tek bölgeli süre kontrolünde](../site/calendar/review/selangor-duration.json) 2022’de 182 gün, diğer altı yılda toplam iki gün 10 saniye genişletilmiş yuvarlama aralığı dışında kaldı. Aynı saat kayması doğuşla akşam arasındaki süreyi değiştirmez. [Kingston merkezinin ekranındaki nokta](../site/calendar/review/kingston-board.json) ile 5.100 vakit aynı dakikada kaldı. [Kaynaklar ve tekrar adımları](calendar-audit.md#duration-within-selangor-and-a-second-kingston-point).
+
+### Austin, Pingxiang ve Raub
+
+[Austin 2024](../site/research.html?lang=tr#austin24Study) için 12 aylık PDF’yi iki ayrı yöntemle okuduk. Koordinatı basılı 149 günde standart ISNA sabah hesabı 143, baskı denemesi 149 kez ±1 dakikada kaldı. Koordinatın görünmediği 217 gün ayrı kaldı. Önceki güne ihtiyaç duyulmuyor. Tahmin ibadet saatini değiştirmiyor.
+
+[Çin’de 28 konum](../site/research.html?lang=tr#chinaNoonStudy) için DE421 ve PyEphem öğle geçişleri 0,15 saniyeden az ayrıldı. Jiangxi Pingxiang’da 365 günün yalnız 29’unda takvim, geçiş ve beş dakika pay toplamına 90 saniye yakındı. Diğer 27 şehirde 9.855 günün tamamı bu sınırdaydı. [Raub denemesinde](../site/research.html?lang=tr#raubRows) 2022’de başarılı olan beş yakın nokta diğer altı yılda 611–662 sapma verdi. [Kaynak ve yöntemler](calendar-audit.md#chinese-meridian-crossings-and-altai-time).
+
+## Asya ve Okyanusya için 2027 imsak ve yatsı kontrolü
+
+[272 konumun 99.280 gününde](../site/calendar/review/twilight-inspection.json) iki geçişten 196.033’ü oluştu. Tümü PyEphem ile ±1 dakika içinde. Kalan 2.527 geçiş iki hesapta da yok. [JPL DE421](../site/calendar/review/twilight-jpl.json) ile ayrıca sınanan 22 farkta astronomik dakika birebir aynı. Takdir yerine her yerde astronomik geçiş kullanmak Asya’da 4.532 imsak ve 9.629 yatsıyı, Okyanusya’da 48 yatsıyı tolerans dışına çıkarıyor. Varsayılan hesap korunuyor.
+
+[11620 arşiv doğrulamasında](../site/calendar/review/askeran-comparison.json) yalnızca karşılaştırma noktasını Xankəndi’ye taşıdık. Əsgəran kimliği 64C6Y aynı kaldı. Hareketli Güneş denemesinde Asya’da imsak 88.358’den 88.369’a çıktı. Bu ayrı sonuç, [ilk ölçümün](../site/calendar/review/combined-transition.json) yerini almıyor. [Tekrar adımları](calendar-audit.md#2027-twilight-and-district-replay).
+
+## Diyanet · referans sabah ve yerleşim denetimi
+
+[Namir](https://namazvakitleri.diyanet.gov.tr/en-US/15488/prayer-time-for-namir) için doğrulanmış bir saatlik dönüşümden sonra 2027’de 363/365 imsak ve 365/365 yatsı ±1 dakika içinde. [Höşööt](https://namazvakitleri.diyanet.gov.tr/en-US/15485/prayer-time-for-hoshoot-olgiy) için ikisi de 365/365. Referans sabahı belirleyen 2/3 ağırlığını [1.001 farklı değerle sınadık](../site/calendar/review/tangent-weight.json). İki yerde de tümünü tutturabilen 20 değer en az 24 önceki birebir sonucu değiştirdi. Bir yerde birebir toplamını en yüksek yapan katsayılar diğerinde her iki vakitte de %99 altında kaldı. Eşit puanlı seçeneklerin tamamı hesaba katıldı. 0,6 ağırlığı 44 başka konum-yılda 2.281 vakti değiştiriyor. Bu günlerin takvimle uyumu bilinmiyor.
+
+[Kazakistan arşivinde](../site/calendar/review/steppe-points.json) yıllık dosyanın doğrudan bağlantısı eksik. Menüdeki [14949](https://namazvakitleri.diyanet.gov.tr/en-US/14949/prayer-time-for-amangeldy-taldy-kurgan) ve [14935](https://namazvakitleri.diyanet.gov.tr/en-US/14935/prayer-time-for-karazharekibastuz) kayıtlarını eski katalog ile karşılaştırdık. [Mapcarta](https://mapcarta.com/N10842133900) noktası bir yatsıyı ±1 içine alıp bir birebir eşleşmeyi değiştiriyor. 1KZ’nin [ilk](https://1kz.pro/kazakhstan/naselennye-punkty/oblast-zhetisu/koksuskiy-rayon/zylikhi-tamshybay-koksuskiy-rayon) ve [ikinci](https://1kz.pro/kazakhstan/naselennye-punkty/pavlodarskaya-oblast/ekibastuz-gorodskaya-administratsiya/karazhar-ekibastuz-gorodskaya-administratsiya) köy noktalarında toplam üç kayıp var. Katalog değişmedi.
+
+## ISNA · Newark, Delaware
+
+[Kurumun açıkladığı 39,6155° K ve 75,7044° B](https://myisd.org/monthly-prayer-timings/index.html) ile [2026 sonuçları](../site/calendar/review/newark-isna.json) yalnızca imsak ve güneş doğuşu için geçerli. Dört ezan sütunu yerel programa bağlı. Kingston ve Newark ayrı ölçümler. ±1 dakikada imsak 364/365 (%99,73), doğuş 317/365 (%86,85). ±2 dakikada iki vakit de 365/365. JPL DE421 ve PyEphem, 24 Kasım’daki −15° geçişinde aynı dakikaya yuvarlanmıyor. Takvimdeki dakikayı seçmek için astronomi motorunu değiştirmedik. Doğuşta −50′ ile iki bağımsız hesap da aynı 48 tarihi kaçırdı. Aşağı yuvarlama toplamı 335’e çıkarıyor ancak daha önce tutan 29 günü kaybettiriyor.
+
+## SGR01 · 2022 belge geçmişi
+
+[MAIS 2019](https://mais.gov.my/wp-content/uploads/2020/06/Artikel-Khas-Bil.7.2019-Mendasari-Ilmu-Falak.pdf#page=1) Gedangsa’yı veriyor. [2021 fetva yanıtı](https://emusykil.muftiselangor.gov.my/index.php/site/jawapan?id=2950) iftarla ilgili. [Bölge takviminin](https://www.masjidsaidinaali.com.my/TakwimZon12022.pdf) oluşturma ve değiştirme metaverileri 7 Ekim 2021’i gösteriyor. Bu tarih yayım tarihini kanıtlamaz. 365 doğuşun tamamı API ile aynı. 106 farkı açıklayabilecek 2022’ye özgü bir doğuş noktası doğrulanamadı.
+
+## ISNA · vakit başlangıcı ile cemaat saatini ayırma
+
+[Kingston](https://kingstonmuslims.ca/prayer-timings/) için 12 PDF’de ICK başlıklarını, [Newark](https://myisd.org/monthly-prayer-timings/index.html) için altı PDF’de Adhan ve Iqama başlıklarını çıkardık. [2.920 saat](../site/calendar/review/isna-columns.json) mevcut arşivle aynı. Bu kontrol örneklemi büyütmüyor. Doğrulanan sütunların özetiyle eşleşmeyen bir veri dosyası karşılaştırma başlamadan reddediliyor.
+
+[Doğuş kontrolünde](../site/calendar/review/isna-date-control.json) Newark’ta yaz saatinde bir önceki güneş gününü alıp istenen tarihin saat farkını koruyarak aşağı yuvarladık. Takvimde 355/365 birebir, 365/365 ±1 eşleşme çıktı. İstenen tarihin DE421 ve PyEphem geçişlerinin ikisinden de 60 saniyeden fazla uzaklaşan 146 sonuç var. Aynı işlem Kingston’da 72, ICNA Chicago’da 21 ve Cleveland’da 66 doğuşu tolerans dışına çıkardı. İmsakta aynı tarih kayması Newark’ta 364/365 yerine 303/365 veriyor. Bu deneme hangi tarihin kullanıldığını kanıtlamıyor.
+
+## WLY01 ve SGR01 · 2020–26 doğuşları
+
+[Üç noktalı hesabın 5.114 bölge-günlük kontrolü](../site/calendar/review/kl-rise.json) WLY01 için federal PDF’lerle 2.557/2.557, e-Solat ile 2.555/2.557 gün ±1 dakika veriyor. [Federal 2021 takvimi](https://muftiwp.gov.my/images/falak/takwim/jadual-waktu-solat/KL-dan-Putrajaya/Jadual-Waktu-Solat-WPKL-PTJ-2021.pdf#page=3) ile iki bağımsız Güneş hesabı da 11 Şubat ve 20 Mart günlerinde aşağı yuvarlanan dakikada aynı. SGR01’in 2022 kontrolünde JPL ve PyEphem 257/365, üç noktalı deneme 259/365 verdi. Diğer altı yılda bütün doğuşlar ±1 dakika içinde. 2022’yi başarıya dahil etmedik.
+
+## Çin · iki Pingxiang
+
+[Arşiv kontrolü](../site/calendar/review/pingxiang-archive.json) iki farklı kaynaktaki toplam 4.380 vaktin doğru illere bağlandığını doğruladı. [Jiangxi](https://namazvakitleri.diyanet.gov.tr/en-US/12533/pingxiang-jiangxi-prayer-times) ve [Guangxi](https://namazvakitleri.diyanet.gov.tr/en-US/12532/pingxiang-gzar-prayer-times) noktalarını yer değiştirince iki şehirde de hiçbir vakit ±3 dakika içine girmiyor. Eski bir [botanik çalışmasında](https://ir.xtbg.ac.cn/bitstream/353005/741/1/The%20relationship%20between%20geography%20and%20climate%20in%20the%20generic-level%20patterns%20of%20Chinese%20seed%20plants.pdf#page=25) Jiangxi için 113,83° doğu verilmiş. Katalog enleminde rakamları değiştirerek 113,38° denendiğinde 2.176/2.190 birebir çıkıyor. Bu kaynak aranan boylam bilindikten sonra bulundu. Diyanet’in aynı belgeyi kullandığı doğrulanamadı. Mevcut noktada 1.930 fark sayılmaya devam ediyor.
+
+## Fark notları nasıl okunur?
+
+[22 yöntemin özetleri](../site/calendar/review/difference-notes.json) 27.812 konum-gün ve 166.187 gözlenmiş vakit içeriyor. Bu sayılar arşiv büyüklüğünü gösteriyor. Yalnızca karşılaştırma amacıyla incelenen örnekler de bu toplama dahil. Farkı hesaplarken AzanAir saatinden takvimdeki vakit girişini çıkarıyoruz. Eksi değer daha erken demek. İlk ve son tarih arasındaki her gün fark olmayabilir. Eksik vakitleri puanlamıyoruz. Grafikte tolerans değişse bile açıklamalar ±1 dakikayı esas alıyor. Cemaatle namaza başlama saatlerini karşılaştırmaya katmıyoruz.
+
+Türkiye ve Almanya örneklemindeki 246 farkın tamamı [Marl-Hamm](../site/calendar/review/marl-hamm.json) için görüldü. [Haltern Belediyesi](https://www.haltern-am-see.de/bso?id=12224&seite=angebot) ve [sınır düzenlemesi](https://recht.nrw.de/system/files/BH/4050-562.htm) komşu belediyedeki noktaları da denememize dayanak sağladı. Diyanet’in hangi noktayı kullandığını doğrulayamadık. [Asya ve Okyanusya denemelerinde](../site/calendar/review/asia-point-bias.json) de mevcut konumları ve puanları koruduk.
+
+Kingston’da [Minaret 4](https://github.com/KamalAbdali/minaret/tree/b6508942c1ae3bf3579f1f942768001cf623a849) kendi koordinatlarıyla 973 sabahın 726’sında, mevcut hesap ise 761’inde bir dakika içinde kaldı. [Güncel takvim](https://kingstonmuslims.ca/prayer-timings/) bu yazılımın kullanıldığını doğrulamıyor. Selangor’da 105 başka doğuş dizisini artık yılları da hesaba katarak 115 biçimde hizaladık. 41.975 döngüsel kaydırmanın hiçbiri SGR01’in 2022 yılını birebir vermedi. Ertesi günün hesabını kullanınca önceki on eşleşme kayboldu. İki denemede de varsayılan hesabı koruduk.
+
+Derlemeden sonra paket dizininde aşağıdaki komutlar çalıştırılabilir. AUDIT her yöntemin işaretli farklarını içeren JSONL dosyalarının dizini, PAIRED ise eşleştirilmiş yerel 2027 Diyanet JSON dosyasıdır. Marl denemesi komşu backend deposundaki arşivi okur.
+
+```sh
+node research/difference-notes.mjs "$AUDIT"
+node research/marl-hamm.mjs
+node research/asia-point-bias.mjs "$PAIRED"
+node research/metadata.mjs
+```
+
+## Bölge takvimi, basılı saat ve yerel uygulama
+
+[Kota Bharu ve Klang karşılaştırmasında](../site/calendar/review/malaysia-catalog-history.json) beş şehir-yıl için 10.962 vakti sınadık. [Kelantan birinci bölgesindeki](https://www.kelantanlibrary.gov.my/v4/images/download/aktiviti/20240311/imsakiyah.pdf#page=1) Kota Bharu için 2022–24, Klang için [2023](https://www.muftiselangor.gov.my/wp-content/uploads/2023/10/jadual_solat_zon3_tahun2023_v2.pdf) ve [2024](https://www.muftiselangor.gov.my/wp-content/uploads/2023/11/WAKTU-SOLAT-NEGERI-SELANGOR-2024-1445-1446-ZON-3.pdf) takvimlerini kullandık. İsteğe bağlı katalog hesabı bir dakika içindeki eşleşmeyi 8.609’dan 10.956’ya yükseltti. Önceden birebir eşleşen 74 vakit bir dakika değişti. Altı farkın tamamı [e-Solat](https://www.e-solat.gov.my/) KTN01 2022 kayıtlarında. En düşük oran o yılın sabah vaktinde 362/365. Aynı takvimleri bölge çalışmasına ikinci kez eklemiyoruz.
+
+[Tracy Islamic Center](https://www.tracyislamiccenter.org/ramadan2026.pdf) kendi koordinatlarını ve akşam için üç dakikalık ek süreyi belirtiyor. [30 günlük karşılaştırmada](../site/calendar/review/tracy.json) bu kural akşamı 0/30’dan 30/30’a çıkardı. Sabah 28 gün birebir, 30 gün bir dakika içindeydi. Yalnızca arama dizininden okunabilen 2024 belgesini puanlamadık.
+
+[Moğolistan hükümetinin portalı](https://huduu.mn/gobi-altai) UTC+7 bilgisini ilgisiz bir alanda da tekrarlıyor. [31 takvimde](../site/calendar/review/mongolia-offsets.json) boylamdan hesapladığımız ortalama güneş öğlesini hem basılı öğleyle hem doğuş ve batışın orta noktasıyla karşılaştırdık. [Zaman denkleminin](https://aa.usno.navy.mil/faq/eqtime) mevsimsel etkisini hesaba katmak için 20, 25 ve 29 dakikalık sınırlar denedik. Üçü de Altay takvimi için yalnızca UTC+7 ile uyuştu. Bu sonuç 2027’de geçerli yasal saati kanıtlamıyor. [Takvim saati denemesini](../site/calendar/review/altai-reference.json) katalog puanından ayrı tuttuk.
+
+## Kedah ikindisi ve sabah açısı kontrolleri
+
+[KDH02 takvimi](https://mufti.kedah.gov.my/wp-content/uploads/2024/03/KDH-02-WAKTU-SOLAT.pdf) Kuala Muda, Yan ve Pendang’ı kapsıyor. 2023–26 için `calculateJakimHistoricalZone({zone: "KDH02", date: "2024-02-29"})` çağrısında yalnızca ikindiye aylık fark uygulanır. Her hicrî ayın seçilen takvim yılı içindeki günlerinde KDH02 ve KDH01’in en geç ikindilerini hesaplayıp birbirinden çıkarıyoruz. En büyük işaretli farkı dakikaya yuvarlayıp ilgili günün hesaplanan KDH01 ikindisine ekliyoruz. Sonuç tahmin olarak işaretleniyor. Hazır vakit kullanılmıyor.
+
+[Denemede](../site/calendar/review/kedah-monthly.json) 1.461 ikindinin tamamı bir dakika içindeydi. 107 yeni eşleşme kazanıldı, 50 birebir eşleşme bir dakika değişti. Altı vakitteki toplam 8.766 sonuçta yalnız 2025 yatsısı üç gün iki dakika farklıydı. 27 Ağustos’ta erken, 30 Kasım ve 5 Aralık’ta geçti. 2023 verisini seçenekler belirlendikten sonra [e-Solat](https://www.e-solat.gov.my/) üzerinden aldık. 2027’de 37 eski ikindi eşleşmesi kayboldu. Bu yıl ile KDH05 kapsam dışında kaldı.
+
+[Kingston](https://kingstonmuslims.ca/prayer-timings/) için [NOAA](https://gml.noaa.gov/grad/solcalc/solareqns.PDF) ve [FAO](https://www.fao.org/4/x0490e/x0490e07.htm) denklemlerini karşılaştırdık. [Hesap sonuçlarında](../site/calendar/review/solar-controls.json) her yıl aynı ay ve gün için tek UTC dakikası seçmenin üst sınırı 922/973. Yıla göre değişen bir denklem bu sınıra tabi değil. Selangor’da ise 2027 sabah farklarını kapatan açı önceki dört yılda 36 birebir eşleşmeyi kaybettirip 24 yeni eşleşme sağladı. [Müftülüğün 18° değerini](https://www.muftiselangor.gov.my/fatwa/pandangan-hukum-syarak-penilaian-semula-nilai-altitud-matahari-di-bawah-ufuk-bagi-penentuan-awal-waktu-solat-subuh-di-negeri-selangor/) koruduk.
+
+[Eski bölge tanımı](https://github.com/eggert/tz/commit/7eb5bf887927e35079e5cc12e2252819a7c47bb0) Moğolistan’daki farkı tek başına açıklamıyor. Eski katalogda Asia/Hovd kullanılan üç kayıttan yalnız Altay’ın arşivi UTC+7 ile uyumlu. Aynı Uliastay şehrini temsil eden diğer iki takvim UTC+8 ile uyuşuyor.
+
+## Sungai Petani, Pingxiang ve ISNA karşılaştırmaları
+
+[Sungai Petani](https://pbt.kedah.gov.my/index.php/latar-belakang-mpsp/) için 5AHSG kaydını 2023–26 döneminde KDH02 bölgesine bağladık. [Dört yıllık karşılaştırmada](../site/calendar/review/kedah-city.json) şehir hesabı 7.380, bölge hesabı 8.763 vakitte bir dakika içinde kaldı. Aynı 8.766 gözlemi ikinci kez puanlamıyoruz. 1.385 yeni eşleşme kazanıldı. 30 Kasım ile 5 Aralık 2025 yatsılarında şehir hesabı bir dakika, bölge hesabı iki dakika geç kaldı. [DE421 kontrolü](../site/calendar/review/kedah-isha.json) bu tarihlerde sekiz noktanın en geç 18° geçişini basılı vakitten 64 ve 65,16 saniye sonra buldu. Tam saniyeye indirilip bir sonraki dakikaya yuvarlandığında iki dakika fark oluşuyor. 27 Ağustos 2025’te iki hesap da iki dakika erken. Bu nedenle zamanları elle değiştirmedik.
+
+[Çin Meteoroloji İdaresi](https://image.data.cma.cn/static/doc/A/A.0012.0001/SURF_CHN_MUL_HOR_STATION.pdf#page=17) ve yerel değerlendirmede Pingxiang için verilen iki istasyon noktası katalogla bir kilometre içinde uyuşuyor. [Uzak noktayı deneyince](../site/calendar/review/pingxiang-station.json) 2.190 vaktin 2.186’sı birebir eşleşiyor. 46,69 kilometrelik bu kaydırmanın coğrafi dayanağı yok. Katalog değişmedi.
+
+[PrayTimes](https://praytimes.org/code) üç sürümde 3.217 sabah için aynı dakikayı veriyor. [Kingston karşılaştırmasında](../site/calendar/review/praytimes-versions.json) yukarı yuvarlama 973 sabahta 836 eşleşme verdi, ancak eski 60 eşleşmeyi kaybettirdi. Diğer yerlerde 2.234 eşleşme 2.223’e düştü. ISNA varsayılanı korundu.
+
+## Takvim farklarının yorumu
+
+Vakit başlangıçlarını karşılaştırıyoruz. Nedeni belirsiz farklar sayımda kalır. Cemaatin ihtiyacını ancak yayıncı açıkça belirtirse gerekçe gösteriyoruz.
+
+* [Kingston 2026](https://kingstonmuslims.ca/prayer-timings/) için 43–45,5° K, 78–75° B aralığında sabit bir noktada doğrudan −15° sabah geçişiyle en fazla 313/365 eşleşme mümkün görünüyor. Bu, [JPL](https://ssd.jpl.nasa.gov/planets/eph_export.html) ile yuvarlama öncesi 90 saniye pay verilen modelin sayısal üst sınırı. Takvimin kuralı henüz bilinmiyor.
+* [11620](https://namazvakitleri.diyanet.gov.tr/en-US/11620/xankandi-prayer-times) için [eski ilçe merkezinin](https://files.preslib.az/projects/azerbaijan/gl2.pdf#page=132) [koordinatı](https://www.gov.pl/attachment/5f97a9da-6250-4675-8496-11d40ca234e7#page=1) ve yuvarlama alanının dört köşesi ayrı ayrı 2.190/2.190 sonucu verdi. Kalede 9, yerel idare noktasında 13 sabah ±1 dakikanın dışında. Takvimin dayandığı nokta doğrulanmadı. Kimlik ve koordinat korundu.
+* [KDH05](https://mufti.kedah.gov.my/wp-content/uploads/2024/03/KDH-05.pdf#page=1) için [e-Solat](https://www.e-solat.gov.my/) karşılaştırmasında günlük ve aylık sabahtan geç olanı, ikindide aylık farkı, yarım dakika sınırına bir saniye içinde ise günlük hesabı aldık. Diğer vakitler günlük. 2023–26 döneminde ±1 dakikada 7.529 yerine 8.751/8.766 eşleşme var. Kayıp yok, 365 tam eşleşme bir dakika kaydı. PyEphem ile 1.461 sabah ve ikindi doğrulandı. Bu yıllar kuralı geliştirirken görüldü. 2021’de 27, bağımsız 2022 sınamasında 28 sabah, 2027’de 30 ikindi ile 14’er akşam ve yatsı başarısız. Yalnızca isteğe bağlı tarihsel deneme.
+
+## 2019 geçişi ve aktarım denemeleri
+
+[Selangor Müftülüğü](https://www.muftiselangor.gov.my/wp-content/uploads/2024/01/Edisi-12-c.pdf#page=9), [MAIS](https://mais.gov.my/wp-content/uploads/2021/02/LAPORAN-TAHUNAN-MAIS-2019.pdf#page=125) ve [USM](https://ppkt.eng.usm.my/iSolat/makluman_terkini/index.html) kaynakları SGR01’de 18° uygulamasını 29 Kasım’da başlatıyor. Bir gün önce 05.43 ile e-Solat’ın 05.51 kaydı arasındaki farkı koruduk. WLY01’de arşiv ve [dönemin haber kaydı](https://www.1media.my/2019/11/subuh-di-wilayah-persekutuan-turut.html) 30 Kasım’a işaret ediyor. Sabah için ±1 dakika içinde SGR01’de 364, WLY01’de 365 gün var. Diğer beş vaktin her biri iki bölgede de 365/365. DE421 ile sabah geçişleri ayrıca sınandı. 2019 yalnızca tarihsel seçenekte kullanılıyor.
+
+[Selangor bülteninin 21. sayfası](https://www.muftiselangor.gov.my/wp-content/uploads/2025/08/Buletin-At-Taqwa-35.2024-FULL3.pdf#page=21) ortalama Güneş yarıçapı için 64 saniyeyi açıklıyor. WLY01’de 2020–26 arasında 182 yeni tam eşleşmeye karşılık 10 kayıp var. 2019 kontrolünde 24 kazanım, beş kayıp çıktı. Öğle hesabı korundu.
+
+Kingston’da [ITL](https://github.com/arabeyes-org/ITL/blob/07de1851722d0818d1f981df234e1b585eb60e05/prayertime/prayer.c#L109-L159) geometrisini DE421 ile sınamak 973 sabahta ±1 dakika eşleşmesini 761’den 718’e düşürdü. Bir saniye eşiğinde 721 eşleşme var. Diyanet için Kâbe uzaklığı, yön ve mevsim koşullarıyla nokta taşıma denemesi Kazakistan’da dokuz farkı giderdi. Diğer sekiz noktada 12 yeni kayıp verdi. İki varsayımı da varsayılana taşımadık.
+
+## 2019 Labuan ve arşiv kontrolleri
+
+[29 Kasım federal bildirimi](https://www.yadim.com.my/v2/masuk-waktu-subuh-di-kl-labuan-dan-putrajaya-lewat-8-minit-bermula-esok/) Labuan’ı da kapsıyor. Aynı bölge noktalarında 2019 sabah uyumu 32/365’ten 365/365’e çıktı. [Ocak PDF tablosunda](https://muftiwp.gov.my/images/falak/takwim/jadual-waktu-solat/Labuan/JADUAL-WAKTU-SOLAT-LBN-2019.pdf#page=2) 6 Ocak doğuşu hesapla aynı. [Haziran PDF tablosu](https://muftiwp.gov.my/images/falak/takwim/jadual-waktu-solat/Labuan/JADUAL-WAKTU-SOLAT-LBN-2019.pdf#page=7) 27 Haziran akşamı e-Solat ile aynı saati veriyor. İki günü de saydık. PDF’de yalnızca iki satırı ayrıca denetledik.
+
+[Kingston takvimlerinin](https://kingstonmuslims.ca/prayer-timings/) 26 kayıt durumunda değişen yedi saat yalnızca ikindi ikametine ait. Sabah sapmaları sürüyor. [Altay](https://legalinfo.mn/mn/detail?lawId=17140840711681) için mevsimler arası gün uzunluğu farkı il merkezini destekliyor. Bu kontrol sivil saat dilimini belirleyemez.
+
+Diyanet’in 102 arşiv kaydındaki ayrı astronomik saatleri, Güneş merkezinin −50′ ufuk geçişleriyle karşılaştırdık. Doğuş ve batış sapmaları birbirine en fazla 60 saniye yakınken ortalama farkın mutlak değeri 90–300 saniye arasında olan tek konum [Jiangxi](https://namazvakitleri.diyanet.gov.tr/en-US/12533/pingxiang-jiangxi-prayer-times) oldu. İki dakika eklemek 2027 takviminde 1.930 farkı gideriyor. İki yıl da aynı kurumdan ve sonuç önceden biliniyordu. 16 Asya, 62 Avrupa ve 24 Kuzey Amerika kaydı var. Okyanusya için bu denemede veri yok. Deneme puanlara veya kullanıcı saatlerine yansıtılmadı.
+
+## Kanada Ramazan çizelgeleri ve ortak saatler
+
+[Kanada’daki beş çizelgede](../docs/regional-controls.md#canadian-ramadan-calendars) yalnızca vakit başlangıçlarını kullandık. Mississauga’da 2025 ve 2026 Ramazan aylarında altı vakit genel şafak ve standart ikindiyle ±1 dakika içinde. 2024 ikindi sütunu Hanefî seçeneğiyle uyuşuyor. Toronto Jami’de 2025’te 29 doğuşun 28’i, 2024’te 30 sabahın tamamı standart seçenekle sınırın dışında. Takvimler ayarları doğrulamıyor. ISNA puanı korunuyor.
+
+Kingston’ın [2025](https://kingstonmuslims.ca/wp-content/uploads/2025/01/ISK-Prayer-Timings-Ramadhan-1446-AH-2025.pdf) ve [2026](https://kingstonmuslims.ca/wp-content/uploads/2026/02/ISK-Prayer-Timings-Ramadhan-1447-AH-2026.pdf) adresleri doğrudan erişimde 404 döndürdü. Dizindeki PDF metinlerinde 18° imsak ve sabah sütunları 2025 yaz saatine geçişte UTC’ye göre tekrarlanıyor. 2026 geçişinde iki sütun da iki dakika öne geliyor. 59 sabahın tamamı aylık takvimde de bulunduğundan ikinci kez sayılmadı.
+
+2027 federal ve Petaling takvimlerinde doğuş dışında tüm vakitler aynı. Batı noktasını eklemek 269 tam öğle eşleşmesi kazandırıp 231 tam sabah eşleşmesi kaybettiriyor. Konumları değiştirmedik. Diyanet’in 102 ayrı astronomik saat çiftini normal gün doğuşu ve akşam üzerinden sınadığımızda 102 tarama kararı da aynı çıktı. Bu alanlar bağımsız boylam kanıtı sağlamıyor.
+
+### 2018 bölge kontrolü ve Kanada'da bağımsız örneklem
+
+2018 için WLY01 iki noktayla ve SGR01 üç noktayla 365 gün × 6 vakitte ayrı ayrı ±1 dakika içinde. İki noktayı her yere uygulamak SGR01'de 18, üç noktayı her yere uygulamak WLY01'de 12 kayıp üretiyor. 20° sabah geçişi DE421 ile, altı vakit PyEphem ile kontrol edildi. Nokta seçimi geriye dönük. 2017 e-Solat kayıtları bulunamadı. [Bölgesel notlar](../docs/regional-controls.md) ve [hesap karşılaştırması](../site/calendar/review/malaysia-2018.json).
+
+[Yellowknife](../site/calendar/review/yellowknife.json) için 2024 ve 2025 Ramazanlarında DE421 ile −15° sabah geçişi de 8/59, −50′ doğuş 51/59 eşleşti. Doğuşta önceki güne geçmek 2025'in ilk sekiz gününü kurtarsa da diğer 51 günü kaybettiriyor. Sabahı ertesi güne taşımak 21/59'da kalıyor. Toronto'da doğuş merkezini −34′ almak 2025'te 1/29'u 29/29'a çıkardı, ancak Mississauga'da 29/29'u 15/29'a düşürdü. Bunlar kurumun yöntemini kanıtlamıyor. Kanada'nın genel hesabını değiştirmedik.
+
+### Saat farkı mı, başka konum mu?
+
+[Karşılaştırma verisi](../site/calendar/review/clock-identities.json) üç ayrı kontrol içeriyor.
+
+- [Bayan Ölgii ilçe merkezi](https://altai.bo.gov.mn/zdtg-taniltsuulga/) Çihertey (3A9RX, 15512) ve [Govi Altay](https://govi-altai.gazar.gov.mn/?p=2490) (AP9XQ, 15521) ayrı yerler. 60 katalog konumu ve Hovd’daki adaşta iki UTC farkını sınadık. 15521 takviminde yalnız AP9XQ UTC+7 ile 2.190/2.190 sağlıyor. Bu, resmî saat kararı için yeterli değil. Katalog kimliklerini ve saat dilimlerini koruduk.
+- 2.151 konum-günde 11 geçişin sekiz gün öncesi ve sekiz gün sonrası karşılaştırıldı. [Kingston](https://kingstonmuslims.ca/prayer-timings/) ve [Yellowknife](https://www.isnacanada.com/wp-content/uploads/2025/02/ICYKPrayer-Calendar_WEB.pdf) aynı gün farklı yönlere kaydı. 2025 yaz saatinde Kingston’da önceki güneş günü, 177 günde doğuşta 48 kazanç sağlarken imsak eşleşmesi 42 azaldı.
+- [Ocak](https://selangorkini.my/wp-content/uploads/2022/01/SelangorKini-6-12-Januari-2022-NEW.pdf#page=4) ve [haziran](https://selangorkini.my/wp-content/uploads/2022/06/Selangorkini-9-15-Jun-2022.pdf#page=4) nüshaları SGR01’in 84 vakti ve 14 imsak hatırlatmasını doğruluyor. 106 doğuş farkının yalnızca ikisinde diğer yedi bölgeden biri aynı gün altı vakti de birebir karşılıyor. [Batı noktasından iki dakika çıkarma](https://www.islam.gov.my/images/ePenerbitan/jurnal_falak_bil1_2015.pdf#page=90) doğuşta 365/365 veriyor. Aynı noktayı diğer vakitlerde de kullanınca imsak 354/365, ikindi 363/365. Kurumun doğuşta ayrı bir kural kullandığı doğrulanamadı.
+
+### Tarih çizgisinde dünya profili
+
+[Samoa](https://mcil.gov.ws/wp-content/uploads/2023/10/International-Date-Line-Act-2011.pdf#page=2) ve [Tonga](https://ago.gov.to/cms/images/LEGISLATION/PRINCIPAL/1903/1903-0006/InterpretationAct_3.pdf#page=14) için saatleri önceki UTC gününün başından itibaren sayıyoruz. Batı boylamında önceki UTC gününe düşen 17° dünya hesabında Güneş konumunu artık istenen tarihin UTC 00.00 anında alıyoruz. UTC anlarıyla yerel günlerin karıştırılmadığını 2011 Samoa geçişinde de sınadık.
+
+- [Okyanusya ve iki şehrin sonuçları](../site/calendar/review/date-line.json). 2027 saat incelemesinden sonra Okyanusya’da 61.320 vaktin tamamı ±1 içinde kaldı. 1.519 yeni birebir, 53 birebir kayıp var. 750 konumun 273.587 gününde yalnız 3FG7R (343 gün) ve 7VBM8 (323 gün) değişti. İlk arşiv dosyaları eski hesabı saklıyor. Güncel Research özeti, şehir listesi ve events.csv, iki kaydın birebir farklarını içeriyor.
+- 2010–12, 2020, 2024, 2026–28 ve 2030 için [PyEphem](https://rhodesmill.org/pyephem/) ile 39.462 vaktin 39.462’si ±1 içinde. Önceki 39.338’e göre 124 kazanım. Birebir 25.692’den 34.973’e çıktı, 1.701 birebir kayıp var. Bunlar basılı takvim sonuçları değil.
+- 8.490 konum × 365 günde tarih koşulunu ve tüm kayıtları 1 Ocak, 21 Haziran ve 31 Aralık 2027’de eski sürümle sınadık. Punta Arenas, Ushuaia ve Río Gallegos için ilk ve son gün, her iki sürümün mevsimsel hesabında çözümsüz kaldı. Açıkça seçilen last-dawn altı durumda da önceki sonuçları döndürdü. Başarılı varsayılan hesap sayılmadılar.
+
+### Selangor 2022 · yalnız doğuş
+
+[JUPEM 2022, s. 172–173](https://www.jupem.gov.my/storage/upload/almanak/almanak2022-1732505769.pdf#page=178) Gedangsa ve Broga'yı doğruluyor. [Dokuz yıllık tekrar](../site/calendar/review/selangor-rise-only.json) yalnız doğuşta batı noktasından iki dakika çıkarmanın 2022'de 106 farkı kapattığını gösteriyor. Üç birebir kayıp, diğer sekiz yılda 345 yeni ±1 dışı sonuç var. 2022’de 141 gün öneri her iki bağımsız modelin üç noktadaki en erken doğuşundan sonra. Düz ufuk ve −50′ ile en erken doğuşu geçmeme koşulunda 46 gün takvimle ±1 içinde eşleşemez. Bu koşula bağlı üst sınır 319/365. Kurumun uygulaması doğrulanmadı, arşiv desteği açılmadı.
+
+### Yellowknife · nisan ayındaki kırılma
+
+[2024 Ramazan çizelgesinin](https://www.isnacanada.com/wp-content/uploads/2024/03/ICYKRamadan-Calendar-WEB.pdf) son dört gününde −15° sabah ve akşam geçişleri var. Günün doğuş ve batış farkından hesaplanan gece süresine N dersek, iki geçişten biri N/4'ü aşınca ikisini birden 14N/60 veya N/4−9 dakika ile değiştirmek sekiz saati de ±1 içinde veriyor. İki varsayım da veriye bakıldıktan sonra kuruldu. [2025 örnekleminde](https://www.isnacanada.com/wp-content/uploads/2025/02/ICYKPrayer-Calendar_WEB.pdf) aynı koşul hiç oluşmuyor. Kurumun yöntemi belirsiz.
+
+[Mandorah Yer Adları Sicili 2097](https://www.ntlis.nt.gov.au/placenames/view.jsp?id=2097) GDA94 koordinatlarını −12,449432 ve 130,757617 olarak veriyor. Noktayı takvim referansı varsaymak 2027’de 1.980 birebir eşleşmeyi 1.995’e çıkarıyor. ±1 sonucu değişmiyor. Sicil Diyanet’in hangi noktayı kullandığını göstermediğinden ET9YU’yu taşımadık.
+
+[DE421 tekrarı](../site/calendar/review/date-line-sky.json) aynı 39.462 vaktin 39.338 → 39.462 ±1 sonucunu doğruladı. Birebir 25.688 → 34.969. İki astronomik modelin en büyük farkı 0,673 saniyenin altında kaldı. DE421 geçişlerinde PyEphem saatleri yalnızca sayısal çözümün başlangıç tahmini olarak kullanıldı. Aynı ufuk varsayımlarıyla Güneş konumu DE421'den yeniden hesaplandı.
+
+## Yerel tarih ve takvim farkları
+
+[Pasifik karşılaştırması](../site/research.html#moonDateStudy) için önce research/moonsighting-date-line.py dosyasına DE421 dosyası ve yerel moon30 klasörü verilir. Ardından research/moonsighting-date-line.mjs dört arşivle doğrulanmış eski tarayıcı paketini kullanır. Waitangi’de 385 fark açık kaldı. Ertesi gün deneyi puan dışı. Ham saatler ve eski paket yerel arşivde kalır.
+
+Kingston’da 192 denemenin 36’sı 2026 sabahlarının tamamına ±1 dakika içinde uydu. Her biri geçmiş yıllarda en az 16, diğer şehirlerde en az 53 isabet kaybetti. Bu nedenle ISNA kuralı korunuyor. Diyanet’te 120° doğu boylamının doğusundaki 13 Asya konumunda 28.470 vaktin tamamı ±1 içinde kaldı. Her vakit için ayrı örnekleme Pyongyang’da 11 Eylül 2027 yatsısını kaybettirdi. Malezya’da ikinci nokta WLY01 2018 ve WLY02 2019 için ±1 sayısını değiştirmedi. Bu deneme SGR01’in 2022 doğuşlarını açıklamıyor.
+
+## Selangor 2022 tek rakam deneyi
+
+[JUPEM 2022, s. 178–179](https://www.jupem.gov.my/storage/upload/almanak/almanak2022-1732505769.pdf#page=179) noktalarında derece, dakika ve saniye alanlarının genişliğini koruduk. İki noktada tek rakam değiştirerek 164 geçerli seçenek elde ettik. Güney noktası sabit. Yalnızca Broga’nın 2° yerine 3° alınması bir dakikada %99’a ulaştı. Deneme noktası eyalet dışında. Bir aktarım hatası olduğu doğrulanmadı. Sonuçlar başarı sayılmıyor.
+
+Yerel tekrar için önce `python3 research/selangor-digit-check.py /path/to/de421.bsp`, ardından `node research/selangor-digits.mjs` ve `node research/metadata.mjs` çalıştırılır. [Altı vakit ve iki Güneş modeli](../site/calendar/review/selangor-digits.json) basılı takvimi üç noktayla ve tek noktayla ayrı karşılaştırır.
+
+## Diyanet · aynı yıl içindeki iki geçiş
+
+[2025–2036 taramasında](../site/calendar/review/combined-screen.json) 3.060 konumda saptanan [sekiz örnekte](../site/calendar/review/combined-conflicts.json) gece yarısı denemesinin değiştirdiği 289 sabahı inceledik. DE421 ve PyEphem 279 geçiş ve 10 geçişsiz gün buldu. Tarih ve saati birlikte değerlendirince 60 saniye içinde hareket öncelikli seçenek 19, gece yarısı denemesi 207 ve doğrudan geçiş 279 sonuç verdi. Bu dönemlere ait Diyanet verisi yok. [Aihui 2027](../site/calendar/review/combined-control.json) ayrı bir karşı örnek. Geçişi doğrudan kullanmak mevcut seçeneğin 365 imsak eşleşmesinden yedisini kaybettirdi. Bu sonuçlar varsayılan hesabı değiştirmiyor.
+
+[750 konumda tekrar](../site/calendar/review/combined-current.json) Tonga ve Samoa düzeltmesini içeriyor. Asya ve Okyanusya için incelenen saatlerle ±1 dakika oranları aynı kaldı. Eski takvim ve önceki sonuçlar saklandı. Çalıştırma adımları [araştırma notunda](last-dawn.md#when-both-rules-fire).
+
+## Singapur ve Malezya · ikindi ve tarih
+
+[On üç yıllık takvim karşılaştırması](../site/calendar/review/singapore-date-window.json) her yılın ilk iki ayında ikindide en çok birebir eşleşmeyi veren tarihi seçiyor. Mart–aralık döneminde Singapur’da 1.530 ikindinin 1.300’ü bu seçimle birebir uydu. Aynı günle 896 ikindi uydu. WLY01 ve SGR01’de 2023–26 boyunca her yıl aynı gün önde. Singapur’da 334 ikindi aynı günün kırılmasız tek gölge geçişinden 60 saniyeden fazla uzaklaştığı için tarihi kaydırmadık. Önceden incelenmiş takvimler bağımsız yeni örneklem sayılmıyor.
+
+Yerel tekrar için paket kökünde çalıştırılır. MUIS 2023 dosyası muis5, 2024–27 doğrulanmış CSV dosyaları muis34 klasöründedir. 2022 için oruç tarihleri doğrulansa da yılın tamamına ait MUIS saatleri elde edilemedi.
+
+```sh
+python3 research/singapore-shadow.py "$KERNEL" > test-data/private/swarm/muis34/shadow.csv
+python3 research/singapore-shadow-ephem.py > test-data/private/swarm/muis34/ephem.csv
+node research/singapore-date-window.mjs
+node research/metadata.mjs
+```
+
+### ISNA sabahı, aynı tarihli dört takvim (2026)
+
+[Kingston](https://kingstonmuslims.ca/prayer-timings/), [Ocean County](https://icocnj.org/prayer-times/calendar),
+[Cleveland](https://firstclevelandmasjid.org/prayer-times) ve [Newark](https://myisd.org/monthly-prayer-timings/index.html)
+için 365 ortak tarihte ±1 dakika içindeki sabah sayıları sırasıyla 227, 365, 365 ve 364.
+Kingston'da takvim 125 gün iki dakika, 13 gün üç dakika geç. Tüm sapmalar haziran–aralık döneminde.
+Mevcut ±1 dakika eşleşmelerini koruyan ortak yıllık ayarla 264, aylık ayarlarla 357 gün elde edildi.
+Birebir eşleşmelerin korunması garanti edilmedi. Aynı örneklemle ayar seçildiği için bu bir tahmin testi değil.
+[Ortak ayar deneyi](../site/calendar/review/isna-same-day.json) varsayılana taşınmadı.
+
+### Selangor 2017 oruç çizelgesi
+
+[JAKIM’in 2017 çizelgesinin](https://www.islam.gov.my/images/documents/Waktu_Imsak_dan_Berbuka_Puasa_1438H-Selangor.pdf) dizinlenmiş PDF tablosundan 1. bölgenin 29 gününü aldık. Doğrudan indirme 403 döndürdü.
+[Federal Müftülüğün açıklamasına](https://muftiwp.gov.my/ms/artikel/irsyad-hukum/edisi-ramadhan/1054-irsyad-al-fatwa-khas-ramadhan-76-adakah-bermulanya-puasa-setelah-masuk-waktu-imsak) göre hesaplanan sabah vaktinden 10 dakika çıkararak imsakı karşılaştırdık.
+20° ile iki noktada 29, güney noktası eklenince 26 gün ±1 dakika içinde. İftarda iki hesap da 29 gün uydu.
+Aynı miladi tarihlerde 2018 imsak kontrolünde iki nokta 21, üç nokta 29 gün uydu.
+[Karşılaştırma](../site/calendar/review/selangor-ramadan.json) yıllık hedefe ve doğrudan sabah vakti sayısına eklenmedi.
+
+### Diyanet uzaklık ve yön verileriyle üç nokta karşılaştırması
+
+[Amangeldi](https://namazvakitleri.diyanet.gov.tr/en-US/14949/prayer-time-for-amangeldy-taldy-kurgan)
+ve [Karazhar](https://namazvakitleri.diyanet.gov.tr/en-US/14935/prayer-time-for-karazharekibastuz) bağlantıları arşiv menüsünden geliyor.
+13 konumda 28.470 vakit incelendi. Beş konumda üç aday noktanın tamamı 2027’de imsak geçişi bulunmayan tarihleri korudu ve iki Dünya modelinde de yön kontrolünden geçti.
+Üçü aynı UTC dakikasını verince bu dakikayı kullanmak 35 yeni ±1 dakika eşleşmesi getirdi, bu sınırda kayıp olmadı. 231 birebir eşleşme bozuldu.
+2025–36 boyunca tüm adaylarda aynı tarihleri ve bir dakikalık değişim sınırını koruyan yalnızca Amangeldi oldu. Beş kazanıma karşı 33 birebir kayıp var.
+GeographicLib 2.1 ile uzaklıkları doğruladık. Kurumun hangi noktayı kullandığını bu yolla belirleyemiyoruz.
+[Deneme](../site/calendar/review/distance-consensus.json) ana puana katılmadı.
+
+### Əsgəran için ayrı Diyanet takvimi
+
+[Diyanet 33439](https://namazvakitleri.diyanet.gov.tr/tr-TR/33439/askeran-icin-namaz-vakti) ve [11620](https://namazvakitleri.diyanet.gov.tr/tr-TR/11620/xankandi-icin-namaz-vakti) aynı ülke menüsünde iki ayrı yerleşim. [Azerbaycan Cumhurbaşkanlığı](https://president.az/az/articles/view/61595) Əsgəran’ı Xocalı rayonunda bir kasaba olarak tanımlıyor. 2027 Excel dosyalarında 843 vakit farklı. İlk arşiv 11620 ile birebir aynıydı. [İncelenen sonuçlarda](../site/calendar/review/district-coverage.json) 64C6Y için 33439 kullanıldı. Koordinat ve hesap aynı kaldı. 11 imsak farkı kapandı, birebir eşleşme 1.299’dan 2.119’a çıktı. İki ham karşılaştırmada eski eşleşme korunuyor.
+
+### Jiangxi Pingxiang ilçe sınırları
+
+[DataV haritasında](https://geo.datav.aliyun.com/areas_v3/bound/360300_full.json) beş ilçenin 13.962 örnek noktasını [Diyanet 12533](https://namazvakitleri.diyanet.gov.tr/en-US/12533/prayer-time-for-pingxiang-jiangxi) ile karşılaştırdık. Altı vakitte ayrı ayrı en az 362 gün ±1 dakika koşulunu sağlayan 24 noktanın tamamı Xiangdong’da. Katalog noktası Anyuan’da. [Belediyenin batı uç boylamı](https://www.weather.com.cn/cityintro/101240901.shtml) ile şehir enlemini birleştiren eski deneme noktası bu haritada sınır dışında kalıyor. Haritanın konum hassasiyeti kesin sınır tespiti için yeterli değil.
+
+Anyuan’ın batısına 0,01° pay eklediğimizde bile model öğleyi 365 günün tamamında erken hesaplıyor. En fazla 179 gün bir dakika içinde kalıyor. Aynı boylamda DE421 ve PyEphem, beş dakika eklenmiş öğle geçişini 173 gün basılı saate 90 saniye içinde buldu. [Sonuçlar](../site/calendar/review/pingxiang-map.json) coğrafi düzeltmeye veya puana dönüştürülmedi.
+
+
+### Bölgesel karşılaştırmalarda kullanılan Diyanet takvimleri
+
+[Əsgəran 33439](https://namazvakitleri.diyanet.gov.tr/tr-TR/33439/askeran-icin-namaz-vakti) · [Xankəndi 11620](https://namazvakitleri.diyanet.gov.tr/tr-TR/11620/xankandi-icin-namaz-vakti) · [2027 Aihui](https://namazvakitleri.diyanet.gov.tr/en-US/12422/aihui-heihe-prayer-times) · [Amangeldy](https://namazvakitleri.diyanet.gov.tr/en-US/14949/prayer-time-for-amangeldy-taldy-kurgan) · [Karazhar](https://namazvakitleri.diyanet.gov.tr/en-US/14935/prayer-time-for-karazharekibastuz)
+
+## Kutup bölgelerinde sonbahar imsak geçişi
+
+Kuzeyde doğuş veya batışın kaybolduğu yıllarda, son takdir noktasından 20 dakika sonraki eşiğe dönen ilk astronomik imsak aranır. Ara günler 20’yi aşıyorsa, 22. gün hâlâ eşiğin altındaysa ve dönüş gününde doğuş öğleden 150 dakikadan daha erkense 20 dakikalık artış tüm ara günlere yayılır. Bu bir araştırma hipotezidir. Diyanet’in yayımladığı bir kural değildir.
+
+2027’de 750 konumun 21’inde 385 imsak değişti. ±1 dakikada 178 kazanım ve sıfır kayıp, birebir eşleşmede 305 kazanım ve 22 kayıp var. 2025–2036 döneminde 29 noktada 127.107 konum-gün için yalnızca süreklilik sınandı. Değişen imsaklara komşu geçişlerde 24 saatten en büyük UTC sapması 21 dakikadan 4 dakikaya indi.
+
+[Nuuk](https://namazvakitleri.diyanet.gov.tr/en-US/13452/prayer-time-for-nuuk) ve [Inuvik](https://namazvakitleri.diyanet.gov.tr/en-US/33338/prayer-time-for-inuvik) PDF ve Excel çıktılarında 163 akşam dakikası eksik. Diğer 815 hücre ±1 dakika içinde. Eksikler başarı sayılmadı.
+
+`diyanetDawnTransition: "autumn-dawn"` yalnızca `diyanet-experimental`, `diyanetProfile: "world"` ve `polar: "seasonal"` ile seçilebilir. `moving-sun-first` üzerine kuzeyde bazı sonbahar imsak geçişlerini uzatır. Varsayılan değişmedi. [2027 karşılaştırması](https://docs.azanair.com/research?lang=tr#autumnStudy)
+
+```sh
+python3 research/polar-cells.py
+node research/polar-cells.mjs
+node research/autumn-dawn.mjs test-data/private/swarm/paired6/diyanet-2027.json
+node research/autumn-years.mjs
+```
+
+### 2027 · Asya ve Okyanusya’da öğle farkıyla sınama
+
+[NOAA denklemlerindeki](https://www.gml.noaa.gov/grad/solcalc/solareqns.PDF#page=2) derece başına dört dakikayı kullanarak katalog enlemini sabit tuttuk. Ocak ve aralık için ayrı ayrı 31 öğle vaktinden, meridyen geçişi ve beş dakikalık paya göre ortalama farkı çıkardık. Mutlak fark 15 saniyeyi geçip iki dakikayı aşmıyorsa deneme boylamından farkın dakika cinsinden dörtte birini çıkardık. Eşikler ve beş dakika payı NOAA kuralı değil. Altay aralığın dışında kaldı. Doğrulanan 31 öğle girdisini puanlamaya katmadık. Aralık aynı yılın geriye dönük kontrolü.
+
+[Karazhar yerleşim kaydı](https://1kz.pro/kazakhstan/naselennye-punkty/pavlodarskaya-oblast/ekibastuz-gorodskaya-administratsiya/karazhar-ekibastuz-gorodskaya-administratsiya) katalog noktasına yakın. [Diyanet Karazhar](https://namazvakitleri.diyanet.gov.tr/en-US/14935/prayer-time-for-karazharekibastuz) ve [Amangeldy](https://namazvakitleri.diyanet.gov.tr/en-US/14949/prayer-time-for-amangeldy-taldy-kurgan) için ocak deneyi tüm yatsılarda ±1 dakika içinde. PyEphem 4.2.1 ile Karazhar farkı ocakta 15,7 saniye ve aralıkta 14,0 saniye. Aralıkta dört yatsı yeniden eşik dışında. [Namir](https://namazvakitleri.diyanet.gov.tr/en-US/15488/prayer-time-for-namir) için 30 Mayıs ve 8 Haziran imsakları her iki ayın deneylerinde de iki dakika farklı. [Sonuçlar](../site/calendar/review/january-geometry.json) resmî hesap noktası veya bağımsız yıl doğrulaması sağlamıyor.
+
+Önce `python3 research/january-transit.py`, ardından `node research/january-geometry.mjs test-data/private/swarm/paired6/diyanet-2027.json` çalıştırılır.
+
+### Kuala Lumpur ve Putrajaya · 2014–17
+
+Federal müftülüğün yıllık çizelgeleri · [2014](https://muftiwp.gov.my/images/falak/takwim/jadual-waktu-solat/KL-dan-Putrajaya/Waktu_Solat_KL_2014.pdf) · [2015](https://muftiwp.gov.my/images/falak/takwim/jadual-waktu-solat/KL-dan-Putrajaya/Waktu_Solat_WP_KLP_2015.pdf) · [2016](https://www.muftiwp.gov.my/images/falak/takwim/jadual-waktu-solat/KL-dan-Putrajaya/Scan-Jadual-Waktu-Solat-2016.pdf) · [2017](https://muftiwp.gov.my/images/falak/takwim/jadual-waktu-solat/KL-dan-Putrajaya/Takwim_Solat_KLP_2017.pdf)
+
+1.461 günün 8.766 vaktini ayrı ayrı sınadık. 2015 doğuşları için seçilen Gedangsa noktası 2014’te 2.190/2.190 sonucu ±1 dakika içinde verdi. 2016–17 için 2018’in iki noktalı kuralını değiştirmeden kullandık. Bunlar kurumun doğruladığı yazılım ayarları değil. [Federal açıklama](https://www.muftiwp.gov.my/en/artikel/al-kafi-li-al-fatawi/4271-al-kafi-1638-pasca-perubahan-waktu-subuh-adakah-waktu-syuruk-dan-imsak-berubah) sabah, imsak uyarısı ve doğuşu ayırıyor. 27 Kasım 2014’te dokuz dakikalık uyarı farkı var. Puan yalnız Subuh sütununa dayanıyor.
+
+[Sonuçlarda](../site/calendar/review/federal-early.json) 2015 için 11 ve 13 Ekim doğuşları ile 21 Aralık akşamı PDF metninde bir saat erken. PyEphem aynı üç farkı veriyor. Belgeyi doğrudan indiremediğimiz için metin çıkarımını kullandık. Baskı veya metin çıkarımı hatası olup olmadığı açık. Bu üç hücreyi koruduk. DE421 dört yılda 1.461 sabahı da ±1 dakikada doğruluyor. Aynı takvime göre yapılan bu kontroller örneklemi büyütmüyor.

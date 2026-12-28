@@ -3,8 +3,8 @@
 export const calendars = {
   diyanet:["public","Diyanet İşleri Başkanlığı","https://namazvakitleri.diyanet.gov.tr/","Diyanet","https://namazvakitleri.diyanet.gov.tr/",
     "750 places · 204 countries and territories","750 konum · 204 ülke ve bölge",
-    "World profile with seasonal estimates. We converted the reference clocks on 4,253 location-days across 13 sites, retaining all observations. Nuuk contributes 308 days and Inuvik 259. Large differences include clock changes and polar transitions. The regional breakdown below explains the sampling.",
-    "World profili ve seasonal takdirini kullandık. 13 konumda 4.253 günün referans saatini yerel saate çevirdik. Tüm ölçümler korundu. Nuuk 308, Inuvik 259 gün sağladı. Büyük farklar arasında yerel saat değişiklikleri ve kutup geçişleri var. Örneklemi kıta tablosunda inceleyebilirsiniz."],
+    "World profile with seasonal estimates. We converted the reference clocks on 4,253 location-days across 13 sites, retaining all observations. This table uses complete rows (Nuuk 308, Inuvik 259). Research separately checks 815 readable times on days with incomplete Maghrib. Large differences include clock changes and polar transitions. The regional breakdown below explains the sampling.",
+    "World profili ve seasonal takdirini kullandık. 13 konumda 4.253 günün referans saatini yerel saate çevirdik. Tüm ölçümler korundu. Bu tabloda altı vakti tam olan günleri kullandık (Nuuk 308, Inuvik 259). Akşam dakikası eksik günlerde okunabilen 815 vakti Araştırma bölümünde ayrıca ölçtük. Büyük farklar arasında yerel saat değişiklikleri ve kutup geçişleri var. Örneklemi kıta tablosunda inceleyebilirsiniz."],
   mwl:["local","Muslim World League","https://www.themwl.org/en/minhaj-app","Darussalam Mosque","https://www.darussalamcentre.org/prayer-times",
     "London","Londra",
     "The mosque names MWL and 18°/17°. We used prayer starts, excluding congregation times. We used the UB2 5NS postcode centroid for the Southall address. Both the central London and Southall trials matched only 31 of 186 clocks. This monthly page changes.",

@@ -1,3 +1,4 @@
+import {createHash} from "node:crypto";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
@@ -25,7 +26,7 @@ test("Malaysia 2026 closed trial agrees with historical and browser results",()=
   }
  }
  const location=places.find(p=>p.id==="5U7J7");
- for(const date of ["2025-01-01","2027-01-01","2026-02-29","2026-13-01"])assert.throws(()=>calc({location,date}));
+ for(const date of ["2013-12-31","2024-02-30","2027-01-01","2025-02-29","2026-02-29","2026-13-01",null,["2025-01-01"]])assert.throws(()=>calc({location,date}));
  for(const change of [{id:"__proto__"},{id:"365FH"},{id:"5AHSG"},{id:"XN98D"},{countryCode:"SG"},{latitude:3},{longitude:101},{timezone:"Asia/Kuching"}])
   assert.throws(()=>calc({location:{...location,...change},date:"2026-01-01"}));
 });
@@ -311,4 +312,355 @@ test("Sarawak state numbers stay distinct from federal export codes",()=>{
   assert.ok(r.trial.every(c=>c[1]===365));
   for(const d of r.differences)assert.equal(d[0]+(r.state===5?d[1]:0),365);
  }
+});
+
+test("JAKIM 2025 catalog and browser reproduce each reviewed zone on every date",()=>{
+ const browser=runInNewContext(file("engine.js")+"\nAzanAir");
+ const {locations,paired}=review("malaysia-catalog25");
+ assert.equal(new Set(locations.map(r=>r.id)).size,29);
+ assert.equal(new Set(locations.map(r=>r.zone)).size,24);
+ assert.deepEqual(paired.map(r=>[r.zone,r.differences]),[["WLY01",[]],["SGR01",[]],["SGR03",[]]]);
+ assert.deepEqual(["gain","lost","exactLost"].map(k=>sum(locations,k)),[17424,0,888]);
+ assert.deepEqual(locations.flatMap(r=>r.misses),[["2025-03-01","fajr",720,720],["2025-03-21","sunrise",2,3],["2025-09-16","asr",2,2]]);
+ const zones=[...review("malaysia-annual25"),...review("malaysia-extra25")];
+ for(const r of locations){
+  const location=places.find(p=>p.id===r.id);
+  assert.equal(r.zone,ids[r.id].zone);
+  assert.deepEqual(r.trial,zones.find(z=>z.zone===r.zone).area);
+  for(let i=1;i<=365;i++){
+   const date=new Date(Date.UTC(2025,0,i)).toISOString().slice(0,10);
+   const v=calc({location,date});
+   assert.deepEqual(v,{zone:r.zone,events:historical({date,zone:r.zone})});
+   assert.equal(JSON.stringify(browser.calculateJakimCatalogTrial({location,date})),JSON.stringify(v));
+  }
+  for(const change of [{latitude:0},{longitude:0},{timezone:"UTC"},{countryCode:"SG"}])
+   assert.throws(()=>calc({location:{...location,...change},date:"2025-07-01"}),RangeError);
+ }
+});
+
+test("Kuala Lumpur and Labuan replay 2020–24 against the published federal calendars",()=>{
+ const browser=runInNewContext(file("engine.js")+"\nAzanAir");
+ const rows=review("malaysia-federal");
+ assert.equal(rows.length,10);
+ assert.deepEqual([sum(rows,"days"),sum(rows,"gain"),sum(rows,"lost"),sum(rows,"exactLost")],[3654,3781,0,823]);
+ assert.deepEqual(rows.flatMap(r=>r.misses),[["2020-12-28","asr",-60,-60]]);
+ for(const [i,r] of rows.entries()){
+  assert.equal(r.year,2020+i%5);
+  assert.equal(r.id,i<5?"5U7J7":"SLKGC");
+  assert.equal(r.zone,ids[r.id].zone);
+  const location=places.find(p=>p.id===r.id);
+  const report=review("malaysia-years").find(a=>a.zone===r.zone&&a.year===r.year);
+  assert.deepEqual(r.trial.map(c=>[r.days,c[0],c[1]]),report.events);
+  if(i<5){
+   assert.deepEqual(r.disagreements,i===1?[0,2,0,0,2,0]:[0,0,0,0,0,0]);
+   assert.equal(sum(r.national,1),6*r.days-(i===1?2:0));
+  }else assert.equal(r.national,null);
+  for(let j=1;j<=r.days;j++){
+   const date=new Date(Date.UTC(r.year,0,j)).toISOString().slice(0,10);
+   const v=calc({location,date});
+   assert.deepEqual(v,{zone:r.zone,events:historical({date,zone:r.zone})});
+   assert.equal(JSON.stringify(browser.calculateJakimCatalogTrial({location,date})),JSON.stringify(v));
+  }
+  for(const change of [{latitude:0},{longitude:0},{timezone:"UTC"},{countryCode:"SG"}])
+   assert.throws(()=>calc({location:{...location,...change},date:r.year+"-01-01"}),RangeError);
+ }
+});
+
+test("Klang and Kota Bharu catalog history keeps six recorded exceptions and all previous one-minute matches",()=>{
+ const browser=runInNewContext(file("engine.js")+"\nAzanAir");
+ const rows=review("malaysia-catalog-history");
+ assert.deepEqual(rows.map(r=>[r.id,r.year,r.gain,r.lost,r.exactLost]),[
+  ["D2ZTF",2023,110,0,19],["D2ZTF",2024,98,0,54],
+  ["PLL9H",2022,694,0,1],["PLL9H",2023,733,0,0],["PLL9H",2024,712,0,0]
+ ]);
+ for(const r of rows){
+  const location=places.find(p=>p.id===r.id);
+  const start=r.id==="D2ZTF"?2023:2022;
+  const prior=r.id==="D2ZTF"?review("selangor-history").find(v=>v.id==="zone3-"+r.year%100).events.map(c=>c.slice(1)):
+   review("kelantan-years").find(v=>v.zone===r.zone&&v.year===r.year).events.map(c=>c.slice(0,2));
+  assert.deepEqual(r.trial.map(c=>c.slice(0,2)),prior);
+  assert.equal(r.misses.length,r.year===2022?6:0);
+  assert.equal(r.days,r.year===2024?366:365);
+  for(const [i,c] of r.trial.entries()){
+   assert.ok(c[1]*100>=99*r.days);
+   assert.ok(c[1]>=r.city[i][1]);
+  }
+  for(let i=1;i<=r.days;i++){
+   const date=new Date(Date.UTC(r.year,0,i)).toISOString().slice(0,10);
+   const v=calc({location,date});
+   assert.deepEqual(v,{zone:r.zone,events:historical({date,zone:r.zone})});
+   assert.equal(JSON.stringify(browser.calculateJakimCatalogTrial({location,date})),JSON.stringify(v));
+  }
+  assert.throws(()=>calc({location,date:(start-1)+"-12-31"}),RangeError);
+  for(const change of [{latitude:0},{longitude:0},{timezone:"UTC"},{countryCode:"SG"}])
+   assert.throws(()=>calc({location:{...location,...change},date:r.year+"-01-01"}),RangeError);
+ }
+});
+
+test("KDH02 historical Asr preserves the daily five and checks every supported date in both bundles",()=>{
+ const browser=runInNewContext(file("engine.js")+"\nAzanAir");
+ const rows=review("kedah-monthly").filter(r=>r.zone==="KDH02").sort((a,b)=>a.year-b.year);
+ assert.deepEqual(rows.map(r=>r.year),[2023,2024,2025,2026,2027]);
+ assert.deepEqual(rows.map(r=>r.stats.asrOnly[3].loss),[0,0,0,0,37]);
+ assert.deepEqual(rows.map(r=>r.stats.asrOnly[3].gain),[22,45,18,22,29]);
+ assert.deepEqual(rows.map(r=>r.stats.asrOnly[3].exactLost),[39,3,5,3,28]);
+ assert.deepEqual(rows.flatMap(r=>r.exceptions??[]),[["2025-08-27","isha",-2],["2025-11-30","isha",2],["2025-12-05","isha",2]]);
+ const zone="KDH02";
+ const location=places.find(p=>p.id==="5AHSG");
+ const records=review("kedah-city");
+ assert.deepEqual(records.map(r=>[r.year,r.gain,r.lost,r.exactLost]),[
+  [2023,349,0,223],[2024,312,0,199],[2025,396,2,208],[2026,328,0,200]
+ ]);
+ assert.deepEqual(records.flatMap(r=>r.misses),[["2025-08-27","isha",-2,-2],["2025-11-30","isha",1,2],["2025-12-05","isha",1,2]]);
+ const independent=review("kedah-isha");
+ assert.deepEqual(independent.zone.misses.map(([date,d])=>[date,d]),records.flatMap(r=>r.misses.map(([date,,,d])=>[date,d])));
+ assert.deepEqual(independent.zone.hits,[211,362,365,365]);
+ for(const date of ["2022-12-31","2027-01-01","2024-02-30"])
+  assert.throws(()=>calc({location,date}),RangeError);
+ for(const change of [{latitude:5.64644},{longitude:100.497882},{timezone:"UTC"},{countryCode:"TH"},{id:"365FH"}])
+  assert.throws(()=>calc({location:{...location,...change},date:"2026-03-15"}),RangeError);
+
+ for(const r of rows.slice(0,4)){
+  assert.equal(r.days,r.year===2024?366:365);
+  for(const [i,c] of r.stats.asrOnly.entries()){
+   assert.ok(c.hit[1]*100>=99*r.days);
+   if(i!==3)assert.deepEqual(c,r.stats.daily[i]);
+  }
+  assert.deepEqual(records.find(d=>d.year===r.year).trial,r.stats.asrOnly.map(x=>x.hit));
+  const h=createHash("sha256");
+  for(let i=1;i<=r.days;i++){
+   const date=new Date(Date.UTC(r.year,0,i)).toISOString().slice(0,10);
+   const v=historical({zone,date});
+   assert.equal(v.asr.estimated,true);
+   assert.deepEqual(calc({location,date}),{zone,events:v});
+   assert.equal(JSON.stringify(browser.calculateJakimCatalogTrial({location,date})),JSON.stringify({zone,events:v}));
+   assert.equal(JSON.stringify(browser.calculateJakimHistoricalZone({zone,date})),JSON.stringify(v));
+   h.update([date,...["fajr","sunrise","dhuhr","asr","maghrib","isha"].map(k=>v[k].time)].join(",")+"\n");
+  }
+  assert.equal(h.digest("hex"),r.digest);
+ }
+ for(const date of ["2022-12-31","2027-01-01","2023-02-29",null,["2025-02-01"]])
+  assert.throws(()=>historical({date,zone}),RangeError);
+});
+
+test("KDH05 Kulim keeps daily boundaries and matches the 2023–26 annual digests in both bundles",async()=>{
+ const {calculateJakimZoneEvents:daily,calculateJakim2027CatalogTrial:catalog27}=await import("../dist/index.js");
+ const browser=runInNewContext(file("engine.js")+"\nAzanAir");
+ const zone="KDH05",location=places.find(p=>p.id==="365FH");
+ assert.deepEqual(ids[location.id],{district:"KDH-kulim",zone});
+ const records=review("kulim").filter(r=>r.zone===zone).sort((a,b)=>a.year-b.year);
+ const solar=review("kulim-solar");
+ assert.deepEqual(records.map(r=>r.year),[2021,2022,2023,2024,2025,2026,2027]);
+ assert.deepEqual(solar.map(r=>[r.year,r.days]),records.map(r=>[r.year,r.days]));
+ const years=records.filter(r=>r.year>=2023&&r.year<=2026);
+ assert.deepEqual(years.map(r=>[r.year,r.gain,r.lost,r.exactLost,r.cityGain,r.cityLost,r.cityExactLost]),[
+  [2023,23,0,21,319,0,96],[2024,66,0,23,358,0,59],
+  [2025,25,0,20,284,0,85],[2026,23,0,40,261,0,125]
+ ]);
+ assert.deepEqual(records.filter(r=>!years.includes(r)).map(r=>[r.year,r.lost]),[[2021,5],[2022,4],[2027,17]]);
+ const refs=JSON.parse(readFileSync(new URL("../research/malaysia-jupem.json",import.meta.url)));
+ const dms=([d,m,s])=>d+m/60+s/3600;
+ const points=refs[zone].points.map(([a,b])=>({latitude:dms(a),longitude:dms(b)}));
+ const keys=["fajr","sunrise","dhuhr","asr","maghrib","isha"];
+ let raised=0,retained=0;
+ for(const r of years){
+  assert.equal(r.days,r.year===2024?366:365);
+  const control=solar.find(s=>s.year===r.year);
+  for(const [i,key] of keys.entries()){
+   assert.ok(r.trial[i][1]*100>=99*r.days);
+   if(key==="fajr"||key==="asr"){
+    assert.deepEqual(control[key].slice(1),[r.days,r.days,r.days]);
+    assert.deepEqual(r.trial[i].slice(1),control[key].slice(1));
+   }else assert.deepEqual(r.trial[i],r.daily[i]);
+  }
+  assert.equal(r.misses.length,r.trial.reduce((n,c)=>n+r.days-c[1],0));
+  const hash=createHash("sha256");
+  for(let i=1;i<=r.days;i++){
+   const date=new Date(Date.UTC(r.year,0,i)).toISOString().slice(0,10);
+   const v=historical({zone,date}),base=daily({points,date});
+   assert.deepEqual(calc({location,date}),{zone,events:v});
+   assert.equal(JSON.stringify(browser.calculateJakimHistoricalZone({zone,date})),JSON.stringify(v));
+   assert.equal(JSON.stringify(browser.calculateJakimCatalogTrial({location,date})),JSON.stringify({zone,events:v}));
+   for(const k of ["sunrise","dhuhr","maghrib","isha"])assert.deepEqual(v[k],base[k]);
+   assert.ok(v.fajr.utcMinute>=base.fajr.utcMinute);
+   assert.equal(v.fajr.estimated,v.fajr.utcMinute>base.fajr.utcMinute);
+   assert.equal(v.imsak.estimated,v.fajr.estimated);
+   assert.equal(v.fajr.utcMinute-v.imsak.utcMinute,10);
+   if(v.fajr.estimated)raised++;
+   if(!v.asr.estimated){assert.deepEqual(v.asr,base.asr);retained++;}
+   hash.update([date,...keys.map(k=>v[k].time)].join(",")+"\n");
+  }
+  assert.equal(hash.digest("hex"),r.digest);
+ }
+ assert.deepEqual([raised,retained],[484,60]);
+ for(const date of ["2021-12-31","2022-12-31","2027-01-01","2028-01-01","2023-02-29","2024-02-30",null,["2025-02-01"]]){
+  assert.throws(()=>historical({date,zone}),RangeError);
+  assert.throws(()=>calc({location,date}),RangeError);
+  assert.throws(()=>browser.calculateJakimHistoricalZone({date,zone}),{name:"RangeError"});
+  assert.throws(()=>browser.calculateJakimCatalogTrial({location,date}),{name:"RangeError"});
+ }
+ assert.throws(()=>catalog27({date:"2027-01-01",location}),RangeError);
+ for(const patch of [{latitude:5.388636},{longitude:100.561811},{timezone:"UTC"},{countryCode:"TH"},{id:"5AHSG"}])
+  assert.throws(()=>calc({location:{...location,...patch},date:"2026-03-15"}),RangeError);
+});
+
+test("KDH02 and KDH05 monthly caches remain independent in either request order",()=>{
+ const a=runInNewContext(file("engine.js")+"\nAzanAir");
+ const b=runInNewContext(file("engine.js")+"\nAzanAir");
+ for(const date of ["2023-01-01","2024-02-29","2024-04-10","2024-04-18","2025-08-27","2026-12-31"]){
+  const read=(bundle,zone)=>JSON.stringify(bundle.calculateJakimHistoricalZone({zone,date}));
+  const left=read(a,"KDH02"),right=read(b,"KDH05");
+  assert.equal(read(a,"KDH05"),right);
+  assert.equal(read(b,"KDH02"),left);
+  assert.equal(read(a,"KDH02"),left);
+  assert.equal(read(b,"KDH05"),right);
+  assert.equal(JSON.stringify(historical({zone:"KDH02",date})),left);
+  assert.equal(JSON.stringify(historical({zone:"KDH05",date})),right);
+ }
+});
+
+test("Kuala Lumpur and Selangor switch from 20° to 18° on separate 2019 dates",async()=>{
+ const {calculateJakimZoneEvents:daily}=await import("../dist/index.js");
+ const browser=runInNewContext(file("engine.js")+"\nAzanAir");
+ const rows=review("malaysia-2019");
+ assert.deepEqual(rows.map(r=>r.zone).sort(),["SGR01","WLY01"]);
+ const location=places.find(p=>p.id==="5U7J7");
+ assert.equal(ids[location.id].zone,"WLY01");
+ const keys=["fajr","sunrise","dhuhr","asr","maghrib","isha"];
+ const zones=review("zones");
+ for(const {zone,digest,start,base:prior,trial,jpl,lost,exactLost} of rows){
+  const federal=zone==="WLY01";
+  const cutoff=federal?"2019-11-30":"2019-11-29";
+  assert.equal(start,cutoff);
+  assert.deepEqual([prior[0][1],lost,exactLost],federal?[32,0,0]:[34,1,1]);
+  assert.deepEqual(jpl,federal?[322,365]:[340,364]);
+  assert.deepEqual(trial[0].slice(0,2),jpl);
+  assert.deepEqual(trial.slice(1),prior.slice(1));
+  assert.deepEqual(trial.map(c=>c[1]),[federal?365:364,365,365,365,365,365]);
+  const points=[...zones[zone].points,[2.63475,101+37/60+35.6/3600]]
+   .map(([latitude,longitude])=>({latitude,longitude}));
+  const hash=createHash("sha256");
+  for(let day=1;day<=365;day++){
+   const date=new Date(Date.UTC(2019,0,day)).toISOString().slice(0,10);
+   const v=historical({zone,date}),base=daily({points,date});
+   // Selangor approved the change on Nov 28, effective Nov 29.
+   // The archived federal table for SGR01 already prints 05:51 on Nov 28.
+   if(!federal&&date==="2019-11-28")assert.deepEqual([v.fajr.time,base.fajr.time],["05:43","05:51"]);
+   assert.equal(v.fajr.estimated,date<cutoff);
+   assert.equal(v.imsak.estimated,date<cutoff);
+   assert.equal(v.fajr.utcMinute-v.imsak.utcMinute,10);
+   if(date<cutoff){
+    const shift=base.fajr.utcMinute-v.fajr.utcMinute;
+    assert.ok(shift===8||shift===9,zone+" "+date);
+    for(const k of keys.slice(1))assert.deepEqual(v[k],base[k]);
+   }else assert.deepEqual(v,base);
+   assert.equal(JSON.stringify(browser.calculateJakimHistoricalZone({zone,date})),JSON.stringify(v));
+   if(zone==="WLY01"){
+    assert.deepEqual(calc({location,date}),{zone,events:v});
+    assert.equal(JSON.stringify(browser.calculateJakimCatalogTrial({location,date})),JSON.stringify({zone,events:v}));
+   }
+   hash.update([date,...keys.map(k=>v[k].time)].join(",")+"\n");
+  }
+  assert.equal(hash.digest("hex"),digest);
+  for(const date of [federal?"2013-12-31":"2017-12-31","2019-02-29","2019-11-31","2027-01-01"]){
+   assert.throws(()=>historical({zone,date}),RangeError);
+   assert.throws(()=>browser.calculateJakimHistoricalZone({zone,date}),{name:"RangeError"});
+  }
+ }
+ for(const zone of ["SGR02","SGR03"])
+  assert.throws(()=>historical({zone,date:"2019-11-30"}),RangeError);
+ for(const patch of [{latitude:0},{longitude:0},{timezone:"UTC"},{countryCode:"SG"},{id:"SLKGC"}])
+  assert.throws(()=>calc({location:{...location,...patch},date:"2019-11-29"}),RangeError);
+});
+
+test("Labuan 2019 uses the federal cutoff and preserves both archive discrepancies",()=>{
+ const zone="WLY02",location=places.find(p=>p.id==="SLKGC"),r=review("labuan-2019");
+ const browser=runInNewContext(file("engine.js")+"\nAzanAir");
+ const h=createHash("sha256"),keys=["fajr","sunrise","dhuhr","asr","maghrib","isha"];
+ for(let i=0;i<365;i++){
+  const date=new Date(Date.UTC(2019,0,i+1)).toISOString().slice(0,10);
+  const v=historical({zone,date});
+  assert.equal(v.fajr.estimated,date<"2019-11-30");
+  assert.equal(v.fajr.utcMinute-v.imsak.utcMinute,10);
+  assert.deepEqual(calc({location,date}),{zone,events:v});
+  assert.equal(JSON.stringify(browser.calculateJakimCatalogTrial({location,date})),JSON.stringify({zone,events:v}));
+  if(date==="2019-01-06")assert.equal(v.sunrise.time,"06:29");
+  if(date==="2019-06-27")assert.equal(v.maghrib.time,"18:36");
+  h.update([date,...keys.map(k=>v[k].time)].join(",")+"\n");
+ }
+ assert.equal(h.digest("hex"),r.digest);
+ assert.deepEqual(r.trial.map(c=>c[1]),[365,364,365,365,364,365]);
+ assert.deepEqual(r.misses,[["2019-01-06","sunrise",-28],["2019-06-27","maghrib",120]]);
+ for(const [k,n] of [["fajr",365],["syuruk",364],["maghrib",364]]){
+  assert.equal(r.check[k].JPL[1],n);assert.equal(r.check[k].PyEphem[1],n);
+  assert.ok(r.check[k].maxSeconds<0.261);
+ }
+ for(const date of ["2018-12-31","2019-02-29","2019-11-31","2027-01-01"])assert.throws(()=>calc({location,date}));
+});
+
+test("2018 federal pair and Selangor three points reproduce both annual replays",()=>{
+ const browser=runInNewContext(file("engine.js")+"\nAzanAir");
+ const keys=["fajr","sunrise","dhuhr","asr","maghrib","isha"];
+ const location=places.find(p=>p.id==="5U7J7");
+ const rows=review("malaysia-2018");
+ assert.deepEqual(rows.map(r=>[r.zone,r.count,r.selected,r.misses.length]),[
+  ["WLY01",2,true,0],["WLY01",3,false,12],["SGR01",2,false,18],["SGR01",3,true,0]
+ ]);
+ for(const r of rows.filter(r=>r.selected)){
+  const {zone}=r,hash=createHash("sha256");
+  assert.deepEqual(r.trial.map(c=>c[1]),keys.map(()=>365));
+  for(let i=1;i<=365;i++){
+   const date=new Date(Date.UTC(2018,0,i)).toISOString().slice(0,10);
+   const v=historical({zone,date});
+   assert.equal(v.fajr.estimated,true);
+   assert.equal(JSON.stringify(browser.calculateJakimHistoricalZone({zone,date})),JSON.stringify(v));
+   if(zone==="WLY01")assert.deepEqual(calc({location,date}),{zone,events:v});
+   hash.update([date,...keys.map(k=>v[k].time)].join(",")+"\n");
+  }
+  assert.equal(hash.digest("hex"),r.digest);
+  for(const date of [zone==="WLY01"?"2013-12-31":"2017-12-31","2018-02-29"])assert.throws(()=>historical({zone,date}),RangeError);
+ }
+ for(const p of places)if(p.id!=="5U7J7")assert.throws(()=>calc({location:p,date:"2018-06-01"}),RangeError);
+});
+
+test("Selangor sunrise-only replay keeps nine years separate and the 2022 physical limit visible",()=>{
+ const series=review("selangor-rise-only");
+ assert.deepEqual(series.map(r=>r.year),Array.from({length:9},(_,i)=>2018+i));
+ assert.equal(series.reduce((a,r)=>a+r.lost,0),345);
+ const r=series.find(r=>r.year===2022);
+ assert.deepEqual(r.base.map(c=>c[1]),[365,259,365,365,365,365]);
+ assert.deepEqual([r.trial[1],r.jpl[1],r.ephem[1],r.exactLost,r.later,r.impossible,r.bounded[1]],[365,365,365,3,141,46,319]);
+ assert.equal(r.n-r.impossible,r.bounded[1]);
+ assert.throws(()=>historical({zone:"SGR01",date:"2022-01-07"}),RangeError);
+});
+
+test("Federal 2014–17 dates use only the historical WLY01 and matching catalog entry",()=>{
+ const browser=runInNewContext(file("engine.js")+"\nAzanAir");
+ const early=review("federal-early"),location=places.find(p=>p.id==="5U7J7");
+ const keys=["fajr","sunrise","dhuhr","asr","maghrib","isha"];
+ assert.deepEqual(early.map(r=>[r.year,r.days,r.count]),[[2014,365,1],[2015,365,1],[2016,366,2],[2017,365,2]]);
+ assert.deepEqual(early.flatMap(r=>r.reminders),[["2014-11-27",9]]);
+ assert.deepEqual(early.flatMap(r=>r.misses).map(r=>[r.date,r.key,r.diff,r.other]),[
+  ["2015-10-11","sunrise",60,60],["2015-10-13","sunrise",60,60],["2015-12-21","maghrib",60,60]]);
+ for(const {year,days,events,ephem,jpl,maxSeconds,digest} of early){
+  const hash=createHash("sha256");
+  for(let i=1;i<=days;i++){
+   const date=new Date(Date.UTC(year,0,i)).toISOString().slice(0,10);
+   const v=historical({zone:"WLY01",date});
+   assert.deepEqual(calc({location,date}),{zone:"WLY01",events:v});
+   assert.equal(JSON.stringify(browser.calculateJakimHistoricalZone({zone:"WLY01",date})),JSON.stringify(v));
+   assert.equal(JSON.stringify(browser.calculateJakimCatalogTrial({location,date})),JSON.stringify({zone:"WLY01",events:v}));
+   assert.ok(v.fajr.estimated);
+   assert.ok(keys.every((key,j)=>v[key].dayOffset===0&&(!j||v[key].utcMinute>v[keys[j-1]].utcMinute)));
+   hash.update([date,...keys.map(k=>v[k].time)].join(",")+"\n");
+  }
+  assert.equal(hash.digest("hex"),digest);
+  for(const counts of [events,ephem])assert.deepEqual(counts.map(t=>t[1]),keys.map((_,j)=>days-(year!==2015?0:j===1?2:j===4?1:0)));
+  assert.equal(jpl[1],days);
+  assert.ok(maxSeconds<1);
+ }
+ for(const zone of ["SGR01","WLY02","SGR02","SGR03"])assert.throws(()=>historical({zone,date:"2017-12-31"}),RangeError);
+ for(const date of ["2013-12-31","2014-02-29","2016-02-30","2017-13-01"])assert.throws(()=>historical({zone:"WLY01",date}),RangeError);
+ for(const p of places)if(p.id!==location.id)assert.throws(()=>calc({location:p,date:"2016-02-29"}),RangeError);
+ assert.throws(()=>calc({location:{...location,latitude:3},date:"2015-01-01"}),RangeError);
 });

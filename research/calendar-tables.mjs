@@ -57,7 +57,8 @@ function panel(slug,labels,lang){
   html+='<h2>'+t("Comparison by prayer time","Vakit bazında karşılaştırma")+'</h2><p><strong>'+type(slug)+'</strong> · '+esc(t(en,place))+' · '+range(d)+' · '+fmt(d.days)+t(" location-days"," konum-gün")+'</p>'+
    '<p>'+t("Institution or provider","Kurum veya sağlayıcı")+' · '+link(url,org)+' &nbsp; '+(archive?t("Official calendar","Resmî takvim"):t("Calendar","Takvim"))+' · '+link(source,pub)+'</p>'+
    (archive?'<p>'+t("Test data archive","Test verisi arşivi")+' · '+link(archive.url,archive.label)+'</p>':"")+'<p>'+esc(t(note,translation))+'</p>'+
-   (slug==="kemenag"?'<p>'+link("https://dki.kemenag.go.id/storage/files/Jadwal%20Imsakiyah%202026%20%281%29.pdf#page=1",t("DKI Jakarta official Ramadan calendar","Cakarta resmî Ramazan takvimi"))+" · "+link("https://dki.kemenag.go.id/berita/pemerintah-tetapkan-1-ramadan-1447-h-jatuh-pada-19-februari-2026-0pIkk",t("Start date","Başlangıç tarihi"))+'</p><p>'+t("All 180 times from 19 February to 20 March 2026 match the archive exactly. The other 335 days rely on the archive alone. We count each day once.","19 Şubat–20 Mart 2026 arasındaki 180 vaktin tamamı arşivle birebir aynı. Kalan 335 gün için yalnızca arşivi kullandık. Her günü bir kez saydık.")+'</p>':"")+
+   (slug==="kemenag"?'<p>'+link("https://dki.kemenag.go.id/storage/files/Jadwal%20Imsakiyah%202026%20%281%29.pdf#page=1",t("DKI Jakarta official Ramadan calendar","Cakarta resmî Ramazan takvimi"))+" · "+link("https://dki.kemenag.go.id/berita/pemerintah-tetapkan-1-ramadan-1447-h-jatuh-pada-19-februari-2026-0pIkk",t("Start date","Başlangıç tarihi"))+'</p><p>'+t("All 180 times from 19 February to 20 March 2026 match the archive exactly. Eight more dates are corroborated by indexed SIMAS city pages. The remaining 327 rely on the archive alone. We count each day once.","19 Şubat–20 Mart 2026 arasındaki 180 vaktin tamamı arşivle birebir aynı. SIMAS’ın dizin kopyalarında sekiz tarihi daha doğruladık. Kalan 327 gün için yalnızca arşivi kullandık. Her günü bir kez saydık.")+'</p>':"")+
+   (slug==="kemenag"?'<p>'+link("../research.html?lang="+lang+"#method-kemenag",t("Check the eight SIMAS dates","Sekiz SIMAS tarihini incele"))+'</p>':"")+
    (slug==="diyanet"?'<p>'+t("We compare published Imsak with Fajr. Both fields coincide in this profile.","Diyanet’in yayımladığı imsak saatini hesaplanan sabah vaktiyle karşılaştırdık. Bu profilde imsak ve sabah aynı saattir.")+'</p>':d.hist[0]&&Object.keys(d.hist[0]).length?'<p>'+t("Fajr is the start of the dawn prayer. The separate imsak field is ten minutes earlier and is excluded.","Sabah satırında namazın başlangıcı olan fajr değerini kullandık. On dakika önceki ayrı imsak değerini karşılaştırmaya katmadık.")+'</p>':"")+
    (slug==="diyanet"?'<p>'+link("../research.html?lang="+lang+"#regions",t("Review local clocks and raw counts","Yerel saat kontrolü ve ham sayılar"))+'</p>':"")+
    table(scores(slug).map((r,i)=>row(t(events,trEvents)[i],r)).join(""))+
@@ -79,6 +80,12 @@ function panel(slug,labels,lang){
     '<p><code>singaporeProfile: "upward"</code> · '+t("Round every clock up to the next whole minute when seconds remain. Add one minute at noon.","Saniye kalırsa tüm saatleri bir üst dakikaya yuvarla. Öğleye bir dakika ekle.")+'</p>'+
     table(scores(slug,d.upward).map((r,i)=>row(t(events,trEvents)[i],r)).join(""))+
     link("../calendar/singapore-upward.csv",t("Download preview (CSV)","Önizlemeyi indir (CSV)"));
+  }
+  if(slug==="moonsighting"||slug==="isna"){
+   html+='<h3>'+t("ISNA Canada · local comparison","ISNA Kanada · yerel karşılaştırma")+'</h3><p>'+
+    t("The Mississauga and Toronto calendars differ by year and mosque. We tested the Moonsighting General twilight rule with both Asr conventions. The results are separate from the main score.",
+      "Mississauga ve Toronto takvimleri yıla ve camiye göre farklılık gösteriyor. Moonsighting genel şafak kuralını iki ikindi seçeneğiyle sınadık. Sonuçları ana puandan ayrı tuttuk.")+
+    ' '+link("../research.html?lang="+lang+"#canadaStudy",t("Five calendars by prayer time","Vakitlere göre beş takvim"))+'</p>';
   }
   if(slug==="moonsighting"){
    html+='<h3>'+t("Method 2 preview · same London calendar","2 numaralı seçenek · aynı Londra takvimiyle önizleme")+'</h3>'+

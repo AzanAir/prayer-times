@@ -12,7 +12,17 @@ root = Path(__file__).resolve().parents[1]
 zones = json.loads((root / "research/malaysia-jupem.json").read_text())
 extended = sys.argv[2:]==['--additional-2027']
 annual = extended or sys.argv[2:]==['--2027']
-controls = len(sys.argv)>2 and not annual
+extra25 = sys.argv[2:]==['--additional-2025']
+previous = extra25 or sys.argv[2:]==['--2025']
+if previous:
+    primary=json.loads((root / "site/calendar/jakim.json").read_text())["points"]
+    if extra25:
+        skip={row[0] for row in primary} | {"KDH02","KDH05"}
+        zones={code:p for code,p in zones.items() if code not in skip}
+        assert len(zones)==15
+    else:
+        zones={row[0]:zones[row[0]] for row in primary}
+controls = len(sys.argv)>2 and not annual and not previous
 if annual:
     sample=json.loads((root / "site/calendar/jakim.json").read_text())
     if extended:
@@ -69,8 +79,8 @@ for zone,z in zones.items():
         o.lat,o.lon=str(lat),str(lon)
         o.pressure=0
         observers.append(o)
-    for year in ([2024,2026] if controls else [2027] if annual else [2026]):
-      prefix="solar24" if year==2024 else "solar27" if annual else "solar"
+    for year in ([2024,2026] if controls else [2027] if annual else [2025] if previous else [2026]):
+      prefix="solar24" if year==2024 else "solar27" if annual else "solar25" if previous else "solar"
       with (folder/f"{prefix}-{zone}.csv").open('w') as f:
         for i in range(366 if year==2024 else 365):
             date=dt.datetime(year,1,1)+dt.timedelta(days=i)

@@ -448,3 +448,17 @@ The [2026 comparison](../site/calendar/review/ditib-relay.json) includes [Frankf
 Save these editions as hoechst.pdf, herten.pdf, dit3.pdf and weil2026.html in a private folder. Check the SHA-256 values before comparing editions. The same link can supply a different calendar year. Use PyMuPDF and PyEphem 4.2.1 to run `python3 research/ditib-relay.py FOLDER > PRIVATE.json`, then `node research/ditib-relay.mjs PRIVATE.json`. Each February table repeats the last six clocks under an extra March 1 label. The parser verifies the duplication and takes March 1 from the March page. Friday service annotations are outside the six columns. Herten shows Fajr 30 minutes before sunrise on all 365 dates. Its meaning is uncertain. Torcy’s March page differs by exactly an hour for 181 of 186 clocks and by 59 minutes for five. Independently computed transit plus five minutes differs from printed noon by about an hour in March alone. We retained the entire page.
 
 The research replay uses the same median and sign checks as the 2027 week trial. In Torcy the first seven days without modelled dawn were 13–19 June. The 30 June anchor shifted by −3 and +2 minutes. From 1 July through 31 December, 138 Fajr and 141 Isha matches became 184 each at one minute. No exact matches were lost. At three minutes both were already 184/184. Frankfurt and Herten had no adjustment. Only one active case in another year cannot establish annual transferability. No 2026 API or automatic correction follows from this comparison.
+
+## When both rules fire
+
+Run from the package root with an empty private output directory in WORK, the DE421 BSP in KERNEL and the archived 750 locations in REFS.
+
+```sh
+node research/combined-screen.mjs "$WORK/conflicts.json"
+node research/combined-conflicts.mjs "$WORK" "$REFS"
+python3 research/combined-conflicts.py "$KERNEL" "$WORK/windows.json"
+(cd research && node combined-transition.mjs "$REFS")
+node research/metadata.mjs
+```
+
+[Eight overlapping windows](../site/calendar/review/combined-conflicts.json) use absolute time against both ephemerides. [Aihui in 2027](../site/calendar/review/combined-control.json) is a separate printed-clock control. [The current replay](../site/calendar/review/combined-current.json) checks the frozen annual totals after accounting for the two date-line sites. See [interpretation](../docs/regional-controls.md#two-dawn-rules-in-the-same-year).

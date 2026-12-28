@@ -1,0 +1,1696 @@
+{
+  "diyanet": {
+    "days": 17885,
+    "events": [
+      {
+        "event": "fajr",
+        "observed": 17885,
+        "early": 0,
+        "late": 127,
+        "first": "2027-04-21",
+        "last": "2027-08-25",
+        "min": 3,
+        "max": 6,
+        "locations": 1,
+        "only": "U3YA6"
+      },
+      {
+        "event": "sunrise",
+        "observed": 17885,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "dhuhr",
+        "observed": 17885,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "asr",
+        "observed": 17885,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "maghrib",
+        "observed": 17885,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "isha",
+        "observed": 17885,
+        "early": 119,
+        "late": 0,
+        "first": "2027-04-23",
+        "last": "2027-08-19",
+        "min": -5,
+        "max": -2,
+        "locations": 1,
+        "only": "U3YA6"
+      }
+    ]
+  },
+  "mwl": {
+    "days": 31,
+    "events": [
+      {
+        "event": "fajr",
+        "observed": 31,
+        "early": 31,
+        "late": 0,
+        "first": "2026-12-01",
+        "last": "2026-12-31",
+        "min": -23,
+        "max": -16,
+        "locations": 1,
+        "only": "Southall UB2 5NS"
+      },
+      {
+        "event": "sunrise",
+        "observed": 31,
+        "early": 0,
+        "late": 31,
+        "first": "2026-12-01",
+        "last": "2026-12-31",
+        "min": 3,
+        "max": 4,
+        "locations": 1,
+        "only": "Southall UB2 5NS"
+      },
+      {
+        "event": "dhuhr",
+        "observed": 31,
+        "early": 31,
+        "late": 0,
+        "first": "2026-12-01",
+        "last": "2026-12-31",
+        "min": -5,
+        "max": -4,
+        "locations": 1,
+        "only": "Southall UB2 5NS"
+      },
+      {
+        "event": "asr",
+        "observed": 31,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "maghrib",
+        "observed": 31,
+        "early": 31,
+        "late": 0,
+        "first": "2026-12-01",
+        "last": "2026-12-31",
+        "min": -3,
+        "max": -2,
+        "locations": 1,
+        "only": "Southall UB2 5NS"
+      },
+      {
+        "event": "isha",
+        "observed": 31,
+        "early": 0,
+        "late": 31,
+        "first": "2026-12-01",
+        "last": "2026-12-31",
+        "min": 16,
+        "max": 19,
+        "locations": 1,
+        "only": "Southall UB2 5NS"
+      }
+    ]
+  },
+  "isna": {
+    "days": 365,
+    "events": [
+      {
+        "event": "fajr",
+        "observed": 365,
+        "early": 138,
+        "late": 0,
+        "first": "2026-06-23",
+        "last": "2026-12-03",
+        "min": -3,
+        "max": -2,
+        "locations": 1,
+        "only": "Islamic Centre of Kingston"
+      },
+      {
+        "event": "sunrise",
+        "observed": 365,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "dhuhr",
+        "observed": 365,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "asr",
+        "observed": 365,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "maghrib",
+        "observed": 365,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "isha",
+        "observed": 365,
+        "early": 2,
+        "late": 0,
+        "first": "2026-02-24",
+        "last": "2026-03-03",
+        "min": -2,
+        "max": -2,
+        "locations": 1,
+        "only": "Islamic Centre of Kingston"
+      }
+    ]
+  },
+  "egypt": {
+    "days": 38,
+    "events": [
+      {
+        "event": "fajr",
+        "observed": 38,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "sunrise",
+        "observed": 38,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "dhuhr",
+        "observed": 38,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "asr",
+        "observed": 38,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "maghrib",
+        "observed": 38,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "isha",
+        "observed": 38,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      }
+    ]
+  },
+  "umm-al-qura": {
+    "days": 5,
+    "events": [
+      {
+        "event": "fajr",
+        "observed": 5,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "sunrise",
+        "observed": 5,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "dhuhr",
+        "observed": 5,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "asr",
+        "observed": 5,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "maghrib",
+        "observed": 5,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "isha",
+        "observed": 5,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      }
+    ]
+  },
+  "karachi": {
+    "days": 365,
+    "events": [
+      {
+        "event": "fajr",
+        "observed": 365,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "sunrise",
+        "observed": 365,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "dhuhr",
+        "observed": 0,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "asr",
+        "observed": 365,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "maghrib",
+        "observed": 365,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "isha",
+        "observed": 365,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      }
+    ]
+  },
+  "tehran": {
+    "days": 90,
+    "events": [
+      {
+        "event": "fajr",
+        "observed": 90,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "sunrise",
+        "observed": 90,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "dhuhr",
+        "observed": 90,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "asr",
+        "observed": 0,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "maghrib",
+        "observed": 90,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "isha",
+        "observed": 0,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      }
+    ]
+  },
+  "gulf": {
+    "days": 29,
+    "events": [
+      {
+        "event": "fajr",
+        "observed": 29,
+        "early": 29,
+        "late": 0,
+        "first": "2025-03-01",
+        "last": "2025-03-29",
+        "min": -6,
+        "max": -5,
+        "locations": 1,
+        "only": "WBTPP"
+      },
+      {
+        "event": "sunrise",
+        "observed": 29,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "dhuhr",
+        "observed": 29,
+        "early": 3,
+        "late": 0,
+        "first": "2025-03-08",
+        "last": "2025-03-29",
+        "min": -2,
+        "max": -2,
+        "locations": 1,
+        "only": "WBTPP"
+      },
+      {
+        "event": "asr",
+        "observed": 29,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "maghrib",
+        "observed": 29,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "isha",
+        "observed": 29,
+        "early": 0,
+        "late": 29,
+        "first": "2025-03-01",
+        "last": "2025-03-29",
+        "min": 13,
+        "max": 14,
+        "locations": 1,
+        "only": "WBTPP"
+      }
+    ]
+  },
+  "kuwait": {
+    "days": 30,
+    "events": [
+      {
+        "event": "fajr",
+        "observed": 30,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "sunrise",
+        "observed": 30,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "dhuhr",
+        "observed": 30,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "asr",
+        "observed": 30,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "maghrib",
+        "observed": 30,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "isha",
+        "observed": 30,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      }
+    ]
+  },
+  "qatar": {
+    "days": 90,
+    "events": [
+      {
+        "event": "fajr",
+        "observed": 90,
+        "early": 0,
+        "late": 6,
+        "first": "2025-06-28",
+        "last": "2025-07-23",
+        "min": 2,
+        "max": 2,
+        "locations": 1,
+        "only": "NPZJS"
+      },
+      {
+        "event": "sunrise",
+        "observed": 90,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "dhuhr",
+        "observed": 90,
+        "early": 9,
+        "late": 0,
+        "first": "2026-02-20",
+        "last": "2026-10-04",
+        "min": -2,
+        "max": -2,
+        "locations": 1,
+        "only": "NPZJS"
+      },
+      {
+        "event": "asr",
+        "observed": 90,
+        "early": 8,
+        "late": 0,
+        "first": "2025-07-04",
+        "last": "2026-10-04",
+        "min": -2,
+        "max": -2,
+        "locations": 1,
+        "only": "NPZJS"
+      },
+      {
+        "event": "maghrib",
+        "observed": 90,
+        "early": 90,
+        "late": 0,
+        "first": "2025-06-26",
+        "last": "2026-10-11",
+        "min": -4,
+        "max": -2,
+        "locations": 1,
+        "only": "NPZJS"
+      },
+      {
+        "event": "isha",
+        "observed": 90,
+        "early": 90,
+        "late": 0,
+        "first": "2025-06-26",
+        "last": "2026-10-11",
+        "min": -4,
+        "max": -2,
+        "locations": 1,
+        "only": "NPZJS"
+      }
+    ]
+  },
+  "singapore": {
+    "days": 1095,
+    "events": [
+      {
+        "event": "fajr",
+        "observed": 1095,
+        "early": 18,
+        "late": 0,
+        "first": "2026-01-02",
+        "last": "2027-12-13",
+        "min": -2,
+        "max": -2,
+        "locations": 1,
+        "only": "QWGZH"
+      },
+      {
+        "event": "sunrise",
+        "observed": 1095,
+        "early": 20,
+        "late": 0,
+        "first": "2026-01-01",
+        "last": "2027-12-28",
+        "min": -2,
+        "max": -2,
+        "locations": 1,
+        "only": "QWGZH"
+      },
+      {
+        "event": "dhuhr",
+        "observed": 1095,
+        "early": 754,
+        "late": 0,
+        "first": "2025-01-06",
+        "last": "2027-12-31",
+        "min": -3,
+        "max": -2,
+        "locations": 1,
+        "only": "QWGZH"
+      },
+      {
+        "event": "asr",
+        "observed": 1095,
+        "early": 31,
+        "late": 0,
+        "first": "2025-02-28",
+        "last": "2027-03-29",
+        "min": -2,
+        "max": -2,
+        "locations": 1,
+        "only": "QWGZH"
+      },
+      {
+        "event": "maghrib",
+        "observed": 1095,
+        "early": 65,
+        "late": 0,
+        "first": "2025-03-02",
+        "last": "2027-12-16",
+        "min": -2,
+        "max": -2,
+        "locations": 1,
+        "only": "QWGZH"
+      },
+      {
+        "event": "isha",
+        "observed": 1095,
+        "early": 6,
+        "late": 0,
+        "first": "2025-08-31",
+        "last": "2025-09-24",
+        "min": -2,
+        "max": -2,
+        "locations": 1,
+        "only": "QWGZH"
+      }
+    ]
+  },
+  "france": {
+    "days": 93,
+    "events": [
+      {
+        "event": "fajr",
+        "observed": 93,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "sunrise",
+        "observed": 93,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "dhuhr",
+        "observed": 93,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "asr",
+        "observed": 93,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "maghrib",
+        "observed": 93,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "isha",
+        "observed": 93,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      }
+    ]
+  },
+  "russia": {
+    "days": 30,
+    "events": [
+      {
+        "event": "fajr",
+        "observed": 30,
+        "early": 18,
+        "late": 0,
+        "first": "2021-04-25",
+        "last": "2021-05-12",
+        "min": -4,
+        "max": -3,
+        "locations": 1,
+        "only": "629V5"
+      },
+      {
+        "event": "sunrise",
+        "observed": 30,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "dhuhr",
+        "observed": 30,
+        "early": 12,
+        "late": 0,
+        "first": "2021-04-13",
+        "last": "2021-05-06",
+        "min": -2,
+        "max": -2,
+        "locations": 1,
+        "only": "629V5"
+      },
+      {
+        "event": "asr",
+        "observed": 30,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "maghrib",
+        "observed": 30,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "isha",
+        "observed": 30,
+        "early": 17,
+        "late": 0,
+        "first": "2021-04-26",
+        "last": "2021-05-12",
+        "min": -3,
+        "max": -2,
+        "locations": 1,
+        "only": "629V5"
+      }
+    ]
+  },
+  "moonsighting": {
+    "days": 365,
+    "events": [
+      {
+        "event": "fajr",
+        "observed": 365,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "sunrise",
+        "observed": 365,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "dhuhr",
+        "observed": 365,
+        "early": 365,
+        "late": 0,
+        "first": "2026-01-01",
+        "last": "2026-12-31",
+        "min": -5,
+        "max": -4,
+        "locations": 1,
+        "only": "5ZFPR"
+      },
+      {
+        "event": "asr",
+        "observed": 365,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "maghrib",
+        "observed": 365,
+        "early": 365,
+        "late": 0,
+        "first": "2026-01-01",
+        "last": "2026-12-31",
+        "min": -4,
+        "max": -2,
+        "locations": 1,
+        "only": "5ZFPR"
+      },
+      {
+        "event": "isha",
+        "observed": 365,
+        "early": 0,
+        "late": 263,
+        "first": "2026-01-01",
+        "last": "2026-12-31",
+        "min": 2,
+        "max": 22,
+        "locations": 1,
+        "only": "5ZFPR"
+      }
+    ]
+  },
+  "dubai": {
+    "days": 30,
+    "events": [
+      {
+        "event": "fajr",
+        "observed": 30,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "sunrise",
+        "observed": 30,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "dhuhr",
+        "observed": 30,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "asr",
+        "observed": 30,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "maghrib",
+        "observed": 30,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "isha",
+        "observed": 30,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      }
+    ]
+  },
+  "jakim": {
+    "days": 4380,
+    "events": [
+      {
+        "event": "fajr",
+        "observed": 4380,
+        "early": 875,
+        "late": 0,
+        "first": "2026-01-01",
+        "last": "2026-12-31",
+        "min": -3,
+        "max": -2,
+        "locations": 8,
+        "only": null
+      },
+      {
+        "event": "sunrise",
+        "observed": 4380,
+        "early": 654,
+        "late": 221,
+        "first": "2026-01-01",
+        "last": "2026-12-31",
+        "min": -3,
+        "max": 2,
+        "locations": 8,
+        "only": null
+      },
+      {
+        "event": "dhuhr",
+        "observed": 4380,
+        "early": 749,
+        "late": 0,
+        "first": "2026-01-01",
+        "last": "2026-12-31",
+        "min": -3,
+        "max": -2,
+        "locations": 6,
+        "only": null
+      },
+      {
+        "event": "asr",
+        "observed": 4380,
+        "early": 785,
+        "late": 0,
+        "first": "2026-01-01",
+        "last": "2026-12-31",
+        "min": -3,
+        "max": -2,
+        "locations": 9,
+        "only": null
+      },
+      {
+        "event": "maghrib",
+        "observed": 4380,
+        "early": 878,
+        "late": 0,
+        "first": "2026-01-01",
+        "last": "2026-12-31",
+        "min": -3,
+        "max": -2,
+        "locations": 7,
+        "only": null
+      },
+      {
+        "event": "isha",
+        "observed": 4380,
+        "early": 693,
+        "late": 717,
+        "first": "2026-01-01",
+        "last": "2026-12-31",
+        "min": -3,
+        "max": 5,
+        "locations": 7,
+        "only": null
+      }
+    ]
+  },
+  "tunisia": {
+    "days": 68,
+    "events": [
+      {
+        "event": "fajr",
+        "observed": 40,
+        "early": 0,
+        "late": 5,
+        "first": "2026-03-20",
+        "last": "2026-12-21",
+        "min": 2,
+        "max": 4,
+        "locations": 2,
+        "only": null
+      },
+      {
+        "event": "sunrise",
+        "observed": 40,
+        "early": 0,
+        "late": 4,
+        "first": "2026-03-20",
+        "last": "2026-12-21",
+        "min": 2,
+        "max": 3,
+        "locations": 1,
+        "only": "INM Gafsa"
+      },
+      {
+        "event": "dhuhr",
+        "observed": 40,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "asr",
+        "observed": 40,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "maghrib",
+        "observed": 68,
+        "early": 5,
+        "late": 0,
+        "first": "2026-03-20",
+        "last": "2026-12-21",
+        "min": -4,
+        "max": -2,
+        "locations": 2,
+        "only": null
+      },
+      {
+        "event": "isha",
+        "observed": 40,
+        "early": 4,
+        "late": 0,
+        "first": "2026-03-20",
+        "last": "2026-12-21",
+        "min": -4,
+        "max": -2,
+        "locations": 1,
+        "only": "INM Gafsa"
+      }
+    ]
+  },
+  "algeria": {
+    "days": 710,
+    "events": [
+      {
+        "event": "fajr",
+        "observed": 710,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "sunrise",
+        "observed": 710,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "dhuhr",
+        "observed": 710,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "asr",
+        "observed": 710,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "maghrib",
+        "observed": 710,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "isha",
+        "observed": 710,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      }
+    ]
+  },
+  "kemenag": {
+    "days": 365,
+    "events": [
+      {
+        "event": "fajr",
+        "observed": 365,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "sunrise",
+        "observed": 365,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "dhuhr",
+        "observed": 365,
+        "early": 1,
+        "late": 0,
+        "first": "2026-03-21",
+        "last": "2026-03-21",
+        "min": -2,
+        "max": -2,
+        "locations": 1,
+        "only": "Jakarta"
+      },
+      {
+        "event": "asr",
+        "observed": 365,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "maghrib",
+        "observed": 365,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "isha",
+        "observed": 365,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      }
+    ]
+  },
+  "morocco": {
+    "days": 1380,
+    "events": [
+      {
+        "event": "fajr",
+        "observed": 1380,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "sunrise",
+        "observed": 1380,
+        "early": 0,
+        "late": 1025,
+        "first": "2026-10-01",
+        "last": "2026-12-31",
+        "min": 2,
+        "max": 6,
+        "locations": 13,
+        "only": null
+      },
+      {
+        "event": "dhuhr",
+        "observed": 1380,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "asr",
+        "observed": 1380,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "maghrib",
+        "observed": 1380,
+        "early": 220,
+        "late": 13,
+        "first": "2026-10-01",
+        "last": "2026-12-31",
+        "min": -3,
+        "max": 2,
+        "locations": 8,
+        "only": null
+      },
+      {
+        "event": "isha",
+        "observed": 1380,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      }
+    ]
+  },
+  "portugal": {
+    "days": 365,
+    "events": [
+      {
+        "event": "fajr",
+        "observed": 365,
+        "early": 51,
+        "late": 0,
+        "first": "2027-07-08",
+        "last": "2027-11-16",
+        "min": -2,
+        "max": -2,
+        "locations": 1,
+        "only": "S36C8"
+      },
+      {
+        "event": "sunrise",
+        "observed": 365,
+        "early": 0,
+        "late": 2,
+        "first": "2027-11-19",
+        "last": "2027-11-20",
+        "min": 2,
+        "max": 2,
+        "locations": 1,
+        "only": "S36C8"
+      },
+      {
+        "event": "dhuhr",
+        "observed": 365,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "asr",
+        "observed": 365,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "maghrib",
+        "observed": 365,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "isha",
+        "observed": 365,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      }
+    ]
+  },
+  "jordan": {
+    "days": 3,
+    "events": [
+      {
+        "event": "fajr",
+        "observed": 3,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "sunrise",
+        "observed": 3,
+        "early": 0,
+        "late": 3,
+        "first": "2026-01-02",
+        "last": "2026-01-04",
+        "min": 6,
+        "max": 7,
+        "locations": 1,
+        "only": "D4TZU"
+      },
+      {
+        "event": "dhuhr",
+        "observed": 3,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "asr",
+        "observed": 3,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      },
+      {
+        "event": "maghrib",
+        "observed": 3,
+        "early": 3,
+        "late": 0,
+        "first": "2026-01-02",
+        "last": "2026-01-04",
+        "min": -2,
+        "max": -2,
+        "locations": 1,
+        "only": "D4TZU"
+      },
+      {
+        "event": "isha",
+        "observed": 3,
+        "early": 0,
+        "late": 0,
+        "first": null,
+        "last": null,
+        "min": null,
+        "max": null,
+        "locations": 0,
+        "only": null
+      }
+    ]
+  }
+}

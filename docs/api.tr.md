@@ -68,7 +68,15 @@ Türkiye profili Meeus hesabını kullanır ve önce saniyeye yuvarlar. Kuzey mo
 
 ### −18° geçişini kontrol etme
 
-`inspectDiyanetDawn` için world ve seasonal gerekir. Gece yarısı öncesi denemesi isteğe bağlıdır. `estimate` değişmeyen imsak vaktidir. `depth` yerel güneş gece yarısı civarında Güneş’in ufkun altına en fazla kaç derece indiğini gösterir. `status` değeri `"crossing"` ise `solar` ayrı hesaplanan geçişi, UTC dakikasını ve tarih farkını verir. `"absent"` veya `"uncertain"` durumunda `solar` boş döner. Model teğet geçişe bir yay dakikası veya daha yakınsa saat vermez. Aşağıdaki iki saat de 14 Temmuz’a aittir.
+Deneysel dünya profilinde `polar: "seasonal"` ile `diyanetDawnTransition: "moving-sun"` seçildiğinde imsak ve yatsı takdiri için [referans gecesi deneyi](regional-controls.md#moving-sun-reference-night) çalışır. Geçiş seçeneklerinden yalnızca birini seçin. Varsayılan hesap değişmez.
+
+`diyanetDawnTransition: "moving-sun-first"` · Bu deneyde hareketli Güneş referans oranını değiştirirse o yıl yalnız bu kural kullanılır. Oran değişmezse gece yarısı öncesi kuralı denenir. Önceki güne taşan imsakta tarih farkını koruyun. Gerçek −18° geçişi olmayabilir. [2027](regional-controls.md#moving-sun-first)
+
+`diyanetDawnTransition: "autumn-dawn"` yalnızca `diyanet-experimental`, `diyanetProfile: "world"` ve `polar: "seasonal"` ile seçilebilir. `moving-sun-first` üzerine kuzeyde bazı sonbahar imsak geçişlerini uzatır. Varsayılan değişmedi. [2027 karşılaştırması](https://docs.azanair.com/research?lang=tr#autumnStudy)
+
+Akşam kontrolü için aynı world ve seasonal ayarlarıyla `inspectDiyanetIsha(options)` çağrılır. Sonuçta değişmeyen yatsı tahmini ve Güneş merkezinin bölgeye göre 16° veya 17° aşağıya indiği saat bulunur. `angle` seçilen açıyı verir. Yerel saati gösterirken giriş tarihine `solar.dayOffset` ekleyin. Gece yarısından sonraki geçiş ertesi güne aittir. Geçiş yoksa veya belirsizse `solar` null döner. İki kontrol de önceki günlerin takvimine ihtiyaç duymaz.
+
+`inspectDiyanetDawn` için world ve seasonal gerekir. Gece yarısı öncesi denemesi isteğe bağlıdır. `estimate` değişmeyen imsak vaktidir. `depth` yerel güneş gece yarısı civarında Güneş’in ufkun altına en fazla kaç derece indiğini gösterir. `status` değeri `"crossing"` ise `solar` ayrı hesaplanan geçişi, UTC dakikasını ve tarih farkını verir. `"absent"` veya `"uncertain"` durumunda `solar` boş döner. Model teğet geçişe bir yay dakikası veya daha yakınsa ve arama aralığı tamamen 2025–36 içindeyse DE421 deklinasyonuyla yeniden hesaplar. İkinci hesapta bir yay saniyesi veya daha yakınsa saat vermez. Kapsam dışındaki tarihlerde bir yay dakikası sınırı korunur. Aşağıdaki iki saat de 14 Temmuz’a aittir.
 
 ```ts
 import { inspectDiyanetDawn } from "@azanair/prayer-times";

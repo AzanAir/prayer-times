@@ -1,0 +1,148 @@
+[
+  {
+    "year": 2025,
+    "days": 29,
+    "switch": "2025-03-09",
+    "before": 8,
+    "after": 21,
+    "monthly": [
+      29,
+      29,
+      29,
+      29
+    ],
+    "changeUTC": [
+      0,
+      0
+    ],
+    "imsak": {
+      "same": [
+        4,
+        19,
+        29,
+        29
+      ],
+      "priorAfter": [
+        11,
+        21,
+        21,
+        21
+      ],
+      "sameAfter": [
+        0,
+        11,
+        21,
+        21
+      ],
+      "summerPrior": [
+        15,
+        29,
+        29,
+        29
+      ],
+      "loss": 0,
+      "switchSeconds": -110.02
+    },
+    "fajr": {
+      "same": [
+        3,
+        25,
+        29,
+        29
+      ],
+      "priorAfter": [
+        6,
+        21,
+        21,
+        21
+      ],
+      "sameAfter": [
+        0,
+        17,
+        21,
+        21
+      ],
+      "summerPrior": [
+        9,
+        29,
+        29,
+        29
+      ],
+      "loss": 0,
+      "switchSeconds": -108.21
+    }
+  },
+  {
+    "year": 2026,
+    "days": 30,
+    "switch": "2026-03-08",
+    "before": 18,
+    "after": 12,
+    "monthly": [
+      30,
+      30,
+      30,
+      30
+    ],
+    "changeUTC": [
+      -2,
+      -2
+    ],
+    "imsak": {
+      "same": [
+        0,
+        29,
+        30,
+        30
+      ],
+      "priorAfter": [
+        0,
+        0,
+        0,
+        12
+      ],
+      "sameAfter": [
+        0,
+        11,
+        12,
+        12
+      ],
+      "summerPrior": [
+        0,
+        18,
+        18,
+        30
+      ],
+      "loss": 11,
+      "switchSeconds": -108.71
+    },
+    "fajr": {
+      "same": [
+        12,
+        30,
+        30,
+        30
+      ],
+      "priorAfter": [
+        0,
+        0,
+        4,
+        12
+      ],
+      "sameAfter": [
+        2,
+        12,
+        12,
+        12
+      ],
+      "summerPrior": [
+        10,
+        18,
+        22,
+        30
+      ],
+      "loss": 12,
+      "switchSeconds": -107.05
+    }
+  }
+]

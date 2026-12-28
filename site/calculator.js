@@ -59,7 +59,9 @@ function translate() {
   const solar = Array.from(ui("method").options).find(o => o.value === "tunisia-solar");
   if (solar) solar.textContent = t("Tunisia · no margins","Tunus · paysız");
   const my = Array.from(ui("method").options).find(o => o.value === "jakim-catalog");
-  if (my) my.textContent = t("JAKIM · 2026 catalog zones","JAKIM · 2026 katalog bölgeleri");
+  if (my) my.textContent = t("JAKIM · Catalog zones by year","JAKIM · Yıla göre katalog bölgeleri");
+  const history = Array.from(ui("method").options).find(o => o.value === "jakim-history");
+  if (history) history.textContent = t("JAKIM · select zone (2014–26)","JAKIM · bölge seç (2014–26)");
   const my27 = Array.from(ui("method").options).find(o => o.value === "jakim-2027");
   if (my27) my27.textContent = t("Malaysia · 2027 catalog areas","Malezya · 2027 katalog bölgeleri");
   const tunis = Array.from(ui("method").options).find(o => o.value === "tunisia-tunis");
@@ -79,6 +81,8 @@ function translate() {
     const option=Array.from(ui("method").options).find(o=>o.value==="moonsighting-"+id);
     if(option)option.textContent="Moonsighting "+id+" · "+t(en+" (preview)",tr+" (önizleme)");
   }
+  const generalMoon = Array.from(ui("method").options).find(o => o.value === "moonsighting-general-standard");
+  if (generalMoon) generalMoon.textContent = t("Moonsighting · General twilight, standard Asr, +5/+3 (preview)", "Moonsighting · genel şafak, standart ikindi, +5/+3 (önizleme)");
   const moonOption = Array.from(ui("method").options).find(o => o.value === "moonsighting-2");
   if (moonOption) moonOption.textContent = t("Moonsighting 2 · red twilight, standard Asr (preview)", "Moonsighting 2 · kırmızı şafak, standart ikindi (önizleme)");
   ui("method").options[ui("method").options.length-1].textContent =
@@ -86,8 +90,8 @@ function translate() {
   const text = {
     title: t("Prayer time calculator", "Namaz vakitlerini hesapla"),
     lead: t(
-      "Choose a city, date and method. Calculations and files stay in your browser.",
-      "Şehir, tarih ve yöntem seçin. Hesaplamalar ve dosyalarınız tarayıcınızda kalır.",
+      "Choose a city, date and method. Calculations and files stay in your browser. This preview includes changes since npm 0.5.0.",
+      "Şehir, tarih ve yöntem seçin. Hesaplamalar ve dosyalarınız tarayıcınızda kalır. Bu önizleme npm 0.5.0 sonrasındaki değişiklikleri de içerir.",
     ),
     advancedLabel: t("Advanced settings and coordinates", "Gelişmiş ayarlar ve koordinatlar"),
     zoneHint: t("For a custom location, enter coordinates and an IANA time zone such as Europe/Istanbul.", "Farklı bir konum için koordinatları ve IANA saat dilimini girin. İstanbul için Europe/Istanbul yazın."),
@@ -99,6 +103,7 @@ function translate() {
     latLabel: t("Latitude", "Enlem"),
     lonLabel: t("Longitude", "Boylam"),
     profileLabel: t("Experimental profile", "Deneysel profil"),
+    historyZoneLabel: t("Malaysian zone","Malezya bölgesi"),
     methodLabel: t("Method", "Yöntem"),
     ruleLabel: t("Asr", "İkindi"),
     polarLabel: t("Polar policy", "Kutup kuralı"),
@@ -124,6 +129,9 @@ function translate() {
     ["", t("Default", "Varsayılan")],
     ...["seasonal","nearest-latitude","unresolved"].map(key=>[key,"world · "+key]),
     ["southern-last-dawn",t("world · southern summer trial","world · güney yazı denemesi")],
+    ["moving-sun",t("world · moving Sun trial","world · hareketli Güneş deneyi")],
+    ["moving-sun-first",t("world · moving Sun first, then pre-midnight","world · önce hareketli Güneş, sonra gece yarısı kontrolü")],
+    ["autumn-dawn",t("world · polar autumn dawn trial","world · kutup sonbahar imsak deneyi")],
     ["pre-midnight",t("world · seasonal · pre-midnight trial","world · seasonal · gece yarısı öncesi denemesi")],
   ]);
   select("rule", [
@@ -147,7 +155,13 @@ function draw() {
   ui("error").textContent = "";
   ui("ramadanField").hidden = ui("method").value !== "umm-al-qura";
   const malaysia27 = ui("method").value === "jakim-2027";
-  const malaysia = malaysia27 || ui("method").value === "jakim-catalog";
+  const history = ui("method").value === "jakim-history";
+  ui("historyZone").closest("label").hidden = !history;
+  ui("city").closest("label").hidden = history;
+  ui("advanced").hidden = history;
+  ui("catalog").closest("details").hidden = history;
+  for (const id of ["lat","lon","zone","city"]) ui(id).disabled = history;
+  const malaysia = history || malaysia27 || ui("method").value === "jakim-catalog";
   const experimental = ui("method").value === "diyanet-experimental";
   ui("worldPolicy").closest("label").hidden = !experimental;
   ui("countryLabel").textContent = ui("worldPolicy").value ? t("Country code","Ülke kodu") : t("Country code (optional)", "Ülke kodu (isteğe bağlı)");
@@ -155,10 +169,10 @@ function draw() {
   ui("country").closest("label").hidden = !experimental;
   for (const id of ["rule","polar","limit"]) ui(id).closest("label").hidden = experimental || malaysia;
   ui("traceLabel").closest("details").hidden = experimental || malaysia;
-  const moonProfile = /^moonsighting-([012])$/.exec(ui("method").value);
+  const moonProfile = /^moonsighting-([012]|general-standard)$/.exec(ui("method").value);
   ui("rule").closest("label").hidden = experimental || malaysia || moonProfile || ["qatar-doha","tunisia-tunis"].includes(ui("method").value);
   if (!ui("settings").checkValidity()) return;
-  if (ui("city").value && !points.has(ui("city").value)) {
+  if (!history && ui("city").value && !points.has(ui("city").value)) {
     ui("error").textContent = t(
       "Select a city from the list or clear the search and enter coordinates in advanced settings.",
       "Listeden bir şehir seçin veya aramayı temizleyip gelişmiş ayarlarda koordinatları girin.",
@@ -209,8 +223,8 @@ function draw() {
   }
   if (moonProfile) {
     options.method = "moonsighting";
-    options.moonsightingProfile = "method-"+moonProfile[1];
-    options.madhab = moonProfile[1]==="2" ? "standard" : "hanafi";
+    options.moonsightingProfile = moonProfile[1]==="general-standard" ? moonProfile[1] : "method-"+moonProfile[1];
+    options.madhab = ["0","1"].includes(moonProfile[1]) ? "hanafi" : "standard";
   }
   if (options.method === "jakim-kelantan") {
     options.method = "jakim";
@@ -229,16 +243,18 @@ function draw() {
           options.polar = "seasonal";
           options.diyanetSouthernTwilight = "last-dawn";
         }
-        if (options.polar === "pre-midnight") {
+        if (["moving-sun","pre-midnight","moving-sun-first","autumn-dawn"].includes(options.polar)) {
+          options.diyanetDawnTransition = options.polar;
           options.polar = "seasonal";
-          options.diyanetDawnTransition = "pre-midnight";
         }
       }
       const code = ui("country").value.trim().toUpperCase();
       if (code) options.countryCode = code;
     }
     const location = points.get(ui("city").value);
-    const zoneTrial = malaysia27 ? AzanAir.calculateJakim2027CatalogTrial({date: options.date, location})
+    const zone = ui("historyZone").value;
+    const zoneTrial = history ? { zone, events: AzanAir.calculateJakimHistoricalZone({date:options.date, zone}) }
+      : malaysia27 ? AzanAir.calculateJakim2027CatalogTrial({date: options.date, location})
       : malaysia ? AzanAir.calculateJakimCatalogTrial({date: options.date, location}) : null;
     const { events, details } = zoneTrial ? { events: zoneTrial.events, details: {} } : experimental
       ? { events: AzanAir.calculatePrayerEvents(options), details: {} }
@@ -262,6 +278,7 @@ function draw() {
       " · " +
       options.date;
     ui("caption").textContent += " · " + options.timezone;
+    if (history) ui("caption").textContent = zone + " · " + options.date + " · UTC+08:00";
     ui("status").textContent =
       ui("method").value.toUpperCase() + (moonProfile || options.regionalProfile || options.singaporeProfile || ["jakim","kemenag","dubai","morocco","algeria"].includes(options.method) ? t(" · Preview"," · Önizleme") : "") + " · " + t("Local times", "Yerel saatler");
     ui("times").innerHTML = ordered
@@ -306,27 +323,82 @@ function draw() {
       if (zoneTrial.area === "klang") ui("warning").textContent += t(" Klang uses SGR08 in 2027. SGR03 now returns Petaling. Klang dawn is two minutes later than printed on 20 October and 18 November."," Klang’ın 2027 kodu SGR08. SGR03 artık Petaling’i veriyor. Klang’da 20 Ekim ve 18 Kasım sabahı takvimden iki dakika geç çıkıyor.");
     } else if (zoneTrial) {
       ui("status").textContent = "JAKIM · " + zoneTrial.zone + t(" · Zone preview"," · Bölge önizlemesi");
-      ui("warning").textContent = t("2026 zone estimate using standard Asr. Confirm official times with JAKIM e-Solat. Imsak is a ten-minute reminder.","2026 bölge tahmini standart ikindi kullanır. Resmî vakitleri JAKIM e-Solat ile doğrulayın. İmsak on dakikalık bir hatırlatmadır.");
+      ui("warning").textContent = options.date.slice(0,4) + t(" zone estimate using standard Asr. Confirm official times with JAKIM e-Solat. Imsak is a ten-minute reminder."," bölge tahmini standart ikindi kullanır. Resmî vakitleri JAKIM e-Solat ile doğrulayın. İmsak on dakikalık bir hatırlatmadır.");
     }
     if (experimental) ui("warning").textContent = t(
       "¹ Offline estimates. Check Diyanet’s published calendar for official times.",
       "¹ Çevrimdışı tahminler. Resmî vakitler için Diyanet takvimine bakın."
     );
+    if (options.diyanetDawnTransition==="moving-sun") ui("warning").textContent += t(
+      " Reference-night trial for 48°–60° N. Only four sites have calendar comparisons for changed times, all in 2027.",
+      " 48°–60° kuzey için referans gecesi deneyi. Değişen vakitleri yalnız dört yerde 2027 takvimiyle karşılaştırabildik.");
+    if (options.diyanetDawnTransition==="moving-sun-first") ui("warning").textContent += t(
+      " Calendar trial. The pre-midnight rule runs only if the reference ratio stays unchanged. Keep the date offset. A physical dawn may be absent.",
+      " Takvim deneyi. Gece yarısı kuralı yalnız referans oranı değişmezse çalışır. Tarih farkını koruyun. Astronomik imsak oluşmayabilir.");
+    if (options.diyanetDawnTransition==="autumn-dawn") ui("warning").textContent += t(
+      " Includes moving-sun-first. Extends some northern autumn dawn estimates. Calendar evidence covers 2027 only.",
+      " moving-sun-first kurallarını içerir. Kuzeyde bazı sonbahar imsak geçişlerini uzatır. Takvim kontrolü yalnızca 2027 için yapıldı.");
     if (options.diyanetSouthernTwilight) ui("warning").textContent += t(
       " Southern summer trial. Missing or uncertain twilight may be estimated. No official calendar comparison.",
       " Güney yazı denemesi. Oluşmayan veya belirsiz vakitler takdir edilebilir. Resmî takvimle karşılaştırılmadı.");
+    if (/^201[4-9]-/.test(options.date) && ["WLY01","WLY02","SGR01"].includes(zoneTrial?.zone)) {
+      const selangor2019 = zoneTrial.zone === "SGR01";
+      const angle = options.date < (selangor2019 ? "2019-11-29" : "2019-11-30") ? 20 : 18;
+      ui("warning").textContent += selangor2019 ? t(
+        ` Fajr uses ${angle}° on this date. Selangor approved the change from 20° to 18° on 28 November 2019 and applied it from 29 November.`,
+        ` Bu tarihte sabah açısı ${angle}°. Selangor 20°’den 18°’ye geçişi 28 Kasım 2019’da onayladı ve 29 Kasım’da uygulamaya başladı.`) : t(
+        ` Fajr uses ${angle}° on this date. The federal calendars switch from 20° to 18° on 30 November 2019.`,
+        ` Bu tarihte sabah açısı ${angle}°. Federal takvimlerde 30 Kasım 2019 itibarıyla 20°’den 18°’ye geçiliyor.`);
+      if (zoneTrial.zone === "WLY01" && options.date < "2018-01-01")
+        ui("warning").textContent += t(
+          " Historical estimate. The 2014–15 model uses Gedangsa alone. Three entries in the 2015 archive differ by one hour.",
+          " Tarihsel tahmin. 2014–15 modeli yalnız Gedangsa’yı kullanıyor. 2015 arşivinde üç vakit bir saat farklı.");
+      if (zoneTrial.zone === "WLY02" && options.date === "2019-01-06")
+        ui("warning").textContent += t(
+          " Sunrise is 06:29, 28 minutes earlier than the e-Solat archive (06:57).",
+          " Güneş doğuşu 06.29, e-Solat arşivindeki 06.57’den 28 dakika erken.");
+      if (zoneTrial.zone === "WLY02" && options.date === "2019-06-27")
+        ui("warning").textContent += t(
+          " Maghrib is 18:36, two hours later than the e-Solat archive (16:36).",
+          " Akşam vakti 18.36, e-Solat arşivindeki 16.36’dan iki saat geç.");
+      if (selangor2019 && options.date === "2019-11-28")
+        ui("warning").textContent += t(
+          " Fajr is 05:43, eight minutes earlier than the e-Solat archive (05:51).",
+          " Sabah vakti 05.43, e-Solat arşivindeki 05.51’den sekiz dakika erken.");
+    }
+    if (zoneTrial?.zone==="KDH02") {
+      ui("warning").textContent += t(" Asr uses an estimated monthly difference from KDH01."," İkindi için KDH01’e göre tahmini aylık fark kullanılır.");
+      if (["2025-08-27","2025-11-30","2025-12-05"].includes(options.date))
+        ui("warning").textContent += t(" Isha differs from e-Solat by two minutes on this date."," Bu tarihte yatsı e-Solat ile iki dakika farklı.");
+    }
+    if (zoneTrial?.zone==="KDH05") {
+      ui("warning").textContent += t(
+        " Kulim uses the later Fajr estimate. Asr uses a monthly adjustment unless it falls near a rounding boundary.",
+        " Kulim’de iki sabah tahmininden geç olanı kullanılır. İkindide aylık fark yuvarlama sınırına yakınsa günlük hesap korunur.");
+      if (["2023-10-18","2023-10-19","2026-08-17"].includes(options.date))
+        ui("warning").textContent += t(" Sunrise is two minutes later than e-Solat on this date."," Bu tarihte güneş e-Solat’a göre iki dakika geç hesaplanır.");
+      if (["2023-03-20","2026-03-19","2026-03-20"].includes(options.date))
+        ui("warning").textContent += t(" Maghrib and Isha are two minutes earlier than e-Solat on this date."," Bu tarihte akşam ve yatsı e-Solat’a göre iki dakika erken hesaplanır.");
+      else if (["2023-03-12","2023-03-19","2025-08-25","2025-08-27","2025-09-24","2026-03-12"].includes(options.date))
+        ui("warning").textContent += t(" Isha is two minutes earlier than e-Solat on this date."," Bu tarihte yatsı e-Solat’a göre iki dakika erken hesaplanır.");
+    }
     if (zoneTrial?.area==="PLS01" || zoneTrial?.zone==="PLS01")
       ui("warning").textContent = t(
         "Perlis trial. The ten-minute reminder is separate from the local imsak column. Confirm the official times with JAKIM e-Solat.",
         "Perlis denemesi. On dakikalık hatırlatma yerel imsak sütunundan ayrıdır. Resmî vakitleri JAKIM e-Solat üzerinden kontrol edin.");
-    const inspectDawn = experimental && options.diyanetProfile==="world" && options.polar==="seasonal" && options.countryCode;
-    if (inspectDawn) {
-      const {status,solar} = AzanAir.inspectDiyanetDawn(options);
-      const clock = solar && new Date(Date.parse(options.date)+solar.dayOffset*86400000).toISOString().split("T")[0]+" "+solar.time;
-      ui("warning").textContent += " " + t("Solar check at −18° · ","−18° astronomi kontrolü · ") +
-        (status==="crossing" ? clock : status==="uncertain" ? t("Too close to the threshold to report a time.","Sınıra çok yakın olduğu için saat verilemedi.") :
-        t("No rising crossing for this morning.","Bu sabah için yükselen geçiş yok.")) +
-        t(" The check does not change the estimate above."," Bu kontrol yukarıdaki tahmini değiştirmez.");
+    const inspectTwilight = experimental && options.diyanetProfile==="world" && options.polar==="seasonal" && options.countryCode;
+    if (inspectTwilight) {
+      const morning = AzanAir.inspectDiyanetDawn(options);
+      const evening = AzanAir.inspectDiyanetIsha(options);
+      for (const {status, solar, angle} of [{...morning, angle:18}, evening]) {
+        const clock = solar && new Date(Date.parse(options.date)+solar.dayOffset*86400000).toISOString().split("T")[0]+" "+solar.time;
+        const label = angle===18 ? t("Solar check at −18° · ","−18° astronomi kontrolü · ") :
+          t("Evening check at −"+angle+"° · ","Akşam −"+angle+"° kontrolü · ");
+        ui("warning").textContent += " " + label + (status==="crossing" ? clock+"." : status==="uncertain" ?
+          t("Too close to the threshold to report a time.","Sınıra çok yakın olduğu için saat verilemedi.") :
+          t("No crossing.","Geçiş yok."));
+      }
+      ui("warning").textContent += t(" These checks leave the estimates unchanged."," Bu kontroller tahminleri değiştirmez.");
     }
     ui("head").innerHTML =
       "<tr>" +
@@ -355,7 +427,11 @@ function draw() {
       'import { explainPrayerEvents } from "@azanair/prayer-times";\n\nconst { events, details } = explainPrayerEvents(' +
       JSON.stringify(options, null, 2) +
       ");\nconsole.log(events, details);";
-    if (zoneTrial) {
+    if (history) {
+      ui("source").textContent =
+        'import { calculateJakimHistoricalZone } from "@azanair/prayer-times";\n\nconst events = calculateJakimHistoricalZone(' +
+        JSON.stringify({date:options.date,zone},null,2) + ");\nconsole.log(events);";
+    } else if (zoneTrial) {
       const {id,latitude,longitude,timezone,countryCode}=location;
       const fn = malaysia27 ? "calculateJakim2027CatalogTrial" : "calculateJakimCatalogTrial";
       const field = malaysia27 ? "area" : "zone";
@@ -370,19 +446,24 @@ function draw() {
     } else if (experimental) ui("source").textContent =
       'import { calculatePrayerEvents } from "@azanair/prayer-times";\n\nconst events = calculatePrayerEvents(' +
       JSON.stringify(options, null, 2) + ");\nconsole.log(events);";
-    if (inspectDawn) {
+    if (inspectTwilight) {
       const { method, ...estimate } = options;
-      ui("source").textContent += '\n\nimport { inspectDiyanetDawn } from "@azanair/prayer-times";\nconsole.log(inspectDiyanetDawn('+
-        JSON.stringify(estimate,null,2)+'));';
+      ui("source").textContent += '\n\nimport { inspectDiyanetDawn, inspectDiyanetIsha } from "@azanair/prayer-times";\nconst inspection = '+
+        JSON.stringify(estimate,null,2)+';\nconsole.log(inspectDiyanetDawn(inspection), inspectDiyanetIsha(inspection));';
     }
     ui("answer").hidden = false;
   } catch (e) {
+    if (history) {
+      ui("error").textContent = t("Choose a zone and a date within its listed years. For 2027 use the separate catalog areas.",
+        "Bölgeyi ve yanında yazan yıllardan bir tarih seçin. 2027 için ayrı katalog bölgelerini kullanın.");
+      return;
+    }
     if (malaysia27) {
       ui("error").textContent = t("Select a supported 2027 Malaysian catalog entry and a date in 2027. See Research for the list.","Araştırma sayfasındaki desteklenen Malezya konumlarından birini ve 2027 yılına ait bir tarih seçin.");
       return;
     }
     if (malaysia) {
-      ui("error").textContent = t("Select a verified catalog city such as Kuala Lumpur and a date in 2026. A GPS point alone cannot select a zone.","Kuala Lumpur gibi doğrulanmış bir katalog şehri ve 2026’dan bir tarih seçin. Tek başına GPS noktası bölge seçemez.");
+      ui("error").textContent = t("Select a verified catalog city for 2025–26. Earlier coverage starts in 2014 for Kuala Lumpur, 2019 for Labuan, 2022 for Kota Bharu and 2023 for Klang, Sungai Petani and Kulim. A GPS point alone cannot select a zone.","2025–26 için doğrulanmış bir katalog şehri seçin. Kuala Lumpur için 2014, Labuan için 2019, Kota Bharu için 2022, Klang, Sungai Petani ve Kulim için 2023 yılından itibaren seçim yapabilirsiniz. Tek başına GPS noktası bölge seçemez.");
       return;
     }
     if (experimental && !ui("worldPolicy").value && e.message === "turkey_experimental_unsupported_profile") {
@@ -407,21 +488,33 @@ ui("date").value = "2027-03-15";
 select(
   "method",
   [...AzanAir.methods.flatMap(m => m === "moonsighting"
-    ? [[m,"MOONSIGHTING"],...[0,1,2].map(n=>["moonsighting-"+n,"Moonsighting "+n])]
+    ? [[m,"MOONSIGHTING"],["moonsighting-general-standard","Moonsighting · General"],...[0,1,2].map(n=>["moonsighting-"+n,"Moonsighting "+n])]
     : m === "qatar" ? [[m,"QATAR"],["qatar-doha","Qatar · Doha"],["qatar-doha-evening","Doha · Evening"]]
     : m === "algeria" ? [[m,"ALGERIA"],["algeria-3","Algeria · +3"],["algeria-sunset","Algeria · sunset"]]
     : m === "tunisia" ? [[m,"TUNISIA"],["tunisia-solar","Tunisia · solar"],["tunisia-2","Tunisia · +2"],["tunisia-tunis","Tunis"]]
     : m === "singapore" ? [[m,"SINGAPORE"],["singapore-upward","Singapore · round up"],["singapore-iftar","Singapore · Ramadan fasting day only"]]
-    : m === "jakim" ? [[m,"JAKIM"],["jakim-kelantan","JAKIM · Kelantan"],["jakim-catalog","JAKIM · 2026"],["jakim-2027","Malaysia · 2027"]] : [[m,m.toUpperCase()]]), ["diyanet-experimental","Diyanet · Experimental"]],
+    : m === "jakim" ? [[m,"JAKIM"],["jakim-kelantan","JAKIM · Kelantan"],["jakim-history","JAKIM · 2014–26"],["jakim-catalog","JAKIM · Catalog"],["jakim-2027","Malaysia · 2027"]] : [[m,m.toUpperCase()]]), ["diyanet-experimental","Diyanet · Experimental"]],
 );
+const historyYears = {
+  KDH02:"2023–26", KDH05:"2023–26", WLY01:"2014–26", WLY02:"2019–26", KTN01:"2022–26", KTN02:"2022–26",
+  SGR01:"2018–21, 2023–26", SGR02:"2023–26", SGR03:"2023–26"
+};
+const historyCodes = Object.keys(historyYears).concat(
+  "JHR02 JHR03 JHR04 KDH01 MLK01 NGS03 PHG02 PLS01 PNG01 PRK02 PRK05 PRK06 SBH01 SBH04 SBH07 SWK02 SWK04 SWK06 SWK08 TRG01".split(" ")
+).sort();
+select("historyZone", [["","—"],...historyCodes.map(code=>[code,code+" · "+(historyYears[code]??"2025–26")])]);
 const zoneParams = new URLSearchParams(location.search);
-const zoneYear = zoneParams.has("jakim2026") ? "2026" : "2027";
+const zoneYear = zoneParams.has("jakim2026") ? "2026" : ["2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014"].find(y=>zoneParams.has("jakim"+y)) ?? "2027";
 const zoneId = zoneParams.get("jakim"+zoneYear);
-if (zoneId !== null) {
+if (zoneParams.has("jakimZone")) {
+  ui("method").value = "jakim-history";
+  ui("historyZone").value = zoneParams.get("jakimZone");
+  ui("date").value = zoneParams.get("date") ?? "2025-03-15";
+} else if (zoneId !== null) {
   const match = [...points].find(([,p])=>p.id===zoneId && p.countryCode==="MY");
   if (match) choose(match[0]);
   else ui("city").value = "";
-  ui("method").value = zoneYear==="2026" ? "jakim-catalog" : "jakim-2027";
+  ui("method").value = zoneYear==="2027" ? "jakim-2027" : "jakim-catalog";
   ui("date").value = zoneYear+"-03-15";
 }
 ui("advanced").addEventListener("invalid", () => { ui("advanced").open = true; }, true);
@@ -437,6 +530,9 @@ ui("settings").oninput = (e) => {
     if (!points.has(e.target.value)) { ui("country").value = ""; return; }
     choose(e.target.value);
   }
+  // An explicit country starts a manual point, just like editing the coordinates.
+  // Later coordinate edits should clear only a country inherited from a city.
+  if (e.target.id === "country") ui("city").value = "";
   if (["zone", "lat", "lon"].includes(e.target.id) && ui("city").value) {
     ui("city").value = "";
     ui("country").value = "";
@@ -476,7 +572,15 @@ ui("lang").onclick = () => {
   draw();
 };
 translate();
-if (zoneId===null && ["5RY4W","UDYLU","V2MSS"].includes(zoneParams.get("south"))) {
+if (zoneId===null && !zoneParams.has("jakimZone") && zoneParams.has("moving")) {
+  const match=[...points].find(([,p])=>p.id===zoneParams.get("moving"));
+  if (match) {
+    choose(match[0]);
+    ui("date").value="2027-06-21";
+    ui("method").value="diyanet-experimental";
+    ui("worldPolicy").value="moving-sun";
+  }
+} else if (zoneId===null && !zoneParams.has("jakimZone") && ["5RY4W","UDYLU","V2MSS"].includes(zoneParams.get("south"))) {
   const match=[...points].find(([,p])=>p.id===zoneParams.get("south"));
   if (match) {
     choose(match[0]);
@@ -484,7 +588,7 @@ if (zoneId===null && ["5RY4W","UDYLU","V2MSS"].includes(zoneParams.get("south"))
     ui("method").value="diyanet-experimental";
     ui("worldPolicy").value="southern-last-dawn";
   }
-} else if (zoneId===null && zoneParams.get("dawn")==="7JHLD") {
+} else if (zoneId===null && !zoneParams.has("jakimZone") && zoneParams.get("dawn")==="7JHLD") {
   const match=[...points].find(([,p])=>p.id==="7JHLD");
   if (match) {
     choose(match[0]);

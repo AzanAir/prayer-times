@@ -1,0 +1,270 @@
+[
+  {
+    "year": 2019,
+    "url": "https://www.e-solat.gov.my/",
+    "days": 365,
+    "original": {
+      "exact": 339,
+      "within": 365,
+      "gain": 0,
+      "loss": 0
+    },
+    "sixtyFour": {
+      "exact": 358,
+      "within": 365,
+      "gain": 24,
+      "loss": 5
+    },
+    "guard": {
+      "exact": 360,
+      "within": 365,
+      "gain": 23,
+      "loss": 2
+    }
+  },
+  {
+    "year": 2020,
+    "url": "https://muftiwp.gov.my/images/falak/takwim/jadual-waktu-solat/KL-dan-Putrajaya/JADUAL-WAKTU-SOLAT-WPKLPTJ-2020.pdf",
+    "days": 366,
+    "original": {
+      "exact": 342,
+      "within": 366,
+      "gain": 0,
+      "loss": 0
+    },
+    "sixtyFour": {
+      "exact": 361,
+      "within": 366,
+      "gain": 23,
+      "loss": 4
+    },
+    "guard": {
+      "exact": 359,
+      "within": 366,
+      "gain": 17,
+      "loss": 0
+    },
+    "jpl": {
+      "exact": 361,
+      "within": 366,
+      "gain": 24,
+      "loss": 5
+    },
+    "ephem": {
+      "exact": 364,
+      "within": 366,
+      "gain": 24,
+      "loss": 2
+    }
+  },
+  {
+    "year": 2021,
+    "url": "https://muftiwp.gov.my/images/falak/takwim/jadual-waktu-solat/KL-dan-Putrajaya/Jadual-Waktu-Solat-WPKL-PTJ-2021.pdf",
+    "days": 365,
+    "original": {
+      "exact": 240,
+      "within": 365,
+      "gain": 0,
+      "loss": 0
+    },
+    "sixtyFour": {
+      "exact": 271,
+      "within": 365,
+      "gain": 31,
+      "loss": 0
+    },
+    "guard": {
+      "exact": 267,
+      "within": 365,
+      "gain": 27,
+      "loss": 0
+    },
+    "jpl": {
+      "exact": 271,
+      "within": 365,
+      "gain": 31,
+      "loss": 0
+    },
+    "ephem": {
+      "exact": 270,
+      "within": 365,
+      "gain": 30,
+      "loss": 0
+    }
+  },
+  {
+    "year": 2022,
+    "url": "https://muftiwp.gov.my/images/falak/takwim/jadual-waktu-solat/KL-dan-Putrajaya/JADUAL-WAKTU-SOLAT-WPKLPTJ-2022.pdf",
+    "days": 365,
+    "original": {
+      "exact": 337,
+      "within": 365,
+      "gain": 0,
+      "loss": 0
+    },
+    "sixtyFour": {
+      "exact": 360,
+      "within": 365,
+      "gain": 26,
+      "loss": 3
+    },
+    "guard": {
+      "exact": 360,
+      "within": 365,
+      "gain": 23,
+      "loss": 0
+    },
+    "jpl": {
+      "exact": 364,
+      "within": 365,
+      "gain": 28,
+      "loss": 1
+    },
+    "ephem": {
+      "exact": 365,
+      "within": 365,
+      "gain": 28,
+      "loss": 0
+    }
+  },
+  {
+    "year": 2023,
+    "url": "https://muftiwp.gov.my/images/falak/takwim/jadual-waktu-solat/KL-dan-Putrajaya/JADUAL-WAKTU-SOLAT-WPKLPTJ-2023.pdf",
+    "days": 365,
+    "original": {
+      "exact": 337,
+      "within": 365,
+      "gain": 0,
+      "loss": 0
+    },
+    "sixtyFour": {
+      "exact": 358,
+      "within": 365,
+      "gain": 23,
+      "loss": 2
+    },
+    "guard": {
+      "exact": 357,
+      "within": 365,
+      "gain": 20,
+      "loss": 0
+    },
+    "jpl": {
+      "exact": 364,
+      "within": 365,
+      "gain": 27,
+      "loss": 0
+    },
+    "ephem": {
+      "exact": 363,
+      "within": 365,
+      "gain": 26,
+      "loss": 0
+    }
+  },
+  {
+    "year": 2024,
+    "url": "https://muftiwp.gov.my/images/falak/takwim/jadual-waktu-solat/KL-dan-Putrajaya/JADUAL-WAKTU-SOLAT-WPKLPTJ-2024.pdf",
+    "days": 366,
+    "original": {
+      "exact": 342,
+      "within": 366,
+      "gain": 0,
+      "loss": 0
+    },
+    "sixtyFour": {
+      "exact": 364,
+      "within": 366,
+      "gain": 22,
+      "loss": 0
+    },
+    "guard": {
+      "exact": 354,
+      "within": 366,
+      "gain": 12,
+      "loss": 0
+    },
+    "jpl": {
+      "exact": 359,
+      "within": 366,
+      "gain": 17,
+      "loss": 0
+    },
+    "ephem": {
+      "exact": 360,
+      "within": 366,
+      "gain": 18,
+      "loss": 0
+    }
+  },
+  {
+    "year": 2025,
+    "url": "https://www.muftiwp.gov.my/images/falak/takwim/jadual-waktu-solat/KL-dan-Putrajaya/JADUAL-WAKTU-SOLAT-WPKLPTJ-2025.pdf",
+    "days": 365,
+    "original": {
+      "exact": 332,
+      "within": 365,
+      "gain": 0,
+      "loss": 0
+    },
+    "sixtyFour": {
+      "exact": 360,
+      "within": 365,
+      "gain": 29,
+      "loss": 1
+    },
+    "guard": {
+      "exact": 358,
+      "within": 365,
+      "gain": 26,
+      "loss": 0
+    },
+    "jpl": {
+      "exact": 359,
+      "within": 365,
+      "gain": 27,
+      "loss": 0
+    },
+    "ephem": {
+      "exact": 359,
+      "within": 365,
+      "gain": 27,
+      "loss": 0
+    }
+  },
+  {
+    "year": 2026,
+    "url": "https://muftiwp.gov.my/images/falak/takwim/jadual-waktu-solat/KL-dan-Putrajaya/JADUAL_WAKTU_SOLAT_2026_WP_KL_PUTRAJAYA.pdf",
+    "days": 365,
+    "original": {
+      "exact": 332,
+      "within": 365,
+      "gain": 0,
+      "loss": 0
+    },
+    "sixtyFour": {
+      "exact": 360,
+      "within": 365,
+      "gain": 28,
+      "loss": 0
+    },
+    "guard": {
+      "exact": 356,
+      "within": 365,
+      "gain": 24,
+      "loss": 0
+    },
+    "jpl": {
+      "exact": 358,
+      "within": 365,
+      "gain": 26,
+      "loss": 0
+    },
+    "ephem": {
+      "exact": 358,
+      "within": 365,
+      "gain": 26,
+      "loss": 0
+    }
+  }
+]

@@ -105,7 +105,15 @@ the earlier study in `research/seasonal-validation.md` in the source tree.
 
 ### Check the −18° crossing
 
-`inspectDiyanetDawn` requires world mode and seasonal estimates. The pre-midnight trial is optional. The returned `estimate` is the unchanged Fajr event. `depth` is the modelled maximum solar depression in degrees near local solar midnight. When `status` is `"crossing"`, `solar` contains the separate geometric clock with its UTC minute and day offset. For `"absent"` or `"uncertain"` it is null. The inspection withholds the clock within one arcminute of tangency. Use the calendar date together with the day offset. Both readings below fall on 14 July.
+In the experimental world profile, `polar: "seasonal"` with `diyanetDawnTransition: "moving-sun"` enables the [reference night trial](regional-controls.md#moving-sun-reference-night) for Fajr and Isha. Select at most one transition option. The default stays unchanged.
+
+`diyanetDawnTransition: "moving-sun-first"` · If the moving Sun changes the reference ratio, the trial uses that rule alone for the year. Otherwise it tries the pre-midnight rule. Keep the date offset on a dawn before midnight. A physical −18° crossing may be absent. [2027](regional-controls.md#moving-sun-first)
+
+`diyanetDawnTransition: "autumn-dawn"` requires `diyanet-experimental`, `diyanetProfile: "world"` and `polar: "seasonal"`. It extends some northern autumn Fajr transitions on top of `moving-sun-first`. The default is unchanged. [2027 comparison](https://docs.azanair.com/research?lang=en#autumnStudy)
+
+Use `inspectDiyanetIsha(options)` with the same world and seasonal settings for the evening. It returns the unchanged Isha estimate and the descending solar centre crossing at the regional depression (`angle` is 16 or 17 degrees). Add `solar.dayOffset` to the input date before displaying the local time. A crossing after midnight belongs to the next civil date. If absent or uncertain, `solar` is null. Neither inspection requires earlier timetables.
+
+`inspectDiyanetDawn` requires world mode and seasonal estimates. The pre-midnight trial is optional. The returned `estimate` is the unchanged Fajr event. `depth` is the modelled maximum solar depression in degrees near local solar midnight. When `status` is `"crossing"`, `solar` contains the separate geometric clock with its UTC minute and day offset. For `"absent"` or `"uncertain"` it is null. Within one arcminute of tangency, the inspection retries with interpolated DE421 declination when the entire search window fits in 2025–36. The retry withholds a clock within one arcsecond of tangency. Outside that coverage the original one-arcminute guard remains. Use the calendar date together with the day offset. Both readings below fall on 14 July.
 
 ```ts
 import { inspectDiyanetDawn } from "@azanair/prayer-times";

@@ -1,0 +1,131 @@
+[
+  {
+    "month": 1,
+    "url": "https://kingstonmuslims.ca/downloads/prayer-timings/2026/ISK-Prayer-Timings-January-2026.pdf",
+    "sha256": "7a17d1653ef80afb23d23b8a09f8f77aa0171344e9340f0329f6e2d906d9ea01",
+    "days": 31,
+    "misses": 0,
+    "created": "20250813",
+    "versions": 3,
+    "changedColumns": []
+  },
+  {
+    "month": 2,
+    "url": "https://kingstonmuslims.ca/downloads/prayer-timings/2026/ISK-Prayer-Timings-February-2026.pdf",
+    "sha256": "f7a638d0e62e1ba1c4dd3a35ef2e5c6222a3da12693419e31678e6d1fc8796f4",
+    "days": 28,
+    "misses": 0,
+    "created": "20250813",
+    "versions": 2,
+    "changedColumns": []
+  },
+  {
+    "month": 3,
+    "url": "https://kingstonmuslims.ca/downloads/prayer-timings/2026/ISK-Prayer-Timings-March-2026.pdf",
+    "sha256": "1e30f1661e5d4d0932296319a26ba5749d3fda5396e8f219aa278fae29f6b2a0",
+    "days": 31,
+    "misses": 0,
+    "created": "20250813",
+    "versions": 2,
+    "changedColumns": []
+  },
+  {
+    "month": 4,
+    "url": "https://kingstonmuslims.ca/downloads/prayer-timings/2026/ISK-Prayer-Timings-April-2026.pdf",
+    "sha256": "547e3e2800fe65bcdfd6d82672530601687842a4756aa90dbf228da73222fe6b",
+    "days": 30,
+    "misses": 0,
+    "created": "20250813",
+    "versions": 2,
+    "changedColumns": []
+  },
+  {
+    "month": 5,
+    "url": "https://kingstonmuslims.ca/downloads/prayer-timings/2026/ISK-Prayer-Timings-May-2026.pdf",
+    "sha256": "bc0228abce015b8e0422e234d5df270c41d29d740b568c495a8fe1739d4dec9c",
+    "days": 31,
+    "misses": 0,
+    "created": "20250813",
+    "versions": 2,
+    "changedColumns": []
+  },
+  {
+    "month": 6,
+    "url": "https://kingstonmuslims.ca/downloads/prayer-timings/2026/ISK-Prayer-Timings-June-2026.pdf",
+    "sha256": "71557c7d4b2023f983cb9a26509c9bd009f7f831e917ea208102fd8df4a55f13",
+    "days": 30,
+    "misses": 3,
+    "created": "20250813",
+    "versions": 2,
+    "changedColumns": []
+  },
+  {
+    "month": 7,
+    "url": "https://kingstonmuslims.ca/downloads/prayer-timings/2026/ISK-Prayer-Timings-July-2026.pdf",
+    "sha256": "585e2e4295c1b127bacf789a60640b98373aa1b22d5e5d167ca1f6694d4dc1bf",
+    "days": 31,
+    "misses": 27,
+    "created": "20250813",
+    "versions": 2,
+    "changedColumns": []
+  },
+  {
+    "month": 8,
+    "url": "https://kingstonmuslims.ca/downloads/prayer-timings/2026/ISK-Prayer-Timings-August-2026.pdf",
+    "sha256": "85d63047b37b654789b120f1aa39f34d8ea609cea304656ad1679ea42f8a55a9",
+    "days": 31,
+    "misses": 31,
+    "created": "20250813",
+    "versions": 2,
+    "changedColumns": []
+  },
+  {
+    "month": 9,
+    "url": "https://kingstonmuslims.ca/downloads/prayer-timings/2026/ISK-Prayer-Timings-September-2026.pdf",
+    "sha256": "d190eb23f56871e10abcb53ab151c2575c8e82a5627b06aeb2ac4f038015b07b",
+    "days": 30,
+    "misses": 30,
+    "created": "20250813",
+    "versions": 2,
+    "changedColumns": []
+  },
+  {
+    "month": 10,
+    "url": "https://kingstonmuslims.ca/downloads/prayer-timings/2026/ISK-Prayer-Timings-October-2026.pdf",
+    "sha256": "0c79689376901c6f5d079dc0bfebeed2b9a1043f9e2cf0ea93a6519b95c74f67",
+    "days": 31,
+    "misses": 24,
+    "created": "20260113",
+    "versions": 1,
+    "changedColumns": []
+  },
+  {
+    "month": 11,
+    "url": "https://kingstonmuslims.ca/downloads/prayer-timings/2026/ISK-Prayer-Timings-November-2026.pdf",
+    "sha256": "74b7436d48c7a5c30807f48dbc11f9544c33b294844b79d43ad6d3bc6c4f2efe",
+    "days": 30,
+    "misses": 20,
+    "created": "20260113",
+    "versions": 3,
+    "changedColumns": [
+      "Asr at ICK",
+      "Asr at ICK"
+    ]
+  },
+  {
+    "month": 12,
+    "url": "https://kingstonmuslims.ca/downloads/prayer-timings/2026/ISK-Prayer-Timings-December-2026.pdf",
+    "sha256": "6444aa21b1e3171682d10cc6521fc461b1b2119c18b64150bf4eda2528281d5b",
+    "days": 31,
+    "misses": 3,
+    "created": "20250813",
+    "versions": 3,
+    "changedColumns": [
+      "Asr at ICK",
+      "Asr at ICK",
+      "Asr at ICK",
+      "Asr at ICK",
+      "Asr at ICK"
+    ]
+  }
+]

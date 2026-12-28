@@ -415,7 +415,7 @@ python3 research/dawn-inspection.py /path/to/de421.bsp > /tmp/dawn-reference.csv
 node research/dawn-inspection.mjs /tmp/returning.jsonl /tmp/dawn-reference.csv "$PRIVATE/diyanet.jsonl"
 ```
 
-[Results](../site/calendar/review/dawn-inspection.json) use a separate solar coordinate evaluation at every trial time. The library finds the local solar minimum and maximum, then bisects the rising branch. It uses the apparent solar centre without refraction and an approximate horizontal parallax of 8.8 arcseconds. The one-arcminute clearance on either side of tangency is a research choice. It is not a guaranteed error bound. An initial run without this guard returned a false crossing at TAGT7 on 7 August 2028. The same 13 locations were subsequently checked over all four years, including the development observations. Independent reference computations do not make the sites an independent sample.
+[Results](../site/calendar/review/dawn-inspection.json) use a separate solar coordinate evaluation at every trial time. The library finds the local solar minimum and maximum, then bisects the rising branch. It uses the apparent solar centre without refraction and an approximate horizontal parallax of 8.8 arcseconds. The first pass uses one arcminute of clearance on either side of tangency. In 2025–36 a second pass in that band uses DE421 declination and a one-arcsecond guard. Both thresholds are research choices. It is not a guaranteed error bound. An initial run without this guard returned a false crossing at TAGT7 on 7 August 2028. The same 13 locations were subsequently checked over all four years, including the development observations. The full Skyfield check shares DE421 with the refined declination. PyEphem supplies the independent cross-catalog check.
 
 Count every DE421 crossing, including those withheld by the check, in the physical denominator. Count false positives separately. Aihui's calendar comparison uses the 320 dates with a solar time out of 365. The other 45 cannot be credited as solar matches. The calendar trial still has its own full-year score. No change was made to the scheduling model.
 
@@ -425,9 +425,9 @@ For the cross-catalog check, generate the unrounded PyEphem references with `pyt
 
 Run `python research/southern-solar.py > solar.csv` with PyEphem 4.2.1 and `python research/southern-jpl.py de421.bsp > jpl.csv` with Skyfield. After building, run `node research/southern-twilight.mjs solar.csv jpl.csv`. The two independent checks use the airless centre. CSV times are UTC minutes relative to the date, including minutes after midnight. Compare rounded minutes only where a crossing exists. Keep uncertain crossings in the denominator when the reference finds a crossing.
 
-The [2021 congress account](https://www.trthaber.com/haber/guncel/uluslararasi-namaz-vakitleri-kongresi-sona-erdi-612071.html) motivates the last dawn and one-third comparison. The following implementation choices are hypotheses. Use the last available dawn to measure the fraction of night between sunset and dawn, using the same day's sunrise as a proxy for the next sunrise. Apply one third of that fraction to the current night after sunset, and scale by 18/17 before sunrise. Bound the transfer from both nearest available dates by 15 minutes per day relative to noon. This bounds the extrapolation, not every consecutive change. Across 4,380 adjacent pairs the largest changes were 21 and 20 minutes in UTC. The 10-minute variant left a minimum 62-minute interval, the 15-minute variant 64 minutes, and the 20-minute variant had 39 changes above 20 minutes. These in-sample diagnostics cannot establish a religious rule.
+The [2021 congress account](https://www.trthaber.com/haber/guncel/uluslararasi-namaz-vakitleri-kongresi-sona-erdi-612071.html) motivates the last dawn and one-third comparison. The following implementation choices are hypotheses. Use the last available dawn to measure the fraction of night between sunset and dawn, using the same day's sunrise as a proxy for the next sunrise. Apply one third of that fraction to the current night after sunset, and scale by 18/17 before sunrise. Bound the transfer from both nearest available dates by 15 minutes per day relative to noon. This bounds the extrapolation, not every consecutive change. Across 4,380 adjacent pairs the largest changes were 21 and 26 minutes in UTC. The 10-minute variant left a minimum 55-minute interval, the 15-minute variant 64 minutes, and the 20-minute variant had 43 changes above 20 minutes. These in-sample diagnostics cannot establish a religious rule.
 
-Of 840 missing schedules, all 3,360 daytime events agreed with PyEphem within three minutes after applying the same margins. The two independent references found three dawn and 107 evening crossings. All three dawn and 104 evening clocks matched. The seven uncertain cases include three observed crossings, listed in [the data](../site/calendar/review/southern-twilight.json). No official timetable score.
+Of 840 missing schedules, all 3,360 daytime events agreed with PyEphem within three minutes after applying the same margins. The two independent references found three dawn and 107 evening crossings. All three dawn and 107 evening clocks matched. The refined calculation resolved seven borderline cases, three with an evening crossing and four without one. See [the data](../site/calendar/review/southern-twilight.json). No official timetable score.
 
 ### Indexed Diyanet clocks
 
@@ -727,3 +727,395 @@ Run `node research/austin-march.mjs /tmp/austin-private.json nearby.json` after 
 [March results](../site/calendar/review/austin-march.json) use DE421 rounded to minutes at the assumed point minus the [ICGA calendar](https://austinmosque.org/wp-content/uploads/2025/01/Mar-2025.pdf). An integer offset applied to the six clocks cannot reduce the worst absolute error below half the range of those differences rounded up. On 6, 8, 12, 14, 16 and 17 March the minima are 28, 28, 60, 61, 48 and 61 minutes. [Austin changed clocks on 9 March](https://www.timeanddate.com/time/change/usa/austin?year=2025). A clock shift alone cannot explain the rows. The neighbouring calendars are local controls only. Their settings and independence are unknown. Neither contributes to the ISNA score.
 
 Use `node research/spring-week.mjs reference.json --independent` for the [separate spring onset replay](../site/calendar/review/spring-independent.json). This repeats the same 750 locations and local clock checks. Only the fallback after an inactive paired spring rule changes. Do not combine counts from the two replays.
+
+## Supplemental checks after 0.5.0
+
+Keep these [additional calendars](../site/calendar/review/additional-calendars.json) separate from the release denominators. After building, run `node research/additional-calendars.mjs test-data/private/swarm` with the local source files.
+
+- [ICNA Chicago April](https://icnachicago.org/wp-content/uploads/2026/03/APRIL-TIME-TABLE-2026.pdf) and [May](https://icnachicago.org/wp-content/uploads/2026/05/MAY-TIME-TABLE-2026.pdf) specify ISNA and Hanafi Asr. Both Oakbrook Terrace address estimates yield 122 exact and 366 within one minute. Count each day once. The publisher's calculation point is unknown.
+- [JAKIM](https://www.e-solat.gov.my/) SGR01 and WLY01 cover 2020–25. The 2020–21 SGR01 result covers 4,386 events within one minute. Cross-checks cover only Ramadan imsak and iftar in the indexed [UTeM copy](https://blog.utem.edu.my/library/wp-content/uploads/sites/136/2020/04/JADUAL_WIBP_2020_1441_Selangor.pdf) and seven January fields in the [Sepang copy](https://www.mpsepang.gov.my/en/jadual-waktu-solat-negeri-selangor-zon-1-tahun-2021/). The [2022 copy](https://www.masjidsaidinaali.com.my/TakwimZon12022.pdf) confirms the 106 sunrise differences of two minutes. Keep that year outside SGR01 support. Preserve the two WLY01 discrepancies with the [2021 federal PDF](https://muftiwp.gov.my/images/falak/takwim/jadual-waktu-solat/KL-dan-Putrajaya/Jadual-Waktu-Solat-WPKL-PTJ-2021.pdf) in the API scores.
+- Eight December SIMAS city dates corroborate 48 Jakarta observations. The live pages roll forward. The annual record still relies on transcription for 327 days.
+
+From research run `node combined-forecast.mjs /path/to/reference.json` with the archived 2027 comparison input and sibling location catalog. The [replay](../site/calendar/review/combined-forecast.json) uses the same verified civil-clock adjustments as the baseline. A seven-day history and seasonal boundaries from the study are required. No same-day observation is used to correct that day's output. This within-year replay cannot establish accuracy for an unseen year.
+
+### Second checks
+
+At the 2025 printed point, the [Austin Ramadan sheet](https://austinmosque.org/wp-content/uploads/2026/02/ramadan-calendar.jpg) and [ICGA daily page](https://austinmosque.org/) for 28–31 December 2026 give 103 exact and 204 within one minute. Neither document establishes the 2026 coordinates or method. The dates do not test September.
+
+[Jurnal Falak, p. 79](https://www.islam.gov.my/images/ePenerbitan/jurnal_falak_bil1_2015.pdf#page=90) discusses subtracting two minutes at the western reference. We floored sunrise at the [Selangor FAQ](https://www.muftiselangor.gov.my/soalan-lazim/) and [JUPEM almanac](https://www.jupem.gov.my/storage/upload/pdf/alamanak2025.pdf#page=181) points before subtraction. In SGR01 in 2022 both gave 365 within one minute, respectively 268 and 273 exact. Four and three previously exact matches were lost. The other five years lost 203 and 219 matches at one minute. The historical rule remains unknown.
+
+The combined Asian replay retained 2,190 Altai discrepancies of 59–61 minutes because civil-clock sources conflict. The other three misses occurred on 22 April (9QUML dawn +6), 24 April (9QUML night −5) and 27 April (Z9DYF dawn −4). In three 15-day windows centered on those events, direct solar crossings at −18° and −16° recovered three matches and lost 20 at ±3 minutes. Oceania retained all matches at that tolerance.
+
+## Malaysia 2025 at the twelve original zone codes
+
+[Per-event results](../site/calendar/review/malaysia-annual25.json) use the pre-existing study points. For WLY02 use [the Labuan PDF](https://muftiwp.gov.my/images/falak/takwim/jadual-waktu-solat/Labuan/JADUAL-WAKTU-SOLAT-LBN-2025.pdf) and the existing direct-lbn25.csv as WLY02.csv. For each of the other eleven codes use the archived [e-Solat](https://www.e-solat.gov.my/) duration export for 1 January to 31 December 2025 as CODE.json. The aggregates include the source digests. The same zone-years may occur in earlier tests. Do not pool them.
+
+Run `python3 research/malaysia-catalog-solar.py DIR --2025` and `node research/malaysia-annual25.mjs DIR` after building. The historical API and PyEphem agree within one minute for all 26,280 event times. Each matches 26,278 references within one minute. The PLS01 export gives 18:23 for dawn on March 1 between an imsak of 06:12 and sunrise of 07:31. Keep the 720-minute discrepancy and the three-minute sunrise difference on March 21 in every relevant score. The area model loses 476 exact matches versus the separate city inputs, zero at one minute, one at two minutes and zero at three minutes. Keep point defaults unchanged.
+
+## Seasonal controls
+
+[Aggregate checks](../site/calendar/review/seasonal-controls.json) come from `node research/seasonal-controls.mjs PRIVATE_ROOT`. No published time is used as input to the three-site Diyanet fraction. The selected sites and weights were studied on the evaluation year. At the two near-tangent sites the model mixes the solar lower transit and moving crossing in a 1:2 ratio. For Klyuchi, the projected point on the published distance circle changes which night supplies the fraction. Neither the projection nor the ratio is established as the authority’s rule. A sensitivity check replaces the distance test by selecting the previous night whenever the last crossing's depth margin is below 30 arcseconds. The seven additional sites outside Asia lose 890 dawn and 837 night matches at one minute. We did not adopt this rule.
+
+For [Kingston](https://kingstonmuslims.ca/prayer-timings/) the 26 recoverable PDF states across twelve files reproduce the six event columns. Eleven months have earlier states. Let A be dawn plus night minus twice noon and B sunrise plus sunset minus twice noon, in local minutes. Two symmetric pairs sharing a common true noon under one consistent rounding rule require the range of 0, A and B to be less than two minutes. This holds on 220 dates. Even allowing fixed column offsets and optimizing them on these data permits at most 346 dates. This concerns exact joint reproduction, not one-minute agreement or the dawn column alone.
+
+### Kedah monthly controls
+
+For each Hijri month fragment within a Gregorian year, use the maximum unrounded Asr difference from KDH01 and round the offset to the nearest minute. When the peak is within one second of a half-minute boundary, test using the ordinary daily zone result. The two whole-second readings can move a difference by up to one second. This fallback was chosen after seeing the 2024 and 2026 discrepancies. Keep the 2025 and 2027 follow-ups separate. The first 2025 follow-up never activated the fallback. The last four zone-years were selected for months that would activate it, before scoring their published clocks.
+
+The [e-Solat](https://www.e-solat.gov.my/) 2027 Asr difference relative to KDH01 changes within three Hijri months in each of KDH02 and KDH05. This contradicts a fixed monthly offset. The trial gained 64 and lost 37 one-minute matches in those two calendars. To verify the failures and test alternatives, run `node research/kedah-range.mjs PRIMARY ARCHIVE EXTRA`. Use the earlier Kedah CSV directory, KDH03/04/06 2026 exports, and the six new duration exports named CODE-YEAR.json respectively. The script checks the earlier daily and fallback scores before writing range.json locally.
+
+| 2027 Asr option | Within one minute of 730 | Lost vs daily |
+|---|---:|---:|
+| Daily zone | 651 | 0 |
+| Maximum with fallback | 678 | 37 |
+| KDH01 alone | 711 | 16 |
+| Rounded midpoint of extreme offsets | 671 | 17 |
+| KDH01 when offsets cross zero | 707 | 11 |
+| KDH01 when offsets span both half-minute boundaries | 705 | 11 |
+| KDH01 when rounded extrema disagree | 702 | 16 |
+
+All alternatives lose previously matching times. The control calculations are confined to research.
+
+## 2025 additional zone codes
+
+The [additional sample](../site/calendar/review/malaysia-extra25.json) contains 13 e-Solat duration exports and the Selangor Mufti’s [zone 2](https://www.muftiselangor.gov.my/wp-content/uploads/2024/11/zon2-tahun2025.pdf) and [zone 3](https://www.muftiselangor.gov.my/wp-content/uploads/2024/11/zon3-tahun2025.pdf) PDFs. Use CODE.json for the exports, zone2-25.csv and zone3-25.csv for the previously verified PDF transcriptions. Run `python3 research/malaysia-catalog-solar.py DIR --additional-2025` and `node research/malaysia-annual25.mjs DIR --additional` after building.
+
+Across these 15 zone-years, 30,021 of 32,850 times match exactly and 32,849 within a minute. SGR03 Asr on 16 September is two minutes early. PyEphem finds the same discrepancy. The two sets of 12 and 15 have distinct zone codes. Combined, 54,313 of 59,130 match exactly, 59,127 within a minute. The smallest event-specific result for any zone is 364/365. Use explicit zone codes, keeping the date restrictions for catalog lookup.
+
+### Additional Kedah and Kingston tests
+
+At the 2027 equinoxes, splitting the Hijri month at the calculated instant of local Asr raises KDH02 from 343 to 363 matches and KDH05 from 335 to 345. Across all 13 zone-years it gains 35 and loses 41. No official explanation for this switching rule was established. See the [Federal Mufti on solar time and Asr](https://muftiwp.gov.my/ms/artikel/bayan-al-falak/5381-bayan-al-falak-siri-ke-17-kaedah-penentuan-waktu-solat).
+
+For [Kingston](https://kingstonmuslims.ca/prayer-timings/) we tested solar positions sampled at 145 different times from 18 hours before to 18 hours after transit. Using separate positions and rounding modes for each event matched 2,190 of 2,190 times within one minute in leave-one-month-out tests. A separate model selected on the 183 odd-numbered days and applied to the full year put 157 dawns over a minute from the independent geometric crossing and lost seven exact dawns. Applied unchanged to Kingston in 2025 and 2022 and to [Ocean County](https://icocnj.org/prayer-times/calendar), it lost 64, 21 and 88 previously matching dawns respectively. This is a retrospective fit with no confirmed link to the publisher's software.
+
+## Moving Sun reference trial
+
+See the [algorithm and scope](../docs/regional-controls.md#moving-sun-reference-night), [calendar counts](../site/calendar/review/moving-sun.json), [screen](../site/calendar/review/moving-screen.json) and [independent crossing checks](../site/calendar/review/moving-crossings.json). Only four sites change in the 2027 comparison. The site-year screen does not extend the denominator of the calendar comparison.
+
+From research run `node moving-sun.mjs REFERENCE VALIDATION` with the same offline reference file as combined-forecast and the local physical validation folder. From the package root run `node research/moving-screen.mjs selected.json` with a private output path, then `python3 research/moving-crossings.py selected.json de421.bsp site/calendar/review/moving-crossings.json`. Both solvers use an airless solar centre. Skyfield evaluates the DE421 ephemeris and PyEphem solves for the next rising crossing. The maximum difference between them across the 267 checks is 0.978 seconds. The largest engine difference from DE421 is 29.944 seconds. All 167 cases passing the one-minute clearance retain a positive unbuffered margin under both independent solvers. Agreement on the crossing does not validate the subsequent choice of a proxy night.
+
+The 8,490-location scan uses 2025 through 2036. It filters by latitude and initial crossing geometry first. Annual schedules were replayed for the 267 candidate location-years only. Of those, 54 retained the standard calculation within the safety margin. Of 97,514 days, 29,400 changed. No adjacent-night overlaps or unresolved schedules were found in this subset.
+
+### Testing a calendar rule on other dates and places
+
+Run `node research/transfer-check.mjs test-data/private/swarm` after compiling. The [event counts](../site/calendar/review/transfer.json) store exact, ±1, ±2 and ±3 matches, plus losses against the ordinary point calculation. The samples are separate controls and may overlap older audits.
+
+For [Kingston](https://kingstonmuslims.ca/prayer-timings/) the original PyEphem experiment selected epochs on odd days of 2026. A second implementation freezes the library's solar coordinates at +465, −315, −270, +825, +525 and +750 minutes relative to solar noon. Round sunrise to nearest and all others up. Keep the source shadow factor. Of 2,190 comparisons in 2026, 1,715 were exact and all were within one minute. The library version exceeded 60 seconds from the independent JPL morning crossing on 158 days, compared with 157 for PyEphem. Do not mix the two implementations.
+
+Outside this year and site combination, the same six parameters reduced matches from 9,564 to 9,029 out of 9,825. There were 95 gains and 630 losses. Upward rounding of morning alone gave 9,550 with 75 losses. These are sensitivity tests, with incomplete months and unequal event coverage. See [Austin](https://austinmosque.org/wp-content/uploads/2025/01/Feb-2025.pdf), [ICNA](https://icnachicago.org/wp-content/uploads/2026/03/APRIL-TIME-TABLE-2026.pdf), [Ocean County](https://icocnj.org/prayer-times/calendar) and [London, Ontario](https://islamiccentre.ca/prayer-times/).
+
+The [Tehran University calendar](https://calendar.ut.ac.ir/documents/2139738/7098005/Tehran1405.pdf/326ce4fc-cf06-a78d-9d40-e45af83612a4?t=1771052762738) covers 21 March 2026 through 20 March 2027. Count four shared columns only. For Karachi, the indexed [Hamariweb](https://hamariweb.com/islam/karachi_prayer-timing1.aspx) and [UrduPoint](https://www.urdupoint.com/islam/Karachi-prayer-timings.html) samples overlap by five dates and are secondary. Compare Lisbon's [February 2025 sheet](https://f6dd4b75-923b-46a3-95da-9bf7e9b0295b.filesusr.com/ugd/99b369_f3a829dd673541d8b8e281283d3f79c0.pdf) using prayer beginnings, omitting Zawal and congregation times. The 28 days offer no new ±1 gains. See [Singapore](../docs/regional-controls.md#singapore-calendar-trial) for the archived year and two supporting announcements.
+
+### Independent checks of regional transfer
+
+Use the [six-centre and regional notes](../docs/regional-controls.md#isna-across-six-north-american-centres) for assumptions and primary links. From the package root, set SWARM to the private study directory, BSP to the DE421 file and REFERENCE to the archived 750-location input to moving-sun. Reuse the printed dates in king4/samples.json and the 12 [Cleveland calendars](../site/calendar/review/isna-limits.json) in isna6/inputs.json. The latter uses date, minutes west, six adhan minutes and the independent morning values for two points. The municipal check repeats those dates. The seven-day forecast uses earlier Fajr entries only. Missing dates and offset changes break the week.
+
+```sh
+python3 research/isna-limits.py "$SWARM" "$BSP" > "$SWARM/paired6/limits.csv"
+node research/isna-limits.mjs "$SWARM" --save
+node research/selangor-sensitivity.mjs "$SWARM/jakim" "$SWARM/paired6/district.json" "$SWARM/paired6/SGR01-direct.json"
+(cd research && node three-noons.mjs "$REFERENCE")
+```
+
+The [district map](https://github.com/atifmustaffa/malaysia-geojson/blob/master/malaysia.district.min.geojson) gives 759 distinct vertices in the five former SGR01 districts. The other three points come from the historical zone model. Reject a point before pairing if its early errors exceed the permitted number in any year. Taking the earlier of two times cannot repair an early error. Scores from this search use the same seven calendars to select and assess candidates.
+
+### Calendar options and twilight limits
+
+The [Moonsighting form](https://www.moonsighting.com/pray.php) supports different twilight and Asr choices. London 2026 matches option 2. Comparing the same options in London, Berlin, Cape Town and Tokyo produced 26,280 of 26,280 readings within a minute across three options for 1,460 distinct city-days. Ten previously exact minutes moved. Keep the unconfigured result separate. The [Kingston centre](https://kingstonmuslims.ca/prayer-timings/) specifies 15° but does not document the reflected dawn model. Applying that fit elsewhere would cost 125 Ocean County mornings.
+
+For KDH02 and KDH05 the five events excluding Asr gave 14,551 of 14,610 within one minute over 2024–27. Rounding regional differences directionally recovered six but lost 38 within KDH05 in 2026. See the [JUPEM almanac](https://www.jupem.gov.my/storage/upload/pdf/alamanak2025.pdf#page=176). For Amman, [the university calendar](https://www.aau.edu.jo/ar/node/9791) disagreed with six indexed ministry times by 8–9 minutes and omitted February 17. Keep all seven disputed readings separate until the [original pages](https://awqaf.gov.jo/Ar/List/التقويم_السنوي) can be checked visually.
+
+After building the package, run from its root with the archived pre-refinement old.csv and the pinned DE421 kernel. The declination generator writes the TypeScript table. Rebuild before replay. The synthetic rows require PyEphem 4.2.1. The extended and synthetic checks have no official comparisons.
+
+```sh
+d=test-data/private/swarm/south7
+python3 research/solar-declination.py "$DE421"
+npm run build
+python3 research/southern-solar.py --extended > "$d/py.csv"
+python3 research/southern-jpl.py "$DE421" --extended > "$d/jpl.csv"
+python3 research/tangent-grid.py > "$d/grid.csv"
+node research/tangent-grid.mjs "$d/grid.csv"
+node research/southern-extended.mjs "$d"
+node research/profile-controls.mjs test-data/private/swarm
+```
+
+See [southern controls](../docs/regional-controls.md#southern-summer), [annual results](../site/calendar/review/southern-extended.json) and [tangency bands](../site/calendar/review/tangent-grid.json). The old.csv baseline must be generated with the previous solver, using the archived replay script before applying the refinement.
+
+### Paired sunrise order in Selangor and the federal territories
+
+Run `python3 research/selangor-paired.py test-data/private` with PyEphem 4.2.1, then `node research/metadata.mjs`. The [paired report](../site/calendar/review/selangor-paired.json) fingerprints both [e-Solat](https://www.e-solat.gov.my/) calendars per year. It also checks the [2021 federal print](https://muftiwp.gov.my/images/falak/takwim/jadual-waktu-solat/KL-dan-Putrajaya/Jadual-Waktu-Solat-WPKL-PTJ-2021.pdf) separately. The [Selangor FAQ](https://www.muftiselangor.gov.my/soalan-lazim/) describes rounding sunrise down. We test that convention in both zones, without assuming the [later reference points](https://www.jupem.gov.my/storage/upload/pdf/alamanak2025.pdf#page=181) were actually used in 2022.
+
+Take the earliest airless centre crossing at −50′ across each zone's three points. For raw minutes x and y and any shared shift c, the difference floor(x+c) − floor(y+c) differs from x−y by strictly less than a minute. This holds even if c changes daily. Across 2,557 date pairs from 2020 through 2026, the model puts SGR01 first by less than a minute every day. In 2022, 48 SGR01 entries came later and 87 came two minutes earlier. All 135 discrepancies survive allowing ten seconds of differential timing uncertainty. The other five events agree on 364 days. The other six years have 11 incompatible pairs combined. Comparing the federal print instead of the API in 2021 reduces three conflicts to one. The primary table keeps the API.
+
+This is an exact difference test, not the per-event tolerance score. PyEphem misses 108 individual SGR01 sunrises beyond a minute in 2022 and the library misses 106. The west-minus-two and latitude-plus-one trials leave three and 16 incompatible pairs respectively, but neither count survives the ten-second allowance. The latter trial has more exact printed differences, 303 versus 230. Neither comparison identifies the authority's original calculation point or warrants a catalog edit.
+
+### Reference night before the midnight test
+
+From research run `node combined-transition.mjs REFERENCE` on the same local 2027 reference JSON used for moving-sun.mjs. Run `node combined-screen.mjs` after building the library. See [calendar counts](../site/calendar/review/combined-transition.json), [annual checks](../site/calendar/review/combined-screen.json) and [the rule](../docs/regional-controls.md#moving-sun-first).
+
+Using both modifications on the same night produced eight dawns unlike either standalone estimate. Keeping the changed reference ratio and skipping the pre-midnight adjustment in those seasons removed all eight interactions. The northern screen compared 13,411,980 solar days, with 31,782 changed days and a minimum 152 minutes between Isha and dawn adjacent to a change. The screen does not validate printed times. The 750-site replay used the existing verified clock adjustments and retained the disputed Altay offsets. None of the five changed sites required both rules in 2027. The [last dawn principle](https://camiahaber.com/2022/12/08/igmg-din-istisare-kurulundan-ortak-takvim-aciklamasi/) does not specify this priority.
+
+### ISNA previous-date experiment
+
+Use the [study definitions](../docs/regional-controls.md#isna-dawn-forecasts-from-previous-calendars) with the [machine-readable results](../site/calendar/review/isna-prior.json). The baseline is the same six-centre sample as isna-limits. The [Austin calendar](https://austinmosque.org/wp-content/uploads/2025/01/Mar-2025.pdf), [Ramadan sheet](https://austinmosque.org/wp-content/uploads/2026/02/ramadan-calendar.jpg) and [December page](https://austinmosque.org/) supply the separate control. Use the private Austin extraction as prior10/austin25.json. The script checks source hashes before reading rows.
+
+```sh
+python3 research/isna-limits.py "$SWARM" "$BSP" > "$SWARM/paired6/limits.csv"
+python3 research/isna-limits.py "$SWARM" "$BSP" --austin-extra > "$SWARM/prior10/extra.csv"
+node research/isna-prior.mjs "$SWARM"
+node research/metadata.mjs
+```
+
+For each trial we used 1, 2, 3, 5, 7, 10, 14, 21 or 30 preceding days, with the default as a candidate. For even lengths take the central value nearer zero. Reject a length if training loses any exact or one-minute matches. Maximize one-minute matches, then minimize changed clocks, then use the shorter window. A training set with no gains keeps the default. The other-centre and other-year runs exclude the entire corresponding centre or year from length selection. The forward run uses only earlier years for selection. All runs still require earlier local observations to adjust the printed estimate. The study involved exploratory choices and is not prospective validation.
+
+### Malaysian catalog checks for 2025
+
+Run `node research/malaysia-catalog25.mjs "$SWARM"` after both 2025 zone replays and follow with `node research/metadata.mjs`. The inputs are the private annual25 folder, the two jakim/direct-*.csv extracts for WLY01 and SGR01 in 2025, and catalog11/SGR03.json from the [JAKIM duration endpoint](https://www.e-solat.gov.my/index.php?r=esolatApi/takwimsolat&zone=SGR03&period=duration) for 1 January through 31 December. The script checks the hashes of the calendar files, the date sequence, every catalog identifier against the reviewed list, the selected zone and a full-year digest of calculated minutes. The [catalog results](../site/calendar/review/malaysia-catalog25.json) repeat 24 of the 27 zone schedules. Do not combine these counts with the zone totals. See the [breakdown and source links](../docs/regional-controls.md#catalog-trial-for-2025).
+
+## Checking the same shadow rule across 21 software profiles
+
+Run the following with the built library, PyEphem 4.2.1 and the 21 archived 2027 AlAdhan responses used by method-replay.mjs. No additional requests are needed.
+
+```sh
+python3 research/asr-physical.py > "$PRIVATE/asr12/solar.csv"
+node research/asr-epochs.mjs "$PRIVATE/asr12"
+node research/transfer-check.mjs "$PRIVATE"
+node research/metadata.mjs
+```
+
+[Counts and input hashes](../site/calendar/review/asr-epochs.json) cover 365 dates per point. We use the apparent solar centre without refraction at meridian transit, add one shadow length (two for Karachi), then solve for the descending crossing. With local margins and rounding, AzanAir agrees to the minute on 7,376 and within one minute on all 7,665. The 365 Turkish estimates remain labelled. This adds no institutional observations.
+
+The [Islamic Network library](https://1x.ax/islamic-network/libraries/prayer-times) at 8e1bff8 uses separate date calculations in asrTime and sunAngleTime. We used the [USNO approximation](https://aa.usno.navy.mil/faq/sun_approx) with the constants in that revision. The hour angle calculation samples 13 hours after mean local midnight. Only the declination used to set the shadow length changes between replays. In one we sample at local solar noon. In the other, applying gregorianToJulianDate to the response clock 09:01:01 and adding 13 hours samples 22:01:01 on the following date relative to UTC midnight. This clock is a hypothesis. The response cannot identify the server input or version.
+
+Using nearest-minute rounding and the response margin throughout, the noon replay agrees within one minute with 7,183 API values and all 7,665 independent crossings. The date replay agrees with all API values but only 6,247 crossings. Separately, holding PyEphem fixed and switching only from library publication rules to API margins and nearest rounding gains 52 and loses 2 JAKIM matches, gains 317 and loses 4 Kemenag matches. These are software comparisons.
+
+## Kingston across years and Cleveland
+
+The [2025 Kingston sample](https://kingstonmuslims.ca/prayer-timings/) loses 106 matches and gains 24 under the six fixed epochs. We added a separate [Cleveland](https://firstclevelandmasjid.org/prayer-times) control at 41.4676, −81.5876. The 12 archived sheets in isna6 cover 365 dates and the same ISNA angles. The standard profile scores 365/365 per column. The six epochs lose 32 dawns and 8 afternoons. All 40 misses are two minutes. These [additional counts](../site/calendar/review/transfer.json) stay separate from the original 9,825 comparisons.
+
+## Federal catalog checks for 2020–24
+
+Run `node research/malaysia-federal.mjs test-data/private/swarm` after building the library. Place the five direct-lbnYY.csv files in federal13 and the direct-wlyYY.csv and WLY01-YYYY.csv files in jakim. The script verifies the [annual print hashes and URLs](malaysia-years.json), the e-Solat hashes in [paired years](../site/calendar/review/selangor-paired.json) and prior independent solar and zone totals. It uses the two original points in the 8,490-record catalog for the baseline. Each [result](../site/calendar/review/malaysia-federal.json) has six rows in Fajr to Isha order, with cumulative 0/1/2/3 minute counts. The municipal and national comparisons reuse dates and do not increase the official denominator.
+
+For Kuala Lumpur, all 10,962 zone events agree within one minute with the federal sheets. The [2021 print](https://muftiwp.gov.my/images/falak/takwim/jadual-waktu-solat/KL-dan-Putrajaya/Jadual-Waktu-Solat-WPKL-PTJ-2021.pdf) places sunrise at 07:26 on 11 February and 07:17 on 20 March. The [e-Solat](https://www.e-solat.gov.my/) archive shows 07:16 and 07:11. On 23 and 24 January it also gives Maghrib a minute earlier. Only the two sunrise differences exceed one minute. The Labuan comparison uses print only. On 28 December the [2020 PDF](https://muftiwp.gov.my/images/falak/takwim/jadual-waktu-solat/Labuan/Jadual-Waktu-Solat-LBN-2020.pdf#page=13) lists Asr at 16:44. The point, zone and independent solar calculation all give 15:44. This isolated discrepancy remains scored.
+
+## Diyanet full-year coverage, 2027
+
+Run `python3 research/azerbaijan-pair.py` against the two local 2027 Excel exports and then `node research/transition-coverage.mjs /path/to/reference.json` against the local 750-location archive. The [site-level results](../site/research.html?lang=en#fullYearStudy) apply the same reviewed clock periods as the [transition comparison](../site/calendar/review/combined-transition.json). Count all six clocks independently. A site passes only with 365 days and at least 362 matching minutes per event. The raw totals still contain Nuuk’s 308 and Inuvik’s 259 observed days. Their missing days never count as passes.
+
+At ±1 minute the default passed 708 complete sites and moving-sun-first passed 713. Five more Asian sites passed. The reference clocks for Altai and Pingxiang remain unchanged. Those sites account for 2,190 and 1,930 of the 4,131 remaining Asian misses. Coverage for an individual country is looked up separately from coverage for a continent. In particular NA identifies Namibia in the country list and North America in the regional list. The test reconciles all 204 countries to the 750 site rows for each of the three clock versions.
+
+The [reviewed district comparison](../site/calendar/review/district-coverage.json) replaces the 11620 reference with 33439 for 64C6Y only. The Diyanet Azerbaijan menu lists [Əsgəran](https://namazvakitleri.diyanet.gov.tr/tr-TR/33439/askeran-icin-namaz-vakti) and [Xankəndi](https://namazvakitleri.diyanet.gov.tr/tr-TR/11620/xankandi-icin-namaz-vakti) separately. The [presidency](https://president.az/az/articles/view/61595) identifies Əsgəran as a settlement of Xocalı. Check the titles, headers, dates, weekdays and six ordered clocks in both workbooks. All 365 Xankəndi rows reproduce the old archive exactly. We retain the original mapping for the raw and archived comparisons. The earlier geographic sensitivity test for 11620 is separate.
+
+## Duration within Selangor and a second Kingston point
+
+Run `python3 research/selangor-duration.py test-data/private` with PyEphem 4.2.1 using the same JAKIM inputs as selangor-paired.py. The [Federal Mufti](https://muftiwp.gov.my/ms/artikel/bayan-al-falak/5088-bayan-al-falak-siri-ke-5-isu-ketepatan-waktu-solat-dalam-takwim-waktu-solat-pejabat-mufti) gives a zenith distance of 90°50′. [Selangor](https://www.muftiselangor.gov.my/soalan-lazim/) rounds sunrise down and sunset up. For a common adjustment to both events, the printed duration minus the unrounded duration must lie in [0,120) seconds. Expanding that interval by ten seconds at each end still leaves 182 days in 2022 and two in the other 2,192 days outside the interval. This tests the assumed geometry and rounding together. It does not identify a replacement point.
+
+The [Kingston centre](https://kingstonmuslims.ca/prayer-timings/) links to a [Mawaqit board](https://mawaqit.net/en/m/islamic-centre-of-kingston-kingston-k7l-4v4-canada). Its point is 6.65 m from the building point. The [comparison](../site/calendar/review/kingston-board.json) covers all 5,100 shared clocks across 973 dates and leaves every observed minute unchanged. The live board does not establish how the PDFs were produced.
+
+An independent single-date test of a solar approximation based on [Minaret Sun.bas](https://github.com/KamalAbdali/minaret/blob/b6508942c1ae3bf3579f1f942768001cf623a849/vb6-src/Sun.bas#L865-L954) raised ±1 matches from 2,458 to 2,469 over 2,673 Fajr times at six centres, with 21 exact losses. Evaluating at the evening epoch and rounding up gave 365/365 in Kingston in 2026 but lost 216 previous ±1 matches across all samples. Neither assumption is verified as the publisher’s procedure. To repeat both tests locally run `node coords.mjs` and `python3 historical.py` in the private swarm/isna14 folder.
+
+## Austin 2024 and the 2025 dawn estimate
+
+Save the [ICGA PDFs](../site/calendar/review/austin-isna24.json) as jan24.pdf through dec24.pdf in a private directory. Use the -1 versions for January through July. Run the same 2025 code on the leap year.
+
+```sh
+python3 research/austin-isna.py DIR de421.bsp 2024 > DIR/solar24.json
+node research/austin-isna.mjs DIR/solar24.json
+```
+
+A second extraction in isna15 matched the 12 hashes, source URLs, dates, point flags and 2,196 printed readings. The five sheets with coordinates contain 149 dates. ISNA gave 143 dawn matches within one minute, the 55-second print estimate gave 149 and the other five events already matched throughout. All six gains were in September. On nine September dates across both years, a three-by-three grid at half a unit of the last printed decimal moved the unrounded dawn by at most 0.034 seconds. Missing coordinates on the remaining 217 days preclude treating those dates as confirmation of the point. Keep the 2024 sample separate from the original ISNA score.
+
+## Chinese meridian crossings and Altai time
+
+Run `python3 research/china-transit.py ARCHIVE PAGES de421.bsp` with paired6/diyanet-2027.json and the local directory with 12532-page.html and 12533-page.html. The script checks all 365 dates against both HTML exports before using their eight additional December dates. The [results](../site/calendar/review/china-transit.json) use apparent local hour angle zero in Skyfield and meridian transit in PyEphem. We assumed UTC+8 and the model’s five-minute margin. The largest difference between solar engines across the 28 sites is below 0.15 seconds.
+
+The [Jiangxi calendar](https://namazvakitleri.diyanet.gov.tr/en-US/12533/pingxiang-jiangxi-prayer-times) runs a median 114.11 seconds later than the DE421 estimate. The Guangxi location of the same name has a 3.04-second median. At the [western limit reported by China Weather](https://www.weather.com.cn/cityintro/101240901.shtml), testing three latitudes from 27°20′ to 28°01′ gave 123 dates within 40 seconds with DE421 and 124 with PyEphem. The 40-second check adds ten seconds of sensitivity to half a minute for rounding. A different margin could also shift the result. No longitude was inferred for use in the library.
+
+The [Mongolian AIP](https://ais.mn/files/aip/eAIP/valid/html/eAIP/ZM-GEN-2.1-mn-MN.html) and its [aviation chart](https://ais.mn/files/aip/eAIP/valid/graphics/ID_3764747.gif) support UTC+7 at ZMAT. The [2014 interview](https://ikon.mn/n/9v6) is already discussed in the [IANA source notes](https://data.iana.org/time-zones/tzdb/asia). We could only see an indexed extract of the [January passenger schedule](https://flyteam.jp/en/airline_route/lti_ubn/flight_schedule/2027/01). It is insufficient to resolve local civil practice. The 365 Altai days remain in all scores.
+
+## Raub geographic control
+
+In the local sgr15 directory run gazetteer.py on the [official Pahang place names](https://mygeoname.mygeoportal.gov.my/exportpdf00.jsp?kodnegeri=06), refs.py on the [JUPEM almanac](https://www.jupem.gov.my/storage/upload/almanak/almanak2025-1732247258.pdf#page=190), then compare.mjs using the PHG04 [e-Solat](https://www.e-solat.gov.my/) export. Run `node research/selangor-raub.mjs DIR` to produce the [aggregate](../site/calendar/review/selangor-raub.json). Among 117 distinct points PHG04 alone matched every SGR01 sunrise at ±1 in 2022. The two calendars shared just 88 exact sunrises. Five places selected by proximity to the latitude probe all fall in Raub. They miss 611–662 dates across the other six years. None is documented as an SGR01 reference.
+
+## 2027 twilight and district replay
+
+Build the package first. Use the private paired archive and the original district manifest. Run from the package root with the sibling location catalog, PyEphem 4.2.1, Skyfield 1.55 and a local DE421 file. Keep input clocks outside the site.
+
+```sh
+python3 research/twilight-physical.py > "$PRIVATE/ephem.csv"
+node research/twilight-inspection.mjs "$PAIRED" "$PRIVATE/ephem.csv"
+python3 research/twilight-jpl.py "$DE421" "$PRIVATE/ephem.csv"
+node research/askeran-comparison.mjs "$PAIRED" "$PRIOR184"
+node research/metadata.mjs
+```
+
+For 99,280 location-days, compare rounded UTC minutes before examining local calendar differences. Count absent crossings separately. The 22-case JPL check selects misses outside Altay and Pingxiang. Both sites stay in all regional totals. The [11620 replay](../site/calendar/review/askeran-comparison.json) requires the original [Xankəndi URL](https://namazvakitleri.diyanet.gov.tr/en-US/11620/xankandi-prayer-times) and matching rows for the full year. Compare [GeoNames](https://www.geonames.org/146970) and [Yandex](https://yandex.az/maps/geo/772094975/) separately. Never infer the authority’s exact coordinates from minute-level agreement.
+
+## Tangent sensitivity, Kazakhstan and Newark
+
+After the package build, run from the package root. The Kazakhstan replay also needs the archived district menu, legacy locations and yearly rows in the local backend. The Newark input directory contains the original source index, six paired-month PDFs and their private date transcription. Only source links, checksums and derived differences go into the report.
+
+```sh
+node research/tangent-weight.mjs "$PAIRED"
+node research/steppe-points.mjs "$PAIRED"
+python3 research/newark-crossings.py "$DE421" > "$NEWARK/crossings.csv"
+node research/newark-isna.mjs "$NEWARK"
+node research/metadata.mjs
+```
+
+The [weight replay](../site/calendar/review/tangent-weight.json) interpolates between the model midnight and the rising −18° crossing. It verifies the current two-thirds model against both UTC clocks on all 16,799 dates in 46 tangent location-years. Only two have 2027 calendar evidence. At each site, maximize the combined number of exact dawn and Isha matches and test every tied weight on the other site. Report each event separately. The [village controls](../site/calendar/review/steppe-points.json) retain the original catalog points and include the larger district centres as negative controls.
+
+[Newark](https://myisd.org/monthly-prayer-timings/index.html) supplies the geographic point and ISNA setting. Compare only Fajr Begins and Sunrise. The [six source PDFs and results](../site/calendar/review/newark-isna.json) cover every 2026 date. Skyfield DE421 and PyEphem use the airless solar centre at −15° and −50′. The latter is a conventional sunrise threshold, not a local weather observation. Separate calendar hits from the 60-second physical check. On 24 November the solvers differ by about 0.12 seconds, straddling a rounding boundary. The Austin control gains that dawn at ±1 but loses eleven exact matches. Both solvers reproduce all 48 sunrise misses.
+
+## Verifying the two 2026 start-time archives
+
+Use the original PDF editions in the private archive. The header positions change across months. The [column audit](../site/calendar/review/isna-columns.json) identifies the event label in each table, checks every date and compares the resulting minutes with the private transcription. The [Kingston](https://kingstonmuslims.ca/prayer-timings/) comparison excludes every column headed ICK. The [Newark](https://myisd.org/monthly-prayer-timings/index.html) comparison accepts only Fajr Begins and Sunrise. Never substitute the Adhan or Iqama fields. The 2,920 readings are checks on existing observations and add no new sample days.
+
+Run these from the package root after building. PRIVATE contains swarm and the 0.5.0 archive. AUDIT contains the original headerless Kingston isna.csv. Review any PDF edition change before replacing a stored digest.
+
+```sh
+python3 research/isna-column-check.py "$PRIVATE"
+node research/calendar-audit.mjs isna "$AUDIT"
+python3 research/newark-crossings.py "$DE421" > "$PRIVATE/swarm/isna17/crossings.csv"
+node research/newark-isna.mjs "$PRIVATE/swarm/isna17"
+node research/isna-date-control.mjs "$PRIVATE/swarm/isna17"
+python3 research/kl-rise.py "$DE421" > "$PRIVATE/swarm/wly18/physical.csv"
+node research/kl-rise.mjs "$PRIVATE"
+node research/pingxiang-archive.mjs
+node research/metadata.mjs
+```
+
+The [date control](../site/calendar/review/isna-date-control.json) keeps the target date’s UTC offset and uses the preceding solar date only during daylight saving time. Sunrise is rounded down. Fajr uses the nearest minute. We also evaluate each clock against both unrounded crossings on the requested date. A result counts as outside 60 seconds only when it fails both checks. The sunset and congregation columns are absent from this experiment. Agreement with a publication cannot establish the date used by its software.
+
+The [Malaysia check](../site/calendar/review/kl-rise.json) uses the western and eastern reference points plus the southern proxy in the zone trial. It computes the earliest [−50′ crossing](https://aa.usno.navy.mil/faq/RST_defs) per zone and rounds down. Federal and e-Solat series keep separate denominators. PyEphem and JPL are two geometric checks on the same dates. A unique source count must never include those checks. SGR01 in 2022 remains a research comparison outside the historical option.
+
+The [Pingxiang archive replay](../site/calendar/review/pingxiang-archive.json) requires both canonical links, the province-specific titles and all 365 rows per site. It uses the two previously saved HTML pages. The [2007 locality list](https://ir.xtbg.ac.cn/bitstream/353005/741/1/The%20relationship%20between%20geography%20and%20climate%20in%20the%20generic-level%20patterns%20of%20Chinese%20seed%20plants.pdf#page=25) supplies a sensitivity check only. We found it after inferring the longitude from the tables.
+
+## Reading the difference notes
+
+The [22 method summaries](../site/calendar/review/difference-notes.json) cover 27,812 location-days and 166,187 observed times. These counts describe the archive. They include comparison-only samples and do not measure supported coverage. Each note uses AzanAir minus the published start, in minutes. Negative means earlier. The first and last dates bound the exceptions and do not imply an uninterrupted run. Missing events have no score. The notes retain ±1 minute even when the chart tolerance changes. Congregational start times are excluded.
+
+The [Marl-Hamm trial](../site/calendar/review/marl-hamm.json) accounts for all 246 exceptions in the Türkiye and Germany sample. [Haltern](https://www.haltern-am-see.de/bso?id=12224&seite=angebot) and the [boundary law](https://recht.nrw.de/system/files/BH/4050-562.htm) explain why we tested points across the municipal boundary. None proves which point the publisher used. The [Asia and Oceania trials](../site/calendar/review/asia-point-bias.json) also retain the original locations and scores.
+
+For Kingston, [Minaret 4](https://github.com/KamalAbdali/minaret/tree/b6508942c1ae3bf3579f1f942768001cf623a849) at its own coordinates matched 726 of 973 mornings within one minute, compared with 761 for the baseline. The [current calendar](https://kingstonmuslims.ca/prayer-timings/) does not establish that it used this software. In Selangor, 105 other sunrise series produced 115 alignments after leap-year handling. None of the 41,975 cyclic shifts reproduced all of SGR01 in 2022. Moving the calculation one day forward lost ten previous matches. Neither experiment changes the default.
+
+After building, run these commands from the package root. AUDIT contains one signed JSONL file per method. PAIRED is the local paired 2027 Diyanet JSON. The Marl trial reads the sibling backend archive.
+
+```sh
+node research/difference-notes.mjs "$AUDIT"
+node research/marl-hamm.mjs
+node research/asia-point-bias.mjs "$PAIRED"
+node research/metadata.mjs
+```
+
+## Archive clocks, regional calendars and local rules
+
+The [Mongolian government portal](https://huduu.mn/gobi-altai) lists UTC+7 for Govi-Altai, repeating it in an unrelated field. The [31-calendar check](../site/calendar/review/mongolia-offsets.json) tests offsets from +6 to +9 against mean solar noon in UTC minutes, 720 minus four times east longitude. We tested the printed noon and the midpoint of sunrise and sunset separately. The [equation of time](https://aa.usno.navy.mil/faq/eqtime) varies through the year. Limits of 20, 25 and 29 minutes all select the same offset for each calendar. Both measures support interpreting the Altai table as UTC+7. They cannot establish legal time. Keep that [comparison](../site/calendar/review/altai-reference.json) separate from the catalog score.
+
+The [Tracy Islamic Center calendar](https://www.tracyislamiccenter.org/ramadan2026.pdf) specifies 15° at dawn and night, Hanafi Asr and a three-minute Maghrib delay. Compare the [direct 2026 sample](../site/calendar/review/tracy.json) before and after that delay. All 30 dawns matched within one minute. The 2024 transcript was available only through an index and is excluded. No change to ISNA follows from a single Ramadan.
+
+For [Klang and Kota Bharu](../docs/regional-controls.md#kota-bharu-from-2022-and-klang-from-2023), the catalog replay checks the original zone digests and keeps point and zone counts separate. Run from the package root with the archived Selangor CSV directory, the Kelantan e-Solat JSON directory, paired annual JSON and the local Tracy extraction directory.
+
+```sh
+node research/malaysia-catalog-history.mjs "$SELANGOR" "$KELANTAN"
+node research/mongolia-offsets.mjs "$PAIRED"
+node research/tracy.mjs "$TRACY"
+node research/metadata.mjs
+```
+
+## Kedah holdout and independent dawn controls
+
+Run `node research/kedah-monthly.mjs "$PRIMARY" "$ARCHIVE" "$EXTRA" "$HOLDOUT"` after building. Use the same first three directories as kedah-range.mjs, with the archived WLY01 JSON in the jakim directory beside EXTRA. HOLDOUT contains the two 2023 [e-Solat](https://www.e-solat.gov.my/) exports. The frozen script predates the 2023 downloads. Compare daily estimates, a 29-day centered calculation, a monthly correction to Asr alone, and four ways to round monthly adjustments across all six events. The [KDH02 results](../docs/regional-controls.md#kedah-monthly-asr) use only the Asr correction. The other five events stay unchanged. The research replay uses full event traces to verify the faster library calculation. All 1,461 Hijri dates were compared to a second zone from the same authority.
+
+Run `node research/solar-controls.mjs "$SWARM"` on the local ISNA and Selangor studies. The [summary](../site/calendar/review/solar-controls.json) excludes printed rows. For each calendar day, sort the UTC minutes and count the largest subset spanning at most two minutes. This upper bound assumes the same UTC minute every year. It does not apply to a year-specific rule. The [NOAA](https://gml.noaa.gov/grad/solcalc/solareqns.PDF) and [FAO](https://www.fao.org/4/x0490e/x0490e07.htm) alternatives supplied the solar approximations for testing the 15° crossing. Neither institution issues the Kingston calendar. The Selangor test retains the [published angle](https://www.muftiselangor.gov.my/fatwa/pandangan-hukum-syarak-penilaian-semula-nilai-altitud-matahari-di-bawah-ufuk-bagi-penentuan-awal-waktu-solat-subuh-di-negeri-selangor/) after measuring the cost of fitting 2027.
+
+The [IANA revision](https://github.com/eggert/tz/commit/7eb5bf887927e35079e5cc12e2252819a7c47bb0) alone cannot explain the Mongolian archive. At identical coordinates the older catalog used Asia/Hovd for Altai and both Uliastai records. The two Uliastai tables use UTC+8 and the Altai table is consistent with UTC+7. The Uliastai records describe one city.
+
+For the [Kedah shadow check](../site/calendar/review/kedah-shadow.json), run `python3 research/kedah-shadow.py "$PRIMARY" "$EXTRA" "$HOLDOUT"` with PyEphem 4.2.1. Use the center of the Sun with pressure set to zero. At each point, add one unit to the noon shadow length of a unit gnomon and solve the afternoon crossing. The calendar dates and coordinates are shared with the engine experiment. The solar solver is independent.
+
+## Sungai Petani, Pingxiang and ISNA implementations
+
+Run `node research/kedah-city.mjs "$PRIMARY" "$EXTRA" "$HOLDOUT"` with the Kedah inputs above. The [four years](../site/calendar/review/kedah-city.json) reuse the historical calendars. Date-by-date checks require the catalog response to agree with the historical API. The new comparison is against the actual 5AHSG point. It changes no automatic settings.
+
+For the [independent night check](../site/calendar/review/kedah-isha.json), run `python3 research/kedah-isha.py "$DE421" "$EXTRA/KDH02-2025.json" "$SWARM/annual25/KDH01.json"` with Skyfield. Bracket apparent solar center altitude −18° between 11 and 14 UTC at the city and the eight zone points. Use the latest zone crossing. Remove fractional seconds and round up to whole minutes. The exception rows give date, signed minute difference, crossing minus printed time in seconds, and KDH02 minus KDH01 in published minutes. On the two dates when only the city matched, the latest crossing was 64.00 and 65.16 seconds later than the zone print. The [Kedah publication](https://mufti.kedah.gov.my/wp-content/uploads/2024/03/KDH-02-WAKTU-SOLAT.pdf#page=1) establishes zone membership. It does not specify the source of the two discrepancies.
+
+Run `node research/pingxiang-station.mjs` with the sibling archives. The [station test](../site/calendar/review/pingxiang-station.json) compares two representations of [CMA station 57786](https://image.data.cma.cn/static/doc/A/A.0012.0001/SURF_CHN_MUL_HOR_STATION.pdf#page=17) with a deliberately displaced point. All three geographic bearings round to 283°. The archived page gives 286°. The comparison cannot identify the original longitude.
+
+Run `node research/praytimes-versions.mjs "$SWARM/isna22"` after the versioned replay. The [dawn summary](../site/calendar/review/praytimes-versions.json) checks that the [three implementations](https://praytimes.org/code) return identical morning times. Kingston 2026 is a subset of the 973 mornings. The 2,244 other mornings are controls. Kingston's historical reference to PrayTimer does not establish a connection with PrayTimes.
+
+## When a calendar differs
+
+Compare starts with starts. Preserve unexplained differences in the count. Only attribute a change to congregation needs if the publisher explicitly identifies that reason.
+
+* [Kingston](https://kingstonmuslims.ca/prayer-timings/) 2026. A direct unrefracted −15° apparent solar centre at a fixed point in 43–45.5° N, 78–75° W can explain at most 313/365 dawns in the numerical search. Nearest rounding allows 90 seconds either way. The 0.001° latitude grid includes a derivative allowance between samples, a two arcsecond altitude margin and a longitude guard. This is an optimistic bound for this model, not a calendar score. Run  `python3 research/kingston-box.py DE421.bsp samples.json` with Skyfield and NumPy, the [JPL kernel](https://ssd.jpl.nasa.gov/planets/eph_export.html) and the private king4 sample.
+* [Diyanet 11620](https://namazvakitleri.diyanet.gov.tr/en-US/11620/xankandi-prayer-times). The [former seat](https://files.preslib.az/projects/azerbaijan/gl2.pdf#page=132) at the [published minute coordinates](https://www.gov.pl/attachment/5f97a9da-6250-4675-8496-11d40ca234e7#page=1) and four rounding corners each match 2,190/2,190 within one minute. The local office misses 13 dawns and the fortress nine. No reassignment follows from this test. Run `node research/askeran-seat.mjs` with the internal archive.
+* [Kedah KDH05](https://mufti.kedah.gov.my/wp-content/uploads/2024/03/KDH-05.pdf#page=1). Against [e-Solat](https://www.e-solat.gov.my/) in 2023–26 the later daily or monthly dawn, monthly Asr with a daily fallback within one second of a half-minute boundary, and other daily events yield 8,751/8,766 within one minute. The city point had 7,529. No loss at ±1, but 365 exact times shifted by one minute. A separate PyEphem calculation confirms all 1,461 dawns and afternoons within tolerance. The model was developed on these years. It misses 27 dawns in 2021, 28 in the 2022 holdout, and 30 afternoons and 14 each at sunset and night in 2027. Historical opt-in only. Replay `node research/kulim.mjs PRIMARY jakim3 kedah21 kulim23 ARCHIVE` and `python3 research/kulim-solar.py PRIMARY jakim3 kedah21 kulim23` with the private calendar directories. The month boundaries supply dates only.
+
+## Local transition dates in 2019 and the noon interval
+
+The [Selangor notice, page 9](https://www.muftiselangor.gov.my/wp-content/uploads/2024/01/Edisi-12-c.pdf#page=9), [MAIS, page 125](https://mais.gov.my/wp-content/uploads/2021/02/LAPORAN-TAHUNAN-MAIS-2019.pdf#page=125) and [USM](https://ppkt.eng.usm.my/iSolat/makluman_terkini/index.html) distinguish approval from use. On 28 November we retain the outgoing 20° rule, despite a 05:51 entry in the SGR01 archive. We count the full eight-minute discrepancy. The WLY01 switch on 30 November agrees with a [contemporary report](https://www.1media.my/2019/11/subuh-di-wilayah-persekutuan-turut.html). This test is retrospective. The two zones share some geographic inputs. They do not represent two independent validations of the same model.
+
+Run the following using the local PDFs normalized into yearly CSVs and the two archived e-Solat duration exports. The angle study uses the latest of three morning crossings. The 64-second check uses the westernmost transit at Gedangsa. The [Selangor bulletin, page 21](https://www.muftiselangor.gov.my/wp-content/uploads/2025/08/Buletin-At-Taqwa-35.2024-FULL3.pdf#page=21) derives 64 seconds from a mean solar semidiameter of 16 arcminutes. It does not specify the software implementation. We retained the original noon rule after losses in the separate 2019 year.
+
+```sh
+python3 research/malaysia-noon.py DE421.bsp > noon.csv
+node research/malaysia-noon.mjs DIRECT_CSV_DIRECTORY noon.csv test-data/private/swarm/jakim24
+node research/transfer-controls.mjs test-data/private/swarm
+```
+
+The transfer controls summarize a DE421 reimplementation of the [ITL declination and rounding choices](https://github.com/arabeyes-org/ITL/blob/07de1851722d0818d1f981df234e1b585eb60e05/prayertime/prayer.c#L109-L159) and a 13-site test of integer distances to the Kaaba. Neither study establishes which model the publishers use. The latter uses a 6,371 km sphere and moves the catalog point along the great circle to match the reported distance. The guarded version additionally requires both spherical and ellipsoidal distances to disagree in the same direction by over one kilometre, the truncated bearing to agree and the seasonal mask to remain unchanged. It still loses twelve one-minute matches in the eight external locations.
+
+## Archive fields and independent controls
+
+* Labuan 2019. The [29 November federal report](https://www.yadim.com.my/v2/masuk-waktu-subuh-di-kl-labuan-dan-putrajaya-lewat-8-minit-bermula-esok/) includes Kuala Lumpur, Putrajaya and Labuan. The same transition raised Labuan Fajr from 32 to 365 days within one minute at the same zone points. The e-Solat exceptions remain in the denominator. The indexed [January table](https://muftiwp.gov.my/images/falak/takwim/jadual-waktu-solat/Labuan/JADUAL-WAKTU-SOLAT-LBN-2019.pdf#page=2) agrees with our sunrise on the 6th. The indexed [June table](https://muftiwp.gov.my/images/falak/takwim/jadual-waktu-solat/Labuan/JADUAL-WAKTU-SOLAT-LBN-2019.pdf#page=7) agrees with the archive for Maghrib on the 27th. These two manual cross-checks do not constitute a second annual sample.
+* [Kingston 2026](https://kingstonmuslims.ca/prayer-timings/). The 26 PDF states were compared within each monthly file. All seven visible changes are ICK Asr congregation entries. PDF creation dates identify groups of files, not a date of adoption of a prayer rule.
+* [Jiangxi](https://namazvakitleri.diyanet.gov.tr/en-US/12533/pingxiang-jiangxi-prayer-times) and [Guangxi](https://namazvakitleri.diyanet.gov.tr/en-US/12532/pingxiang-gzar-prayer-times). Use only the first pre-2027 pair of separately labelled astronomical times in each stored district. Compare with PyEphem local rise and set at −50′ without added refraction. Require the average offset magnitude to be 90–300 seconds and the two offsets to differ by at most 60 seconds. Only Jiangxi triggered. The two-minute shift for a comparison with the 2027 calendar would gain 1,930 one-minute matches without losses. This is a retrospective same-publisher test. The original conflict was already known. Do not shift local events. The 102 available records cover 16 Asian, 62 European and 24 North American sites. No Oceania records entered this check.
+* [Altai](https://legalinfo.mn/mn/detail?lawId=17140840711681). Compare June minus December mean daylight duration, cancelling any constant horizon margin and any same-day time zone difference. With the combined 14-minute margin removed, 365 daily intervals match within two minutes at the catalog point, versus 39 at the southern district seat. This checks identity independently from a decision about civil time.
+
+```sh
+python3 research/archive-horizon.py /tmp/horizon.json
+node research/archive-horizon.mjs /tmp/horizon.json REFERENCE_JSON
+node research/calendar-controls-2019.mjs test-data/private/swarm
+```
+
+The last command checks the Labuan replay against the built library and aggregates the independent Labuan, Altai and Kingston archive audits. Raw schedules and private scripts remain local.
+
+## Canadian Ramadan tables and shared calendar fields
+
+The [Canadian controls](../docs/regional-controls.md#canadian-ramadan-calendars) compare all six starts from five indexed PDF tables using the mosque points in [Mississauga](https://mapcarta.com/W32999667) and [Toronto](https://mapcarta.com/W43804339). No angles or coordinates were fitted. We chose the comparison profiles after inspecting the schedules. In particular 2024 ICC afternoon times match the Hanafi option, and the 2025 and 2026 columns match the standard option. The 2025 Jami sunrise control fails on 28 of 29 days. Neither the regional samples nor the settings inferred from them enter the headline ISNA score.
+
+The Kingston sheets for [2025](https://kingstonmuslims.ca/wp-content/uploads/2025/01/ISK-Prayer-Timings-Ramadhan-1446-AH-2025.pdf) and [2026](https://kingstonmuslims.ca/wp-content/uploads/2026/02/ISK-Prayer-Timings-Ramadhan-1447-AH-2026.pdf) specify an 18° Imsak separately from Fajr. Use the indexed copies, as the original URLs returned 404. Exclude Eid and convert both columns to UTC on their local dates. At the 2025 transition the two clocks repeat despite DE421 showing changes of about 110 and 108 seconds. In 2026 the printed UTC clocks both advance two minutes. The 59 Fajr values duplicate the monthly samples. The library's ten-minute reminder is not a measurement of the 18° crossing.
+
+The [federal](https://www.muftiwp.gov.my/images/falak/takwim/jadual-waktu-solat/KL-dan-Putrajaya/JADUAL_WAKTU_SOLAT_WP_KL-PUTRAJAYA_2027.pdf) and [Petaling](https://www.muftiselangor.gov.my/wp-content/uploads/2026/11/PETALING.pdf) 2027 PDF rows agree exactly except for 101 sunrise entries. The direction of each difference is recorded in calendar-crosschecks.json. Adding the Petaling western point to the existing WLY01 points gains 269 exact Dhuhr matches but loses 231 exact Fajr matches. A shared point has not been established.
+
+The 102 Diyanet astronomical pairs must not be interpreted as independent evidence of coordinates. All reproduce the ordinary fields with seven-minute margins and a minimum 150 minutes on each side of noon. The two short days require both limits. Repeating the selection using ordinary sunrise plus seven and Maghrib minus seven gives the same screening decision on every record.
+
+```sh
+python3 research/kingston-ramadan.py DE421.bsp test-data/private/swarm
+node research/canada-calendar.mjs test-data/private/swarm
+node research/calendar-crosschecks.mjs test-data/private/swarm
+```
+
+## Jiangxi district limits
+
+Use the [five DataV districts](https://geo.datav.aliyun.com/areas_v3/bound/360300_full.json)
+and the archived [12533 calendar](https://namazvakitleri.diyanet.gov.tr/en-US/12533/prayer-time-for-pingxiang-jiangxi).
+Run `node research/pingxiang-map.mjs` before `research/china-transit.py`.
+Sample both axes at integer multiples of 0.005° with the even–odd polygon test. The polygons are a map approximation.
+Use their coordinates as supplied. Neither the previously fitted 113.38° point nor the point formed by
+combining the [municipal western longitude](https://www.weather.com.cn/cityintro/101240901.shtml)
+with the catalog latitude falls inside the mapped districts.
+
+The 16° solar calculation was checked against the public world-profile API for the five centres,
+three earlier probes and all 24 passing samples. Across 13,962 sampled points only Xiangdong
+had any passing points, at least 22.1 km away to the reported precision. None is a verified source point.
+The [grid results](../site/calendar/review/pingxiang-map.json) give separate maxima for exact agreement
+and for the minimum number of one-minute matches among the six events.
+
+In this model noon depends on longitude alone for a fixed solar date and UTC offset.
+At 113.759577° E, 0.01° west of the Anyuan map minimum, every rounded noon was already early.
+The count of 179 within one minute is therefore an upper bound east of this meridian for this model.
+The extra 0.01° is a sensitivity allowance without a claim about map accuracy.
+At catalog latitude, DE421 and PyEphem each put 173 unrounded transits plus five minutes
+within 90 seconds of print. Their maximum mutual difference was 0.137 s.

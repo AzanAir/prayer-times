@@ -34,7 +34,16 @@ test("full catalog, generated angles, examples and ID lookup agree", {
     const { latitude, longitude, timezone } = row;
     const point = { latitude, longitude, timezone };
     const profiles = [{ ...input, diyanetProfile: "world", polar: "seasonal" }];
-    if (id === "7AA3E" || row.countryCode === "MY") {
+    if (["2BJ64","5QKY5","9QUML","Z9DYF"].includes(id))
+      profiles.push({ ...profiles[0], date:"2027-06-21", diyanetDawnTransition:"moving-sun" });
+    if (["2BJ64","5QKY5","9QUML","Z9DYF","7JHLD"].includes(id))
+      profiles.push({ ...profiles[0], date:"2027-07-14", diyanetDawnTransition:"moving-sun-first" });
+    if (row.countryCode === "MN") {
+      // Western Mongolia requires the world profile even at a verified catalog ID.
+      for (const location of [id, point])
+        assert.throws(()=>calculate(location,input), /unsupported_profile/);
+      assert.throws(()=>calculatePrayerEvents({...row,...input}), /unsupported_profile/);
+    } else if (id === "7AA3E" || row.countryCode === "MY") {
       // Tunis and Malaysian examples are outside the regional Diyanet profile.
       for (const location of [id, point])
         assert.throws(() => calculate(location, input), /unsupported_profile/);
@@ -100,7 +109,7 @@ test("world estimates cover every catalog point in four seasons and preserve exi
   assert.deepEqual(Object.fromEntries(unresolved), { AR: 2, CA: 2, CL: 1, FI: 5, NO: 12, RU: 11, SE: 8, SJ: 8 });
 });
 
-test("JAKIM 2026 accepts only the 29 reviewed locations across the full catalog", {
+for (const year of [2019,2020,2021,2022,2023,2024,2025,2026]) test(`JAKIM ${year} accepts only the reviewed locations across the full catalog`, {
   skip: !process.env.AZANAIR_CATALOG_URL && !existsSync(catalog)
 }, async () => {
   const { locations } = await import(catalog);
@@ -108,14 +117,14 @@ test("JAKIM 2026 accepts only the 29 reviewed locations across the full catalog"
   const { default: ids } = await import("../research/malaysia-ids.json", {with:{type:"json"}});
   const accepted = [];
   for (const location of locations) {
-    const run = () => calculateJakimCatalogTrial({location,date:"2026-07-01"});
+    const run = () => calculateJakimCatalogTrial({location,date:year+"-07-01"});
     const zone = ids[location.id]?.zone;
-    if (!zone || ["KDH02","KDH05"].includes(zone)) assert.throws(run,/Unsupported/);
+    if (!zone || year<({ "5U7J7":2019, SLKGC:2019, PLL9H:2022, D2ZTF:2023, "5AHSG":2023, "365FH":2023 }[location.id]??2025)) assert.throws(run,/Unsupported/);
     else {
       assert.equal(run().zone, zone);
       accepted.push(location.id);
     }
   }
   assert.equal(locations.length,8490);
-  assert.equal(accepted.length,29);
+  assert.equal(accepted.length,[2,2,2,3,6,6,31,31][year-2019]);
 });

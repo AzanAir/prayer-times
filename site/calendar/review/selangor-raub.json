@@ -1,0 +1,61 @@
+{
+  "distinct": 117,
+  "rows": 122,
+  "bestExact": 137,
+  "printed": [
+    88,
+    365,
+    365,
+    365
+  ],
+  "self": [
+    346,
+    365,
+    365,
+    365
+  ],
+  "controls": [
+    {
+      "name": "PHG04",
+      "exact": 91,
+      "within": 365,
+      "otherYearsMissed": 797
+    },
+    {
+      "name": "+1°",
+      "exact": 347,
+      "within": 365,
+      "otherYearsMissed": 638
+    },
+    {
+      "name": "Ldg. Teck Bee",
+      "exact": 346,
+      "within": 365,
+      "otherYearsMissed": 623
+    },
+    {
+      "name": "Ldg. Eng Hup",
+      "exact": 344,
+      "within": 365,
+      "otherYearsMissed": 643
+    },
+    {
+      "name": "Sg. Apik",
+      "exact": 343,
+      "within": 365,
+      "otherYearsMissed": 662
+    },
+    {
+      "name": "Sg. Temin",
+      "exact": 347,
+      "within": 365,
+      "otherYearsMissed": 611
+    },
+    {
+      "name": "Sg. Rami",
+      "exact": 349,
+      "within": 365,
+      "otherYearsMissed": 645
+    }
+  ]
+}

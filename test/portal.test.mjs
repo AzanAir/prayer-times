@@ -208,6 +208,13 @@ test("package guides pin npm versions and keep offline downloads in both languag
       const archive=downloads+file;
       assert.ok(main.innerHTML.includes('href="'+releases+'tag/v'+version+'"'));
       assert.equal(main.innerHTML.includes('href="'+downloads+'locations.json"'),name==="location-catalog");
+      const sources=[...main.innerHTML.matchAll(/class="source" href="([^"]+)"/g)];
+      assert.equal(sources.length,(main.innerHTML.match(/class="entry"/g)||[]).length);
+      assert.ok(sources.length>0);
+      for(const [,link] of sources){
+        if(name==="prayer-times")assert.match(link,/\/blob\/main\/src\/\w+\.ts#L\d+$/);
+        else assert.match(link,/\/blob\/v1\.4\.1\/\w+\.mjs#L\d+$/);
+      }
       assert.ok(main.innerHTML.includes("npm install --save-exact @azanair/"+name+"@"+version));
       assert.ok(main.innerHTML.includes('href="'+archive+'"'));
       assert.ok(main.innerHTML.includes("npm install ./"+file));
@@ -276,6 +283,8 @@ test("both current comparison pages share the 750-place raw calendar totals",()=
     assert.ok(html.includes(tr?"1.641.522":"1,641,522"));
     assert.equal((html.match(/<tr>/g)||[]).length,3+1+6+rows.length);
     assert.ok(!html.includes("seasonal-horizon"));
+    assert.match(html,/href="research\.html\?lang=(tr|en)#movingStudy"/);
+    assert.match(worldStudy((a,b)=>tr?b:a,false),/href="\.\.\/research\.html\?lang=(tr|en)#movingStudy"/);
   }
 });
 

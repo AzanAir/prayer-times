@@ -74,7 +74,7 @@ export function policyFor(method: Method, options: Pick<PrayerOptions, "jakimReg
   }
   if (method === "tunisia" && regionalProfile === "tunisia-2") return { ...policies.tunisia, maghribDelay: 2 };
   if (method === "jakim" && region === "kelantan") return { ...policies.jakim, isha: 17 };
-  if (method === "moonsighting" && (moonsightingProfile === "method-0" || moonsightingProfile === "method-1" ||
+  if (method === "moonsighting" && (moonsightingProfile === "general-standard" || moonsightingProfile === "method-0" || moonsightingProfile === "method-1" ||
       moonsightingProfile === "method-2" || moonsightingProfile === "method-2-previous-night" || moonsightingProfile === "method-2-local-asr")) {
     return { ...policies.moonsighting, noonDelay: 5, maghribDelay: 3 };
   }

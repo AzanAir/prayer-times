@@ -1,0 +1,525 @@
+{
+  "names": [
+    "king",
+    "ocean",
+    "cleveland",
+    "newark"
+  ],
+  "sha256": [
+    "a8b5b63ef856bc180a151ec95cf1404da0415afcdaa32bbfbf4261f1b21c8037",
+    "f655c5cc4818f409b674918e53c4ba4d8c650a1f47a624838d5a6f96ed9778fd",
+    "45aba42cc0309bd3718cdc7b97dbf4d9066d9dd91e196e440372ddd446d880b8",
+    "d371c87380b73672e09807c890df3501b0c553e37109b890c4e4ad4a4b98feed",
+    "dec2034fabe729bd5d0f3c225b47d239ed54a6b3c6cdbd5c1ca7fdb3e0b0232b"
+  ],
+  "annual": {
+    "days": 365,
+    "counts": [
+      {
+        "within": 227,
+        "plus2": 125,
+        "plus3": 13,
+        "meanSeconds": 46
+      },
+      {
+        "within": 365,
+        "plus2": 0,
+        "plus3": 0,
+        "meanSeconds": -2
+      },
+      {
+        "within": 365,
+        "plus2": 0,
+        "plus3": 0,
+        "meanSeconds": -1
+      },
+      {
+        "within": 364,
+        "plus2": 1,
+        "plus3": 0,
+        "meanSeconds": 29
+      }
+    ],
+    "conflicts": {
+      "base": 17,
+      "raw": 3,
+      "jpl": 3,
+      "py": 3
+    },
+    "best": {
+      "seconds": 15,
+      "within": 264
+    }
+  },
+  "monthlyMax": 357,
+  "months": [
+    {
+      "days": 31,
+      "counts": [
+        {
+          "within": 31,
+          "plus2": 0,
+          "plus3": 0,
+          "meanSeconds": 7
+        },
+        {
+          "within": 31,
+          "plus2": 0,
+          "plus3": 0,
+          "meanSeconds": -20
+        },
+        {
+          "within": 31,
+          "plus2": 0,
+          "plus3": 0,
+          "meanSeconds": -2
+        },
+        {
+          "within": 31,
+          "plus2": 0,
+          "plus3": 0,
+          "meanSeconds": 11
+        }
+      ],
+      "conflicts": {
+        "base": 0,
+        "raw": 0,
+        "jpl": 0,
+        "py": 0
+      },
+      "best": {
+        "seconds": 0,
+        "within": 31
+      }
+    },
+    {
+      "days": 28,
+      "counts": [
+        {
+          "within": 28,
+          "plus2": 0,
+          "plus3": 0,
+          "meanSeconds": -21
+        },
+        {
+          "within": 28,
+          "plus2": 0,
+          "plus3": 0,
+          "meanSeconds": -7
+        },
+        {
+          "within": 28,
+          "plus2": 0,
+          "plus3": 0,
+          "meanSeconds": -9
+        },
+        {
+          "within": 28,
+          "plus2": 0,
+          "plus3": 0,
+          "meanSeconds": -30
+        }
+      ],
+      "conflicts": {
+        "base": 0,
+        "raw": 0,
+        "jpl": 0,
+        "py": 0
+      },
+      "best": {
+        "seconds": 0,
+        "within": 28
+      }
+    },
+    {
+      "days": 31,
+      "counts": [
+        {
+          "within": 31,
+          "plus2": 0,
+          "plus3": 0,
+          "meanSeconds": -33
+        },
+        {
+          "within": 31,
+          "plus2": 0,
+          "plus3": 0,
+          "meanSeconds": -6
+        },
+        {
+          "within": 31,
+          "plus2": 0,
+          "plus3": 0,
+          "meanSeconds": -3
+        },
+        {
+          "within": 31,
+          "plus2": 0,
+          "plus3": 0,
+          "meanSeconds": 38
+        }
+      ],
+      "conflicts": {
+        "base": 0,
+        "raw": 0,
+        "jpl": 0,
+        "py": 0
+      },
+      "best": {
+        "seconds": 0,
+        "within": 31
+      }
+    },
+    {
+      "days": 30,
+      "counts": [
+        {
+          "within": 30,
+          "plus2": 0,
+          "plus3": 0,
+          "meanSeconds": -41
+        },
+        {
+          "within": 30,
+          "plus2": 0,
+          "plus3": 0,
+          "meanSeconds": 3
+        },
+        {
+          "within": 30,
+          "plus2": 0,
+          "plus3": 0,
+          "meanSeconds": 2
+        },
+        {
+          "within": 30,
+          "plus2": 0,
+          "plus3": 0,
+          "meanSeconds": 56
+        }
+      ],
+      "conflicts": {
+        "base": 0,
+        "raw": 0,
+        "jpl": 0,
+        "py": 0
+      },
+      "best": {
+        "seconds": 0,
+        "within": 30
+      }
+    },
+    {
+      "days": 31,
+      "counts": [
+        {
+          "within": 31,
+          "plus2": 0,
+          "plus3": 0,
+          "meanSeconds": -31
+        },
+        {
+          "within": 31,
+          "plus2": 0,
+          "plus3": 0,
+          "meanSeconds": 8
+        },
+        {
+          "within": 31,
+          "plus2": 0,
+          "plus3": 0,
+          "meanSeconds": 1
+        },
+        {
+          "within": 31,
+          "plus2": 0,
+          "plus3": 0,
+          "meanSeconds": 42
+        }
+      ],
+      "conflicts": {
+        "base": 0,
+        "raw": 0,
+        "jpl": 0,
+        "py": 0
+      },
+      "best": {
+        "seconds": 0,
+        "within": 31
+      }
+    },
+    {
+      "days": 30,
+      "counts": [
+        {
+          "within": 27,
+          "plus2": 3,
+          "plus3": 0,
+          "meanSeconds": 42
+        },
+        {
+          "within": 30,
+          "plus2": 0,
+          "plus3": 0,
+          "meanSeconds": 17
+        },
+        {
+          "within": 30,
+          "plus2": 0,
+          "plus3": 0,
+          "meanSeconds": 0
+        },
+        {
+          "within": 30,
+          "plus2": 0,
+          "plus3": 0,
+          "meanSeconds": 30
+        }
+      ],
+      "conflicts": {
+        "base": 0,
+        "raw": 0,
+        "jpl": 0,
+        "py": 0
+      },
+      "best": {
+        "seconds": 15,
+        "within": 30
+      }
+    },
+    {
+      "days": 31,
+      "counts": [
+        {
+          "within": 4,
+          "plus2": 22,
+          "plus3": 5,
+          "meanSeconds": 121
+        },
+        {
+          "within": 31,
+          "plus2": 0,
+          "plus3": 0,
+          "meanSeconds": 16
+        },
+        {
+          "within": 31,
+          "plus2": 0,
+          "plus3": 0,
+          "meanSeconds": 2
+        },
+        {
+          "within": 31,
+          "plus2": 0,
+          "plus3": 0,
+          "meanSeconds": 14
+        }
+      ],
+      "conflicts": {
+        "base": 5,
+        "raw": 1,
+        "jpl": 1,
+        "py": 1
+      },
+      "best": {
+        "seconds": 62,
+        "within": 29
+      }
+    },
+    {
+      "days": 31,
+      "counts": [
+        {
+          "within": 0,
+          "plus2": 24,
+          "plus3": 7,
+          "meanSeconds": 132
+        },
+        {
+          "within": 31,
+          "plus2": 0,
+          "plus3": 0,
+          "meanSeconds": 8
+        },
+        {
+          "within": 31,
+          "plus2": 0,
+          "plus3": 0,
+          "meanSeconds": 0
+        },
+        {
+          "within": 31,
+          "plus2": 0,
+          "plus3": 0,
+          "meanSeconds": 22
+        }
+      ],
+      "conflicts": {
+        "base": 7,
+        "raw": 2,
+        "jpl": 2,
+        "py": 2
+      },
+      "best": {
+        "seconds": 61,
+        "within": 26
+      }
+    },
+    {
+      "days": 30,
+      "counts": [
+        {
+          "within": 0,
+          "plus2": 29,
+          "plus3": 1,
+          "meanSeconds": 120
+        },
+        {
+          "within": 30,
+          "plus2": 0,
+          "plus3": 0,
+          "meanSeconds": 1
+        },
+        {
+          "within": 30,
+          "plus2": 0,
+          "plus3": 0,
+          "meanSeconds": 1
+        },
+        {
+          "within": 30,
+          "plus2": 0,
+          "plus3": 0,
+          "meanSeconds": 32
+        }
+      ],
+      "conflicts": {
+        "base": 2,
+        "raw": 0,
+        "jpl": 0,
+        "py": 0
+      },
+      "best": {
+        "seconds": 59,
+        "within": 29
+      }
+    },
+    {
+      "days": 31,
+      "counts": [
+        {
+          "within": 7,
+          "plus2": 24,
+          "plus3": 0,
+          "meanSeconds": 106
+        },
+        {
+          "within": 31,
+          "plus2": 0,
+          "plus3": 0,
+          "meanSeconds": -9
+        },
+        {
+          "within": 31,
+          "plus2": 0,
+          "plus3": 0,
+          "meanSeconds": -2
+        },
+        {
+          "within": 31,
+          "plus2": 0,
+          "plus3": 0,
+          "meanSeconds": 17
+        }
+      ],
+      "conflicts": {
+        "base": 0,
+        "raw": 0,
+        "jpl": 0,
+        "py": 0
+      },
+      "best": {
+        "seconds": 48,
+        "within": 31
+      }
+    },
+    {
+      "days": 30,
+      "counts": [
+        {
+          "within": 10,
+          "plus2": 20,
+          "plus3": 0,
+          "meanSeconds": 93
+        },
+        {
+          "within": 30,
+          "plus2": 0,
+          "plus3": 0,
+          "meanSeconds": -18
+        },
+        {
+          "within": 30,
+          "plus2": 0,
+          "plus3": 0,
+          "meanSeconds": 2
+        },
+        {
+          "within": 29,
+          "plus2": 1,
+          "plus3": 0,
+          "meanSeconds": 69
+        }
+      ],
+      "conflicts": {
+        "base": 1,
+        "raw": 0,
+        "jpl": 0,
+        "py": 0
+      },
+      "best": {
+        "seconds": 36,
+        "within": 30
+      }
+    },
+    {
+      "days": 31,
+      "counts": [
+        {
+          "within": 28,
+          "plus2": 3,
+          "plus3": 0,
+          "meanSeconds": 55
+        },
+        {
+          "within": 31,
+          "plus2": 0,
+          "plus3": 0,
+          "meanSeconds": -22
+        },
+        {
+          "within": 31,
+          "plus2": 0,
+          "plus3": 0,
+          "meanSeconds": -3
+        },
+        {
+          "within": 31,
+          "plus2": 0,
+          "plus3": 0,
+          "meanSeconds": 43
+        }
+      ],
+      "conflicts": {
+        "base": 2,
+        "raw": 0,
+        "jpl": 0,
+        "py": 0
+      },
+      "best": {
+        "seconds": 7,
+        "within": 31
+      }
+    }
+  ]
+}

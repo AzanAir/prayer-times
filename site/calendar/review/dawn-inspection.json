@@ -2,20 +2,20 @@
   "full": {
     "days": 18993,
     "direct": 14315,
-    "absent": 4670,
-    "uncertain": 15,
-    "withheld": 7,
+    "absent": 4677,
+    "uncertain": 1,
+    "withheld": 0,
     "spurious": 0,
     "missed": 0,
     "matched": [
-      14308,
-      14308,
-      14308
+      14315,
+      14315,
+      14315
     ],
     "gain": [
-      2284,
-      2095,
-      2048
+      2291,
+      2102,
+      2055
     ],
     "loss": [
       0,
@@ -27,20 +27,20 @@
   "changed": {
     "days": 836,
     "direct": 800,
-    "absent": 32,
-    "uncertain": 8,
-    "withheld": 4,
+    "absent": 35,
+    "uncertain": 1,
+    "withheld": 0,
     "spurious": 0,
     "missed": 0,
     "matched": [
-      796,
-      796,
-      796
+      800,
+      800,
+      800
     ],
     "gain": [
-      176,
-      32,
-      12
+      180,
+      36,
+      16
     ],
     "loss": [
       0,
@@ -53,8 +53,8 @@
     "2025": {
       "days": 224,
       "direct": 214,
-      "absent": 9,
-      "uncertain": 1,
+      "absent": 10,
+      "uncertain": 0,
       "withheld": 0,
       "spurious": 0,
       "missed": 0,
@@ -78,20 +78,20 @@
     "2026": {
       "days": 231,
       "direct": 222,
-      "absent": 8,
-      "uncertain": 4,
-      "withheld": 3,
+      "absent": 9,
+      "uncertain": 0,
+      "withheld": 0,
       "spurious": 0,
       "missed": 0,
       "matched": [
-        219,
-        219,
-        219
+        222,
+        222,
+        222
       ],
       "gain": [
-        44,
-        7,
-        3
+        47,
+        10,
+        6
       ],
       "loss": [
         0,
@@ -104,19 +104,19 @@
       "days": 160,
       "direct": 152,
       "absent": 8,
-      "uncertain": 1,
-      "withheld": 1,
+      "uncertain": 0,
+      "withheld": 0,
       "spurious": 0,
       "missed": 0,
       "matched": [
-        151,
-        151,
-        151
+        152,
+        152,
+        152
       ],
       "gain": [
-        32,
-        6,
-        2
+        33,
+        7,
+        3
       ],
       "loss": [
         0,
@@ -128,8 +128,8 @@
     "2028": {
       "days": 221,
       "direct": 212,
-      "absent": 7,
-      "uncertain": 2,
+      "absent": 8,
+      "uncertain": 1,
       "withheld": 0,
       "spurious": 0,
       "missed": 0,

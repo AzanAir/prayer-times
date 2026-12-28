@@ -8,7 +8,8 @@ the order of adjusted, rounded events before selecting a polar substitute.
 The optional Singapore profile applies Adhan JS upward rounding and its one-minute Dhuhr adjustment in the ordering check and output.
 The JAKIM and Kemenag profiles also use directional minute rounding in that check.
 AzanAir also retries a local day with only Asr substituted in the optional
-Moonsighting method 2 profile.
+Moonsighting method 2 profile. Seasonal twilight bounds use the local
+calendar date independently of the UTC solar day at the date line.
 
 The 2026 Malaysian zone trial converts candidate coordinates from
 [Batoul Apps Adhan](https://github.com/batoulapps/Adhan/blob/3636315555304e133e0c7d110974f2a4156284a3/References/Malaysia/locations.csv)

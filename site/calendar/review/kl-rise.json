@@ -1,0 +1,489 @@
+{
+  "years": [
+    {
+      "year": 2020,
+      "zone": "WLY01",
+      "supported": true,
+      "days": 366,
+      "jplApi": [
+        308,
+        366,
+        366,
+        366
+      ],
+      "pyApi": [
+        308,
+        366,
+        366,
+        366
+      ],
+      "modelApi": [
+        309,
+        366,
+        366,
+        366
+      ],
+      "url": "https://muftiwp.gov.my/images/falak/takwim/jadual-waktu-solat/KL-dan-Putrajaya/JADUAL-WAKTU-SOLAT-WPKLPTJ-2020.pdf",
+      "modelPrint": [
+        309,
+        366,
+        366,
+        366
+      ],
+      "jplPrint": [
+        308,
+        366,
+        366,
+        366
+      ],
+      "sameFloor": 362,
+      "loss": 0,
+      "gain": 0
+    },
+    {
+      "year": 2020,
+      "zone": "SGR01",
+      "supported": true,
+      "days": 366,
+      "jplApi": [
+        344,
+        366,
+        366,
+        366
+      ],
+      "pyApi": [
+        344,
+        366,
+        366,
+        366
+      ],
+      "modelApi": [
+        342,
+        366,
+        366,
+        366
+      ],
+      "sameFloor": 366,
+      "loss": 0,
+      "gain": 0
+    },
+    {
+      "year": 2021,
+      "zone": "WLY01",
+      "supported": true,
+      "days": 365,
+      "jplApi": [
+        312,
+        363,
+        363,
+        363
+      ],
+      "pyApi": [
+        313,
+        363,
+        363,
+        363
+      ],
+      "modelApi": [
+        314,
+        363,
+        363,
+        363
+      ],
+      "url": "https://muftiwp.gov.my/images/falak/takwim/jadual-waktu-solat/KL-dan-Putrajaya/Jadual-Waktu-Solat-WPKL-PTJ-2021.pdf",
+      "modelPrint": [
+        316,
+        365,
+        365,
+        365
+      ],
+      "jplPrint": [
+        314,
+        365,
+        365,
+        365
+      ],
+      "sameFloor": 364,
+      "loss": 0,
+      "gain": 0
+    },
+    {
+      "year": 2021,
+      "zone": "SGR01",
+      "supported": true,
+      "days": 365,
+      "jplApi": [
+        345,
+        365,
+        365,
+        365
+      ],
+      "pyApi": [
+        345,
+        365,
+        365,
+        365
+      ],
+      "modelApi": [
+        347,
+        365,
+        365,
+        365
+      ],
+      "sameFloor": 365,
+      "loss": 0,
+      "gain": 0
+    },
+    {
+      "year": 2022,
+      "zone": "WLY01",
+      "supported": true,
+      "days": 365,
+      "jplApi": [
+        317,
+        365,
+        365,
+        365
+      ],
+      "pyApi": [
+        317,
+        365,
+        365,
+        365
+      ],
+      "modelApi": [
+        320,
+        365,
+        365,
+        365
+      ],
+      "url": "https://muftiwp.gov.my/images/falak/takwim/jadual-waktu-solat/KL-dan-Putrajaya/JADUAL-WAKTU-SOLAT-WPKLPTJ-2022.pdf",
+      "modelPrint": [
+        320,
+        365,
+        365,
+        365
+      ],
+      "jplPrint": [
+        317,
+        365,
+        365,
+        365
+      ],
+      "sameFloor": 365,
+      "loss": 0,
+      "gain": 0
+    },
+    {
+      "year": 2022,
+      "zone": "SGR01",
+      "supported": false,
+      "days": 365,
+      "jplApi": [
+        68,
+        257,
+        365,
+        365
+      ],
+      "pyApi": [
+        68,
+        257,
+        365,
+        365
+      ],
+      "modelApi": [
+        68,
+        259,
+        365,
+        365
+      ],
+      "sameFloor": 365,
+      "loss": 2,
+      "gain": 0
+    },
+    {
+      "year": 2023,
+      "zone": "WLY01",
+      "supported": true,
+      "days": 365,
+      "jplApi": [
+        307,
+        365,
+        365,
+        365
+      ],
+      "pyApi": [
+        307,
+        365,
+        365,
+        365
+      ],
+      "modelApi": [
+        306,
+        365,
+        365,
+        365
+      ],
+      "url": "https://muftiwp.gov.my/images/falak/takwim/jadual-waktu-solat/KL-dan-Putrajaya/JADUAL-WAKTU-SOLAT-WPKLPTJ-2023.pdf",
+      "modelPrint": [
+        306,
+        365,
+        365,
+        365
+      ],
+      "jplPrint": [
+        307,
+        365,
+        365,
+        365
+      ],
+      "sameFloor": 365,
+      "loss": 0,
+      "gain": 0
+    },
+    {
+      "year": 2023,
+      "zone": "SGR01",
+      "supported": true,
+      "days": 365,
+      "jplApi": [
+        338,
+        365,
+        365,
+        365
+      ],
+      "pyApi": [
+        338,
+        365,
+        365,
+        365
+      ],
+      "modelApi": [
+        336,
+        365,
+        365,
+        365
+      ],
+      "sameFloor": 365,
+      "loss": 0,
+      "gain": 0
+    },
+    {
+      "year": 2024,
+      "zone": "WLY01",
+      "supported": true,
+      "days": 366,
+      "jplApi": [
+        304,
+        366,
+        366,
+        366
+      ],
+      "pyApi": [
+        304,
+        366,
+        366,
+        366
+      ],
+      "modelApi": [
+        304,
+        366,
+        366,
+        366
+      ],
+      "url": "https://muftiwp.gov.my/images/falak/takwim/jadual-waktu-solat/KL-dan-Putrajaya/JADUAL-WAKTU-SOLAT-WPKLPTJ-2024.pdf",
+      "modelPrint": [
+        304,
+        366,
+        366,
+        366
+      ],
+      "jplPrint": [
+        304,
+        366,
+        366,
+        366
+      ],
+      "sameFloor": 366,
+      "loss": 0,
+      "gain": 0
+    },
+    {
+      "year": 2024,
+      "zone": "SGR01",
+      "supported": true,
+      "days": 366,
+      "jplApi": [
+        348,
+        366,
+        366,
+        366
+      ],
+      "pyApi": [
+        348,
+        366,
+        366,
+        366
+      ],
+      "modelApi": [
+        345,
+        366,
+        366,
+        366
+      ],
+      "sameFloor": 366,
+      "loss": 0,
+      "gain": 0
+    },
+    {
+      "year": 2025,
+      "zone": "WLY01",
+      "supported": true,
+      "days": 365,
+      "jplApi": [
+        311,
+        365,
+        365,
+        365
+      ],
+      "pyApi": [
+        311,
+        365,
+        365,
+        365
+      ],
+      "modelApi": [
+        310,
+        365,
+        365,
+        365
+      ],
+      "url": "https://www.muftiwp.gov.my/images/falak/takwim/jadual-waktu-solat/KL-dan-Putrajaya/JADUAL-WAKTU-SOLAT-WPKLPTJ-2025.pdf",
+      "modelPrint": [
+        310,
+        365,
+        365,
+        365
+      ],
+      "jplPrint": [
+        311,
+        365,
+        365,
+        365
+      ],
+      "sameFloor": 365,
+      "loss": 0,
+      "gain": 0
+    },
+    {
+      "year": 2025,
+      "zone": "SGR01",
+      "supported": true,
+      "days": 365,
+      "jplApi": [
+        346,
+        365,
+        365,
+        365
+      ],
+      "pyApi": [
+        346,
+        365,
+        365,
+        365
+      ],
+      "modelApi": [
+        346,
+        365,
+        365,
+        365
+      ],
+      "sameFloor": 365,
+      "loss": 0,
+      "gain": 0
+    },
+    {
+      "year": 2026,
+      "zone": "WLY01",
+      "supported": true,
+      "days": 365,
+      "jplApi": [
+        316,
+        365,
+        365,
+        365
+      ],
+      "pyApi": [
+        315,
+        365,
+        365,
+        365
+      ],
+      "modelApi": [
+        315,
+        365,
+        365,
+        365
+      ],
+      "url": "https://muftiwp.gov.my/images/falak/takwim/jadual-waktu-solat/KL-dan-Putrajaya/JADUAL_WAKTU_SOLAT_2026_WP_KL_PUTRAJAYA.pdf",
+      "modelPrint": [
+        315,
+        365,
+        365,
+        365
+      ],
+      "jplPrint": [
+        316,
+        365,
+        365,
+        365
+      ],
+      "sameFloor": 364,
+      "loss": 0,
+      "gain": 0
+    },
+    {
+      "year": 2026,
+      "zone": "SGR01",
+      "supported": true,
+      "days": 365,
+      "jplApi": [
+        349,
+        365,
+        365,
+        365
+      ],
+      "pyApi": [
+        349,
+        365,
+        365,
+        365
+      ],
+      "modelApi": [
+        349,
+        365,
+        365,
+        365
+      ],
+      "sameFloor": 365,
+      "loss": 0,
+      "gain": 0
+    }
+  ],
+  "conflicts": [
+    {
+      "date": "2021-02-11",
+      "apiMinusPrint": -10,
+      "modelMinusPrint": 0,
+      "jplSeconds": 54.59,
+      "pySeconds": 54.44
+    },
+    {
+      "date": "2021-03-20",
+      "apiMinusPrint": -6,
+      "modelMinusPrint": 0,
+      "jplSeconds": 15.01,
+      "pySeconds": 14.84
+    }
+  ]
+}

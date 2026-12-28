@@ -1,0 +1,250 @@
+{
+  "kernel": "DE421",
+  "skyfield": "1.55",
+  "all": {
+    "count": 22,
+    "solarExact": 22,
+    "solarWithinOne": 22,
+    "ephemExact": 22,
+    "maxSolarSeconds": 29.911,
+    "maxEphemSeconds": 0.1267
+  },
+  "fajr": {
+    "count": 14,
+    "solarExact": 14,
+    "solarWithinOne": 14,
+    "ephemExact": 14,
+    "maxSolarSeconds": 29.911,
+    "maxEphemSeconds": 0.125
+  },
+  "isha": {
+    "count": 8,
+    "solarExact": 8,
+    "solarWithinOne": 8,
+    "ephemExact": 8,
+    "maxSolarSeconds": 24.3401,
+    "maxEphemSeconds": 0.1267
+  },
+  "rows": [
+    {
+      "id": "64C6Y",
+      "date": "2027-05-19",
+      "key": "fajr",
+      "angle": 18,
+      "solarMinusJplSeconds": 29.911,
+      "ephemMinusJplSeconds": 0.125,
+      "solarMinusJplMinutes": 0,
+      "ephemMinusJplMinutes": 0
+    },
+    {
+      "id": "64C6Y",
+      "date": "2027-06-03",
+      "key": "fajr",
+      "angle": 18,
+      "solarMinusJplSeconds": -24.0426,
+      "ephemMinusJplSeconds": 0.1047,
+      "solarMinusJplMinutes": 0,
+      "ephemMinusJplMinutes": 0
+    },
+    {
+      "id": "64C6Y",
+      "date": "2027-06-06",
+      "key": "fajr",
+      "angle": 18,
+      "solarMinusJplSeconds": -19.8265,
+      "ephemMinusJplSeconds": 0.1005,
+      "solarMinusJplMinutes": 0,
+      "ephemMinusJplMinutes": 0
+    },
+    {
+      "id": "64C6Y",
+      "date": "2027-06-23",
+      "key": "fajr",
+      "angle": 18,
+      "solarMinusJplSeconds": -26.8498,
+      "ephemMinusJplSeconds": 0.0991,
+      "solarMinusJplMinutes": 0,
+      "ephemMinusJplMinutes": 0
+    },
+    {
+      "id": "64C6Y",
+      "date": "2027-07-01",
+      "key": "fajr",
+      "angle": 18,
+      "solarMinusJplSeconds": -26.0947,
+      "ephemMinusJplSeconds": 0.1059,
+      "solarMinusJplMinutes": 0,
+      "ephemMinusJplMinutes": 0
+    },
+    {
+      "id": "64C6Y",
+      "date": "2027-07-06",
+      "key": "fajr",
+      "angle": 18,
+      "solarMinusJplSeconds": -28.3788,
+      "ephemMinusJplSeconds": 0.111,
+      "solarMinusJplMinutes": 0,
+      "ephemMinusJplMinutes": 0
+    },
+    {
+      "id": "64C6Y",
+      "date": "2027-07-07",
+      "key": "fajr",
+      "angle": 18,
+      "solarMinusJplSeconds": -24.2758,
+      "ephemMinusJplSeconds": 0.1124,
+      "solarMinusJplMinutes": 0,
+      "ephemMinusJplMinutes": 0
+    },
+    {
+      "id": "64C6Y",
+      "date": "2027-07-08",
+      "key": "fajr",
+      "angle": 18,
+      "solarMinusJplSeconds": -22.4349,
+      "ephemMinusJplSeconds": 0.1146,
+      "solarMinusJplMinutes": 0,
+      "ephemMinusJplMinutes": 0
+    },
+    {
+      "id": "64C6Y",
+      "date": "2027-07-09",
+      "key": "fajr",
+      "angle": 18,
+      "solarMinusJplSeconds": -22.7609,
+      "ephemMinusJplSeconds": 0.1172,
+      "solarMinusJplMinutes": 0,
+      "ephemMinusJplMinutes": 0
+    },
+    {
+      "id": "64C6Y",
+      "date": "2027-07-10",
+      "key": "fajr",
+      "angle": 18,
+      "solarMinusJplSeconds": -25.1582,
+      "ephemMinusJplSeconds": 0.1198,
+      "solarMinusJplMinutes": 0,
+      "ephemMinusJplMinutes": 0
+    },
+    {
+      "id": "64C6Y",
+      "date": "2027-07-11",
+      "key": "fajr",
+      "angle": 18,
+      "solarMinusJplSeconds": -29.5309,
+      "ephemMinusJplSeconds": 0.1218,
+      "solarMinusJplMinutes": 0,
+      "ephemMinusJplMinutes": 0
+    },
+    {
+      "id": "BUN4C",
+      "date": "2027-05-15",
+      "key": "isha",
+      "angle": 16,
+      "solarMinusJplSeconds": 19.411,
+      "ephemMinusJplSeconds": 0.0625,
+      "solarMinusJplMinutes": 0,
+      "ephemMinusJplMinutes": 0
+    },
+    {
+      "id": "BUN4C",
+      "date": "2027-05-20",
+      "key": "isha",
+      "angle": 16,
+      "solarMinusJplSeconds": 24.3401,
+      "ephemMinusJplSeconds": 0.0645,
+      "solarMinusJplMinutes": 0,
+      "ephemMinusJplMinutes": 0
+    },
+    {
+      "id": "BUN4C",
+      "date": "2027-06-17",
+      "key": "isha",
+      "angle": 16,
+      "solarMinusJplSeconds": 0.1042,
+      "ephemMinusJplSeconds": 0.1028,
+      "solarMinusJplMinutes": 0,
+      "ephemMinusJplMinutes": 0
+    },
+    {
+      "id": "BUN4C",
+      "date": "2027-06-22",
+      "key": "fajr",
+      "angle": 18,
+      "solarMinusJplSeconds": -16.8328,
+      "ephemMinusJplSeconds": 0.095,
+      "solarMinusJplMinutes": 0,
+      "ephemMinusJplMinutes": 0
+    },
+    {
+      "id": "BUN4C",
+      "date": "2027-07-30",
+      "key": "isha",
+      "angle": 16,
+      "solarMinusJplSeconds": -12.5481,
+      "ephemMinusJplSeconds": 0.0463,
+      "solarMinusJplMinutes": 0,
+      "ephemMinusJplMinutes": 0
+    },
+    {
+      "id": "SHJ5L",
+      "date": "2027-04-28",
+      "key": "isha",
+      "angle": 16,
+      "solarMinusJplSeconds": 17.7895,
+      "ephemMinusJplSeconds": 0.124,
+      "solarMinusJplMinutes": 0,
+      "ephemMinusJplMinutes": 0
+    },
+    {
+      "id": "SHJ5L",
+      "date": "2027-05-05",
+      "key": "isha",
+      "angle": 16,
+      "solarMinusJplSeconds": -5.97,
+      "ephemMinusJplSeconds": 0.1259,
+      "solarMinusJplMinutes": 0,
+      "ephemMinusJplMinutes": 0
+    },
+    {
+      "id": "SHJ5L",
+      "date": "2027-05-12",
+      "key": "isha",
+      "angle": 16,
+      "solarMinusJplSeconds": 11.1896,
+      "ephemMinusJplSeconds": 0.1267,
+      "solarMinusJplMinutes": 0,
+      "ephemMinusJplMinutes": 0
+    },
+    {
+      "id": "SHJ5L",
+      "date": "2027-05-19",
+      "key": "isha",
+      "angle": 16,
+      "solarMinusJplSeconds": 5.5412,
+      "ephemMinusJplSeconds": 0.1266,
+      "solarMinusJplMinutes": 0,
+      "ephemMinusJplMinutes": 0
+    },
+    {
+      "id": "Z9DYF",
+      "date": "2027-05-30",
+      "key": "fajr",
+      "angle": 18,
+      "solarMinusJplSeconds": 7.2891,
+      "ephemMinusJplSeconds": 0.0735,
+      "solarMinusJplMinutes": 0,
+      "ephemMinusJplMinutes": 0
+    },
+    {
+      "id": "Z9DYF",
+      "date": "2027-06-08",
+      "key": "fajr",
+      "angle": 18,
+      "solarMinusJplSeconds": -13.999,
+      "ephemMinusJplSeconds": 0.0106,
+      "solarMinusJplMinutes": 0,
+      "ephemMinusJplMinutes": 0
+    }
+  ]
+}

@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { calculatePrayerEvents, calculateDiyanetEstimate, methods } from "../dist/index.js";
 import points from "./study-points.json" with {type:"json"};
 import { calendarPoint, publisherSites } from "./calendar-point.mjs";
+import {verifyStarts} from "./isna-columns.mjs";
 const diagnostic=[];
 const [method,folder,catalog,diagnosticPath]=process.argv.slice(2);
 assert.ok([...methods,"diyanet"].includes(method));
@@ -64,7 +65,12 @@ if(method==="diyanet"){
 }else{
   const path=join(folder,method+".csv");
   const names=new Map(read(new URL("../../location-catalog/locations.json",import.meta.url)).map(p=>[p.id,p.city]));
-  for(const line of readFileSync(path,"utf8").trim().split(/\r?\n/)){
+  const lines=readFileSync(path,"utf8").trim().split(/\r?\n/);
+  if(method==="isna")verifyStarts("kingston",lines.map(line=>{
+    const [date,...fields]=line.split(",");
+    return [date,...fields.slice(0,6).map(minute)];
+  }));
+  for(const line of lines){
     const [date,...fields]=line.split(",");
     const [id,lat,lon,tz]=fields.slice(6);
     assert.ok(fields.length===6||fields.length===10);

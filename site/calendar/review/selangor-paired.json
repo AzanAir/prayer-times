@@ -1,0 +1,379 @@
+{
+  "source": "PyEphem 4.2.1",
+  "variants": [
+    "three points",
+    "west minus two minutes",
+    "east latitude plus one degree"
+  ],
+  "years": [
+    {
+      "year": 2020,
+      "days": 366,
+      "digests": [
+        "5ce4a8917f5cd6d0c8801f4391e1f86d19dab2f5b6bbd4679c6bd7ca3fc96a01",
+        "8ae4cc312cfb11eba47a4837d0235561385388b8c7d5dbf447f740be9fd27878"
+      ],
+      "same": [
+        366,
+        149,
+        366,
+        366,
+        366,
+        366
+      ],
+      "later": 0,
+      "earlierByTwo": 5,
+      "minSeparation": 0.18479454098269343,
+      "maxSeparation": 0.8512790570966899,
+      "impossible": [
+        5,
+        202,
+        224
+      ],
+      "robust": [
+        5,
+        173,
+        204
+      ],
+      "exact": [
+        290,
+        81,
+        68
+      ],
+      "rawMisses": 0,
+      "federalMisses": 0,
+      "sameOtherFive": 366,
+      "months": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5
+      ]
+    },
+    {
+      "year": 2021,
+      "days": 365,
+      "digests": [
+        "bfa5058ad11bb23d9d8053d20e32b2ff2f66b3e62b270cd76c2e64380de0ac15",
+        "a4be1c1a8ff38950c27d942ecfee570b7d67f0233e5782d15727ffd5f48d5905"
+      ],
+      "same": [
+        365,
+        150,
+        365,
+        365,
+        363,
+        365
+      ],
+      "later": 2,
+      "earlierByTwo": 1,
+      "minSeparation": 0.18477751524187624,
+      "maxSeparation": 0.8494290977250785,
+      "impossible": [
+        3,
+        201,
+        224
+      ],
+      "robust": [
+        3,
+        172,
+        202
+      ],
+      "exact": [
+        301,
+        84,
+        64
+      ],
+      "rawMisses": 0,
+      "federalMisses": 2,
+      "sameOtherFive": 363,
+      "months": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "federalPrint": {
+        "changed": 2,
+        "impossible": 1,
+        "misses": 0
+      }
+    },
+    {
+      "year": 2022,
+      "days": 365,
+      "digests": [
+        "c73ba6c31aaa32c48c1d1a22440567c4936e12ba8be9235409de30cf64c0ebb0",
+        "cdcc359110146e4406fdfdc3a1470e8166e7d4bf91b4d0685208f41426aad89c"
+      ],
+      "same": [
+        365,
+        118,
+        365,
+        364,
+        365,
+        365
+      ],
+      "later": 48,
+      "earlierByTwo": 87,
+      "minSeparation": 0.18478007172234356,
+      "maxSeparation": 0.8496647235006094,
+      "impossible": [
+        135,
+        3,
+        16
+      ],
+      "robust": [
+        135,
+        0,
+        0
+      ],
+      "exact": [
+        99,
+        230,
+        303
+      ],
+      "rawMisses": 108,
+      "federalMisses": 0,
+      "sameOtherFive": 364,
+      "months": [
+        16,
+        4,
+        0,
+        3,
+        23,
+        28,
+        23,
+        10,
+        0,
+        0,
+        11,
+        17
+      ]
+    },
+    {
+      "year": 2023,
+      "days": 365,
+      "digests": [
+        "296c7e4612d0fd2d083bf24cf90d0d097ca8a6148aa8ef442e720c347813c66f",
+        "92bd2542500ed77ec9aab6e39d5b6f7942035ee62bef59aa75ef39593860523b"
+      ],
+      "same": [
+        365,
+        153,
+        365,
+        365,
+        365,
+        365
+      ],
+      "later": 0,
+      "earlierByTwo": 1,
+      "minSeparation": 0.1847617991734296,
+      "maxSeparation": 0.8514863101299852,
+      "impossible": [
+        1,
+        201,
+        226
+      ],
+      "robust": [
+        1,
+        173,
+        202
+      ],
+      "exact": [
+        296,
+        75,
+        65
+      ],
+      "rawMisses": 0,
+      "federalMisses": 0,
+      "sameOtherFive": 365,
+      "months": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "year": 2024,
+      "days": 366,
+      "digests": [
+        "f517af6dd3b75d5a327f7b5ddeae58d52e987a3231b173ba3628236879aa3789",
+        "dd057a5d9c785f5257b7583d1ee9eef77aa9688fc7a15cf7397c428396c78259"
+      ],
+      "same": [
+        366,
+        169,
+        366,
+        366,
+        366,
+        366
+      ],
+      "later": 0,
+      "earlierByTwo": 2,
+      "minSeparation": 0.18475886550731957,
+      "maxSeparation": 0.8514825068414211,
+      "impossible": [
+        2,
+        206,
+        232
+      ],
+      "robust": [
+        2,
+        176,
+        210
+      ],
+      "exact": [
+        298,
+        72,
+        60
+      ],
+      "rawMisses": 0,
+      "federalMisses": 0,
+      "sameOtherFive": 366,
+      "months": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "year": 2025,
+      "days": 365,
+      "digests": [
+        "6ee9ca7acedc322cf27224ed03d944a8e5842056a28ba92a8795503add3f9a29",
+        "d6771b9b6a652eacf83460ab9f177efb635791bf8eb04f4e217f51360e8b9fc3"
+      ],
+      "same": [
+        365,
+        162,
+        365,
+        365,
+        365,
+        365
+      ],
+      "later": 0,
+      "earlierByTwo": 0,
+      "minSeparation": 0.18475781776942313,
+      "maxSeparation": 0.8496355125680566,
+      "impossible": [
+        0,
+        204,
+        230
+      ],
+      "robust": [
+        0,
+        176,
+        207
+      ],
+      "exact": [
+        306,
+        92,
+        71
+      ],
+      "rawMisses": 0,
+      "federalMisses": 0,
+      "sameOtherFive": 365,
+      "months": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "year": 2026,
+      "days": 365,
+      "digests": [
+        "56848f69ba3a121ced406571d2b33f6abfe12705326ae6e757aa0546dd2e70da",
+        "2618901300445f925e757ddd3c1c83dcc27787d85ce8a879353803cf109e7549"
+      ],
+      "same": [
+        365,
+        166,
+        365,
+        365,
+        365,
+        365
+      ],
+      "later": 0,
+      "earlierByTwo": 0,
+      "minSeparation": 0.18477501114830375,
+      "maxSeparation": 0.8494026947300881,
+      "impossible": [
+        0,
+        200,
+        226
+      ],
+      "robust": [
+        0,
+        172,
+        202
+      ],
+      "exact": [
+        305,
+        88,
+        70
+      ],
+      "rawMisses": 0,
+      "federalMisses": 0,
+      "sameOtherFive": 365,
+      "months": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

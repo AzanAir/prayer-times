@@ -52,6 +52,10 @@ export default class CalculationParameters {
   // How seconds are rounded when calculating prayer times
   rounding: ValueOf<typeof Rounding> = Rounding.Nearest;
 
+  // Civil date minus solar calculation date, in days. Retain the same
+  // offset when testing a nearby calendar day for polar substitution.
+  seasonalDayOffset = 0;
+
   // Used by the MoonsightingCommittee method to determine how to calculate Isha
   shafaq: ValueOf<typeof Shafaq> = Shafaq.General;
 

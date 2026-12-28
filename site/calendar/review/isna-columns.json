@@ -1,0 +1,107 @@
+{
+  "kingston": {
+    "days": 365,
+    "columns": [
+      "fajr",
+      "sunrise",
+      "dhuhr",
+      "asr",
+      "maghrib",
+      "isha"
+    ],
+    "excluded": [
+      "ICK"
+    ],
+    "verified": 2190,
+    "sha256": "88077ffe041ac68858dfaa87c09bddd0d2258ce1cdad3746530f6ce2194e8f1c",
+    "sources": [
+      {
+        "file": "ISK-Prayer-Timings-January-2026.pdf",
+        "sha256": "7a17d1653ef80afb23d23b8a09f8f77aa0171344e9340f0329f6e2d906d9ea01"
+      },
+      {
+        "file": "ISK-Prayer-Timings-February-2026.pdf",
+        "sha256": "f7a638d0e62e1ba1c4dd3a35ef2e5c6222a3da12693419e31678e6d1fc8796f4"
+      },
+      {
+        "file": "ISK-Prayer-Timings-March-2026.pdf",
+        "sha256": "1e30f1661e5d4d0932296319a26ba5749d3fda5396e8f219aa278fae29f6b2a0"
+      },
+      {
+        "file": "ISK-Prayer-Timings-April-2026.pdf",
+        "sha256": "547e3e2800fe65bcdfd6d82672530601687842a4756aa90dbf228da73222fe6b"
+      },
+      {
+        "file": "ISK-Prayer-Timings-May-2026.pdf",
+        "sha256": "bc0228abce015b8e0422e234d5df270c41d29d740b568c495a8fe1739d4dec9c"
+      },
+      {
+        "file": "ISK-Prayer-Timings-June-2026.pdf",
+        "sha256": "71557c7d4b2023f983cb9a26509c9bd009f7f831e917ea208102fd8df4a55f13"
+      },
+      {
+        "file": "ISK-Prayer-Timings-July-2026.pdf",
+        "sha256": "585e2e4295c1b127bacf789a60640b98373aa1b22d5e5d167ca1f6694d4dc1bf"
+      },
+      {
+        "file": "ISK-Prayer-Timings-August-2026.pdf",
+        "sha256": "85d63047b37b654789b120f1aa39f34d8ea609cea304656ad1679ea42f8a55a9"
+      },
+      {
+        "file": "ISK-Prayer-Timings-September-2026.pdf",
+        "sha256": "d190eb23f56871e10abcb53ab151c2575c8e82a5627b06aeb2ac4f038015b07b"
+      },
+      {
+        "file": "ISK-Prayer-Timings-October-2026.pdf",
+        "sha256": "0c79689376901c6f5d079dc0bfebeed2b9a1043f9e2cf0ea93a6519b95c74f67"
+      },
+      {
+        "file": "ISK-Prayer-Timings-November-2026.pdf",
+        "sha256": "74b7436d48c7a5c30807f48dbc11f9544c33b294844b79d43ad6d3bc6c4f2efe"
+      },
+      {
+        "file": "ISK-Prayer-Timings-December-2026.pdf",
+        "sha256": "6444aa21b1e3171682d10cc6521fc461b1b2119c18b64150bf4eda2528281d5b"
+      }
+    ]
+  },
+  "newark": {
+    "days": 365,
+    "columns": [
+      "fajr",
+      "sunrise"
+    ],
+    "excluded": [
+      "Iqama",
+      "Adhan"
+    ],
+    "verified": 730,
+    "sha256": "a41e370c5f7a9d9b103fcea1a7089e03ec8994ad19bd83a36c6837429424deed",
+    "sources": [
+      {
+        "file": "https://drive.google.com/file/d/163DvsujYEqHPqeL_AwvLp3ZRgKx3mCnr/view?usp=drive_link",
+        "sha256": "886cbe28caccd3d873dd37ab2b7e250f1fa46da0d056459ecd51f566fa40e314"
+      },
+      {
+        "file": "https://drive.google.com/file/d/1QwZp6RDheXCfsqC0m9aVBAJuI4XkjWOQ/view?usp=drive_link",
+        "sha256": "68242e15e24d291cb983225f044cf176cf93bf33c4e6f23b48c53589f8ff6e8c"
+      },
+      {
+        "file": "https://drive.google.com/file/d/1rTh4lsoqdBsV7_t13NNsxZqF3VbeW59g/view?usp=drive_link",
+        "sha256": "3c093e9c8eb4ca831b478bac1ea3c4ae34487389930d9052395859a9283d8e78"
+      },
+      {
+        "file": "https://drive.google.com/file/d/1Qi3sIdWmIcIE_7eeFE-vqHlMVOp0ze83/view?usp=drive_link",
+        "sha256": "156e99dfb47c614a79172550a313f2f693c4db2e1098d8632e70a6e29ab09b7b"
+      },
+      {
+        "file": "https://drive.google.com/file/d/1H-0S-rTGFP5c4dHUQaFpZz9Qp3WN6BN5/view?usp=drive_link",
+        "sha256": "77f8da7c8f682045d116247b289b245c0603ec319c69609440776a572b820a9e"
+      },
+      {
+        "file": "https://drive.google.com/file/d/1-tkxTcAwPSnK9zd2po8-M38JoJZ7EOGj/view?usp=drive_link",
+        "sha256": "3263ce158fa59c3452c7802a4a197164966107668deeacf5bdeb9e8e05def23e"
+      }
+    ]
+  }
+}

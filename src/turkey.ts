@@ -1,4 +1,4 @@
-import { twilightCrossing } from "./dawn-crossing.js";
+import { risingDawn, refinedCrossing } from "./dawn-crossing.js";
 // Independent experimental model. The authority-backed Diyanet method is separate.
 // Rule evidence: [solar angles](../docs/rules.md#solar) and [margins](../docs/rules.md#margins).
 // Diyanet proceedings, Aşıkkaya, pp. 222–223 (historical account):
@@ -56,14 +56,14 @@ export function missingModelDawn(day: number, lat: number, lon: number) {
 
 // Northern seasonal model, calibrated against the 2027 study. All values
 // remain fractional UTC minutes until the final event conversion.
-function seasonalYear(year: number, lat: number, lon: number, forceSeasonal: boolean, policy?: "seasonal", dawnClock?: OffsetResolver) {
+function seasonalYear(year: number, lat: number, lon: number, forceSeasonal: boolean, policy?: "seasonal", dawnClock?: OffsetResolver, movingSun = false, autumn = false) {
   const start = Date.UTC(year, 0, 1) / dayMs;
   const days = Date.UTC(year + 1, 0, 1) / dayMs - start;
   const raw = Array.from({ length: days }, (_, i) => solar(start + i, lat, lon, 16));
   const rows = raw.map(({ times }) => times.slice());
   const missingHorizon = rows.some(t => !Number.isFinite(t[1]) || !Number.isFinite(t[4]));
   const polar = missingHorizon && policy !== undefined && lat > 0;
-  const result = { start, lat, lon, rows, forceSeasonal, missingHorizon, polar, policy, dawnClock };
+  const result = { start, lat, lon, rows, forceSeasonal, missingHorizon, polar, policy, dawnClock, movingSun, autumn };
   if (missingHorizon && !polar) return result;
   if (polar) {
     // At polar night a shadow formula past the zenith limit can wrap to
@@ -105,7 +105,33 @@ function seasonalYear(year: number, lat: number, lon: number, forceSeasonal: boo
   // dawn. Where dawn always occurs, use the shortest night instead.
   const reference = shallow ? peak : first - 1;
   const [fajr, rise, , , set] = raw[reference].times;
-  const divisor = 48 * (1440 + rise - set) / (1440 + fajr - set);
+  const ratio = (dawn: number, sunrise: number, sunset: number) =>
+    48 * (1440 + sunrise - sunset) / (1440 + dawn - sunset);
+  const originalDivisor = ratio(fajr, rise, set);
+  let divisor = originalDivisor;
+  // Experimental only. Change the transfer ratio, never the missing-date mask.
+  // Leave one full minute of clearance at the last modelled dawn.
+  if (movingSun && !shallow && !missingHorizon && lat >= 48 && lat < 60 && reference > 0) {
+    const day = start + first;
+    const edge = raw[first];
+    const nearTangent = (18 - edge.depth) * 3600 <= 8.8 * Math.cos(18 * deg);
+    const next = nearTangent ? risingDawn(day, lat, lon) : undefined;
+    if (next?.status === "crossing") {
+      // Weight a grazing crossing by 2/3 and the lower transit by 1/3.
+      // The model's noon includes a five-minute margin.
+      const [, sunrise, noon, , sunset] = edge.times;
+      const dawn = (noon - 725 + 2 * (next.crossing - day * 1440)) / 3;
+      divisor = ratio(dawn, sunrise, sunset);
+    } else {
+      const lastDawn = risingDawn(day - 1, lat, lon);
+      const halfDark = fajr - (raw[reference].times[2] - 725);
+      if (lastDawn.status === "crossing" &&
+          lastDawn.crossing - (day - 1) * 1440 - fajr > halfDark + 1) {
+        const [earlier, sunrise, , , sunset] = raw[reference - 1].times;
+        divisor = ratio(earlier, sunrise, sunset);
+      }
+    }
+  }
   function estimate(t: number[]) {
     t[1] = Math.max(t[1], t[2] - 570);
     t[4] = Math.min(t[4], t[2] + 570);
@@ -150,7 +176,9 @@ function seasonalYear(year: number, lat: number, lon: number, forceSeasonal: boo
       // civil evening, leave the following mornings astronomical. The last
       // estimated morning gets the full 20 minutes. Never move Isha.
       // See docs/regional-controls.md for scope and independent evidence.
-      if (slot === 0 && sign > 0 && dawnClock && !shallow && !missingHorizon && raw[last + 1]) {
+      // Never apply the 20-minute rule to a modified reference night.
+      if (slot === 0 && sign > 0 && dawnClock && divisor === originalDivisor &&
+          !shallow && !missingHorizon && raw[last + 1]) {
         const midnight = (start + last + 1) * 1440;
         const dawn = midnight + Math.round(raw[last + 1].times[0]);
         if (dawn + dawnClock(dawn) < midnight) {
@@ -163,7 +191,13 @@ function seasonalYear(year: number, lat: number, lon: number, forceSeasonal: boo
         end += sign;
       if (!raw[end]) throw new RangeError("local_prayer_unresolved");
       const distance = Math.abs(end - edge) - 1;
-      const span = polar && sign > 0 ? Math.min(20, distance) : distance;
+      // In the autumn trial extend only a dawn ramp whose capped endpoint
+      // would still be later than solar dawn two days after the cap.
+      // Keep the cap when the five-hour winter minimum applies at crossover.
+      const extend = autumn && polar && sign > 0 && slot === 0 && distance > 20 &&
+        raw[end].times[1] < raw[end].times[2] - 150 &&
+        raw[edge + 22].times[0] < anchor + 20;
+      const span = polar && sign > 0 && !extend ? Math.min(20, distance) : distance;
       for (let n = 1; n <= span; n++)
         rows[edge + sign * n][slot] = anchor + direction * 20 * (n / span);
     }
@@ -181,6 +215,9 @@ export function experimentalMinutes(
   profile?: DiyanetProfile,
   policy?: "seasonal",
   dawnClock?: OffsetResolver,
+  movingSun = false,
+  sampleDay = day,
+  autumn = false,
 ) {
   let times: number[];
   let polar = false;
@@ -188,20 +225,22 @@ export function experimentalMinutes(
   if (turkey) {
     times = solar(day, lat, lon, 17).times.map((t) => Math.round(t * 60) / 60);
   } else if (profile === "solar-16" || profile === "solar-17") {
-    times = solar(day, lat, lon, profile === "solar-17" ? 17 : 16).times;
+    times = solar(sampleDay, lat, lon, profile === "solar-17" ? 17 : 16).times;
   } else {
     const forceSeasonal = profile === "seasonal-16";
     if (
       !cached ||
       (cached.missingHorizon && cached.policy !== policy) ||
       cached.dawnClock !== dawnClock ||
+      cached.movingSun !== movingSun ||
+      cached.autumn !== autumn ||
       cached.forceSeasonal !== forceSeasonal ||
       cached.lat !== lat ||
       cached.lon !== lon ||
       day < cached.start ||
       day >= cached.start + cached.rows.length
     ) {
-      cached = seasonalYear(new Date(day * dayMs).getUTCFullYear(), lat, lon, forceSeasonal, policy, dawnClock);
+      cached = seasonalYear(new Date(day * dayMs).getUTCFullYear(), lat, lon, forceSeasonal, policy, dawnClock, movingSun, autumn);
     }
     polar = cached.polar;
     times = cached.rows[day - cached.start];
@@ -228,7 +267,7 @@ export function southernTwilight(day: number, lat: number, lon: number) {
   // For a missing row, evaluate both twilights at the instant of crossing.
   // For Isha the lower culmination follows local noon.
   for (const slot of [0, 5] as const) {
-    const { crossing } = twilightCrossing(day, lat, lon, slot ? "isha" : "fajr");
+    const { crossing } = refinedCrossing(day, lat, lon, slot ? "isha" : "fajr");
     times[slot] = crossing === null ? NaN : crossing - day * 1440;
   }
   function edge(slot: 0 | 5, direction: -1 | 1) {
@@ -236,7 +275,7 @@ export function southernTwilight(day: number, lat: number, lon: number) {
       const d = day + distance * direction;
       const row = local(d);
       if (!Number.isFinite(row[0])) {
-        const { crossing } = twilightCrossing(d, lat, lon, slot ? "isha" : "fajr");
+        const { crossing } = refinedCrossing(d, lat, lon, slot ? "isha" : "fajr");
         row[slot] = crossing === null ? NaN : crossing - d * 1440;
       }
       if (Number.isFinite(row[slot])) return { row, distance };

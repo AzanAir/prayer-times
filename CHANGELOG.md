@@ -1,10 +1,41 @@
 # Changelog
 
+## Unreleased
+
+- Extend the opt-in WLY01 historical and Kuala Lumpur catalog calculations to 2014–17. Retain the three one-hour discrepancies in the 2015 comparison.
+
+- Add the opt-in `autumn-dawn` transition for experimental Diyanet world seasonal calculations. Keep defaults unchanged.
+
+- Use the location’s civil date for Moonsighting seasonal twilight limits when the solar calculation crosses a UTC date boundary. Document the remaining Waitangi differences.
+
+- Correct the solar sample date in the experimental Diyanet world profile for western longitudes using the preceding UTC clock day and 17° Isha. The 2027 catalog changes only in Nuku‘alofa and Apia. In the reviewed comparison, 1,519 events become exact and 53 move from exact to one minute apart.
+- Extend explicit historical JAKIM support to 2018 in WLY01 and SGR01, including the Kuala Lumpur catalog trial. SGR01 still excludes 2022.
+
+- Add the opt-in Moonsighting `general-standard` profile with General twilight, standard Asr, five minutes after solar noon and three after sunset. Existing profiles, ISNA and location selection stay unchanged.
+
+- Add KDH05 for Kulim (`365FH`) in the opt-in JAKIM catalog and historical zone trials for 2023–26. This brings 2025–26 coverage to 31 catalog locations. The estimate keeps the later Fajr and falls back to daily Asr near a rounding boundary. The calculator flags known two-minute differences.
+
+- Add KDH02 for 2023–26 to the explicit JAKIM historical zone calculation and the catalog trial for Sungai Petani. Asr uses an estimated monthly adjustment. Point calculations and automatic selection stay unchanged.
+
+- Add `inspectDiyanetIsha` to compare the world seasonal estimate with the descending solar crossing at the regional angle. No schedule changes.
+
+- Extend the opt-in JAKIM catalog trial to 2019–24 for Kuala Lumpur and Labuan, 2022–24 for Kota Bharu and 2023–24 for Klang. Keep the point calculation and the 2027 area selection unchanged.
+
+- Add the optional moving-sun-first Diyanet world transition. It uses only one rule per season and preserves the existing defaults.
+
+- Refine borderline solar crossings in dawn inspection and the optional southern last-dawn trial within the 2025–36 declination grid. Preserve complete schedules and the default calendar.
+
+- Extend the Singapore timetable trial to 2023 with MUIS fasting dates. Keep the 2025 Asr adjustment confined to 2025.
+
+- Add 2025 support for twenty more JAKIM zone codes. Extend the optional catalog trial to 2025 for the same 29 reviewed records. Keep 2027 district selection separate.
+- Add the optional moving-sun transition to the experimental world seasonal profile. The default and pre-midnight choices are unchanged.
+- Extend the explicit SGR01 estimate to 2019–21. Keep 2022 unsupported. For 2019, the opt-in Fajr calculation switches from 20° to 18° on 29 November in SGR01 and 30 November in WLY01 and WLY02. On 28 November, SGR01 follows the official transition date and returns 05:43, eight minutes earlier than e-Solat. Point estimates stay unchanged.
+
 ## 0.5.0 (2026-12-28)
 
 Recalculate cached schedules and review notifications for Algeria, Tunisia, Dubai, Morocco, JAKIM and Kemenag. Default changes are documented below. Experimental estimates require explicit selection.
 
-- Add the Austin 2025 printed Fajr comparison and an optional independent spring onset for the 2027 Diyanet forecast. Keep ISNA and Diyanet defaults unchanged.
+- Add the Austin 2024–25 printed Fajr comparison and an optional independent spring onset for the 2027 Diyanet forecast. Keep ISNA and Diyanet defaults unchanged.
 - Fix the guide bibliography on narrow and wide screens. Link the original Kemenag timetable separately from the archived test input.
 
 - Add the optional Moonsighting `method-2-local-asr` comparison for local shadows at high northern latitudes. Preserve all estimated Asr times and existing profiles.

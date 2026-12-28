@@ -17,18 +17,18 @@
         "2027": 70,
         "2028": 71
       },
-      "localIsha": 33,
+      "localIsha": 35,
       "jplAvailable": [
         1,
         35
       ],
       "jplWithin3": [
         1,
-        33
+        35
       ],
       "uncertain": [
         0,
-        2
+        0
       ],
       "available": [
         1,
@@ -44,7 +44,7 @@
         281,
         281,
         281,
-        33
+        35
       ],
       "proxyWithin3": [
         0,
@@ -56,7 +56,7 @@
       ],
       "filledWithCrossing": [
         0,
-        2
+        0
       ]
     },
     {
@@ -68,18 +68,18 @@
         "2027": 83,
         "2028": 84
       },
-      "localIsha": 29,
+      "localIsha": 30,
       "jplAvailable": [
         1,
         30
       ],
       "jplWithin3": [
         1,
-        29
+        30
       ],
       "uncertain": [
         0,
-        2
+        0
       ],
       "available": [
         1,
@@ -95,7 +95,7 @@
         331,
         331,
         331,
-        29
+        30
       ],
       "proxyWithin3": [
         0,
@@ -107,7 +107,7 @@
       ],
       "filledWithCrossing": [
         0,
-        1
+        0
       ]
     },
     {
@@ -129,8 +129,8 @@
         42
       ],
       "uncertain": [
-        1,
-        2
+        0,
+        0
       ],
       "available": [
         1,
@@ -164,52 +164,52 @@
   ],
   "diagnostics": {
     "5": {
-      "minimumGap": 42,
+      "minimumGap": 35,
       "maxJump": [
         21,
-        20
+        26
       ],
-      "over20": 1
+      "over20": 4
     },
     "10": {
-      "minimumGap": 62,
+      "minimumGap": 55,
       "maxJump": [
         21,
-        20
+        26
       ],
-      "over20": 1
+      "over20": 4
     },
     "15": {
       "minimumGap": 64,
       "maxJump": [
         21,
-        20
+        26
       ],
-      "over20": 1
+      "over20": 4
     },
     "20": {
       "minimumGap": 64,
       "maxJump": [
         21,
-        21
+        26
       ],
-      "over20": 39
+      "over20": 43
     },
     "999": {
       "minimumGap": 64,
       "maxJump": [
         140,
-        140
+        147
       ],
-      "over20": 49
+      "over20": 52
     },
     "trial": {
       "minimumGap": 64,
       "maxJump": [
         21,
-        20
+        26
       ],
-      "over20": 1
+      "over20": 4
     },
     "proxy": {
       "minimumGap": 60,
@@ -223,77 +223,27 @@
       "minimumGap": 6,
       "maxJump": [
         21,
-        20
+        26
       ],
-      "over20": 1
+      "over20": 4
     },
     "shared": {
-      "minimumGap": 21,
+      "minimumGap": 12,
       "maxJump": [
         49,
-        62
+        65
       ],
-      "over20": 167
+      "over20": 170
     },
     "interpolate": {
-      "minimumGap": 18,
+      "minimumGap": 15,
       "maxJump": [
         21,
-        20
+        26
       ],
-      "over20": 1
+      "over20": 4
     }
   },
-  "borderline": [
-    {
-      "id": "5RY4W",
-      "date": "2025-01-20",
-      "event": "isha",
-      "pyephem": "1732.166709",
-      "jpl": "1732.193563"
-    },
-    {
-      "id": "5RY4W",
-      "date": "2027-11-20",
-      "event": "isha",
-      "pyephem": "1707.930391",
-      "jpl": "1707.875116"
-    },
-    {
-      "id": "UDYLU",
-      "date": "2026-01-27",
-      "event": "isha",
-      "pyephem": "1722.541818",
-      "jpl": "1722.56192"
-    },
-    {
-      "id": "UDYLU",
-      "date": "2026-11-13",
-      "event": "isha",
-      "pyephem": null,
-      "jpl": null
-    },
-    {
-      "id": "V2MSS",
-      "date": "2027-01-19",
-      "event": "fajr",
-      "pyephem": null,
-      "jpl": null
-    },
-    {
-      "id": "V2MSS",
-      "date": "2028-01-13",
-      "event": "isha",
-      "pyephem": null,
-      "jpl": null
-    },
-    {
-      "id": "V2MSS",
-      "date": "2028-11-27",
-      "event": "isha",
-      "pyephem": null,
-      "jpl": null
-    }
-  ],
+  "borderline": [],
   "officialComparisons": 0
 }

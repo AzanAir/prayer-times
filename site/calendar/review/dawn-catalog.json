@@ -12,10 +12,10 @@
   "2027-06-21": {
     "days": 8490,
     "direct": 5707,
-    "matched": 5699,
-    "uncertain": 13,
-    "withheld": 8,
-    "absent": 2778,
+    "matched": 5707,
+    "uncertain": 1,
+    "withheld": 0,
+    "absent": 2782,
     "unresolved": [],
     "maxSeconds": 31
   },

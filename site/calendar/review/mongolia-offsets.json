@@ -1,0 +1,746 @@
+[
+  {
+    "id": "2DG4F",
+    "city": "Өлгий · Mongolia",
+    "longitude": 89.9625,
+    "civil": 7,
+    "horizon": [
+      7
+    ],
+    "meridian": [
+      7
+    ],
+    "midRange": [
+      403.35,
+      434.35
+    ],
+    "noonRange": [
+      408.85,
+      438.85
+    ],
+    "reviewedRange": [
+      -16.65,
+      14.35
+    ]
+  },
+  {
+    "id": "2PK5J",
+    "city": "Бүрэнхайрхан · Mongolia",
+    "longitude": 91.54796,
+    "civil": 7,
+    "horizon": [
+      7
+    ],
+    "meridian": [
+      7
+    ],
+    "midRange": [
+      403.692,
+      434.192
+    ],
+    "noonRange": [
+      408.192,
+      439.192
+    ],
+    "reviewedRange": [
+      -16.308,
+      14.192
+    ]
+  },
+  {
+    "id": "2WCNN",
+    "city": "Жаргалант · Mongolia",
+    "longitude": 105.86833,
+    "civil": 8,
+    "horizon": [
+      8
+    ],
+    "meridian": [
+      8
+    ],
+    "midRange": [
+      463.473,
+      494.473
+    ],
+    "noonRange": [
+      468.473,
+      499.473
+    ],
+    "reviewedRange": [
+      -16.527,
+      14.473
+    ]
+  },
+  {
+    "id": "2X44M",
+    "city": "Үенч · Mongolia",
+    "longitude": 92.01667,
+    "civil": 7,
+    "horizon": [
+      7
+    ],
+    "meridian": [
+      7
+    ],
+    "midRange": [
+      403.567,
+      434.567
+    ],
+    "noonRange": [
+      409.067,
+      439.067
+    ],
+    "reviewedRange": [
+      -16.433,
+      14.567
+    ]
+  },
+  {
+    "id": "46KBG",
+    "city": "Ак арал · Mongolia",
+    "longitude": 90.9,
+    "civil": 7,
+    "horizon": [
+      7
+    ],
+    "meridian": [
+      7
+    ],
+    "midRange": [
+      403.6,
+      434.6
+    ],
+    "noonRange": [
+      408.6,
+      439.6
+    ],
+    "reviewedRange": [
+      -16.4,
+      14.6
+    ]
+  },
+  {
+    "id": "4N4AW",
+    "city": "Согог · Mongolia",
+    "longitude": 89,
+    "civil": 7,
+    "horizon": [
+      8
+    ],
+    "meridian": [
+      8
+    ],
+    "midRange": [
+      463.5,
+      494.5
+    ],
+    "noonRange": [
+      469,
+      499
+    ],
+    "reviewedRange": [
+      -16.5,
+      14.5
+    ]
+  },
+  {
+    "id": "5NBYB",
+    "city": "Ойгор · Mongolia",
+    "longitude": 88.6,
+    "civil": 7,
+    "horizon": [
+      8
+    ],
+    "meridian": [
+      8
+    ],
+    "midRange": [
+      463.4,
+      494.4
+    ],
+    "noonRange": [
+      468.4,
+      499.4
+    ],
+    "reviewedRange": [
+      -16.6,
+      14.4
+    ]
+  },
+  {
+    "id": "5QKY5",
+    "city": "Хөшөөт · Mongolia",
+    "longitude": 89.14358,
+    "civil": 7,
+    "horizon": [
+      7
+    ],
+    "meridian": [
+      7
+    ],
+    "midRange": [
+      403.574,
+      434.574
+    ],
+    "noonRange": [
+      408.574,
+      439.574
+    ],
+    "reviewedRange": [
+      -16.426,
+      14.574
+    ]
+  },
+  {
+    "id": "6C43T",
+    "city": "Улиаст · Mongolia",
+    "longitude": 91.25,
+    "civil": 7,
+    "horizon": [
+      8
+    ],
+    "meridian": [
+      8
+    ],
+    "midRange": [
+      463.5,
+      494.5
+    ],
+    "noonRange": [
+      469,
+      499
+    ],
+    "reviewedRange": [
+      -16.5,
+      14.5
+    ]
+  },
+  {
+    "id": "6RW9W",
+    "city": "Шарынгол · Mongolia",
+    "longitude": 106.43005,
+    "civil": 8,
+    "horizon": [
+      8
+    ],
+    "meridian": [
+      8
+    ],
+    "midRange": [
+      463.22,
+      494.22
+    ],
+    "noonRange": [
+      468.72,
+      499.72
+    ],
+    "reviewedRange": [
+      -16.78,
+      14.22
+    ]
+  },
+  {
+    "id": "6Y99S",
+    "city": "Улаанбаатар · Mongolia",
+    "longitude": 106.88324,
+    "civil": 8,
+    "horizon": [
+      8
+    ],
+    "meridian": [
+      8
+    ],
+    "midRange": [
+      463.533,
+      494.533
+    ],
+    "noonRange": [
+      468.533,
+      499.533
+    ],
+    "reviewedRange": [
+      -16.467,
+      14.533
+    ]
+  },
+  {
+    "id": "7GQAD",
+    "city": "Нарст · Mongolia",
+    "longitude": 107.79734,
+    "civil": 8,
+    "horizon": [
+      8
+    ],
+    "meridian": [
+      8
+    ],
+    "midRange": [
+      463.689,
+      494.189
+    ],
+    "noonRange": [
+      468.189,
+      499.189
+    ],
+    "reviewedRange": [
+      -16.311,
+      14.189
+    ]
+  },
+  {
+    "id": "99C23",
+    "city": "Батсүмбэр · Mongolia",
+    "longitude": 106.74076,
+    "civil": 8,
+    "horizon": [
+      8
+    ],
+    "meridian": [
+      8
+    ],
+    "midRange": [
+      463.463,
+      494.463
+    ],
+    "noonRange": [
+      468.963,
+      498.963
+    ],
+    "reviewedRange": [
+      -16.537,
+      14.463
+    ]
+  },
+  {
+    "id": "AP9XQ",
+    "city": "Алтай · Mongolia",
+    "longitude": 96.25833,
+    "civil": 8,
+    "horizon": [
+      7
+    ],
+    "meridian": [
+      7
+    ],
+    "midRange": [
+      403.533,
+      434.033
+    ],
+    "noonRange": [
+      409.033,
+      439.033
+    ],
+    "reviewedRange": [
+      -76.467,
+      -45.967
+    ]
+  },
+  {
+    "id": "B97F7",
+    "city": "Баруунхараа · Mongolia",
+    "longitude": 106.08333,
+    "civil": 8,
+    "horizon": [
+      8
+    ],
+    "meridian": [
+      8
+    ],
+    "midRange": [
+      463.333,
+      494.333
+    ],
+    "noonRange": [
+      468.333,
+      499.333
+    ],
+    "reviewedRange": [
+      -16.667,
+      14.333
+    ]
+  },
+  {
+    "id": "BXTUY",
+    "city": "Ойгор · Mongolia",
+    "longitude": 89.28333,
+    "civil": 7,
+    "horizon": [
+      8
+    ],
+    "meridian": [
+      8
+    ],
+    "midRange": [
+      463.133,
+      494.133
+    ],
+    "noonRange": [
+      468.133,
+      499.133
+    ],
+    "reviewedRange": [
+      -16.867,
+      14.133
+    ]
+  },
+  {
+    "id": "D5D5B",
+    "city": "Билүү · Mongolia",
+    "longitude": 89.43798,
+    "civil": 7,
+    "horizon": [
+      7
+    ],
+    "meridian": [
+      7
+    ],
+    "midRange": [
+      403.252,
+      434.252
+    ],
+    "noonRange": [
+      408.752,
+      438.752
+    ],
+    "reviewedRange": [
+      -16.748,
+      14.252
+    ]
+  },
+  {
+    "id": "JBCXM",
+    "city": "Boro Burgaasa · Mongolia",
+    "longitude": 89.2,
+    "civil": 7,
+    "horizon": [
+      8
+    ],
+    "meridian": [
+      8
+    ],
+    "midRange": [
+      463.3,
+      494.3
+    ],
+    "noonRange": [
+      468.8,
+      498.8
+    ],
+    "reviewedRange": [
+      -16.7,
+      14.3
+    ]
+  },
+  {
+    "id": "KWZAP",
+    "city": "Дунд Уртын байшин · Mongolia",
+    "longitude": 105.86667,
+    "civil": 8,
+    "horizon": [
+      8
+    ],
+    "meridian": [
+      8
+    ],
+    "midRange": [
+      463.467,
+      494.467
+    ],
+    "noonRange": [
+      468.467,
+      499.467
+    ],
+    "reviewedRange": [
+      -16.533,
+      14.467
+    ]
+  },
+  {
+    "id": "R42R9",
+    "city": "Khoilik · Mongolia",
+    "longitude": 89.71667,
+    "civil": 7,
+    "horizon": [
+      8
+    ],
+    "meridian": [
+      8
+    ],
+    "midRange": [
+      463.367,
+      494.367
+    ],
+    "noonRange": [
+      468.867,
+      498.867
+    ],
+    "reviewedRange": [
+      -16.633,
+      14.367
+    ]
+  },
+  {
+    "id": "RZUU5",
+    "city": "Лүн · Mongolia",
+    "longitude": 105.25,
+    "civil": 8,
+    "horizon": [
+      8
+    ],
+    "meridian": [
+      8
+    ],
+    "midRange": [
+      463.5,
+      494.5
+    ],
+    "noonRange": [
+      469,
+      499
+    ],
+    "reviewedRange": [
+      -16.5,
+      14.5
+    ]
+  },
+  {
+    "id": "SCQ3F",
+    "city": "Улиастай · Mongolia",
+    "longitude": 96.854694,
+    "civil": 8,
+    "horizon": [
+      8
+    ],
+    "meridian": [
+      8
+    ],
+    "midRange": [
+      463.419,
+      494.419
+    ],
+    "noonRange": [
+      468.419,
+      499.419
+    ],
+    "reviewedRange": [
+      -16.581,
+      14.419
+    ]
+  },
+  {
+    "id": "UUN98",
+    "city": "Улаангом · Mongolia",
+    "longitude": 92.06667,
+    "civil": 7,
+    "horizon": [
+      7
+    ],
+    "meridian": [
+      7
+    ],
+    "midRange": [
+      403.267,
+      434.267
+    ],
+    "noonRange": [
+      408.267,
+      439.267
+    ],
+    "reviewedRange": [
+      -16.733,
+      14.267
+    ]
+  },
+  {
+    "id": "VSWM8",
+    "city": "Хархираа · Mongolia",
+    "longitude": 91.90424,
+    "civil": 7,
+    "horizon": [
+      7
+    ],
+    "meridian": [
+      7
+    ],
+    "midRange": [
+      403.617,
+      434.617
+    ],
+    "noonRange": [
+      408.617,
+      439.617
+    ],
+    "reviewedRange": [
+      -16.383,
+      14.617
+    ]
+  },
+  {
+    "id": "VUFED",
+    "city": "Баяндэлгэр · Mongolia",
+    "longitude": 108.11062,
+    "civil": 8,
+    "horizon": [
+      8
+    ],
+    "meridian": [
+      8
+    ],
+    "midRange": [
+      463.442,
+      494.442
+    ],
+    "noonRange": [
+      468.442,
+      499.442
+    ],
+    "reviewedRange": [
+      -16.558,
+      14.442
+    ]
+  },
+  {
+    "id": "WNTUP",
+    "city": "Билүү · Mongolia",
+    "longitude": 89.46667,
+    "civil": 7,
+    "horizon": [
+      8
+    ],
+    "meridian": [
+      8
+    ],
+    "midRange": [
+      463.367,
+      494.367
+    ],
+    "noonRange": [
+      468.867,
+      498.867
+    ],
+    "reviewedRange": [
+      -16.633,
+      14.367
+    ]
+  },
+  {
+    "id": "X7QJT",
+    "city": "Улиастай · Mongolia",
+    "longitude": 96.84444,
+    "civil": 8,
+    "horizon": [
+      8
+    ],
+    "meridian": [
+      8
+    ],
+    "midRange": [
+      463.378,
+      494.378
+    ],
+    "noonRange": [
+      468.378,
+      499.378
+    ],
+    "reviewedRange": [
+      -16.622,
+      14.378
+    ]
+  },
+  {
+    "id": "XECSV",
+    "city": "Замын-Үүд · Mongolia",
+    "longitude": 111.90777,
+    "civil": 8,
+    "horizon": [
+      8
+    ],
+    "meridian": [
+      8
+    ],
+    "midRange": [
+      463.631,
+      494.631
+    ],
+    "noonRange": [
+      468.631,
+      499.631
+    ],
+    "reviewedRange": [
+      -16.369,
+      14.631
+    ]
+  },
+  {
+    "id": "YJPU5",
+    "city": "Булаг · Mongolia",
+    "longitude": 108.48333,
+    "civil": 8,
+    "horizon": [
+      8
+    ],
+    "meridian": [
+      8
+    ],
+    "midRange": [
+      463.433,
+      494.433
+    ],
+    "noonRange": [
+      468.933,
+      498.933
+    ],
+    "reviewedRange": [
+      -16.567,
+      14.433
+    ]
+  },
+  {
+    "id": "Z9DYF",
+    "city": "Намир · Mongolia",
+    "longitude": 91.71782,
+    "civil": 7,
+    "horizon": [
+      8
+    ],
+    "meridian": [
+      8
+    ],
+    "midRange": [
+      463.371,
+      494.371
+    ],
+    "noonRange": [
+      468.871,
+      498.871
+    ],
+    "reviewedRange": [
+      -16.629,
+      14.371
+    ]
+  },
+  {
+    "id": "ZSH4V",
+    "city": "Булган · Bayan-Ölgii · Mongolia",
+    "longitude": 91.08782,
+    "civil": 7,
+    "horizon": [
+      7
+    ],
+    "meridian": [
+      7
+    ],
+    "midRange": [
+      403.351,
+      434.351
+    ],
+    "noonRange": [
+      408.351,
+      439.351
+    ],
+    "reviewedRange": [
+      -16.649,
+      14.351
+    ]
+  }
+]

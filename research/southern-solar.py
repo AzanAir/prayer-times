@@ -1,4 +1,5 @@
 """Independent, airless local horizon, transit, shadow and twilight checks."""
+import sys
 from pathlib import Path
 import ephem
 import datetime as dt
@@ -15,7 +16,7 @@ for point in catalog:
     if point['latitude']>=-48:
         continue
     o.lat,o.lon=str(point['latitude']),str(point['longitude'])
-    for j in range(1461):
+    for j in range(4383 if "--extended" in sys.argv else 1461):
         date=dt.date(2025,1,1)+dt.timedelta(days=j)
         start=ephem.Date(date.strftime('%Y/%m/%d'))
         transit=o.next_transit(sun,start=start-point['longitude']/360)

@@ -122,11 +122,16 @@ Türkiye sınırları ve yuvarlaması ile kuzey modelinin katalog eşiği korunu
 Güney Yarımküre’de imsak için 18°, yatsı için 17° kullanılır. Gerekli güneş
 olayları gerçekleşmezse `local_prayer_unresolved` hatası döner. Tarih
 değiştirme çizgisi çevresinde öğleyi istenen yerel tarihe yerleştiren
-UTC günü üzerinden hesap yapılır.
+UTC gününden itibaren dakika sayılır. Batı boylamında bu başlangıç önceki
+UTC gününe düşüyorsa dünya profilinin 17° hesabı Güneş konumunu istenen
+tarihte UTC 00.00’da, Güneş öğlesi yakınında alır. 2027 kataloğunda bu
+değişiklik Nuku‘alofa ve Apia’yı etkiler. Saat dilimleri değişmez.
+[Samoa’da atlanan gün](https://mcil.gov.ws/wp-content/uploads/2023/10/International-Date-Line-Act-2011.pdf#page=2)
+için vakit üretilmez. [Tarih çizgisi kontrolü](regional-controls.md#date-line-check).
 
 Tüm sonuçlar tahminidir. Genişletilmiş 2027 karşılaştırmasında 204 ülke
-veya bölge kodundan 725 konum incelendi. Bir konumda yalnızca 308 gün
-kullanılabildi. Bazı vakitlerde bir saati aşan farklar görüldü.
+veya bölge kodundan 750 konum incelendi. Nuuk ve Inuvik’in eksik
+takvimleriyle birlikte toplam 273.587 gün karşılaştırıldı. Bazı vakitlerde bir saati aşan farklar görüldü.
 Resmî uyum gerektiğinde yayımlanmış takvimi kullanın.
 
 ### Kutup günleri için isteğe bağlı tahmin
@@ -162,4 +167,12 @@ planlamadan önce yayımlanmış yerel takvimi kontrol edin.
 
 Güney yarımkürede 17° yatsı kullanan bir nokta için ülke koduyla birlikte `diyanetProfile: "world"`, `polar: "seasonal"` ve `diyanetSouthernTwilight: "last-dawn"` seçilir. Tam takvimler korunur. Hesap sonuç vermezse yerel doğuş, öğle, ikindi ve akşam korunarak iki alacakaranlık geçişi kendi anında hesaplanır. Eksik veya belirsiz geçişlerde takdir uygulanır. Yerel doğuş veya batış yoksa bu seçenek takvim üretmez.
 
-Punta Arenas, Ushuaia ve Río Gallegos’ta 2025–28 döneminde 840 gün tamamlandı. Bunların 210’u 2027’de. Astronomi kontrolünde 107 yatsı geçişinin 104’ü ±3 dakika içinde kaldı. Bu sonuç resmî takvim uyumunu göstermiyor. Modelde üç yatsı geçişi belirsiz kaldı. Yerel takvimi kontrol edin.
+Punta Arenas, Ushuaia ve Río Gallegos’ta 2025–28 döneminde 840 gün tamamlandı. Bunların 210’u 2027’de. Hassas deklinasyonla 107 yatsı geçişinin tamamı iki referansın da tam dakikaya yuvarlanmış saatine bir dakika içinde kaldı. Bu sonuç resmî takvim uyumunu göstermiyor. [12 yıllık kontrol](regional-controls.md#southern-summer). Yerel takvimi kontrol edin.
+
+### Hareketli Güneş ile referans gecesi
+
+`calculateDiyanetEstimate` çağrısında `diyanetProfile: "world"`, `polar: "seasonal"` ve `diyanetDawnTransition: "moving-sun"` seçilebilir. Bu deneme kuzeyde 48° dahil, 60° hariç aralıkta yaz takdirinin referans oranını değiştirebilir. Mevcut takvime, konum kimliğine ve kıble verisine ihtiyaç duymaz. Dört konumda yalnız 2027 takvimiyle karşılaştırıldı. [Kural ve sınırlar](regional-controls.md#moving-sun-reference-night).
+
+`diyanetDawnTransition: "moving-sun-first"` · Bu deneyde hareketli Güneş referans oranını değiştirirse o yıl yalnız bu kural kullanılır. Oran değişmezse gece yarısı öncesi kuralı denenir. Önceki güne taşan imsakta tarih farkını koruyun. Gerçek −18° geçişi olmayabilir. [2027](regional-controls.md#moving-sun-first)
+
+`diyanetDawnTransition: "autumn-dawn"` yalnızca `diyanet-experimental`, `diyanetProfile: "world"` ve `polar: "seasonal"` ile seçilebilir. `moving-sun-first` üzerine kuzeyde bazı sonbahar imsak geçişlerini uzatır. Varsayılan değişmedi. [2027 karşılaştırması](https://docs.azanair.com/research?lang=tr#autumnStudy)

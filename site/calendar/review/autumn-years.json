@@ -1,0 +1,158 @@
+[
+  {
+    "year": 2025,
+    "locations": 29,
+    "days": 10585,
+    "changed": 449,
+    "sites": 23,
+    "maxShift": 15,
+    "maxJump": [
+      18,
+      4
+    ],
+    "unresolved": 0
+  },
+  {
+    "year": 2026,
+    "locations": 29,
+    "days": 10585,
+    "changed": 450,
+    "sites": 24,
+    "maxShift": 14,
+    "maxJump": [
+      17,
+      4
+    ],
+    "unresolved": 0
+  },
+  {
+    "year": 2027,
+    "locations": 29,
+    "days": 10585,
+    "changed": 405,
+    "sites": 22,
+    "maxShift": 16,
+    "maxJump": [
+      19,
+      4
+    ],
+    "unresolved": 0
+  },
+  {
+    "year": 2028,
+    "locations": 29,
+    "days": 10614,
+    "changed": 448,
+    "sites": 23,
+    "maxShift": 13,
+    "maxJump": [
+      16,
+      4
+    ],
+    "unresolved": 0
+  },
+  {
+    "year": 2029,
+    "locations": 29,
+    "days": 10585,
+    "changed": 486,
+    "sites": 24,
+    "maxShift": 16,
+    "maxJump": [
+      19,
+      4
+    ],
+    "unresolved": 0
+  },
+  {
+    "year": 2030,
+    "locations": 29,
+    "days": 10585,
+    "changed": 432,
+    "sites": 24,
+    "maxShift": 16,
+    "maxJump": [
+      19,
+      4
+    ],
+    "unresolved": 0
+  },
+  {
+    "year": 2031,
+    "locations": 29,
+    "days": 10585,
+    "changed": 424,
+    "sites": 23,
+    "maxShift": 18,
+    "maxJump": [
+      21,
+      4
+    ],
+    "unresolved": 0
+  },
+  {
+    "year": 2032,
+    "locations": 29,
+    "days": 10614,
+    "changed": 424,
+    "sites": 23,
+    "maxShift": 14,
+    "maxJump": [
+      17,
+      4
+    ],
+    "unresolved": 0
+  },
+  {
+    "year": 2033,
+    "locations": 29,
+    "days": 10585,
+    "changed": 455,
+    "sites": 24,
+    "maxShift": 16,
+    "maxJump": [
+      19,
+      4
+    ],
+    "unresolved": 0
+  },
+  {
+    "year": 2034,
+    "locations": 29,
+    "days": 10585,
+    "changed": 442,
+    "sites": 24,
+    "maxShift": 11,
+    "maxJump": [
+      13,
+      4
+    ],
+    "unresolved": 0
+  },
+  {
+    "year": 2035,
+    "locations": 29,
+    "days": 10585,
+    "changed": 419,
+    "sites": 24,
+    "maxShift": 16,
+    "maxJump": [
+      19,
+      4
+    ],
+    "unresolved": 0
+  },
+  {
+    "year": 2036,
+    "locations": 29,
+    "days": 10614,
+    "changed": 457,
+    "sites": 23,
+    "maxShift": 15,
+    "maxJump": [
+      18,
+      4
+    ],
+    "unresolved": 0
+  }
+]

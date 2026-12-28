@@ -220,3 +220,39 @@ test("seasonal preserves summer and autumn estimates at the two reviewed norther
     }
   }
 });
+
+test("date-line world profile preserves local dates across nine years and recovers evening crossings",async()=>{
+ const {createHash}=await import("node:crypto");
+ const review=JSON.parse(readFileSync(new URL("../site/calendar/review/date-line.json",import.meta.url)));
+ const web=runInNewContext(readFileSync(new URL("../site/engine.js",import.meta.url),"utf8")+"\nAzanAir");
+ const sites={
+  "3FG7R":{latitude:-21.138512,longitude:-175.220564,countryCode:"TO",timezone:"Pacific/Tongatapu"},
+  "7VBM8":apia
+ };
+ assert.deepEqual(review.affected,{"7VBM8":365,"3FG7R":365});
+ assert.deepEqual(review.physical.map(r=>r.gain[1]),[0,0,0,0,38,86]);
+ assert.equal(review.years.length,18);
+ assert.ok(review.physical.every(r=>r.after[1]===6577&&!r.loss[1]));
+ assert.ok(review.oceania.every(r=>r.after[1]===10220&&!r.loss[1]));
+ assert.deepEqual(review.oceania.map(r=>r.after[0]),[9612,9600,9644,9628,9620,9591]);
+ for(const {id,year,days,digest} of review.years){
+  const hash=createHash("sha256");
+  let n=0;
+  for(let t=Date.UTC(year,0,1);t<Date.UTC(year+1,0,1);t+=86400000){
+   const date=new Date(t).toISOString().slice(0,10);
+   const p={...sites[id],date,diyanetProfile:"world",polar:"seasonal"};
+   if(id==="7VBM8"&&date==="2011-12-30"){
+    assert.throws(()=>estimate(p),/outside_day/);
+    assert.throws(()=>web.calculateDiyanetEstimate(p),/outside_day/);
+    continue;
+   }
+   const v=estimate(p);
+   assert.equal(JSON.stringify(web.calculateDiyanetEstimate(p)),JSON.stringify(v));
+   assert.ok(Object.values(v).every(e=>e.dayOffset===0));
+   hash.update([date,...review.keys.map(k=>v[k].utcMinute)].join(",")+"\n");
+   n++;
+  }
+  assert.equal(n,days);
+  assert.equal(hash.digest("hex"),digest,id+" "+year);
+ }
+});

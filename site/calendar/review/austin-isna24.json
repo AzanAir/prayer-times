@@ -1,0 +1,576 @@
+{
+  "sources": [
+    {
+      "month": 1,
+      "printed": false,
+      "sha256": "eedaf270a89149876c011c55b1ba9e16c78f8c409354d8cc8b098ef68e927465",
+      "url": "https://austinmosque.org/wp-content/uploads/2024/01/Monthly-prayer-times-Jan-24-1.pdf"
+    },
+    {
+      "month": 2,
+      "printed": true,
+      "sha256": "4d29a8f0b476bdf881959922e18ac44002e45120282c8e23ce543ca364f76e9a",
+      "url": "https://austinmosque.org/wp-content/uploads/2024/01/Monthly-prayer-times-Feb-24-1.pdf"
+    },
+    {
+      "month": 3,
+      "printed": false,
+      "sha256": "0882728bcd2147edf6ccf0df077391a74113f2e1a80f60ace7f16580952c867b",
+      "url": "https://austinmosque.org/wp-content/uploads/2024/01/Monthly-prayer-times-Mar-24-1.pdf"
+    },
+    {
+      "month": 4,
+      "printed": true,
+      "sha256": "f9ba0398cb5b02f7a6c73232f8e7d0c2755a8df98c2c263530dd464f32e5b2a8",
+      "url": "https://austinmosque.org/wp-content/uploads/2024/01/Monthly-prayer-times-Apr-24-1.pdf"
+    },
+    {
+      "month": 5,
+      "printed": false,
+      "sha256": "9cdddf51d8fdd13d448da4805dd04a7eca3217184be0ee3d1473eead6c0dbd40",
+      "url": "https://austinmosque.org/wp-content/uploads/2024/01/Monthly-prayer-times-May-24-1.pdf"
+    },
+    {
+      "month": 6,
+      "printed": true,
+      "sha256": "531b0599487ec2d562b24d849f7adf73addf678e0d700242dc529bec923f6257",
+      "url": "https://austinmosque.org/wp-content/uploads/2024/01/Monthly-prayer-times-Jun-24-1.pdf"
+    },
+    {
+      "month": 7,
+      "printed": false,
+      "sha256": "48221d6ffca51cfb226f247c180eaf074fae22cee5c32931605055f3749573cd",
+      "url": "https://austinmosque.org/wp-content/uploads/2024/01/Monthly-prayer-times-Jul-24-1.pdf"
+    },
+    {
+      "month": 8,
+      "printed": false,
+      "sha256": "a2317a06b5e81d054b361f64fbe0393b08158bc3ae6a22175c6261253a2cac50",
+      "url": "https://austinmosque.org/wp-content/uploads/2024/01/Monthly-prayer-times-Aug-24.pdf"
+    },
+    {
+      "month": 9,
+      "printed": true,
+      "sha256": "d05f0845a4293a5b2f1ebeb0d69dfc75ccb024c4d3799572863f0b073195f86f",
+      "url": "https://austinmosque.org/wp-content/uploads/2024/01/Monthly-prayer-times-Sep-24.pdf"
+    },
+    {
+      "month": 10,
+      "printed": false,
+      "sha256": "edc1edf12d7664b889cac2b34b1f489e3f083062ec53137f04f46e26d295c2a8",
+      "url": "https://austinmosque.org/wp-content/uploads/2024/01/Monthly-prayer-times-Oct-24.pdf"
+    },
+    {
+      "month": 11,
+      "printed": true,
+      "sha256": "e0b1ad541914000a09588093c0dea9fdf4b45027fefbfb397e61e63296f950b4",
+      "url": "https://austinmosque.org/wp-content/uploads/2024/01/Monthly-prayer-times-Nov-24.pdf"
+    },
+    {
+      "month": 12,
+      "printed": false,
+      "sha256": "2295122e38512115aa315437970e55a26242b2008b78564cf8d3c9ca29e3c627",
+      "url": "https://austinmosque.org/wp-content/uploads/2024/01/Monthly-prayer-times-Dec-24.pdf"
+    }
+  ],
+  "groups": {
+    "printed": {
+      "days": 149,
+      "months": [
+        2,
+        4,
+        6,
+        9,
+        11
+      ],
+      "paper": [
+        [
+          64,
+          143,
+          149,
+          149
+        ],
+        [
+          81,
+          149,
+          149,
+          149
+        ],
+        [
+          66,
+          149,
+          149,
+          149
+        ],
+        [
+          83,
+          149,
+          149,
+          149
+        ],
+        [
+          79,
+          149,
+          149,
+          149
+        ],
+        [
+          72,
+          149,
+          149,
+          149
+        ]
+      ],
+      "city": [
+        [
+          47,
+          119,
+          149,
+          149
+        ],
+        [
+          120,
+          149,
+          149,
+          149
+        ],
+        [
+          30,
+          149,
+          149,
+          149
+        ],
+        [
+          36,
+          149,
+          149,
+          149
+        ],
+        [
+          28,
+          149,
+          149,
+          149
+        ],
+        [
+          42,
+          147,
+          149,
+          149
+        ]
+      ],
+      "solar": [
+        [
+          64,
+          143,
+          149,
+          149
+        ],
+        [
+          80,
+          149,
+          149,
+          149
+        ],
+        [
+          65,
+          149,
+          149,
+          149
+        ],
+        [
+          82,
+          149,
+          149,
+          149
+        ],
+        [
+          76,
+          149,
+          149,
+          149
+        ],
+        [
+          69,
+          149,
+          149,
+          149
+        ]
+      ],
+      "geometry": [
+        [
+          149,
+          149,
+          149,
+          149
+        ],
+        [
+          146,
+          149,
+          149,
+          149
+        ],
+        [
+          148,
+          149,
+          149,
+          149
+        ],
+        [
+          148,
+          149,
+          149,
+          149
+        ],
+        [
+          146,
+          149,
+          149,
+          149
+        ],
+        [
+          146,
+          149,
+          149,
+          149
+        ]
+      ],
+      "bounded": {
+        "counts": [
+          83,
+          149,
+          149,
+          149
+        ],
+        "changed": 25,
+        "exactLost": 0,
+        "lost": 0,
+        "maxJpl": 54.42809999999895,
+        "maxEphem": 54.371039999999766,
+        "recovered": [
+          "2024-09-02",
+          "2024-09-05",
+          "2024-09-08",
+          "2024-09-11",
+          "2024-09-16",
+          "2024-09-26"
+        ]
+      },
+      "reflected": [
+        130,
+        149,
+        149,
+        149
+      ],
+      "independent": [
+        130,
+        149,
+        149,
+        149
+      ],
+      "exactLost": 1,
+      "loss": 0,
+      "gain": 6,
+      "over60": 27,
+      "geometrySeconds": 0.952235317628265,
+      "outliers": [],
+      "dates": [
+        [
+          "2024-09-02",
+          -2,
+          0
+        ],
+        [
+          "2024-09-05",
+          -2,
+          0
+        ],
+        [
+          "2024-09-08",
+          -2,
+          0
+        ],
+        [
+          "2024-09-11",
+          -2,
+          -1
+        ],
+        [
+          "2024-09-16",
+          -2,
+          0
+        ],
+        [
+          "2024-09-26",
+          -2,
+          0
+        ]
+      ]
+    },
+    "unconfirmed": {
+      "days": 217,
+      "months": [
+        1,
+        3,
+        5,
+        7,
+        8,
+        10,
+        12
+      ],
+      "paper": [
+        [
+          82,
+          206,
+          217,
+          217
+        ],
+        [
+          115,
+          217,
+          217,
+          217
+        ],
+        [
+          125,
+          217,
+          217,
+          217
+        ],
+        [
+          117,
+          217,
+          217,
+          217
+        ],
+        [
+          117,
+          217,
+          217,
+          217
+        ],
+        [
+          108,
+          217,
+          217,
+          217
+        ]
+      ],
+      "city": [
+        [
+          61,
+          163,
+          217,
+          217
+        ],
+        [
+          178,
+          217,
+          217,
+          217
+        ],
+        [
+          40,
+          217,
+          217,
+          217
+        ],
+        [
+          54,
+          216,
+          217,
+          217
+        ],
+        [
+          49,
+          214,
+          217,
+          217
+        ],
+        [
+          59,
+          215,
+          217,
+          217
+        ]
+      ],
+      "solar": [
+        [
+          83,
+          207,
+          217,
+          217
+        ],
+        [
+          114,
+          217,
+          217,
+          217
+        ],
+        [
+          122,
+          217,
+          217,
+          217
+        ],
+        [
+          116,
+          217,
+          217,
+          217
+        ],
+        [
+          111,
+          217,
+          217,
+          217
+        ],
+        [
+          106,
+          217,
+          217,
+          217
+        ]
+      ],
+      "geometry": [
+        [
+          215,
+          217,
+          217,
+          217
+        ],
+        [
+          216,
+          217,
+          217,
+          217
+        ],
+        [
+          214,
+          217,
+          217,
+          217
+        ],
+        [
+          216,
+          217,
+          217,
+          217
+        ],
+        [
+          211,
+          217,
+          217,
+          217
+        ],
+        [
+          215,
+          217,
+          217,
+          217
+        ]
+      ],
+      "bounded": {
+        "counts": [
+          109,
+          217,
+          217,
+          217
+        ],
+        "changed": 38,
+        "exactLost": 0,
+        "lost": 0,
+        "maxJpl": 53.999999999998636,
+        "maxEphem": 53.98458000000005,
+        "recovered": [
+          "2024-07-17",
+          "2024-07-26",
+          "2024-07-31",
+          "2024-08-05",
+          "2024-08-10",
+          "2024-08-15",
+          "2024-08-19",
+          "2024-08-23",
+          "2024-08-30",
+          "2024-10-01",
+          "2024-10-21"
+        ]
+      },
+      "reflected": [
+        196,
+        217,
+        217,
+        217
+      ],
+      "independent": [
+        196,
+        217,
+        217,
+        217
+      ],
+      "exactLost": 1,
+      "loss": 0,
+      "gain": 11,
+      "over60": 52,
+      "geometrySeconds": 1.0404912350236373,
+      "outliers": [],
+      "dates": [
+        [
+          "2024-07-17",
+          -2,
+          -1
+        ],
+        [
+          "2024-07-26",
+          -2,
+          -1
+        ],
+        [
+          "2024-07-31",
+          -2,
+          0
+        ],
+        [
+          "2024-08-05",
+          -2,
+          0
+        ],
+        [
+          "2024-08-10",
+          -2,
+          0
+        ],
+        [
+          "2024-08-15",
+          -2,
+          0
+        ],
+        [
+          "2024-08-19",
+          -2,
+          0
+        ],
+        [
+          "2024-08-23",
+          -2,
+          0
+        ],
+        [
+          "2024-08-30",
+          -2,
+          0
+        ],
+        [
+          "2024-10-01",
+          -2,
+          -1
+        ],
+        [
+          "2024-10-21",
+          -2,
+          -1
+        ]
+      ]
+    }
+  }
+}

@@ -1,4 +1,4 @@
-import {twilightCrossing} from "../dist/dawn-crossing.js";
+import {refinedCrossing} from "../dist/dawn-crossing.js";
 // node research/southern-twilight.mjs <CSV from southern-solar.py> <CSV from southern-jpl.py DE421.bsp>
 import {readFileSync,writeFileSync} from "node:fs";
 import assert from "node:assert/strict";
@@ -35,7 +35,7 @@ for(const p of points.filter(p=>p.latitude< -48)){
    const year=date.slice(0,4);
    city.missing[year]=(city.missing[year]||0)+1;
    for(const i of [0,5]){
-    const {crossing,status}=twilightCrossing(day,p.latitude,p.longitude,i?"isha":"fajr");
+    const {crossing,status}=refinedCrossing(day,p.latitude,p.longitude,i?"isha":"fajr");
     city.uncertain[+!!i]+=+(status==="uncertain");
     const index=+!!i;
     const value=jpl.get(id+date)[index];
@@ -66,7 +66,7 @@ for(const p of points.filter(p=>p.latitude< -48)){
       const row=local(d);
       if(!Number.isFinite(row[0])){
        const key=d+":"+i;
-       if(!cache.has(key))cache.set(key,twilightCrossing(d,p.latitude,p.longitude,i?"isha":"fajr").crossing);
+       if(!cache.has(key))cache.set(key,refinedCrossing(d,p.latitude,p.longitude,i?"isha":"fajr").crossing);
        const value=cache.get(key);
        row[i]=value===null?NaN:value-d*1440;
       }

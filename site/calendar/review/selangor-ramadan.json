@@ -1,0 +1,121 @@
+{
+  "zone": "SGR01",
+  "start": "2017-05-27",
+  "end": "2017-06-24",
+  "days": 29,
+  "digest": "4bf219d1dfae0e195b41a327724c999be6660e97aa8da60dfb9f8497c4cf9cee",
+  "results": [
+    {
+      "points": 3,
+      "scores": [
+        {
+          "key": "imsak20",
+          "engine": [
+            0,
+            26,
+            29,
+            29
+          ],
+          "independent": [
+            0,
+            26,
+            29,
+            29
+          ]
+        },
+        {
+          "key": "imsak18",
+          "engine": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "independent": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "iftar",
+          "engine": [
+            25,
+            29,
+            29,
+            29
+          ],
+          "independent": [
+            26,
+            29,
+            29,
+            29
+          ]
+        }
+      ],
+      "control": [
+        26,
+        29,
+        29,
+        29
+      ]
+    },
+    {
+      "points": 2,
+      "scores": [
+        {
+          "key": "imsak20",
+          "engine": [
+            27,
+            29,
+            29,
+            29
+          ],
+          "independent": [
+            27,
+            29,
+            29,
+            29
+          ]
+        },
+        {
+          "key": "imsak18",
+          "engine": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "independent": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "iftar",
+          "engine": [
+            25,
+            29,
+            29,
+            29
+          ],
+          "independent": [
+            26,
+            29,
+            29,
+            29
+          ]
+        }
+      ],
+      "control": [
+        0,
+        21,
+        29,
+        29
+      ]
+    }
+  ]
+}

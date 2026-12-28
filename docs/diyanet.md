@@ -85,11 +85,16 @@ Türkiye retains its existing boundaries and rounding. The northern
 model uses the same catalog threshold. Southern locations use direct
 18° dawn and 17° Isha. Where the required solar events do not occur,
 expect `local_prayer_unresolved`. On the international date line the
-solar calculation uses the UTC day that places noon on the local date.
+UTC clock anchor places noon on the requested local date. For the world
+17° model at western longitudes where this anchor falls on the previous
+UTC day, we evaluate the Sun at 00:00 UTC on the requested date, near solar
+noon. This affects Nuku‘alofa and Apia in the 2027 catalog. It preserves
+[Samoa’s skipped date](https://mcil.gov.ws/wp-content/uploads/2023/10/International-Date-Line-Act-2011.pdf#page=2)
+and does not change time zones. See [the date-line check](regional-controls.md#date-line-check).
 
 Every returned event is an estimate. The expanded 2027 comparison covers
-725 locations across 204 country or territory codes. One calendar provides
-308 usable days. Some differences exceed an hour. Use the published
+750 locations across 204 country or territory codes. Nuuk and Inuvik
+have incomplete schedules. The comparison retains 273,587 observed days. Some differences exceed an hour. Use the published
 calendar when agreement matters.
 
 ### Optional estimates for polar dates
@@ -125,4 +130,12 @@ Check the published local calendar before scheduling alerts on these dates.
 
 For a southern point using 17° Isha, set `diyanetProfile: "world"`, `polar: "seasonal"` and `diyanetSouthernTwilight: "last-dawn"` with the country code. Complete schedules take precedence. If the schedule fails but sunrise, noon, Asr and sunset exist, the trial keeps those local events and solves both twilight crossings at their actual times. Missing or uncertain crossings receive estimates. It cannot supply a missing local horizon.
 
-For Punta Arenas, Ushuaia and Río Gallegos in 2025–28 this recovered 840 schedules, including 210 in 2027. The solar checks matched 104 of 107 evening crossings within three minutes and do not establish calendar agreement. Three evening crossings near the threshold remain uncertain in the model. Check local published times.
+For Punta Arenas, Ushuaia and Río Gallegos in 2025–28 this recovered 840 schedules, including 210 in 2027. With refined solar declination, all 107 evening crossings matched both references within one rounded minute. This does not establish calendar agreement. [Twelve-year sensitivity check](regional-controls.md#southern-summer). Check local published times.
+
+### Moving Sun reference night
+
+With `calculateDiyanetEstimate`, choose `diyanetProfile: "world"`, `polar: "seasonal"` and `diyanetDawnTransition: "moving-sun"` to try a different summer reference ratio at 48° ≤ latitude < 60° N. It requires no timetable entries, location ID or Qibla metadata. Calendar evidence for changed times covers four sites in 2027 only. [Rule and limitations](regional-controls.md#moving-sun-reference-night).
+
+`diyanetDawnTransition: "moving-sun-first"` · If the moving Sun changes the reference ratio, the trial uses that rule alone for the year. Otherwise it tries the pre-midnight rule. Keep the date offset on a dawn before midnight. A physical −18° crossing may be absent. [2027](regional-controls.md#moving-sun-first)
+
+`diyanetDawnTransition: "autumn-dawn"` requires `diyanet-experimental`, `diyanetProfile: "world"` and `polar: "seasonal"`. It extends some northern autumn Fajr transitions on top of `moving-sun-first`. The default is unchanged. [2027 comparison](https://docs.azanair.com/research?lang=en#autumnStudy)

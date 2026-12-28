@@ -1,0 +1,72 @@
+{
+  "catalog": {
+    "location": [
+      46.37222,
+      96.25833
+    ],
+    "printedContrast": 423.808,
+    "physicalContrast": 423.9,
+    "contrastError": -0.092,
+    "medianMargin": 13.942,
+    "withinTwoAfterMedian": 365,
+    "withinTwoAfter14": 365,
+    "noonUTC7": 365,
+    "noonUTC8": 0
+  },
+  "city": {
+    "location": [
+      46.37278,
+      96.25722
+    ],
+    "printedContrast": 423.808,
+    "physicalContrast": 423.909,
+    "contrastError": -0.101,
+    "medianMargin": 13.943,
+    "withinTwoAfterMedian": 365,
+    "withinTwoAfter14": 365,
+    "noonUTC7": 365,
+    "noonUTC8": 0
+  },
+  "southernSeat": {
+    "location": [
+      44.61667,
+      94.91667
+    ],
+    "printedContrast": 423.808,
+    "physicalContrast": 396.903,
+    "contrastError": 26.904,
+    "medianMargin": 14.92,
+    "withinTwoAfterMedian": 39,
+    "withinTwoAfter14": 39,
+    "noonUTC7": 0,
+    "noonUTC8": 0
+  },
+  "southernDMS": {
+    "location": [
+      44.618611111111115,
+      94.91916666666667
+    ],
+    "printedContrast": 423.808,
+    "physicalContrast": 396.932,
+    "contrastError": 26.875,
+    "medianMargin": 14.919,
+    "withinTwoAfterMedian": 39,
+    "withinTwoAfter14": 39,
+    "noonUTC7": 0,
+    "noonUTC8": 0
+  },
+  "bayanOlgii": {
+    "location": [
+      48.30272,
+      89.51557
+    ],
+    "printedContrast": 423.808,
+    "physicalContrast": 456.214,
+    "contrastError": -32.406,
+    "medianMargin": 13.694,
+    "withinTwoAfterMedian": 37,
+    "withinTwoAfter14": 36,
+    "noonUTC7": 0,
+    "noonUTC8": 0
+  }
+}

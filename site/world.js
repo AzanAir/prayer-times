@@ -206,8 +206,13 @@ const worldResults = {"DE":["EU",39,85410,80013,85164,6],
 "GL":["NA",1,1848,1753,1848,1]};
 
 const verifiedCountries = {"CA":["NA",16,34404,31557,34386,13],"AU":["OC",13,28470,26292,28470,1],"GE":["AS",5,10950,10510,10950,1],"MN":["AS",31,67890,61038,65270,61],"CU":["NA",1,2190,1984,2190,1]};
+// The original country and clock-review snapshots are retained above.
+// Reconcile their exact counts with the date-line replay in Research.
+const dateLineCountries = { TO:["OC",1,2190,2171,2190,1], WS:["OC",1,2190,2118,2190,1] };
+// District 33439 is the current Əsgəran timetable. Keep 11620 in the archive only.
+const districtCountries = { AZ:["AS",4,8760,8203,8760,1] };
 function worldStudy(t, detailed) {
-  const localResults={...worldResults,...verifiedCountries};
+  const localResults={...worldResults,...verifiedCountries,...dateLineCountries,...districtCountries};
   const regions = t(
     {AF:"Africa",AS:"Asia",EU:"Europe",NA:"North America",SA:"South America",OC:"Oceania"},
     {AF:"Afrika",AS:"Asya",EU:"Avrupa",NA:"Kuzey Amerika",SA:"Güney Amerika",OC:"Okyanusya"}
@@ -231,12 +236,16 @@ function worldStudy(t, detailed) {
       <div class="scroll" tabindex="0"><table>${head(t("Country or territory","Ülke veya bölge"))}<tbody>
       ${countries.map(c=>line(names.of(c)+" · "+c,localResults[c].slice(1),i)).join("")}</tbody></table></div></details>`;
   }
-  return `<section class="panel" id="world"><small>Prayer Times 0.5.0 · Location Catalog 1.4.1</small>
+  return `<section class="panel" id="world"><small>${t("Local calculations · 2027 calendar comparison","Yerel hesaplar · 2027 takvim karşılaştırması")}</small>
     <h2>${t("2027 · 750 places across six continents","2027 · Altı kıtada 750 konum")}</h2>
     <p>${t("We compared six daily times using the experimental world profile with the seasonal option. For northern polar years, it estimates missing events at the original latitude.","Deneysel world profilinin seasonal seçeneğiyle günde altı vakti karşılaştırdık. Kuzeyde kutup koşullarının görüldüğü yıllarda bu seçenek eksik vakitleri aynı enlemde takdir eder.")}</p>
     <div class="scroll" tabindex="0"><table>${head(t("Polar option","Kutup seçeneği"))}<tbody>${line("seasonal",counts,2)}</tbody></table></div>
-    <p class="note">${t("Exact matches count toward ±1 minute. We converted the reference clock on 4,253 location-days across 13 locations after checking civil time and solar noon. Each reading counts equally. We have 365 days for 748 places, 308 for Nuuk and 259 for Inuvik. We excluded 163 missing days. We used the reviewed Bodø and Murmansk points and a separate reference for Kirovsk in Leningrad Oblast.","±1 dakika sütunu birebir eşleşmeleri içerir. Yerel saati ve güneş öğlesini kontrol ederek 13 konumda 4.253 günün referans saatini çevirdik. Her vakte eşit ağırlık verdik. 748 konumda 365 gün, Nuuk’ta 308 ve Inuvik’te 259 gün var. Eksik 163 günü dışarıda bıraktık. Bodø ve Murmansk’ta güncellenen noktaları, Leningrad bölgesindeki Kirovsk için ayrı bir referans kullandık.")}</p>
+    <p class="note">${t("Exact matches count toward ±1 minute. We converted the reference clock on 4,253 location-days across 13 locations after checking civil time and solar noon. Each reading counts equally. We have 365 days for 748 places, 308 for Nuuk and 259 for Inuvik. This table requires complete days. Research scores 815 readable times separately on the 163 days with incomplete Maghrib. We used the reviewed Bodø and Murmansk points and a separate reference for Kirovsk in Leningrad Oblast.","±1 dakika sütunu birebir eşleşmeleri içerir. Yerel saati ve güneş öğlesini kontrol ederek 13 konumda 4.253 günün referans saatini çevirdik. Her vakte eşit ağırlık verdik. 748 konumda 365 gün, Nuuk’ta 308 ve Inuvik’te 259 gün var. Burada yalnız tam satırları saydık. Akşam dakikası eksik 163 gündeki 815 geçerli vakti Araştırma bölümünde ayrıca ölçtük. Bodø ve Murmansk’ta güncellenen noktaları, Leningrad bölgesindeki Kirovsk için ayrı bir referans kullandık.")}</p>
     <p><a href="${detailed?"":"../"}research.html?lang=${locale}#regions">${t("Sources, raw results and corrections","Kaynaklar, ham sonuçlar ve düzeltmeler")}</a></p>
+    <p><a href="${detailed?"":"../"}research.html?lang=${locale}#polarCellStudy">${t("Nuuk and Inuvik · partial days","Nuuk ve Inuvik · eksik günler")}</a> · <a href="${detailed?"":"../"}research.html?lang=${locale}#autumnStudy">${t("Autumn dawn trial","Sonbahar imsak deneyi")}</a></p>
+    <p><a href="${detailed?"":"../"}research.html?lang=${locale}#districtPairStudy">${t("Əsgəran · district 33439 and the previous archive","Əsgəran · 33439 numaralı takvim ve eski arşiv")}</a></p>
+    <p><a href="${detailed?"":"../"}research.html?lang=${locale}#dateLineStudy">${t("Tonga and Samoa · solar date correction","Tonga ve Samoa · Güneş tarihinin düzeltilmesi")}</a></p>
+    <p><a href="${detailed?"":"../"}research.html?lang=${locale}#movingStudy">${t("Compare the moving Sun trial with the default by prayer","Hareketli Güneş deneyi ile varsayılan hesabı vakit bazında karşılaştırın")}</a></p>
     <details><summary>${t("Polar transitions in Narvik and Sveagruva","Narvik ve Sveagruva’da kutup geçişleri")}</summary>
     <p>${t("In 2027, 2,098 of 2,190 times in Narvik were within one minute. The largest difference was four minutes. In Sveagruva, 2,189 were within one minute. On October 29 the model returned to astronomical dawn at 05:00 while the calendar gave 05:21. Check a local calendar before relying on transition dates.","2027’de Narvik’te 2.190 vaktin 2.098’i bir dakika içinde kaldı. En büyük fark dört dakikaydı. Sveagruva’da 2.189 vakit bir dakika içinde kaldı. Model 29 Ekim’de astronomik imsağa döndü ve 05:00 sonucunu verdi. Takvimde imsak 05:21’di. Geçiş günlerinde yerel takvimi kontrol edin.")}</p></details>
     ${detailed ? `<h3>${t("Results by region","Bölgelere göre sonuçlar")}</h3>

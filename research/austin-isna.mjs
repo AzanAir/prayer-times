@@ -4,6 +4,8 @@ import { calculatePrayerEvents, estimateAustinPrintedFajr } from "../dist/index.
 import SolarTime from "../dist/vendor/adhan/SolarTime.js";
 
 const sheets=JSON.parse(readFileSync(process.argv[2],"utf8"));
+const year=Number(sheets[0].rows[0][0].slice(0,4));
+assert.ok([2024,2025].includes(year));
 const catalog=JSON.parse(readFileSync(new URL("../../location-catalog/locations.json",import.meta.url))).find(r=>r.id==="4JBSD");
 assert.deepEqual([catalog.latitude,catalog.longitude,catalog.timezone],[30.26715,-97.74306,"America/Chicago"]);
 const point={latitude:30.1678,longitude:-97.8225};
@@ -24,15 +26,21 @@ function schedule(date,p){
   return parseInt(e.time)*60+Number(e.time.slice(3));
  });
 }
-let day=0;
+const seen=new Set();
 const sources=[];
 for(const {month,sha256,printed,rows} of sheets){
  const g=groups[printed?"printed":"unconfirmed"];
  const name=new Date(Date.UTC(2025,month-1,1)).toLocaleString("en-US",{timeZone:"UTC",month:"short"});
- sources.push({month,printed,sha256,url:"https://austinmosque.org/wp-content/uploads/2025/01/"+name+"-2025.pdf"});
+ const url=year===2025?"https://austinmosque.org/wp-content/uploads/2025/01/"+name+"-2025.pdf":
+   "https://austinmosque.org/wp-content/uploads/2024/01/Monthly-prayer-times-"+name+"-24"+(month<=7?"-1":"")+".pdf";
+ assert.equal(rows.length,new Date(Date.UTC(year,month,0)).getUTCDate());
+ assert.ok(!seen.has(month));
+ seen.add(month);
+ sources.push({month,printed,sha256,url});
+ let day=0;
  g.months.push(month);
  for(const [date,refs,solar,ephem] of rows){
-  assert.equal(date,new Date(Date.UTC(2025,0,++day)).toISOString().slice(0,10));
+  assert.equal(date,new Date(Date.UTC(year,month-1,++day)).toISOString().slice(0,10));
   g.days++;
   const paper=schedule(date,point),city=schedule(date,catalog);
   for(const [i,target] of refs.entries()){
@@ -72,6 +80,6 @@ for(const {month,sha256,printed,rows} of sheets){
   if(a>1||b>1)g.dates.push([date,paper[0]-refs[0],trial-refs[0]]);
  }
 }
-assert.equal(day,365);
-writeFileSync(new URL("../site/calendar/review/austin-isna.json",import.meta.url),JSON.stringify({sources,groups},null,2)+"\n");
+assert.equal(seen.size,12);
+writeFileSync(new URL("../site/calendar/review/austin-isna"+(year===2024?"24":"")+".json",import.meta.url),JSON.stringify({sources,groups},null,2)+"\n");
 for(const [k,{dates,...g}] of Object.entries(groups))console.log(k,JSON.stringify(g),dates.slice(0,3));

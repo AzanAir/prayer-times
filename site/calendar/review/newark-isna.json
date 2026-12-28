@@ -1,0 +1,544 @@
+{
+  "year": 2026,
+  "point": {
+    "latitude": 39.6155,
+    "longitude": -75.7044,
+    "timezone": "America/New_York"
+  },
+  "source": "https://myisd.org/monthly-prayer-timings/index.html",
+  "sources": [
+    {
+      "link": "https://drive.google.com/file/d/163DvsujYEqHPqeL_AwvLp3ZRgKx3mCnr/view?usp=drive_link",
+      "sha256": "886cbe28caccd3d873dd37ab2b7e250f1fa46da0d056459ecd51f566fa40e314",
+      "days": 59
+    },
+    {
+      "link": "https://drive.google.com/file/d/1QwZp6RDheXCfsqC0m9aVBAJuI4XkjWOQ/view?usp=drive_link",
+      "sha256": "68242e15e24d291cb983225f044cf176cf93bf33c4e6f23b48c53589f8ff6e8c",
+      "days": 61
+    },
+    {
+      "link": "https://drive.google.com/file/d/1rTh4lsoqdBsV7_t13NNsxZqF3VbeW59g/view?usp=drive_link",
+      "sha256": "3c093e9c8eb4ca831b478bac1ea3c4ae34487389930d9052395859a9283d8e78",
+      "days": 61
+    },
+    {
+      "link": "https://drive.google.com/file/d/1Qi3sIdWmIcIE_7eeFE-vqHlMVOp0ze83/view?usp=drive_link",
+      "sha256": "156e99dfb47c614a79172550a313f2f693c4db2e1098d8632e70a6e29ab09b7b",
+      "days": 62
+    },
+    {
+      "link": "https://drive.google.com/file/d/1H-0S-rTGFP5c4dHUQaFpZz9Qp3WN6BN5/view?usp=drive_link",
+      "sha256": "77f8da7c8f682045d116247b289b245c0603ec319c69609440776a572b820a9e",
+      "days": 61
+    },
+    {
+      "link": "https://drive.google.com/file/d/1-tkxTcAwPSnK9zd2po8-M38JoJZ7EOGj/view?usp=drive_link",
+      "sha256": "3263ce158fa59c3452c7802a4a197164966107668deeacf5bdeb9e8e05def23e",
+      "days": 61
+    }
+  ],
+  "days": 365,
+  "events": {
+    "fajr": {
+      "methods": {
+        "base": {
+          "hits": [
+            144,
+            364,
+            365,
+            365
+          ],
+          "loss": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "jpl": {
+          "hits": [
+            147,
+            364,
+            365,
+            365
+          ],
+          "loss": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "py": {
+          "hits": [
+            147,
+            365,
+            365,
+            365
+          ],
+          "loss": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "floor": {
+          "hits": [
+            63,
+            301,
+            365,
+            365
+          ],
+          "loss": [
+            101,
+            63,
+            0,
+            0
+          ]
+        },
+        "ceil": {
+          "hits": [
+            237,
+            364,
+            365,
+            365
+          ],
+          "loss": [
+            43,
+            1,
+            0,
+            0
+          ]
+        },
+        "mirror": {
+          "hits": [
+            138,
+            300,
+            365,
+            365
+          ],
+          "loss": [
+            86,
+            65,
+            0,
+            0
+          ]
+        },
+        "austin": {
+          "hits": [
+            191,
+            365,
+            365,
+            365
+          ],
+          "loss": [
+            11,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "maxSeconds": 0.1378,
+      "roundedDisagreements": 1,
+      "within60Seconds": [
+        365,
+        365
+      ],
+      "outside": [
+        {
+          "date": "2026-11-24",
+          "delta": -2,
+          "jplMinusBaseSeconds": 29.909,
+          "pyMinusBaseSeconds": 30.026
+        }
+      ]
+    },
+    "sunrise": {
+      "methods": {
+        "base": {
+          "hits": [
+            103,
+            317,
+            365,
+            365
+          ],
+          "loss": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "jpl": {
+          "hits": [
+            103,
+            317,
+            365,
+            365
+          ],
+          "loss": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "py": {
+          "hits": [
+            103,
+            317,
+            365,
+            365
+          ],
+          "loss": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "floor": {
+          "hits": [
+            173,
+            335,
+            365,
+            365
+          ],
+          "loss": [
+            19,
+            29,
+            0,
+            0
+          ]
+        },
+        "ceil": {
+          "hits": [
+            54,
+            257,
+            365,
+            365
+          ],
+          "loss": [
+            84,
+            61,
+            0,
+            0
+          ]
+        },
+        "mirror": {
+          "hits": [
+            90,
+            214,
+            351,
+            365
+          ],
+          "loss": [
+            38,
+            103,
+            14,
+            0
+          ]
+        }
+      },
+      "maxSeconds": 0.1327,
+      "roundedDisagreements": 0,
+      "within60Seconds": [
+        365,
+        365
+      ],
+      "outside": [
+        {
+          "date": "2026-03-11",
+          "delta": -2,
+          "jplMinusBaseSeconds": 26.228,
+          "pyMinusBaseSeconds": 26.244
+        },
+        {
+          "date": "2026-07-09",
+          "delta": 2,
+          "jplMinusBaseSeconds": -25.162,
+          "pyMinusBaseSeconds": -25.12
+        },
+        {
+          "date": "2026-07-12",
+          "delta": 2,
+          "jplMinusBaseSeconds": -22.109,
+          "pyMinusBaseSeconds": -22.064
+        },
+        {
+          "date": "2026-07-16",
+          "delta": 2,
+          "jplMinusBaseSeconds": -24.203,
+          "pyMinusBaseSeconds": -24.157
+        },
+        {
+          "date": "2026-07-20",
+          "delta": 2,
+          "jplMinusBaseSeconds": -13.229,
+          "pyMinusBaseSeconds": -13.18
+        },
+        {
+          "date": "2026-07-21",
+          "delta": 2,
+          "jplMinusBaseSeconds": -23.767,
+          "pyMinusBaseSeconds": -23.718
+        },
+        {
+          "date": "2026-07-27",
+          "delta": 2,
+          "jplMinusBaseSeconds": -15.457,
+          "pyMinusBaseSeconds": -15.404
+        },
+        {
+          "date": "2026-07-28",
+          "delta": 2,
+          "jplMinusBaseSeconds": -22.457,
+          "pyMinusBaseSeconds": -22.402
+        },
+        {
+          "date": "2026-07-29",
+          "delta": 2,
+          "jplMinusBaseSeconds": -29.076,
+          "pyMinusBaseSeconds": -29.019
+        },
+        {
+          "date": "2026-08-05",
+          "delta": 2,
+          "jplMinusBaseSeconds": -6.775,
+          "pyMinusBaseSeconds": -6.716
+        },
+        {
+          "date": "2026-08-06",
+          "delta": 2,
+          "jplMinusBaseSeconds": -11.192,
+          "pyMinusBaseSeconds": -11.133
+        },
+        {
+          "date": "2026-08-07",
+          "delta": 2,
+          "jplMinusBaseSeconds": -15.432,
+          "pyMinusBaseSeconds": -15.37
+        },
+        {
+          "date": "2026-08-08",
+          "delta": 2,
+          "jplMinusBaseSeconds": -19.515,
+          "pyMinusBaseSeconds": -19.451
+        },
+        {
+          "date": "2026-08-09",
+          "delta": 2,
+          "jplMinusBaseSeconds": -23.465,
+          "pyMinusBaseSeconds": -23.399
+        },
+        {
+          "date": "2026-08-10",
+          "delta": 2,
+          "jplMinusBaseSeconds": -27.304,
+          "pyMinusBaseSeconds": -27.237
+        },
+        {
+          "date": "2026-08-21",
+          "delta": 2,
+          "jplMinusBaseSeconds": -8.029,
+          "pyMinusBaseSeconds": -7.954
+        },
+        {
+          "date": "2026-08-22",
+          "delta": 2,
+          "jplMinusBaseSeconds": -11.96,
+          "pyMinusBaseSeconds": -11.884
+        },
+        {
+          "date": "2026-08-23",
+          "delta": 2,
+          "jplMinusBaseSeconds": -15.961,
+          "pyMinusBaseSeconds": -15.885
+        },
+        {
+          "date": "2026-08-24",
+          "delta": 2,
+          "jplMinusBaseSeconds": -20.035,
+          "pyMinusBaseSeconds": -19.957
+        },
+        {
+          "date": "2026-08-25",
+          "delta": 2,
+          "jplMinusBaseSeconds": -24.181,
+          "pyMinusBaseSeconds": -24.102
+        },
+        {
+          "date": "2026-08-26",
+          "delta": 2,
+          "jplMinusBaseSeconds": -28.398,
+          "pyMinusBaseSeconds": -28.317
+        },
+        {
+          "date": "2026-09-04",
+          "delta": 2,
+          "jplMinusBaseSeconds": -8.64,
+          "pyMinusBaseSeconds": -8.552
+        },
+        {
+          "date": "2026-09-05",
+          "delta": 2,
+          "jplMinusBaseSeconds": -13.232,
+          "pyMinusBaseSeconds": -13.143
+        },
+        {
+          "date": "2026-09-06",
+          "delta": 2,
+          "jplMinusBaseSeconds": -17.825,
+          "pyMinusBaseSeconds": -17.734
+        },
+        {
+          "date": "2026-09-07",
+          "delta": 2,
+          "jplMinusBaseSeconds": -22.415,
+          "pyMinusBaseSeconds": -22.322
+        },
+        {
+          "date": "2026-09-08",
+          "delta": 2,
+          "jplMinusBaseSeconds": -26.997,
+          "pyMinusBaseSeconds": -26.905
+        },
+        {
+          "date": "2026-09-17",
+          "delta": 2,
+          "jplMinusBaseSeconds": -7.397,
+          "pyMinusBaseSeconds": -7.304
+        },
+        {
+          "date": "2026-09-18",
+          "delta": 2,
+          "jplMinusBaseSeconds": -11.692,
+          "pyMinusBaseSeconds": -11.598
+        },
+        {
+          "date": "2026-09-19",
+          "delta": 2,
+          "jplMinusBaseSeconds": -15.915,
+          "pyMinusBaseSeconds": -15.821
+        },
+        {
+          "date": "2026-09-20",
+          "delta": 2,
+          "jplMinusBaseSeconds": -20.059,
+          "pyMinusBaseSeconds": -19.965
+        },
+        {
+          "date": "2026-09-21",
+          "delta": 2,
+          "jplMinusBaseSeconds": -24.111,
+          "pyMinusBaseSeconds": -24.017
+        },
+        {
+          "date": "2026-09-22",
+          "delta": 2,
+          "jplMinusBaseSeconds": -28.058,
+          "pyMinusBaseSeconds": -27.964
+        },
+        {
+          "date": "2026-10-05",
+          "delta": 2,
+          "jplMinusBaseSeconds": -2.988,
+          "pyMinusBaseSeconds": -2.895
+        },
+        {
+          "date": "2026-10-06",
+          "delta": 2,
+          "jplMinusBaseSeconds": -3.911,
+          "pyMinusBaseSeconds": -3.818
+        },
+        {
+          "date": "2026-10-07",
+          "delta": 2,
+          "jplMinusBaseSeconds": -4.534,
+          "pyMinusBaseSeconds": -4.441
+        },
+        {
+          "date": "2026-10-08",
+          "delta": 2,
+          "jplMinusBaseSeconds": -4.854,
+          "pyMinusBaseSeconds": -4.76
+        },
+        {
+          "date": "2026-10-09",
+          "delta": 2,
+          "jplMinusBaseSeconds": -4.867,
+          "pyMinusBaseSeconds": -4.773
+        },
+        {
+          "date": "2026-10-10",
+          "delta": 2,
+          "jplMinusBaseSeconds": -4.571,
+          "pyMinusBaseSeconds": -4.478
+        },
+        {
+          "date": "2026-10-11",
+          "delta": 2,
+          "jplMinusBaseSeconds": -3.965,
+          "pyMinusBaseSeconds": -3.872
+        },
+        {
+          "date": "2026-10-12",
+          "delta": 2,
+          "jplMinusBaseSeconds": -3.048,
+          "pyMinusBaseSeconds": -2.955
+        },
+        {
+          "date": "2026-10-13",
+          "delta": 2,
+          "jplMinusBaseSeconds": -1.819,
+          "pyMinusBaseSeconds": -1.726
+        },
+        {
+          "date": "2026-10-14",
+          "delta": 2,
+          "jplMinusBaseSeconds": -0.278,
+          "pyMinusBaseSeconds": -0.185
+        },
+        {
+          "date": "2026-10-24",
+          "delta": 2,
+          "jplMinusBaseSeconds": -27.772,
+          "pyMinusBaseSeconds": -27.676
+        },
+        {
+          "date": "2026-10-25",
+          "delta": 2,
+          "jplMinusBaseSeconds": -22.83,
+          "pyMinusBaseSeconds": -22.733
+        },
+        {
+          "date": "2026-10-26",
+          "delta": 2,
+          "jplMinusBaseSeconds": -17.584,
+          "pyMinusBaseSeconds": -17.486
+        },
+        {
+          "date": "2026-10-27",
+          "delta": 2,
+          "jplMinusBaseSeconds": -12.035,
+          "pyMinusBaseSeconds": -11.937
+        },
+        {
+          "date": "2026-10-28",
+          "delta": 2,
+          "jplMinusBaseSeconds": -6.187,
+          "pyMinusBaseSeconds": -6.088
+        },
+        {
+          "date": "2026-10-29",
+          "delta": 2,
+          "jplMinusBaseSeconds": -0.044,
+          "pyMinusBaseSeconds": 0.056
+        }
+      ]
+    }
+  }
+}

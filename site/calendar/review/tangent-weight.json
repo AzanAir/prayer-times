@@ -1,0 +1,1020 @@
+{
+  "year": 2027,
+  "results": [
+    {
+      "id": "5QKY5",
+      "first": "2027-06-11",
+      "last": "2027-07-02",
+      "delayMinutes": 7.585130444950323,
+      "candidates": [
+        {
+          "weight": 0,
+          "fajr": {
+            "exact": 230,
+            "within": 255,
+            "exactGain": 0,
+            "exactLoss": 58,
+            "gain": 0,
+            "loss": 110
+          },
+          "isha": {
+            "exact": 241,
+            "within": 267,
+            "exactGain": 0,
+            "exactLoss": 55,
+            "gain": 0,
+            "loss": 98
+          }
+        },
+        {
+          "weight": 0.5,
+          "fajr": {
+            "exact": 255,
+            "within": 357,
+            "exactGain": 0,
+            "exactLoss": 33,
+            "gain": 0,
+            "loss": 8
+          },
+          "isha": {
+            "exact": 264,
+            "within": 365,
+            "exactGain": 0,
+            "exactLoss": 32,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "weight": 0.6,
+          "fajr": {
+            "exact": 278,
+            "within": 365,
+            "exactGain": 3,
+            "exactLoss": 13,
+            "gain": 0,
+            "loss": 0
+          },
+          "isha": {
+            "exact": 289,
+            "within": 365,
+            "exactGain": 5,
+            "exactLoss": 12,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "weight": 0.6666666666666666,
+          "fajr": {
+            "exact": 288,
+            "within": 365,
+            "exactGain": 0,
+            "exactLoss": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "isha": {
+            "exact": 296,
+            "within": 365,
+            "exactGain": 0,
+            "exactLoss": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "weight": 0.7071067811865476,
+          "fajr": {
+            "exact": 301,
+            "within": 365,
+            "exactGain": 14,
+            "exactLoss": 1,
+            "gain": 0,
+            "loss": 0
+          },
+          "isha": {
+            "exact": 305,
+            "within": 365,
+            "exactGain": 9,
+            "exactLoss": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "weight": 1,
+          "fajr": {
+            "exact": 297,
+            "within": 365,
+            "exactGain": 56,
+            "exactLoss": 47,
+            "gain": 0,
+            "loss": 0
+          },
+          "isha": {
+            "exact": 317,
+            "within": 365,
+            "exactGain": 47,
+            "exactLoss": 26,
+            "gain": 0,
+            "loss": 0
+          }
+        }
+      ],
+      "perfectRangesPerThousand": [
+        [
+          593,
+          1000
+        ]
+      ],
+      "perfectCount": 408,
+      "minimumExactLoss": 0
+    },
+    {
+      "id": "Z9DYF",
+      "first": "2027-06-09",
+      "last": "2027-07-04",
+      "delayMinutes": 8.291049751780122,
+      "candidates": [
+        {
+          "weight": 0,
+          "fajr": {
+            "exact": 242,
+            "within": 354,
+            "exactGain": 5,
+            "exactLoss": 12,
+            "gain": 2,
+            "loss": 11
+          },
+          "isha": {
+            "exact": 255,
+            "within": 359,
+            "exactGain": 0,
+            "exactLoss": 47,
+            "gain": 0,
+            "loss": 6
+          }
+        },
+        {
+          "weight": 0.5,
+          "fajr": {
+            "exact": 299,
+            "within": 365,
+            "exactGain": 50,
+            "exactLoss": 0,
+            "gain": 2,
+            "loss": 0
+          },
+          "isha": {
+            "exact": 341,
+            "within": 365,
+            "exactGain": 44,
+            "exactLoss": 5,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "weight": 0.6,
+          "fajr": {
+            "exact": 265,
+            "within": 365,
+            "exactGain": 16,
+            "exactLoss": 0,
+            "gain": 2,
+            "loss": 0
+          },
+          "isha": {
+            "exact": 322,
+            "within": 365,
+            "exactGain": 20,
+            "exactLoss": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "weight": 0.6666666666666666,
+          "fajr": {
+            "exact": 249,
+            "within": 363,
+            "exactGain": 0,
+            "exactLoss": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "isha": {
+            "exact": 302,
+            "within": 365,
+            "exactGain": 0,
+            "exactLoss": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "weight": 0.7071067811865476,
+          "fajr": {
+            "exact": 237,
+            "within": 355,
+            "exactGain": 0,
+            "exactLoss": 12,
+            "gain": 0,
+            "loss": 8
+          },
+          "isha": {
+            "exact": 287,
+            "within": 365,
+            "exactGain": 0,
+            "exactLoss": 15,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "weight": 1,
+          "fajr": {
+            "exact": 237,
+            "within": 277,
+            "exactGain": 0,
+            "exactLoss": 12,
+            "gain": 0,
+            "loss": 86
+          },
+          "isha": {
+            "exact": 256,
+            "within": 318,
+            "exactGain": 0,
+            "exactLoss": 46,
+            "gain": 0,
+            "loss": 47
+          }
+        }
+      ],
+      "perfectRangesPerThousand": [
+        [
+          57,
+          612
+        ]
+      ],
+      "perfectCount": 556,
+      "minimumExactLoss": 0
+    }
+  ],
+  "shared": [
+    {
+      "perThousand": 593,
+      "exact": 1160,
+      "exactLoss": 25
+    },
+    {
+      "perThousand": 594,
+      "exact": 1158,
+      "exactLoss": 25
+    },
+    {
+      "perThousand": 595,
+      "exact": 1158,
+      "exactLoss": 25
+    },
+    {
+      "perThousand": 596,
+      "exact": 1154,
+      "exactLoss": 25
+    },
+    {
+      "perThousand": 597,
+      "exact": 1154,
+      "exactLoss": 25
+    },
+    {
+      "perThousand": 598,
+      "exact": 1155,
+      "exactLoss": 25
+    },
+    {
+      "perThousand": 599,
+      "exact": 1155,
+      "exactLoss": 25
+    },
+    {
+      "perThousand": 600,
+      "exact": 1154,
+      "exactLoss": 25
+    },
+    {
+      "perThousand": 601,
+      "exact": 1154,
+      "exactLoss": 25
+    },
+    {
+      "perThousand": 602,
+      "exact": 1155,
+      "exactLoss": 24
+    },
+    {
+      "perThousand": 603,
+      "exact": 1144,
+      "exactLoss": 28
+    },
+    {
+      "perThousand": 604,
+      "exact": 1144,
+      "exactLoss": 28
+    },
+    {
+      "perThousand": 605,
+      "exact": 1145,
+      "exactLoss": 27
+    },
+    {
+      "perThousand": 606,
+      "exact": 1145,
+      "exactLoss": 27
+    },
+    {
+      "perThousand": 607,
+      "exact": 1145,
+      "exactLoss": 27
+    },
+    {
+      "perThousand": 608,
+      "exact": 1145,
+      "exactLoss": 27
+    },
+    {
+      "perThousand": 609,
+      "exact": 1145,
+      "exactLoss": 27
+    },
+    {
+      "perThousand": 610,
+      "exact": 1145,
+      "exactLoss": 27
+    },
+    {
+      "perThousand": 611,
+      "exact": 1145,
+      "exactLoss": 27
+    },
+    {
+      "perThousand": 612,
+      "exact": 1145,
+      "exactLoss": 26
+    }
+  ],
+  "holdout": [
+    {
+      "fit": "5QKY5",
+      "test": "Z9DYF",
+      "bestExact": 661,
+      "ties": 6,
+      "events": [
+        {
+          "key": "fajr",
+          "min": 307,
+          "max": 307
+        },
+        {
+          "key": "isha",
+          "min": 351,
+          "max": 355
+        }
+      ],
+      "minWithin": 658,
+      "maxWithin": 662,
+      "outOf": 730
+    },
+    {
+      "fit": "Z9DYF",
+      "test": "5QKY5",
+      "bestExact": 703,
+      "ties": 5,
+      "events": [
+        {
+          "key": "fajr",
+          "min": 344,
+          "max": 347
+        },
+        {
+          "key": "isha",
+          "min": 343,
+          "max": 343
+        }
+      ],
+      "minWithin": 687,
+      "maxWithin": 690,
+      "outOf": 730
+    }
+  ],
+  "screen": {
+    "catalog": 8490,
+    "years": [
+      2025,
+      2036
+    ],
+    "weight": 0.6,
+    "sites": [
+      {
+        "id": "LUTL3",
+        "year": 2025,
+        "changed": [
+          33,
+          19
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "observed": false
+      },
+      {
+        "id": "URVHK",
+        "year": 2025,
+        "changed": [
+          35,
+          28
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "observed": false
+      },
+      {
+        "id": "W7V75",
+        "year": 2025,
+        "changed": [
+          23,
+          24
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "observed": false
+      },
+      {
+        "id": "WNTUP",
+        "year": 2025,
+        "changed": [
+          19,
+          8
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "observed": false
+      },
+      {
+        "id": "HYC2A",
+        "year": 2026,
+        "changed": [
+          45,
+          40
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "observed": false
+      },
+      {
+        "id": "J5A4E",
+        "year": 2026,
+        "changed": [
+          27,
+          21
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "observed": false
+      },
+      {
+        "id": "LQARV",
+        "year": 2026,
+        "changed": [
+          26,
+          15
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "observed": false
+      },
+      {
+        "id": "ZEGYR",
+        "year": 2026,
+        "changed": [
+          32,
+          26
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "observed": false
+      },
+      {
+        "id": "5QKY5",
+        "year": 2027,
+        "changed": [
+          16,
+          17
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "observed": true
+      },
+      {
+        "id": "8TQPY",
+        "year": 2027,
+        "changed": [
+          22,
+          20
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "observed": false
+      },
+      {
+        "id": "MLPJA",
+        "year": 2027,
+        "changed": [
+          48,
+          31
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "observed": false
+      },
+      {
+        "id": "XPW5E",
+        "year": 2027,
+        "changed": [
+          40,
+          27
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "observed": false
+      },
+      {
+        "id": "Z9DYF",
+        "year": 2027,
+        "changed": [
+          18,
+          20
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "observed": true
+      },
+      {
+        "id": "2DG4F",
+        "year": 2028,
+        "changed": [
+          24,
+          9
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "observed": false
+      },
+      {
+        "id": "4QWVX",
+        "year": 2029,
+        "changed": [
+          30,
+          23
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "observed": false
+      },
+      {
+        "id": "6VX8K",
+        "year": 2029,
+        "changed": [
+          34,
+          30
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "observed": false
+      },
+      {
+        "id": "WNTUP",
+        "year": 2029,
+        "changed": [
+          19,
+          8
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "observed": false
+      },
+      {
+        "id": "B8L5Q",
+        "year": 2030,
+        "changed": [
+          19,
+          28
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "observed": false
+      },
+      {
+        "id": "DJL99",
+        "year": 2030,
+        "changed": [
+          47,
+          35
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "observed": false
+      },
+      {
+        "id": "DTT5D",
+        "year": 2030,
+        "changed": [
+          33,
+          22
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "observed": false
+      },
+      {
+        "id": "JZALD",
+        "year": 2030,
+        "changed": [
+          29,
+          26
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "observed": false
+      },
+      {
+        "id": "T2XLE",
+        "year": 2030,
+        "changed": [
+          37,
+          26
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "observed": false
+      },
+      {
+        "id": "47ZJP",
+        "year": 2031,
+        "changed": [
+          30,
+          13
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "observed": false
+      },
+      {
+        "id": "64G5G",
+        "year": 2031,
+        "changed": [
+          18,
+          31
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "observed": false
+      },
+      {
+        "id": "696KS",
+        "year": 2031,
+        "changed": [
+          32,
+          35
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "observed": false
+      },
+      {
+        "id": "AQVSQ",
+        "year": 2031,
+        "changed": [
+          31,
+          32
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "observed": false
+      },
+      {
+        "id": "AS5VC",
+        "year": 2031,
+        "changed": [
+          40,
+          25
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "observed": false
+      },
+      {
+        "id": "EF78Q",
+        "year": 2031,
+        "changed": [
+          21,
+          18
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "observed": false
+      },
+      {
+        "id": "H9XT8",
+        "year": 2031,
+        "changed": [
+          18,
+          16
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "observed": false
+      },
+      {
+        "id": "2DG4F",
+        "year": 2032,
+        "changed": [
+          12,
+          11
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "observed": false
+      },
+      {
+        "id": "TZ5NZ",
+        "year": 2032,
+        "changed": [
+          40,
+          24
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "observed": false
+      },
+      {
+        "id": "7UFRN",
+        "year": 2033,
+        "changed": [
+          45,
+          33
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "observed": false
+      },
+      {
+        "id": "VPFJC",
+        "year": 2033,
+        "changed": [
+          37,
+          37
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "observed": false
+      },
+      {
+        "id": "WNTUP",
+        "year": 2033,
+        "changed": [
+          19,
+          8
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "observed": false
+      },
+      {
+        "id": "5NBYB",
+        "year": 2034,
+        "changed": [
+          27,
+          20
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "observed": false
+      },
+      {
+        "id": "8UZP5",
+        "year": 2034,
+        "changed": [
+          27,
+          18
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "observed": false
+      },
+      {
+        "id": "EF78Q",
+        "year": 2035,
+        "changed": [
+          20,
+          15
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "observed": false
+      },
+      {
+        "id": "H9XT8",
+        "year": 2035,
+        "changed": [
+          20,
+          14
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "observed": false
+      },
+      {
+        "id": "MBCZB",
+        "year": 2035,
+        "changed": [
+          26,
+          17
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "observed": false
+      },
+      {
+        "id": "Z9DYF",
+        "year": 2035,
+        "changed": [
+          19,
+          20
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "observed": false
+      },
+      {
+        "id": "7ML5A",
+        "year": 2036,
+        "changed": [
+          32,
+          30
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "observed": false
+      },
+      {
+        "id": "D5D5B",
+        "year": 2036,
+        "changed": [
+          19,
+          31
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "observed": false
+      },
+      {
+        "id": "JE9CG",
+        "year": 2036,
+        "changed": [
+          25,
+          32
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "observed": false
+      },
+      {
+        "id": "JEQRE",
+        "year": 2036,
+        "changed": [
+          23,
+          17
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "observed": false
+      },
+      {
+        "id": "KSPR8",
+        "year": 2036,
+        "changed": [
+          26,
+          23
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "observed": false
+      },
+      {
+        "id": "WQVFQ",
+        "year": 2036,
+        "changed": [
+          35,
+          31
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "observed": false
+      }
+    ],
+    "days": 16799
+  }
+}

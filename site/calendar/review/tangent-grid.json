@@ -1,0 +1,51 @@
+{
+  "source": "PyEphem 4.2.1",
+  "cases": 9600,
+  "bands": {
+    "5": {
+      "cases": 2400,
+      "priorUncertain": 2400,
+      "uncertain": 0,
+      "referenceCrossings": 1200,
+      "crossings": 1200,
+      "within60s": 1200,
+      "falsePositive": 0,
+      "falseNegative": 0,
+      "maxDepthErrorArcsec": 0.4440213048312103
+    },
+    "35": {
+      "cases": 2400,
+      "priorUncertain": 2400,
+      "uncertain": 0,
+      "referenceCrossings": 1200,
+      "crossings": 1200,
+      "within60s": 1200,
+      "falsePositive": 0,
+      "falseNegative": 0,
+      "maxDepthErrorArcsec": 0.4438080774562536
+    },
+    "1.5": {
+      "cases": 2400,
+      "priorUncertain": 2400,
+      "uncertain": 0,
+      "referenceCrossings": 1200,
+      "crossings": 1200,
+      "within60s": 1200,
+      "falsePositive": 0,
+      "falseNegative": 0,
+      "maxDepthErrorArcsec": 0.4436238287183869
+    },
+    "0.5": {
+      "cases": 2400,
+      "priorUncertain": 2400,
+      "uncertain": 2400,
+      "referenceCrossings": 1200,
+      "crossings": 0,
+      "within60s": 0,
+      "falsePositive": 0,
+      "falseNegative": 0,
+      "maxDepthErrorArcsec": 0.44422781843422854
+    }
+  },
+  "officialComparisons": 0
+}

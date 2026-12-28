@@ -1,0 +1,165 @@
+{
+  "hash": "440851b6fe49c377942d822320949d9ceb7a8046bd9228429f47249521a48d14",
+  "step": 0.005,
+  "keys": [
+    "fajr",
+    "sunrise",
+    "dhuhr",
+    "asr",
+    "maghrib",
+    "isha"
+  ],
+  "locations": [
+    {
+      "label": "city",
+      "adcode": 360302
+    }
+  ],
+  "districts": [
+    {
+      "name": "安源区",
+      "adcode": 360302,
+      "xMin": 113.769577,
+      "xMax": 113.996284,
+      "center": {
+        "exact": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "within": [
+          49,
+          61,
+          37,
+          30,
+          35,
+          41
+        ]
+      },
+      "samples": 777,
+      "passes": 0,
+      "bestMinimum": 153,
+      "bestExact": 0
+    },
+    {
+      "name": "湘东区",
+      "adcode": 360313,
+      "xMin": 113.578186,
+      "xMax": 113.882259,
+      "center": {
+        "exact": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "within": [
+          196,
+          210,
+          198,
+          190,
+          183,
+          204
+        ]
+      },
+      "samples": 3128,
+      "passes": 24,
+      "bestMinimum": 365,
+      "bestExact": 490
+    },
+    {
+      "name": "莲花县",
+      "adcode": 360321,
+      "xMin": 113.771949,
+      "xMax": 114.157828,
+      "center": {
+        "exact": [
+          35,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "within": [
+          142,
+          88,
+          0,
+          51,
+          72,
+          38
+        ]
+      },
+      "samples": 3885,
+      "passes": 0,
+      "bestMinimum": 133,
+      "bestExact": 242
+    },
+    {
+      "name": "上栗县",
+      "adcode": 360322,
+      "xMin": 113.696561,
+      "xMax": 114.065563,
+      "center": {
+        "exact": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          7
+        ],
+        "within": [
+          93,
+          140,
+          107,
+          147,
+          130,
+          192
+        ]
+      },
+      "samples": 2671,
+      "passes": 0,
+      "bestMinimum": 226,
+      "bestExact": 102
+    },
+    {
+      "name": "芦溪县",
+      "adcode": 360323,
+      "xMin": 113.836302,
+      "xMax": 114.280355,
+      "center": {
+        "exact": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "within": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "samples": 3501,
+      "passes": 0,
+      "bestMinimum": 55,
+      "bestExact": 0
+    }
+  ],
+  "limit": {
+    "longitude": 113.759577,
+    "within": 179
+  },
+  "nearestKm": 22.1
+}

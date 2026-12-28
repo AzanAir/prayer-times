@@ -3,15 +3,33 @@ const {methods:profiles,areas,countries,previews,zoneRows}=reportData;
 let placeMethod="diyanet",placeQuery="",clockVersion="verified";
 const reviewedById=new Map(reportData.verifiedClocks.sites.map(r=>[r.id,r]));
 const refreshedCities=new Map(reportData.annualClocks.sites.filter(r=>r.revisions[60]||r.revisions[-60]).map(r=>[r.city,r]));
+const districtPair=reportData.transitionCoverage.pair;
 function placeVersion(d){
+ if(clockVersion==="verified"&&d.method==="diyanet"&&d.districtKey===districtPair.after.id){
+  const row=districtPair.after;
+  return {...d,name:d.name+" · 33439",events:row.original.map(c=>[row.days,c[0],c[1]]),windows:row.original.map(c=>c.slice(2))};
+ }
  const verified=clockVersion==="verified"&&reviewedById.get(d.clockId);
  if(verified)return {...d,hour:0,name:d.name+" · "+verified.id,events:verified.verified.map(r=>r.slice(0,3)),windows:verified.verified.map(r=>r.slice(3))};
  const row=clockVersion!=="archive"&&d.method==="diyanet"&&refreshedCities.get(d.name);
  return row?{...d,hour:row.hour,events:row.current.map(r=>r.slice(0,3)),windows:row.current.map(r=>r.slice(3))}:d;
 }
-const versionRows=(code,original)=>clockVersion==="verified"?
- reportData.verifiedClocks.summary[code]?.verified??reportData.annualClocks.summary[code]?.current??original:
- reportData.annualClocks.summary[code]?.[clockVersion]??original;
+// NA, SA and AF can identify either a continent or a country.
+const versionRows=(code,scope)=>{
+ const original=reportData.tolerance[scope][code];
+ if(clockVersion==="verified"){
+  if(scope==="regions"&&["world","AS"].includes(code)){
+   const g=reportData.transitionCoverage.groups[code];
+   return g.original.events.map(c=>[g.days,...c]);
+  }
+  if(scope==="country"&&code==="AZ")return original.map(([days,...a],i)=>[days,...a.map((v,j)=>
+   v+districtPair.after.original[i][j]-districtPair.before.original[i][j])]);
+ }
+ const correction=study=>study.byScope[scope].includes(code)?study.summary[code]:undefined;
+ const annual=correction(reportData.annualClocks);
+ return clockVersion==="verified"?correction(reportData.verifiedClocks)?.verified??annual?.current??original:
+   annual?.[clockVersion]??original;
+};
 let selected=-1,below=false,query="",area="all";
 const methodLink=id=>urlFor(id==="diyanet"?"diyanet/index.html":"methods/"+id+".html")+"#calendar";
 const rate=(w,n)=>new Intl.NumberFormat(t("en","tr"),{style:"percent",maximumFractionDigits:2}).format(w/n);
@@ -37,7 +55,7 @@ function comparison(rows,first,where,context){
  const head=[first,where,...labels,...(selected<0?[t("All clocks","Toplam")]:[])];
  const body=rows.map(d=>{
   const events=selectedEvents(d.events), contrast=d.type==="contrast";
-  const values=events.map(e=>eventCell(e,contrast,["Diyanet","overview","ditibRelay","combinedNoon","africaPoints","springWeek","printedWeek","noonForecast","indexedComparison","dohaPreview","dohaPoints","moonWorldTable","my27Table","jakimAnnual","JAKIM","JAKIM · "+t("City","Şehir"),"austin","minneapolis","Selangor","selangorReuse","mwlAthens","tunisiaYears","moscowLocal","londonUnified","ammanPreview","moroccoPreview","moroccoGuard",t("Places","Konumlar")].includes(context)?minutes:1)).join("");
+  const values=events.map(e=>eventCell(e,contrast,["askeranRows","Canada","Malaysia 2019","Kulim","Sungai Petani","KDH02","Tracy 2026","Austin 2026","JAKIM 2020–24","JAKIM 2025","JAKIM · 2025","transfer","Oakbrook","Jakarta","Diyanet","overview","ditibRelay","combinedNoon","africaPoints","springWeek","printedWeek","noonForecast","indexedComparison","dohaPreview","dohaPoints","moonWorldTable","my27Table","jakimAnnual","JAKIM","JAKIM · "+t("City","Şehir"),"austin","minneapolis","Selangor","selangorReuse","mwlAthens","tunisiaYears","moscowLocal","londonUnified","ammanPreview","moroccoPreview","moroccoGuard",t("Places","Konumlar")].includes(context)?minutes:1)).join("");
   return '<tr><th scope="row">'+d.label+'</th><td>'+d.place+'</td>'+values+(selected<0?'<td class="aggregate">'+summary(d.events)+'</td>':"")+"</tr>";
  }).join("");
  return '<div class="scroll" tabindex="0" role="region" aria-label="'+context+'"><table><thead><tr>'+head.map(h=>'<th scope="col">'+h+'</th>').join("")+'</tr></thead><tbody>'+body+'</tbody></table></div>'+
@@ -50,7 +68,7 @@ function countryTable(){
  const display=new Intl.DisplayNames(t("en","tr"),{type:"region"});
  const name=d=>display.of(d.code)||d.code;
  const lower=s=>s.toLocaleLowerCase(t("en","tr")).normalize("NFD").replace(/\p{M}/gu,"").replaceAll("ı","i");
- const visible=countries.map(d=>scored(d,versionRows(d.code,reportData.tolerance.country[d.code]))).filter(d=>(area==="all"||area===d.region)&&lower(name(d)+" "+d.code).includes(lower(query.trim())))
+ const visible=countries.map(d=>scored(d,versionRows(d.code,"country"))).filter(d=>(area==="all"||area===d.region)&&lower(name(d)+" "+d.code).includes(lower(query.trim())))
   .filter(matches).sort((a,b)=>name(a).localeCompare(name(b),t("en","tr")));
  byId("countryCount").textContent=fmt(visible.length)+" / "+fmt(countries.length);
  byId("countryTable").innerHTML=comparison(visible.map(d=>({...d,label:name(d)+'<small>'+d.code+' · '+regionLabels()[d.region]+'</small>',place:locations(d)})),
@@ -317,6 +335,22 @@ function regionalStudy(){
  const dz=reportData.regional.filter(d=>d.id.startsWith("dz"));
  names.dzAdrar="Adrar";names.dzDjelfa=t("Djelfa","Celfa");names.dzAdditional=t("Additional dates","Ek tarihler");
  for(const d of dz)if(d.url)sources[d.id]=d.url;
+ const controls=reportData.transfer;
+ const showControl=(group,rows)=>{
+   byId(group+"Control").innerHTML=comparison(rows.map(([key,label,place])=>({
+     type:"contrast",label,place,events:controls[group][key].map(e=>[e.n,e.hits[0],e.hits[minutes]])
+   })),t("Sample","Örnek"),t("Calculation","Hesap"),"transfer");
+ };
+ const pointLabel=t("Default","Varsayılan"),localLabel=t("Trial","Deneme");
+ showControl("isna",Object.entries({king2026:"Kingston 2026",king2025:"Kingston 2025",king2024:"Kingston 2024",king2022:"Kingston 2022",
+   london:"London ON 2026",austin:"Austin 2025",icna:"ICNA 2026",ocean:"Ocean County 2025–27"}).flatMap(([key,label])=>[
+   [key,label,pointLabel],[key+"-epochs",label,t("Six epochs","Altı hesap anı")],[key+"-ceil",label,t("Round Fajr up","Sabahı yukarı yuvarla")]
+ ]));
+ showControl("cleveland",[["base","Cleveland 2026",pointLabel],["epochs","Cleveland 2026",t("Six epochs","Altı hesap anı")]]);
+ showControl("tehran",[["UT","1405",t("University point","Üniversitenin noktası")],["2MY67","1405","2MY67"]]);
+ showControl("karachi",[["hamari","Hamariweb","24.8667, 67.05"],["urdu","UrduPoint","VSUY9"]]);
+ for(const [key,label] of [["lisbon","Lisboa 02/2025"],["singapore","MUIS 2023"]])
+   showControl(key,[["point",label,pointLabel],["trial",label,localLabel]]);
  const sgLocal=reportData.regional.filter(d=>d.id.startsWith("sgLocal"));
  for(const d of sgLocal){
    names[d.id]="MUIS · "+d.id.slice(-4);
@@ -393,6 +427,42 @@ function stageSummary(){
    t("All six events in ","Altı vakti de geçen ")+data.filter(events=>events.every(pass)).length+t(" methods"," yöntem")+'</span></div>';
  }).join("");
 }
+function differenceNote(d){
+ const {study,explanation,gaps,authority,institution}=d.note;
+ const rows=gaps.filter(r=>r.early+r.late);
+ const missing=gaps.flatMap((r,i)=>r.observed?[]:[eventLabels()[i]]);
+ const signed=v=>v<0?"−"+Math.abs(v):"+"+v;
+ const table=(head,body)=>'<div class="scroll" tabindex="0"><table><thead><tr>'+head.map(h=>'<th scope="col">'+h+'</th>').join("")+'</tr></thead><tbody>'+
+  body.map(([name,...cells])=>'<tr><th scope="row">'+name+'</th>'+cells.map((c,i)=>'<td data-label="'+head[i+1]+'">'+c+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';
+ const formatDate=s=>new Date(s+"T00:00:00Z").toLocaleDateString(tr?"tr-TR":"en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
+ const overview=rows.length?t("Differences over one minute","Bir dakikayı aşan farklar"):t("No observed gap over one minute","Ölçülen vakitlerde bir dakikayı aşan fark yok");
+ byId("differenceTitle").textContent=overview;
+ byId("differenceText").textContent=explanation[tr?1:0];
+ byId("missingClocks").textContent=missing.length?t("No start time to compare for ","Başlangıç saati bulunmayan vakitler · ")+missing.join(", "):"";
+ byId("missingClocks").hidden=!missing.length;
+ byId("differenceRows").innerHTML=rows.length?table(t(["Event","Outside / observed","Earlier","Later","Gap (min)","First and last miss"],
+  ["Vakit","Sınır dışı / ölçülen","Erken","Geç","Fark (dk)","İlk ve son fark"]),gaps.flatMap((r,i)=>{
+   if(!r.early&&!r.late)return [];
+   const range=r.min===r.max?signed(r.min):signed(r.min)+" … "+signed(r.max);
+   return [[eventLabels()[i],fmt(r.early+r.late)+" / "+fmt(r.observed),fmt(r.early),fmt(r.late),range,
+    formatDate(r.first)+(r.first===r.last?"":" – "+formatDate(r.last))]];
+  })):"";
+ byId("differenceCaution").hidden=!rows.length;
+ byId("differenceKey").hidden=!rows.length;
+ byId("differenceSources").innerHTML='<a href="'+d.url+'">'+t("Calendar","Takvim")+' · <bdi>'+d.publisher+'</bdi></a>'+
+  (institution===d.url?"":' · <a href="'+institution+'"><bdi>'+authority+'</bdi></a>')+
+  (study?' · <a href="#'+study+'">'+t("Related study","İlgili araştırma")+'</a>':"")+
+  ' · <a href="calendar/review/difference-notes.json">JSON</a>';
+ byId("worldClockNote").hidden=d.id!=="diyanet";
+ if(d.id==="diyanet"){
+  const annual=reportData.annualClocks.summary.world,world=reportData.transitionCoverage.groups.world;
+  const reviewed=world.original.events.map(c=>[world.days,...c]);
+  byId("worldClockRows").innerHTML=table(t(["Event","Original archive","Updated calendar","Verified local time","With district correction"],
+   ["Vakit","İlk arşiv","Güncel takvim","Doğrulanmış yerel saat","İlçe düzeltmesiyle"]),eventLabels().map((name,i)=>[name,...[annual.archive,annual.current,reportData.verifiedClocks.summary.world.verified,reviewed].map(a=>{
+    const [n,,w]=a[i];return rate(w,n)+"<small>"+fmt(w)+" / "+fmt(n)+"</small>";
+   })]));
+ }
+}
 function methodBreakdown(d){
  const rows=reportData.tolerance.methods[d.id];
  const heads=[t("Event","Vakit"),t("Exact","Birebir"),...([1,2,3].map(minuteLabel)),t("Min. for 99%","%99 için en az"),t("Next step","Sonraki hedef")];
@@ -413,8 +483,8 @@ function methodBreakdown(d){
 function groupStudies(){
  // Split the shared long-form panels at their existing link targets.
  for(const [panel,sections] of [
-  ["validation",{clockStudy:"diyanet",karachiStudy:"karachi",kingLocation:"isna",austinStudy:"isna",minneapolisStudy:"isna",usStudy:"isna",dawnStudy:"isna",kingPaper:"isna",lisbonStudy:"portugal",kelantanStudy:"jakim",myStudy:"jakim",malaysiaStudy:"jakim"}],
-  ["experiments",{dohaStudy:"qatar",singaporeStudy:"singapore",tunisStudy:"tunisia",polarStudy:"moonsighting",allZones:"jakim"}]
+  ["validation",{clockStudy:"diyanet",karachiStudy:"karachi",tehranYear:"tehran",kingLocation:"isna",austinStudy:"isna",minneapolisStudy:"isna",usStudy:"isna",dawnLimits:"isna",dawnStudy:"isna",kingPaper:"isna",lisbonStudy:"portugal",jakartaExtra:"kemenag",kelantanStudy:"jakim",myStudy:"jakim",malaysiaStudy:"jakim"}],
+  ["experiments",{dohaStudy:"qatar",singaporeStudy:"singapore",tunisStudy:"tunisia",moonOptions:"moonsighting",polarStudy:"moonsighting",allZones:"jakim"}]
  ]){
   let group;
   for(const node of [...byId(panel).children]){
@@ -477,7 +547,146 @@ function showReport(){
 function kingstonClocks(){
  const labels=[t("Moving Sun","Hareketli Güneş"),t("Evening reflection","Akşamı yansıtma"),t("00 UTC next day","Ertesi gün 00 UTC"),t("At Isha","Yatsı anı"),t("Local midnight","Yerel gece yarısı")];
  const table=(title,headers,rows)=>'<div class="scroll" tabindex="0" role="region" aria-label="'+title+'"><table><thead><tr>'+headers.map(h=>'<th scope="col">'+h+'</th>').join("")+'</tr></thead><tbody>'+rows.map(([name,...cells])=>'<tr><th scope="row">'+name+'</th>'+cells.map(c=>'<td>'+c+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';
+ const limits=reportData.limits;
+ const cities={king:"Kingston",ocean:"Ocean County",icna:"Oakbrook Terrace",london:"London ON",austin:"Austin",cleveland:"Cleveland"};
+ const prior=reportData.isnaPrior;
+ byId("isnaPriorRows").innerHTML=table("ISNA · ±1 min",[
+  t("Centre and year","Merkez ve yıl"),t("Days","Gün"),t("Default","Varsayılan"),t("Five days","Beş gün"),
+  t("55 s limit","55 sn sınırı"),t("Centre held out","Merkez hariç"),t("Earlier years","Önceki yıllar"),
+  t("Five days · >60 s from Sun","Beş gün · geçişten >60 sn")],
+  Object.entries(prior.groups).sort().map(([id,g])=>[cities[id.slice(0,-4)]+" · "+id.slice(-4),g.base.days,
+   ...["base","five","local","siteTest","forward"].map(k=>g[k].within),g.five.outside60]));
+ byId("isnaLimitTable").innerHTML=table("ISNA · ±1 min",[
+  t("Sample","Örnek"),t("Days","Gün"),t("Default","Varsayılan"),t("Reflection","Yansıtma"),t("Prior week","Önceki hafta"),t("Upper bound","Üst sınır"),t("Impossible days","Bağdaşmayan gün")],
+  Object.entries(limits.groups).map(([id,g])=>[cities[id.slice(0,-4)]+" · "+id.slice(-4),g.days,
+    ...["base","bounded","selected"].map(k=>g.models[k].hits[1]),g.possible,g.tooLate+g.tooEarly]));
+ const seconds=new Intl.NumberFormat(tr?"tr-TR":"en-GB",{minimumFractionDigits:1,maximumFractionDigits:1});
+ byId("isnaThresholds").innerHTML=table("ISNA · 15°",[
+  t("Sample","Örnek"),t("Days","Gün"),...["90","95","99","100"].map(n=>tr?"%"+n+" (sn)":n+"% (s)"),
+  t("Days beyond 60 s at 99%","%99 için 60 sn aşan gün")],
+  Object.entries(limits.groups).map(([id,g])=>[cities[id.slice(0,-4)]+" · "+id.slice(-4),g.days,
+   ...g.thresholds.map(r=>seconds.format(r.minRadiusMs/1000)),g.thresholds[2].forcedBeyond60]));
+ const paired=reportData.sameDayIsna;
+ byId("sameDayIsnaRows").innerHTML=table("ISNA · 2026 · ±1 min",[
+  t("Month","Ay"),"Kingston","Ocean County","Cleveland","Newark",
+  t("Kingston vs 15° (s)","Kingston ve 15° farkı (sn)"),t("Kingston with monthly shift","Aylık ayarla Kingston")],
+  paired.months.map((m,i)=>[String(i+1).padStart(2,"0"),...m.counts.map(c=>c.within+"/"+m.days),
+   m.counts[0].meanSeconds,m.best.within+"/"+m.days]));
+ byId("clevelandSources").innerHTML=limits.sources.map(s=>'<a href="'+s.url+'">'+String(s.month).padStart(2,"0")+'/2026</a>').join(" · ");
+ byId("clevelandYear").innerHTML=comparison([[t("Mosque","Cami"),limits.events],["MLNE6",limits.catalog]].map(([place,values])=>({
+  label:"Cleveland 2026",place,type:"contrast",events:values.map(c=>[365,c[0],c[minutes]])
+ })),t("Site","Merkez"),t("Point","Nokta"),"transfer");
+ const pxNames={360302:"Anyuan",360313:"Xiangdong",360321:"Lianhua",360322:"Shangli",360323:"Luxi"};
+ byId("pingxiangMapRows").innerHTML=table("Pingxiang · 2027 · ±1 min",
+  t(["District","Grid points","All six ≥99%","Best weakest event","Centre · weakest event","Most exact / 2,190"],
+    ["İlçe","Taranan nokta","Altı vakitte ≥%99","En zayıf vakitte en iyi sonuç","Merkezde en zayıf vakit","En çok birebir / 2.190"]),
+  reportData.pingxiangMap.districts.map(r=>[pxNames[r.adcode]+" · "+r.name,r.samples,r.passes,r.bestMinimum+"/365",
+   Math.min(...r.center.within)+"/365",r.bestExact]));
+ const cn=reportData.chinaTransit;
+ byId("chinaNoon").innerHTML=table("DE421 · PyEphem",
+  t(["Point","Median offset (s)","Within 30 s","Within 40 s","Within 90 s"],["Nokta","Ortanca fark (sn)","30 sn içinde","40 sn içinde","90 sn içinde"]),
+  [["Jiangxi · SXHWY",cn.sites.SXHWY],["Guangxi · 7G83P",cn.sites["7G83P"]],["113°35′ E",cn.west[1].year],["Anyuan − 0.01°",cn.anyuan.year]].flatMap(([name,row])=>
+   ["jpl","py"].map(k=>[name+" · "+(k==="jpl"?"DE421":"PyEphem"),row[k].seconds[1].toLocaleString(tr?"tr":"en"),...row[k].within.map(n=>n+" / 365")])));
+ byId("raubRows").innerHTML=table("SGR01 · Raub",
+  t(["Probe","Exact in 2022","±1 in 2022","Misses at ±1 in six other years"],["Deneme","2022 birebir","2022 ±1","Diğer altı yılda ±1 dışı"]),
+  reportData.raub.controls.map(r=>[r.name,r.exact+" / 365",r.within+" / 365",r.otherYearsMissed+" / 2192"]));
+ byId("sgrDuration").innerHTML=table("SGR01",t(["Year","Days","Outside rounding range","Still outside with 10 s allowance"],["Yıl","Gün","Yuvarlama dışında","10 sn ek payla hâlâ dışarıda"]),
+  reportData.sgrDuration.map(r=>[r.year,r.days,r.default.inconsistent,r.default.robust]));
+ byId("sgrPaired").innerHTML=table("SGR01 − WLY01",[
+  t("Year","Yıl"),t("Days","Gün"),t("SGR01 later","SGR01 daha geç"),t("SGR01 ≥2 min earlier","SGR01 en az 2 dk erken"),t("Incompatible pairs","Bağdaşmayan çift"),t("Other five identical","Diğer beşi aynı")],
+  reportData.sgrPaired.years.map(r=>[r.year,r.days,r.later,r.earlierByTwo,r.impossible[0],r.sameOtherFive]));
+ byId("sgrBounds").innerHTML=table("SGR01 · ±1 min",[
+  t("Year","Yıl"),t("Days","Gün"),t("Three points","Üç nokta"),t("759 vertices","759 köşe"),t("West −2 min","Batı −2 dk")],
+  reportData.sgrSensitivity.years.map(r=>[r.year,r.n,...["standard","edge","west"].map(k=>r[k][1])]));
+ byId("nightRemainder").innerHTML=table("Asia · >1 min",[t("Site","Konum"),t("Fajr","İmsak"),t("Isha","Yatsı")],
+  reportData.noons.residuals.map(r=>[r.city+" · "+r.id,r.outside[0],r.outside[5]]));
+ byId("noonControls").innerHTML=comparison(["AS","world"].flatMap(k=>["year","monthly","rolling"].map(mode=>{
+  const r=reportData.noons[mode][k];
+  return {label:k==="AS"?t("Asia","Asya"):t("World","Dünya"),type:"contrast",
+   place:({year:t("Year start","Yıl başı"),monthly:t("Month start","Ay başı"),rolling:t("Rolling","Kayan pencere")})[mode],
+   events:r.base.map((a,i)=>{
+    const count=m=>a[m]+r.gain[i][m]-r.loss[i][m];
+    return [r.days,count(0),count(minutes)];
+   })};
+ })),t("Area","Bölge"),t("Three noons","Üç öğle"),"transfer");
+ const extraRows=reportData.profileControls;
+ byId("kedahFive").innerHTML=comparison(extraRows.kedah.map(r=>({
+  label:r.zone,place:r.year,type:"contrast",events:r.events.map(c=>c?[r.days,c[0],c[minutes]]:[0,0,0])
+ })),t("Zone","Bölge"),t("Year","Yıl"),"transfer");
+ byId("ammanSource").innerHTML=table("Amman 2026",[
+   t("Date","Tarih"),t("Ministry page","Bakanlık sayfası"),t("Trial minus university, min","Deneme eksi üniversite, dk")],
+   extraRows.amman.map(r=>[r.date,r.page,r.delta===null?"—":"+"+r.delta]));
+ const moonCities={"5ZFPR":t("London","Londra"),"25W9J":"Cape Town","XPNZV":"Tokyo","7Z46E":"Berlin"};
+ byId("moonModeRows").innerHTML=comparison(extraRows.moon.flatMap(r=>[0,r.m+1].map(i=>({
+  label:'<a href="'+r.url.replaceAll("&","&amp;")+'">'+moonCities[r.id]+" · "+r.year+" · "+r.m+'</a>',
+  place:i?"method-"+r.m:t("Default","Varsayılan"),type:"contrast",
+  events:r.rows[i].map(c=>[365,c[0],c[minutes]])
+ }))),t("City · year · option","Şehir · yıl · seçenek"),t("Profile","Profil"),"transfer");
+ const checks=reportData.controls;
+ byId("kedahGuard").innerHTML=table("Kedah",[
+  t("Zone · year","Bölge · yıl"),t("Sample","Örneklem"),t("Daily","Günlük"),t("Monthly","Aylık"),t("With fallback","Günlük dönüşle"),t("Lost vs daily","Günlükten kayıp")],
+  checks.kedah.map(r=>[r.zone+" · "+r.year,r.phase==="report"?t("Development","Geliştirme"):r.phase==="holdout"?t("New year","Yeni yıl"):t("Boundary test","Sınır deneyi"),
+   ...[r.daily,r.monthly,r.trial].map(v=>fmt(v[minutes])+" / "+fmt(r.days)),fmt(r.loss[minutes])]));
  const columns=reportData.kingColumns;
+ const extra=reportData.additional;
+ const observed=(title,rows)=>comparison(rows.map(([label,place,days,events])=>({
+  label,place,type:"contrast",events:events.map(c=>[days,c[0],c[minutes]])
+ })),t("Sample","Örneklem"),t("Date","Tarih"),title);
+ byId("icgaExtra").innerHTML=observed("Austin 2026",extra.austin.map(r=>["Austin",r.start+" – "+r.end,r.days,r.events]));
+ byId("oakTimes").innerHTML=observed("Oakbrook",[["ICNA Chicago","04–05/2026",extra.oak.days,extra.oak.events]]);
+ byId("jakartaTimes").innerHTML=observed("Jakarta",[["Kota Jakarta","12/2026",extra.dec.sources.length,extra.dec.events]]);
+ byId("jakartaLinks").innerHTML=extra.dec.sources.map(r=>r.date+" · "+r.urls.map((url,i)=>'<a href="'+url+'">SIMAS '+(i+1)+'</a>').join(" · ")).join("<br>");
+ const zoneLink=r=>'<a href="'+urlFor("calculator.html")+'&amp;jakimZone='+r.zone+'&amp;date=2025-03-15">'+r.zone+'</a>';
+ byId("kulimTable").innerHTML=comparison(reportData.kulim.flatMap(r=>
+  ["city","trial"].map(k=>({
+   label:r.digest&&k==="trial"?'<a href="'+urlFor("calculator.html")+'&amp;jakim'+r.year+'=365FH">Kulim · '+r.year+'</a>':'Kulim · '+r.year+(r.digest?'':t(' · control only',' · yalnız kontrol')),
+   place:k==="city"?t("City point","Şehir noktası"):"KDH05",
+   type:"contrast",events:r[k].map(c=>[r.days,c[0],c[minutes]])
+  }))),t("City and year","Şehir ve yıl"),t("Rule","Kural"),"Kulim");
+ byId("sungaiTable").innerHTML=comparison(reportData.kedahCity.flatMap(r=>
+  ["city","trial"].map(k=>({
+   label:'<a href="'+urlFor("calculator.html")+'&amp;jakim'+r.year+'='+r.id+'">Sungai Petani · '+r.year+'</a>',
+   place:k==="city"?t("City point","Şehir noktası"):"KDH02",
+   type:"contrast",events:r[k].map(c=>[r.days,c[0],c[minutes]])
+  }))),t("City and year","Şehir ve yıl"),t("Rule","Kural"),"Sungai Petani");
+ const versions=reportData.prayVersions;
+ byId("versionsTable").innerHTML=table("PrayTimes",[t("Fajr sample","Sabah örneklemi"),"AzanAir","PrayTimes","v3 ↑",t("Lost with ↑","↑ ile kayıp")],
+  [["king2026","Kingston 2026"],["king",t("Kingston · all years","Kingston · tüm yıllar")],["other",t("Other cities","Diğer şehirler")]].map(([key,label])=>{
+   const r=versions[key];
+   return [label,...[r.baseline,r.v3,r.v3up].map(m=>fmt(m.hits[minutes])+" / "+fmt(r.days)),fmt(r.v3up.loss[minutes])];
+  }));
+ byId("kedahAnnual").innerHTML=comparison(reportData.kedahMonthly.flatMap(r=>
+  ["daily","asrOnly"].map(k=>({
+   label:'<a href="'+urlFor("calculator.html")+'&amp;jakimZone=KDH02&amp;date='+r.year+'-03-15">KDH02 · '+r.year+'</a>',
+   place:k==="daily"?t("Daily points","Günlük noktalar"):t("Monthly Asr","Aylık ikindi"),
+   type:"contrast",events:r.stats[k].map(({hit})=>[r.days,hit[0],hit[minutes]])
+  }))),t("Zone and year","Bölge ve yıl"),t("Rule","Kural"),"KDH02");
+ const tracy=reportData.tracy;
+ byId("tracyTable").innerHTML=comparison(["raw","local"].map(k=>({
+  label:"Tracy 2026",place:k==="raw"?t("ISNA point","ISNA nokta hesabı"):t("Maghrib +3 min","Akşam +3 dk"),
+  type:"contrast",events:tracy[k].map(c=>[tracy.days,c[0],c[minutes]])
+ })),t("Calendar","Takvim"),t("Rule","Kural"),"Tracy 2026");
+ byId("earlierCatalog").innerHTML=comparison(reportData.catalogHistory.flatMap(r=>
+  ["city","trial"].map(key=>({
+   label:'<a href="'+urlFor("calculator.html")+'&amp;jakim'+r.year+'='+r.id+'">'+r.name+" "+r.year+'</a>',
+   place:key==="city"?t("City","Şehir"):'<a href="'+r.url+'">'+r.zone+(r.zone==="KTN01"?" · e-Solat":" · PDF")+'</a>',
+   type:"contrast",events:r[key].map(c=>[r.days,c[0],c[minutes]])
+  }))),t("City and year","Şehir ve yıl"),t("Calculation and source","Hesap ve kaynak"),"JAKIM 2020–24");
+ byId("federalCatalog").innerHTML=comparison(reportData.federal.flatMap(r=>
+  ["city","trial",...(r.national?["national"]:[])].map(key=>({
+   label:'<a href="'+urlFor("calculator.html")+'&amp;jakim'+r.year+'='+r.id+'">'+(r.zone==="WLY01"?"Kuala Lumpur":"Labuan")+" "+r.year+'</a>',
+   place:key==="city"?t("City · PDF","Şehir · PDF"):key==="national"?r.zone+" · e-Solat":'<a href="'+r.url+'">'+r.zone+' · PDF</a>',
+   type:"contrast",events:r[key].map(c=>[r.days,c[0],c[minutes]])
+  }))),t("City and year","Şehir ve yıl"),t("Calculation and source","Hesap ve kaynak"),"JAKIM 2020–24");
+ byId("catalog25").innerHTML=comparison(reportData.catalog25.locations.flatMap(r=>
+  ["city","trial"].map((key,i)=>({
+   label:'<a href="'+urlFor("calculator.html")+'&amp;jakim2025='+r.id+'">'+r.name+'</a>',
+   place:i?r.zone:t("City point","Şehir noktası"),type:"contrast",
+   events:r[key].map(c=>[365,c[0],c[minutes]])
+  }))),t("Catalog city","Katalog şehri"),t("Calculation","Hesap"),"JAKIM 2025");
+ byId("annual25").innerHTML=observed("JAKIM 2025",reportData.annual25.map(r=>[zoneLink(r),"2025",365,r.area]));
+ byId("extra25").innerHTML=observed("JAKIM · 2025",reportData.extra25.map(r=>[zoneLink(r),"2025",365,r.area]));
+ byId("historyTimes").innerHTML=observed("JAKIM",extra.years.map(r=>[r.zone+(r.probe?t(" · test only"," · yalnız deneme"):""),r.year,r.days,r.events]));
  const aus=reportData.austin;
  const march=reportData.austinMarch;
  const pair=r=>r.map(v=>v>0?"+"+v:String(v)).join(" / ");
@@ -492,6 +701,90 @@ function kingstonClocks(){
    place:[t("ISNA · PDF point","ISNA · PDF noktası"),"ISNA · 4JBSD",t("DE421 · PDF point","DE421 · PDF noktası"),t("Print trial · Fajr only","Baskı deneyi · yalnız sabah")][i],
    type:"contrast",events:(key==="limited"?[g.bounded.counts,...g.paper.slice(1)]:g[key]).map(c=>[g.days,c[0],c[minutes]])
   }))),t("Source","Kaynak"),t("Calculation","Hesap"),"austin");
+ const marlNames={catalog:"Marl-Hamm · U3YA6",district:t("District","Mahalle"),station:t("Rail stop","Tren durağı"),fatih:"Fatih",youth:t("Youth centre","Gençlik merkezi"),halternHamm:"Hamm · Haltern",hammBossendorf:"Hamm-Bossendorf",bossendorf:"Bossendorf",marl:"Marl · XZZG5",hammCity:"Hamm · AKV3C"};
+ const sumCounts=a=>a.reduce((n,x)=>n+x,0);
+ byId("marlRows").innerHTML=table("Marl-Hamm · 2027 · ±1",t(["Point","First missing dawn","Exact","Exact losses","Fajr ±1","Isha ±1","All ±1"],
+  ["Nokta","İlk eksik imsak","Birebir","Birebir kayıp","İmsak ±1","Yatsı ±1","Tümü ±1"]),
+  Object.entries(reportData.marl).map(([id,r])=>{
+   const [exact,within]=r.byTolerance;
+   return [marlNames[id],r.first,sumCounts(exact.counts),sumCounts(exact.loss),within.counts[0]+" / 365",within.counts[5]+" / 365",sumCounts(within.counts)+" / 2190"];
+  }));
+ const dateLine=reportData.dateLine;
+ byId("dateLineRows").innerHTML=table("Oceania · 2027",t(["Event","Exact before","Exact now","New exact","Lost exact","Within ±1"],["Vakit","Önce birebir","Şimdi birebir","Kazanılan","Kaybedilen","±1 içinde"]),
+  dateLine.oceania.map((r,i)=>[eventLabels()[i],...[r.before[0],r.after[0],r.gain[0],r.loss[0],r.after[1]].map(fmt)]));
+ byId("sgrOnlyRows").innerHTML=table("SGR01 · ±1",t(["Year","Three points","Sunrise only","Exact lost","Later than both models","Capped at earliest sunrise"],["Yıl","Üç nokta","Yalnız doğuş","Birebir kayıp","İki modelden de geç","En erken doğuşla sınırlı"]),
+  reportData.selangorRiseOnly.map(r=>[r.year,r.base[1][1]+" / "+r.n,r.trial[1]+" / "+r.n,r.exactLost,r.later,r.bounded[1]+" / "+r.n]));
+ byId("sgrRamadanRows").innerHTML=table("SGR01 · 29 "+t("days","gün"),
+  t(["Points","2017 event","Exact","±1 min","PyEphem ±1 min","2018 Imsak ±1 min"],
+    ["Nokta","2017 vakti","Birebir","±1 dk","PyEphem ±1 dk","2018 imsak ±1 dk"]),
+  reportData.sgrRamadan.results.flatMap(r=>r.scores.map((v,i)=>[r.points,
+   [t("Imsak","İmsak")+" 20°",t("Imsak","İmsak")+" 18°",t("Iftar","İftar")][i],
+   v.engine[0],v.engine[1]+"/29",v.independent[1]+"/29",i===0?r.control[1]+"/29":"—"])));
+ const digits=reportData.sgrDigits;
+ byId("sgrDigitRows").innerHTML=table("SGR01 · 2022",t(["Sunrise trial","Exact","±1 min","±2 min","±3 min"],["Doğuş denemesi","Birebir","±1 dk","±2 dk","±3 dk"]),
+  [[t("Original three points","Mevcut üç nokta"),digits.six[1].base],
+   [t("Changed digit · three points","Tek rakam değişikliği · üç nokta"),digits.first.hits],
+   [t("DE421 · three with change","DE421 · değişiklikle üç nokta"),digits.de421Three],
+   [t("Changed eastern point alone","Yalnız değiştirilen doğu noktası"),digits.solo],
+   [t("DE421 · changed eastern point","DE421 · değiştirilen doğu noktası"),digits.de421]]
+   .map(([name,hits])=>[name,...hits.map(n=>n+" / 365")]));
+ const identityChecks=reportData.clockIdentity;
+ const transitionNames={king:"Kingston",cleveland:"Cleveland",newark:"Newark",yellow:"Yellowknife"};
+ byId("clockTransitionRows").innerHTML=table("DE421",t(["Location","Transition","Fajr change (min)","Sunrise change (min)"],["Konum","Geçiş","İmsak değişimi (dk)","Doğuş değişimi (dk)"]),
+  identityChecks.changes.map(r=>[transitionNames[r.site],r.date,...r.diff.map(n=>n.toLocaleString(tr?"tr-TR":"en-US",{minimumFractionDigits:2,maximumFractionDigits:2,signDisplay:"always"}))]));
+ byId("sgrWestRows").innerHTML=table("SGR01 · 2022 · ±1",t(["Event","Three points","Western point"],["Vakit","Üç nokta","Batı noktası"]),
+  eventLabels().map((name,i)=>[name,...[3,1].map(n=>identityChecks.selangor.trials[n][i][1]+" / 365")]));
+ const dateProbe=reportData.isnaDate;
+ const rise=dateProbe.groups.year.sunrise;
+ byId("dateProbeRows").innerHTML=table("Newark · 2026 · ±1",t(["Site","Days","Default","Same day, floor","Previous day in DST, floor","Losses"],["Konum","Gün","Varsayılan","Aynı gün, aşağı","Yaz saatinde önceki gün, aşağı","Kayıplar"]),
+  [["Newark",365,rise.base.hits[1],rise.same.hits[1],rise.probe.hits[1],rise.probe.loss[1]],
+   ...Object.entries(dateProbe.transfer).map(([id,r])=>[({king:"Kingston",icna:"ICNA Chicago",cleveland:"Cleveland"})[id],r.days,r.base,r.floor,r.probe,r.loss])]);
+ const canadaSources={
+  ICYK2024:"2024/03/ICYKRamadan-Calendar-WEB.pdf",ICYK2025:"2025/02/ICYKPrayer-Calendar_WEB.pdf",
+  ICC2024:"2024/03/ICCPrayer-Calendar-WEB.pdf",ICC2025:"2025/02/ICCPrayer-Calendar_WEB.pdf",
+  ICC2026:"2026/01/Ramadan-Calendar-2026-1.pdf",Jami2024:"2024/03/JAMIPrayer-Calendar-WEB.pdf",Jami2025:"2025/02/JamiPrayer-Calendar_WEB.pdf"
+ };
+ const choices={isna:"ISNA 15°","general-standard":t("General · standard Asr","Genel · standart ikindi"),"method-0":t("General · Hanafi Asr","Genel · Hanefî ikindi")};
+ byId("canadaRows").innerHTML=comparison(Object.entries(canadaSources).flatMap(([name,pdf])=>Object.entries(choices).map(([key,place])=>({
+  label:'<a href="https://www.isnacanada.com/wp-content/uploads/'+pdf+'">'+name.slice(0,-4)+' · '+name.slice(-4)+'</a>',
+  place,type:"contrast",events:reportData.canada[name][key].map(c=>[c.n,c.hits[0],c.hits[minutes]])
+ }))),t("Ramadan calendar","Ramazan takvimi"),t("Calculation","Hesap"),"Canada");
+ byId("federalEarlyRows").innerHTML=comparison(reportData.federalEarly.flatMap(r=>["events","ephem"].map(key=>({
+  label:'<a href="'+r.url+'">'+r.year+' · PDF</a>',
+  place:key==="events"?'<a href="'+urlFor("calculator.html")+'&amp;jakimZone=WLY01&amp;date='+r.year+'-06-01">WLY01 · '+r.count+'</a>':"PyEphem",
+  type:"contrast",events:r[key].map(c=>[r.days,c[0],c[minutes]])
+ }))),t("Year","Yıl"),t("Model · points","Model · nokta"),"WLY01");
+ byId("my18Rows").innerHTML=comparison(reportData.malaysia18.map(r=>({
+  label:r.selected?'<a href="'+urlFor("calculator.html")+'&amp;jakimZone='+r.zone+'&amp;date=2018-06-01">'+r.zone+'</a>':r.zone,
+  place:r.count+(r.selected?t(" · selected"," · seçilen"):""),type:"contrast",events:r.trial.map(c=>[365,c[0],c[minutes]])
+ })),t("Zone","Bölge"),t("Points","Nokta sayısı"),"Malaysia 2018");
+ byId("my19Rows").innerHTML=comparison(reportData.malaysia19.flatMap(r=>["base","trial"].map(key=>({
+  label:key==="base"?r.zone:'<a href="'+urlFor("calculator.html")+'&amp;jakimZone='+r.zone+'&amp;date=2019-11-28">'+r.zone+' · 28/11</a>',
+  place:key==="base"?t("18° all year","Yıl boyu 18°"):"20° → 18°",type:"contrast",events:r[key].map(c=>[365,c[0],c[minutes]])
+ }))),t("Zone","Bölge"),t("Fajr","Sabah"),"Malaysia 2019");
+ byId("myNoonRows").innerHTML=table("WLY01",t(["Year","Days","60 s","64 s","Exact lost","63 s","Exact lost","DE421 · 64 s","PyEphem · 64 s"],["Yıl","Gün","60 sn","64 sn","Birebir kayıp","63 sn","Birebir kayıp","DE421 · 64 sn","PyEphem · 64 sn"]),
+  reportData.malaysiaNoon.map(r=>['<a href="'+r.url+'">'+r.year+'</a>',r.days,r.original.exact,r.sixtyFour.exact,r.sixtyFour.loss,r.guard.exact,r.guard.loss,r.jpl?.exact??"—",r.ephem?.exact??"—"]));
+ byId("klRiseRows").innerHTML=table("WLY01 / SGR01 · ±1",t(["Year","Zone","Days","Trial vs e-Solat","DE421 vs e-Solat","PyEphem vs e-Solat","Trial vs federal PDF"],
+    ["Yıl","Bölge","Gün","Deneme ve e-Solat","DE421 ve e-Solat","PyEphem ve e-Solat","Deneme ve federal PDF"]),
+    reportData.klRise.years.map(r=>[r.year,r.zone+(r.supported?"":" *"),r.days,r.modelApi[1],r.jplApi[1],r.pyApi[1],
+      r.url?'<a href="'+r.url+'">'+r.modelPrint[1]+'</a>':"—"]));
+ const nw=reportData.newark;
+ byId("newarkRows").innerHTML=table("Newark · 2026",[t("Event","Vakit"),t("Calculation","Hesap"),t("Exact","Birebir"),minuteLabel(minutes),t("Loss vs default","Varsayılana göre kayıp")],
+  Object.entries(nw.events).flatMap(([key,r])=>Object.entries(r.methods).map(([m,v])=>[
+   eventLabels()[key==="fajr"?0:1],({base:"ISNA",jpl:"JPL DE421",py:"PyEphem",floor:t("Round down","Aşağı yuvarlama"),ceil:t("Round up","Yukarı yuvarlama"),mirror:t("Evening reflection","Akşamı yansıtma"),austin:"Austin · 55 s"})[m],
+   v.hits[0],fmt(v.hits[minutes])+" / "+nw.days+" ("+rate(v.hits[minutes],nw.days)+")",v.loss[minutes]])));
+ byId("newarkLinks").innerHTML=nw.sources.map(({link},i)=>'<a href="'+link+'">'+(2*i+1)+"–"+(2*i+2)+'/2026</a>').join(" · ");
+ const priorAustin=reportData.austin24;
+ byId("austin24Table").innerHTML=comparison(Object.entries(priorAustin.groups).flatMap(([code,g])=>
+  [false,true].map(trial=>({
+   label:code==="printed"?t("Coordinates printed","Koordinat yazılı"):t("Coordinates missing","Koordinat eksik"),
+   place:trial?t("Print trial · Fajr only","Baskı deneyi · yalnız sabah"):"ISNA",
+   type:"contrast",events:g.paper.map((r,i)=>{
+    const c=trial&&i===0?g.bounded.counts:r;
+    return [g.days,c[0],c[minutes]];
+   })
+  }))),t("Source","Kaynak"),t("Calculation","Hesap"),"austin");
+ byId("austin24Sources").innerHTML="ICGA · 2024 · "+priorAustin.sources.map(s=>'<a href="'+s.url+'">'+String(s.month).padStart(2,"0")+'</a>').join(" · ");
  byId("austinSources").innerHTML="ICGA · 2025 · "+aus.sources.map(s=>'<a href="'+s.url+'">'+String(s.month).padStart(2,"0")+'</a>').join(" · ");
  const {result:mn,transfer}=reportData.minneapolis;
  const samples=[
@@ -642,6 +935,85 @@ function firstNoon(){
  const labels=t(["Region","Dates per event","January + season","January fixed","July fixed","Time intervals","Shared shift possible"],
    ["Bölge","Vakit başına gün","Ocak + mevsim","Sabit ocak","Sabit temmuz","Vakit aralıkları","Ortak kayma mümkün"]);
  const table=(head,body)=>'<div class="scroll" tabindex="0"><table><thead><tr>'+head.map(h=>'<th scope="col">'+h+'</th>').join("")+'</tr></thead><tbody>'+body.map(([name,...cells])=>'<tr><th scope="row">'+name+'</th>'+cells.map(c=>'<td>'+c+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';
+ const sgRows=reportData.singaporeWindow;
+ byId("sgDateRows").innerHTML=table(t(["Sample","Jan–Feb choice","Mar–Dec days","Previous day","Same day","Next day"],
+  ["Örnek","Ocak–Şubat seçimi","Mart–Aralık günleri","Önceki gün","Aynı gün","Sonraki gün"]),
+  sgRows.map(r=>[r.zone+" · "+r.year,t(["Previous","Same","Next"],["Önceki","Aynı","Sonraki"])[r.choice+1],306,
+   ...[-1,0,1].map(n=>r.trials.find(d=>d.shift===n).rest)]));
+ byId("sgShadowRows").innerHTML=table(t(["Year","Airless","Standard air","30 °C","Shifted Asr >60 s from Sun","Exact losses · six events"],
+  ["Yıl","Kırılmasız","Standart hava","30 °C","Geçişten >60 sn uzak ikindi","Birebir kayıp · altı vakit"]),
+  sgRows.filter(r=>r.zone==="SG").map(r=>{
+   const selected=r.trials.find(d=>d.shift===r.choice);
+   return [r.year,...r.models.map(m=>m.within+" / "+r.days),selected.over60,selected.lostExact.reduce((a,b)=>a+b,0)];
+  }));
+ const conflictNames={"7JHLD":"Aihui",DTT5D:"Öskemen",F9F74:"Arsk",TAGT7:"Nizhnekamsk"};
+ byId("conflictWindows").innerHTML=table(t(["Location","Year","Days","Crossings","Pre-midnight","Moving first","Direct trial","Max shift (min)"],
+  ["Konum","Yıl","Gün","Geçiş","Gece yarısı","Hareket öncelikli","Doğrudan deneme","En büyük fark (dk)"]),
+  reportData.conflictWindows.map(r=>[conflictNames[r.id],r.year,r.days,r.direct,r.pre,r.joint,r.candidate,r.peakGap]));
+ const weight=reportData.tangentWeight;
+ const named={"5QKY5":"Höshööt",Z9DYF:"Namir"};
+ byId("tangentRows").innerHTML=table(t(["Site","Weight","Fajr ±1","Isha ±1","Exact gains","Exact losses"],["Konum","Ağırlık","İmsak ±1","Yatsı ±1","Birebir kazanım","Birebir kayıp"]),
+  weight.results.flatMap(r=>r.candidates.map(c=>[named[r.id],c.weight===2/3?"2/3":c.weight.toLocaleString(tr?"tr":"en",{maximumFractionDigits:4}),
+   c.fajr.within+" / 365",c.isha.within+" / 365",c.fajr.exactGain+c.isha.exactGain,c.fajr.exactLoss+c.isha.exactLoss])));
+ byId("tangentTransfer").innerHTML=table(t(["Fit on","Test on","Fajr ±1","Isha ±1"],["Seçim yeri","Test yeri","İmsak ±1","Yatsı ±1"]),
+  weight.holdout.map(r=>[named[r.fit],named[r.test],...r.events.map(e=>(e.min===e.max?e.min:e.min+"–"+e.max)+" / 365")]));
+ const twilight=reportData.twilightInspection;
+ byId("twilightSummary").innerHTML=table(t(["Region","Event","Days","Solar vs PyEphem · ±1","No crossing","Calendar gains · ±1","Calendar losses · ±1"],
+   ["Bölge","Vakit","Gün","Geçiş ve PyEphem · ±1","Geçiş yok","Takvim kazanımı · ±1","Takvim kaybı · ±1"]),
+   Object.entries(twilight.groups).flatMap(([code,stats])=>stats.map((r,i)=>[regionLabels()[code],eventLabels()[i?5:0],r.days,r.within+" / "+r.crossing,r.absent,r.swapGain,r.swapLoss])));
+ byId("twilightCases").innerHTML=table(t(["Archive ID","Date","Event","Angle","Estimate − calendar (min)","Sun − calendar (min)"],
+   ["Arşiv kimliği","Tarih","Vakit","Açı","Tahmin − takvim (dk)","Güneş − takvim (dk)"]),
+   twilight.residuals.map(r=>[r.id,r.date,eventLabels()[r.key==="isha"?5:0],"−"+r.angle+"°",r.before,r.after??"—"]));
+ byId("askeranRows").innerHTML=comparison(Object.entries(reportData.askeran.groups).flatMap(([code,g])=>
+   ["original","direct"].map((k,i)=>({label:regionLabels()[code],type:"contrast",place:i?"Xankəndi":"Əsgəran",
+   events:g[k].map(a=>[g.days,a[0],a[minutes]])}))),t("Region","Bölge"),t("Point for 11620","11620 noktası"),"askeranRows");
+ const distanceSites=reportData.distanceConsensus.sites;
+ const countChange=(r,k,n)=>r.consensus[k].reduce((v,e)=>v+e[n],0);
+ byId("distanceConsensusRows").innerHTML=table(t(["ID","Exact gains","Exact losses","±1 gains","±1 losses","2025–36 check"],
+  ["Kimlik","Birebir kazanım","Birebir kayıp","±1 kazanım","±1 kayıp","2025–36 kontrolü"]),
+  distanceSites.filter(r=>r.eligible).map(r=>[r.id,countChange(r,"gain",0),countChange(r,"loss",0),
+   countChange(r,"gain",1),countChange(r,"loss",1),r.stable?t("Passed","Geçti"):
+   r.unstableYears.length?t("Dawn changes","İmsak geçişi değişti")+" · "+r.unstableYears.join(", "):
+   t("Over 1 min","1 dk aşıldı")+" · "+r.yearsOverOne.join(", ")]));
+ const geoTrial=reportData.januaryGeometry;
+ const geoCases=["noon1","meridian1","noon12","meridian12"];
+ const geoNames=t(["January · model","January · PyEphem","December · model","December · PyEphem"],
+  ["Ocak · model","Ocak · PyEphem","Aralık · model","Aralık · PyEphem"]);
+ byId("geometryRows").innerHTML=table([t("Sample","Örnek"),t("Sites","Konum"),...eventLabels()],
+  ["AS","OC"].flatMap(code=>geoCases.map((k,i)=>{
+   const g=geoTrial[k].groups[code];
+   return [regionLabels()[code]+" · "+geoNames[i],g.available+"/"+g.total,...g.events.map(e=>e.after+"/"+e.n)];
+  })));
+ byId("geometryRisk").innerHTML=table(t(["Asia","Changed sites","Gains ±1","Losses ±1","Exact gains","Exact losses"],
+  ["Asya","Değişen konum","Kazanım ±1","Kayıp ±1","Birebir kazanım","Birebir kayıp"]),
+  geoCases.map((k,i)=>{
+   const g=geoTrial[k].groups.AS;
+   return [geoNames[i],g.changed,...["gain","loss","exactGain","exactLoss"].map(f=>g.events.reduce((sum,e)=>sum+e[f],0))];
+  }));
+ const geoSeconds=r=>r.map(([a,b])=>a+"–"+b).join(", ");
+ byId("geometryWindow").innerHTML=table(t(["Location","≥99% · s","100% · s","Original exact","Min. exact losses at 100%"],
+  ["Konum","≥%99 · sn","%100 · sn","Başta birebir","%100 için en az birebir kayıp"]),
+  reportData.longitudeWindow.map(r=>[r.city.split(" · ")[0],geoSeconds(r.protected),geoSeconds(r.perfect),r.initialExact,r.minPerfectLost]));
+ const autumn=reportData.autumnDawn;
+ const partial=reportData.polarCells;
+ const showHits=r=>r[0]?r[2]+"/"+r[0]:"—";
+ byId("polarCellRows").innerHTML=table([t("Location","Konum"),t("Sample","Örnek"),...eventLabels()],
+  partial.sites.flatMap(s=>["extra","all"].map(k=>[s.city.split(" · ")[0],k==="extra"?t("Recovered","Kurtarılan"):t("All readable","Okunabilen tümü"),...s.direct[k].map(showHits)])));
+ byId("autumnRows").innerHTML=table([t("Sample","Örnek"),t("Complete sites","Tam konum"),"moving-sun-first","autumn-dawn",t("Fajr gains","İmsak kazanımı"),t("Fajr losses","İmsak kaybı")],
+  Object.entries(autumn.groups).map(([code,g])=>[regionLabels()[code],g.full,g.passes[0],g.passes[1],g.gain[0][1],g.loss[0][1]]));
+ byId("autumnSites").innerHTML=table([t("Location","Konum"),t("Changed","Değişen"),"moving-sun-first","autumn-dawn",t("Exact gains","Birebir kazanım"),t("Exact losses","Birebir kayıp")],
+  autumn.changed.map(r=>[r.city,r.changes,r.base[0][1]+"/365",r.trial[0][1]+"/365",r.gain[0][0],r.loss[0][0]]));
+ byId("autumnEvents").innerHTML=table([t("Event","Vakit"),t("Observed","Ölçülen"),"moving-sun-first","autumn-dawn"],
+  eventLabels().map((name,i)=>{const g=autumn.groups.world;return [name,g.n[i],...[g.base,g.trial].map(a=>a[i][1]+" · "+rate(a[i][1],g.n[i]))]}));
+ const coverage=reportData.transitionCoverage;
+ byId("districtPairRows").innerHTML=table(t(["Event","Clocks differing","11620 exact","33439 exact","11620 ±1","33439 ±1"],
+  ["Vakit","Farklı saat","11620 birebir","33439 birebir","11620 ±1","33439 ±1"]),
+  eventLabels().map((name,i)=>[name,districtPair.changed[i],...[0,1].flatMap(n=>[districtPair.before,districtPair.after].map(r=>r.original[i][n]+"/365"))]));
+ byId("fullYearRows").innerHTML=table([t("Region","Bölge"),t("Full / total","Tam / toplam"),t("Default · all six","Varsayılan · altısı"),t("Trial · all six","Deneme · altısı"),...eventLabels()],
+  Object.entries(coverage.groups).map(([code,g])=>[regionLabels()[code],g.full+" / "+g.locations,g.original.all[minutes],g.direct.all[minutes],...g.direct.pass.map(c=>c[minutes])]));
+ const pending=coverage.sites.filter(r=>r.days<365||r.direct.some(c=>c[minutes]<362));
+ byId("fullYearGaps").innerHTML=table([t("Location","Konum"),t("Days","Gün"),...eventLabels()],
+  pending.map(r=>[r.city.replaceAll("&","&amp;").replaceAll("<","&lt;")+" · "+r.id,r.days,...r.direct.map(c=>r.days-c[minutes])]));
  const {trials:weekTrials,sources:weekSources}=reportData.twilightWeek;
  const week=weekTrials[1];
  const weekNames={"9QUML":"Klyuchi","5QKY5":"Höshööt","2BJ64":"Bugt","7JHLD":"Aihui",Z9DYF:"Namir"};
@@ -686,13 +1058,28 @@ function firstNoon(){
    return verified.flatMap((row,i)=>selected>=0&&i!==selected?[]:[[name,eventLabels()[i],fmt(row[0]),rate(row[minutes+1],row[0]),rate(interpreted[i][minutes+1],row[0])]]);
   }));
  africaStudy();
+ const motion=reportData.moving;
+ byId("motionRows").innerHTML=comparison(["AS","OC","world"].flatMap(key=>{
+  const r=motion.groups[key];
+  return [r.original,r.direct,reportData.jointTransition.groups[key].direct].map((row,i)=>({
+   label:regionLabels()[key],place:[t("Default","Varsayılan"),t("Moving Sun","Hareketli Güneş"),t("Moving Sun first","Önce hareketli Güneş")][i],
+   type:"contrast",events:row.map(c=>[r.days,c[0],c[minutes]])
+  }));
+ }),t("Region","Bölge"),t("2027 calculation","2027 hesabı"),"springWeek");
+ byId("motionLinks").innerHTML=motion.sites.map(r=>'<a href="'+urlFor("calculator.html")+'&amp;moving='+r.id+'">'+({"2BJ64":"Bugt","9QUML":"Klyuchi","5QKY5":"Höshööt","Z9DYF":"Namir"})[r.id]+'</a>').join(" · ");
+ const noHistory=reportData.controls.asia;
+ byId("ratioRows").innerHTML=comparison([noHistory.base,noHistory.trial].map((row,i)=>({
+  label:regionLabels().AS,place:i?t("Reference night trial","Referans gecesi deneyi"):t("Default","Varsayılan"),
+  type:"contrast",events:row.map(c=>[noHistory.days,c[0],c[minutes]])
+ })),t("Region","Bölge"),t("2027 calculation","2027 hesabı"),"springWeek");
  const replay=reportData.springWeek.groups;
  byId("springLimit").textContent=minuteLabel(minutes);
  byId("springRows").innerHTML=comparison(["AS","OC","world","EU","NA","SA","AF"].flatMap(k=>{
   const g=replay[k];
-  return ["base","spring","trial","independent"].map((stage,i)=>({
-   label:regionLabels()[k],place:t(["Default","Spring only","All phases","All phases · independent onset"],["Varsayılan","Yalnız ilkbahar","Tüm dönemler","Tüm dönemler · ayrı başlangıç"])[i],
-   type:"contrast",events:(stage==="independent"?reportData.springIndependent.groups[k].trial:g[stage]).map(c=>[g.days,c[0],c[minutes]])
+  const combined=reportData.combinedForecast.groups[k];
+  return ["base","spring","trial","independent",...(combined?["combined"]:[])].map((stage,i)=>({
+   label:regionLabels()[k],place:t(["Default","Spring only","All phases","All phases · independent onset","Also pre-midnight"],["Varsayılan","Yalnız ilkbahar","Tüm dönemler","Tüm dönemler · ayrı başlangıç","Gece yarısı öncesi dahil"])[i],
+   type:"contrast",events:(stage==="combined"?combined.combined:stage==="independent"?reportData.springIndependent.groups[k].trial:g[stage]).map(c=>[g.days,c[0],c[minutes]])
   }));
  }),t("Region","Bölge"),t("2027 calculation","2027 hesabı"),"springWeek");
  const {annual:jan,weekly:rolling}=reportData.printedWeek;
@@ -890,6 +1277,13 @@ function moonWorldStudy(){
    place:mode==="raw"?t("Raw","Ham"):t("Local","Yerel"),type:"contrast",events:clockScores(r[mode][k])
   }))));
  byId("moonClockTable").innerHTML=comparison(clockRows,t("Sample","Örneklem"),t("Reference","Referans"),"moonWorldTable");
+ const titles={tonga:"Nuku‘alofa",apia:"Apia",waitangi:"Waitangi",wellington:"Wellington"};
+ const modes={raw:t("Printed","Basılı"),local:t("Local time","Yerel saat"),physical:"DE421"};
+ byId("moonDateRows").innerHTML=comparison(reportData.moonDateLine.flatMap(r=>
+  Object.entries(modes).filter(([mode])=>mode!=="raw"||r.year===2026).map(([mode,place])=>({
+   label:titles[r.file]+" · "+r.year,place,type:"contrast",events:r[mode].map(c=>[365,c[0],c[minutes]])
+  }))),t("City · year","Şehir · yıl"),t("Reference","Referans"),"moonWorldTable");
+ byId("moonDateLinks").innerHTML=reportData.moonDateLine.map(r=>'<a href="'+r.url+'">'+titles[r.file]+'</a>').join(" · ");
  const {sites,steps}=reportData.moonBoundary;
  const names={"2HJSG":"Newcastle upon Tyne","B9XR4":"Derry","6HGZV":"Hamilton","4Z6EW":"Edinburgh"};
  const pairs=sites.filter(r=>!r.synthetic).sort((a,b)=>a.year-b.year).flatMap(r=>
@@ -922,7 +1316,7 @@ function tables(){
  stageSummary();
  byId("regionWindow").textContent=minuteLabel(minutes);
  const detail=profiles.find(d=>d.id===active);
- if(detail)methodBreakdown(detail);
+ if(detail){methodBreakdown(detail);differenceNote(detail);}
  const visible=profiles.map(d=>scored(d,reportData.tolerance.methods[d.id])).filter(matches);
  limits(detail?[detail]:visible,index);
  if(minutes!==1)byId("boundPanel").hidden=true;
@@ -938,7 +1332,7 @@ function tables(){
   place:fmt(((r.revisions[60]||0)+(r.revisions[-60]||0))/6),
   events:(clockVersion==="verified"?reviewedById.get(r.id)?.verified??r.current:r[clockVersion]).map(row=>[row[0],row[1],row[minutes+1]])
  })),t("Diyanet district","Diyanet konumu"),t("Days revised","Değişen gün"),"Diyanet");
- byId("regionTable").innerHTML=comparison(areas.map(d=>scored(d,versionRows(d.code,reportData.tolerance.regions[d.code]??reportData.tolerance.country[d.code]))).filter(matches).map(d=>({...d,label:regionLabels()[d.code],place:locations(d)})),
+ byId("regionTable").innerHTML=comparison(areas.map(d=>scored(d,versionRows(d.code,["TR","US"].includes(d.code)?"country":"regions"))).filter(matches).map(d=>({...d,label:regionLabels()[d.code],place:locations(d)})),
  t("Region","Bölge"),t("Sample / catalog","Örnek / katalog"),"Diyanet");
  const titles={doha:t("Doha · development","Doha · geliştirme"),dohaControl:t("Doha · separate month","Doha · ayrı ay"),iftar:t("Singapore · fasting dates","Singapur · oruç günleri dahil"),iftarControl:t("Singapore · 2024 control","Singapur · 2024 kontrolü"),singapore:t("Singapore · round up","Singapur · yukarı yuvarla"),jakim:t("JAKIM · 12 zones","JAKIM · 12 bölge"),
  london:t("London","Londra"),sydney:t("Sydney","Sidney"),polar:t("21 polar sites","21 kutup konumu")};
@@ -956,6 +1350,22 @@ function tables(){
  countryTable();
  placeTable();
 }
+function asrEpochPanel(){
+ const {rows,totals,days}=reportData.asrEpochs;
+ const title=t("Asr in 2027 · Why two calculators differ","2027 ikindisi · İki hesap neden farklı?");
+ const headers=t(["Method","AzanAir vs Sun","AzanAir vs API","Noon vs API","Date replay vs API","Date replay vs Sun"],
+ ["Yöntem","AzanAir ve Güneş","AzanAir ve API","Öğle ve API","Tarih denemesi ve API","Tarih denemesi ve Güneş"]);
+ const row=(name,r,n)=>'<tr><th scope="row">'+name+'</th>'+["physical","point","noon","dated","datedPhysical"].map(k=>'<td>'+fmt(r[k].within)+' / '+fmt(n)+'</td>').join("")+'</tr>';
+ return '<details id="asrEpochStudy"><summary>'+title+'</summary><p>'+
+ t("We tested one point per method for 365 days. Every count uses ±1 minute. The API is AlAdhan. The solar check uses PyEphem at local solar transit and the afternoon shadow crossing, with the rounding and margins of the calculation being checked. Diyanet marks all 365 estimates as experimental. Moonsighting is outside this sample. These software tests do not count toward calendar scores.",
+ "Her yöntemde bir noktayı 365 gün boyunca ±1 dakika ile sınadık. API, AlAdhan’ı gösterir. Güneş kontrolünde PyEphem ile yerel güneş öğlesini ve ikindi gölge eşiğini hesapladık. Her hesap için kendi yuvarlama ve ihtiyat kuralını kullandık. Diyanet profilindeki 365 sonuç deneysel tahmindir. Moonsighting bu örneklemde yok. Yazılım karşılaştırmaları takvim puanına katılmıyor.")+
+ '</p><p>'+t("We changed only the instant used to calculate the noon shadow in two replays. The first uses local solar noon. Applying the published PHP date conversion to the archived 09:01:01 timestamp samples the next day instead. This second replay matches the API exactly 6,362 times but misses the solar check by over a minute 1,418 times. The archive cannot establish which code or input time ran on the server.",
+ "İki denemede yalnız öğle gölgesinin hesaplandığı anı değiştirdik. İlkinde yerel güneş öğlesini kullandık. İkincisinde yayımlanan PHP tarih dönüşümünü arşivdeki 09.01.01 saatine uygulayınca gölge ertesi günün güneş konumuna göre hesaplandı. Bu deneme API ile 6.362 kez birebir eşleşti, ancak 1.418 kez Güneş kontrolünden bir dakikadan fazla saptı. Arşiv sunucunun hangi kod ve giriş saatini kullandığını göstermiyor.")+
+ '</p><div class="scroll" tabindex="0" role="region" aria-label="'+title+'"><table><thead><tr>'+headers.map(h=>'<th scope="col">'+h+'</th>').join("")+'</tr></thead><tbody>'+
+ rows.map(r=>row('<a href="#method-'+r.method+'">'+profiles.find(p=>p.id===r.method).names[tr?1:0]+'</a>',r,days)).join("")+
+ '</tbody><tfoot>'+row(t("Total","Toplam"),totals,days*rows.length)+'</tfoot></table></div><p>'+
+ '<a href="https://1x.ax/islamic-network/libraries/prayer-times">Islamic Network · 8e1bff8</a> · <a href="https://aa.usno.navy.mil/faq/sun_approx">USNO</a> · <a href="https://rhodesmill.org/pyephem/rise-set.html">PyEphem</a> · <a href="calendar/review/asr-epochs.json">JSON</a></p></details>';
+}
 function researchPage(){
  const placeOpen=byId("allPlaces")?.open??(location.hash==="#locations");
  const open=byId("allCountries")?.open,zoneOpen=byId("allZones")?.open;
@@ -969,7 +1379,15 @@ function researchPage(){
   '<a href="calendar/review/tolerance.csv" download>'+t("Original archive · all tolerances · CSV","İlk arşiv · tüm toleranslar · CSV")+'</a></div>'+
   '<div data-overview class="research-metrics" id="milestones"></div><p data-overview class="metric-note">'+t("Each count covers 21 methods × 6 events. Missing events cannot pass. One comparison uses different rules and is shown separately.",
   "Sayılar 21 yöntem × 6 vakti kapsıyor. Eksik vakitleri başarılı saymıyoruz. Kuralları farklı bir örneklemi ayrıca gösteriyoruz.")+'</p>'+
-  '<section data-detail class="panel" id="samplePanel"><div class="heading"><h2>'+t("Calendar comparison","Takvim karşılaştırması")+'</h2><a id="reportSource">'+t("Method and sources →","Yöntem ve kaynaklar →")+'</a></div><p id="sampleInfo"></p><div id="outline"></div><div id="methodBreakdown"></div><p id="nextHint"></p></section>'+
+  '<section data-detail class="panel" id="samplePanel"><div class="heading"><h2>'+t("Calendar comparison","Takvim karşılaştırması")+'</h2><a id="reportSource">'+t("Method and sources →","Yöntem ve kaynaklar →")+'</a></div><p id="sampleInfo"></p><div id="outline"></div><div id="methodBreakdown"></div><p id="nextHint"></p>'+
+  '<div id="differenceNote"><h3 id="differenceTitle"></h3><p id="differenceText"></p><p id="differenceCaution">'+t("A difference alone cannot tell us why a time was chosen. We only attribute it to local congregation needs when the publisher documents that decision. Check the linked calendar for prayer starts and the mosque for congregation times.","Farkın nedeni yalnızca saatlere bakarak belirlenemez. Cemaatin ihtiyacını ancak takvimi yayımlayan kurum bunu açıkça belirtiyorsa gerekçe olarak gösteriyoruz. Vakit başlangıcı için bağlantıdaki takvimi, cemaatle kılınacak saat için caminin duyurusunu kontrol edin.")+'</p><p id="missingClocks"></p><div id="differenceRows"></div><p id="differenceKey">'+
+  t("The comparison above keeps a fixed ±1 minute window. Negative values mean AzanAir is earlier. Dates mark the first and last occurrence, with possible gaps.",
+    "Bu fark tablosunun sınırı her zaman ±1 dakikadır. Eksi değer AzanAir’in daha erken olduğunu gösterir. İlk ve son tarih arasındaki her gün fark olmayabilir.")+
+  '</p><details id="worldClockNote"><summary>'+t("Worldwide · effect of clock corrections at ±1 minute","Dünya geneli · saat düzeltmelerinin ±1 dakikadaki etkisi")+'</summary><p>'+
+  t("This separate comparison covers 750 sites. We updated 17 source calendars and converted verified clock differences on 4,253 days at 13 sites. The final column also uses district 33439 for Əsgəran. We kept every observation. The Türkiye and Germany sample above needed no clock conversion.",
+    "Bu ayrı karşılaştırma 750 konumu kapsıyor. 17 kaynak takvimi yeniledik ve 13 konumda 4.253 gün için doğrulanmış saat farklarını yerel saate çevirdik. Son sütunda ayrıca Əsgəran için 33439 kullanıldı. Tüm ölçümler korundu. Yukarıdaki Türkiye ve Almanya örnekleminde saat dönüşümü gerekmedi.")+
+  '</p><div id="worldClockRows"></div><p><a href="calendar/review/annual-clock-refresh.json">'+t("Revisions","Takvim güncellemeleri")+'</a> · <a href="calendar/review/verified-clocks.json">'+t("Verified conversions","Doğrulanan dönüşümler")+'</a></p></details>'+
+  '<p id="differenceSources"></p><p class="metric-note">'+t("If you are unsure, check the current timetable published by your local authority.","Emin değilseniz yerel yetkili kurumun güncel takvimini kontrol edin.")+'</p></div></section>'+
   '<div data-overview>'+
   '<div class="report-controls"><label>'+t("Show","Göster")+' <select id="clockFilter">'+[t("All six clocks","Altı vakit"),...eventLabels()].map((v,i)=>'<option value="'+(i-1)+'" '+(selected===i-1?"selected":"")+'>'+v+'</option>').join("")+'</select></label>'+
   '<label><input id="belowTarget" type="checkbox" '+(below?"checked":"")+'> '+t("Only rows below 99%","Yalnız %99 altında kalan satırlar")+'</label>'+
@@ -985,7 +1403,7 @@ function researchPage(){
   '<details id="boundPanel"><summary>'+t("Where the same rules cannot reach 99%","Aynı kurallarla %99’a ulaşılamayan vakitler")+' · <span id="boundsCount"></span></summary><p>'+
   t("At the same point with the same angles, margins and rounding, we checked each clock with PyEphem. Verified means the model and this independent calculation agree within a minute. If the rounded independent result and the printed time differ by more than two minutes, no time can be within a minute of both. The upper bound assumes every other observation matches, even those we could not verify. A different local convention can change the bound.",
   "Aynı konum, açı, ihtiyat payı ve yuvarlama kurallarıyla PyEphem üzerinden kontrol yaptık. Doğrulanan sütunu model ile bağımsız hesap arasında en fazla bir dakika olan ölçümleri gösterir. Yuvarlanmış bağımsız sonuç ile basılı vakit iki dakikadan fazla ayrıldığında ikisine birden bir dakika yakın olmak imkânsızdır. Üst sınır, doğrulayamadıklarımız dahil diğer tüm vakitlerin eşleştiğini varsayar. Farklı bir yerel kural bu sınırı değiştirebilir.")+
-  ' <a href="https://rhodesmill.org/pyephem/rise-set.html">PyEphem</a> · <a href="calendar/review/bounds.csv">CSV</a></p><div id="limitTable"></div></details></section></div><p data-detail class="metric-note">'+t("Location tables follow your tolerance. Trials use ±1 minute unless otherwise indicated.","Konum tablosu seçilen toleransı izler. Denemelerde aksi belirtilmedikçe tolerans ±1 dakikadır.")+'</p>'+
+  ' <a href="https://rhodesmill.org/pyephem/rise-set.html">PyEphem</a> · <a href="calendar/review/bounds.csv">CSV</a></p><div id="limitTable"></div></details>'+asrEpochPanel()+'</section></div><p data-detail class="metric-note">'+t("Location tables follow your tolerance. Trials use ±1 minute unless otherwise indicated.","Konum tablosu seçilen toleransı izler. Denemelerde aksi belirtilmedikçe tolerans ±1 dakikadır.")+'</p>'+
   '<section data-detail class="panel" id="locations"><details id="allPlaces" '+(placeOpen?"open":"")+'><summary>'+t("Explore by location","Konuma göre incele")+' · <span id="placeCount"></span> · <span id="placeWindow"></span></summary>'+
   '<div class="report-controls">'+
   '<input type="search" id="placeSearch" aria-label="'+t("Location","Konum")+'" placeholder="'+t("Place or country code","Konum veya ülke kodu")+'"></div>'+
@@ -996,22 +1414,71 @@ function researchPage(){
   "Yukarıdaki otomatik seçim Türkiye ve Almanya’yı kapsıyor. Geniş çalışmada 204 ülke ve bölgede 750 konumu karşılaştırdık. Türkiye Asya’ya, Rusya Avrupa’ya dahil. Amerika, Kuzey ve Güney Amerika’yı birlikte gösteriyor. Dünya toplamında her ölçüm bir kez sayıldı.")+
   '</p><div class="report-controls"><label>'+t("Calendar source","Takvim kaynağı")+' <select id="clockVersion"><option value="verified">'+t("Reviewed local clocks","Doğrulanmış yerel saatler")+'</option><option value="current">'+t("Raw · 17 refreshed","Ham · 17 dosya yenilendi")+'</option><option value="archive">'+t("Original archive","İlk arşiv")+'</option></select></label>'+
   '<a href="calendar/review/annual-clock-refresh.csv" download>'+t("Both versions · CSV","İki sürüm · CSV")+'</a></div>'+
-  '<p>'+t("We checked 17 annual Diyanet exports on 28 December 2026. Five differed from the archive. The other 733 locations retain their original data. The selector updates region, country and location results without changing a single calculated time.",
-  "28 Aralık 2026’da Diyanet’in 17 yıllık takvim dosyasını kontrol ettik. Beşi ilk arşivden farklıydı. Diğer 733 konumda ilk veriler korundu. Seçim bölge, ülke ve konum sonuçlarını günceller. Hesaplanan saatler aynıdır.")+'</p>'+
+  '<p>'+t("We checked 17 annual Diyanet exports on 28 December 2026. Five differed from the archive. Both raw views keep the historical district link for Əsgəran. The selector updates region, country and location results without changing a single calculated time.",
+  "28 Aralık 2026’da Diyanet’in 17 yıllık takvim dosyasını kontrol ettik. Beşi ilk arşivden farklıydı. İki ham görünümde de Əsgəran için eski ilçe bağlantısını koruduk. Seçim bölge, ülke ve konum sonuçlarını günceller. Hesaplanan saatler aynıdır.")+'</p>'+
   '<p>'+t("The default view converts only the reference clocks on 4,253 location-days across 13 locations. We retain all 273,587 location-days and score every remaining difference. Select raw to see the printed times without conversion.",
   "Varsayılan görünümde 13 konumda 4.253 gün için yalnız referans saatini yerel saate çevirdik. 273.587 konum-gününün tamamı hesapta. Dönüşümden sonra kalan her farkı sayıyoruz. Basılı saatleri doğrudan karşılaştırmak için ham görünümü seçin.")+'</p>'+
   '<details id="verifiedStudy"><summary>'+t("Clock decisions and sources","Saat kararları ve kaynaklar")+'</summary><p>'+
   t("For each listed period the reference noon differs from independent solar transit plus five minutes by one hour within one minute. We checked both horizon events and IANA offsets. The sign below is the change applied to the reference. In Gagra and Gali the printed schedule fits Georgia’s UTC+4. Local clocks use UTC+3. Comparing the same instants gave 4,070 exact matches and all 4,380 within one minute. This does not establish an error by the publisher. Altai remains unresolved.",
   "Listelenen dönemlerde referans öğlesi, bağımsız güneş öğlesine beş dakika eklendiğinde 59–61 dakika farklıydı. Güneş doğuşu, akşam ve IANA saatlerini de kontrol ettik. İşaret referansa uygulanan değişimi gösteriyor. Gagra ve Gali’de basılı takvim Gürcistan’ın UTC+4 saatine uyuyor. Yerel kullanım UTC+3. Aynı anları karşılaştırdığımızda 4.380 vaktin 4.070’i birebir, tamamı bir dakika içinde kaldı. Bu sonuç yayıncının hata yaptığını göstermiyor. Altay için belirsizlik sürüyor.")+
   ' <a href="https://data.iana.org/time-zones/tzdb/zone1970.tab">IANA</a> · <a href="https://www.iana.org/time-zones/releases/2026f">2026f</a> · <a href="https://airnav.ge/eaip/2025-10-02-000000/pdf/UG-GEN-2.1.pdf">Georgia</a> · <a href="https://time.is/Gagra">Gagra</a> · <a href="https://time.is/Gali">Gali</a> · <a href="https://ais.mn/files/aip/eAIP/2025-11-13/html/eSUP/ZM-eSUP-25-02-en-MN.html">Altai</a></p><h4>'+t("Effect of the reference clock","Referans saatinin etkisi")+' · <span id="clockImpactWindow"></span></h4><div id="clockImpact"></div><div id="verifiedSites"></div><p><a href="calendar/review/verified-clocks.csv">CSV</a> · <a href="calendar/review/verified-clocks.json">JSON</a></p></details>'+
-  '<details id="altaiStudy"><summary>'+t("Altai · unresolved reference clock","Altay · belirsiz referans saati")+' · <span id="altaiWindow"></span></summary><p>'+
+  '<details id="altaiStudy"><summary>'+t("Altai · printed time and civil time","Altay · takvim saati ve yerel saat")+' · <span id="altaiWindow"></span></summary><p>'+
   t("The 2026 airfield supplement lists UTC+7. All 1,460 UTC readings for civil twilight, sunrise and sunset agreed with PyEphem within a minute at the airport. This tests the solar calculation, but cannot resolve civil time in the city. The winter flight schedule uses Ulaanbaatar time. In the December 2026 passenger schedules, Altai shows the same clocks while Khovd shows one hour earlier.",
   "2026 havacılık ekinde UTC+7 yazıyor. Havalimanında doğuş, batış ve iki sivil alacakaranlık için 1.460 UTC kaydının tamamı PyEphem ile bir dakika içinde uyuştu. Bu kontrol şehirde hangi saatin kullanıldığını belirlemiyor. Kış uçuş tarifesi Ulan Batur saatini kullanıyor. Aralık 2026 yolcu tarifelerinde Altay aynı saati, Hovd ise bir saat öncesini gösteriyor.")+
-  ' <a href="https://ais.mn/files/aip/eAIP/2025-11-13/html/eSUP/ZM-eSUP-25-02-en-MN.html">ZMAT §3.2</a> · <a href="https://atfm.ncac.mn/wp-content/uploads/2026/12/2026-2027-W-%D3%A9%D3%A9%D1%80%D1%87%D0%BB%D3%A9%D0%BB%D1%82_5-%D0%BE%D1%80%D0%BE%D0%BD-%D0%BD%D1%83%D1%82%D0%B0%D0%B3.pdf#page=1">ATFM</a> · <a href="https://flyteam.jp/en/airline_route/ubn_lti/flight_schedule">OM41</a> · <a href="https://flyteam.jp/en/airline_route/lti_ubn/flight_schedule">OM42</a> · <a href="https://flyteam.jp/en/airline_route/ubn_hvd/flight_schedule">OM31</a> · <a href="https://flyteam.jp/en/airline_route/hvd_ubn/flight_schedule">OM32</a></p><p>'+
+  ' <a href="https://ais.mn/files/aip/eAIP/2025-11-13/html/eSUP/ZM-eSUP-25-02-en-MN.html">ZMAT §3.2</a> · <a href="https://ais.mn/files/aip/eAIP/valid/html/eAIP/ZM-GEN-2.1-mn-MN.html">GEN 2.1 §2</a> · <a href="https://ais.mn/files/aip/eAIP/valid/graphics/ID_3764747.gif">'+t("Aviation map","Havacılık haritası")+'</a> · <a href="https://atfm.ncac.mn/wp-content/uploads/2026/12/2026-2027-W-%D3%A9%D3%A9%D1%80%D1%87%D0%BB%D3%A9%D0%BB%D1%82_5-%D0%BE%D1%80%D0%BE%D0%BD-%D0%BD%D1%83%D1%82%D0%B0%D0%B3.pdf#page=1">ATFM</a> · <a href="https://flyteam.jp/en/airline_route/ubn_lti/flight_schedule">OM41</a> · <a href="https://flyteam.jp/en/airline_route/lti_ubn/flight_schedule">OM42</a> · <a href="https://flyteam.jp/en/airline_route/ubn_hvd/flight_schedule">OM31</a> · <a href="https://flyteam.jp/en/airline_route/hvd_ubn/flight_schedule">OM32</a></p><p>'+
+  t("The regional government portal lists UTC+7, but also repeats it in an unrelated field. We checked 31 Mongolian calendars using longitude, published noon and the midpoint of sunrise and sunset. For Altai, only UTC+7 agreed with both measures on all 365 days. This identifies the likely clock of the table. The legal time in 2027 remains uncertain.",
+    "Hükümetin bölgesel portalında UTC+7 yazıyor, ancak aynı değer ilgisiz bir alanda da tekrarlanıyor. Moğolistan’daki 31 takvimi boylam, basılı öğle ve doğuş ile batışın orta noktası üzerinden kontrol ettik. Altay’da 365 gün boyunca iki ölçüyle de yalnızca UTC+7 uyuştu. Bu sonuç takvimdeki saati açıklıyor. 2027 için yasal saat hâlâ belirsiz.")+
+  ' <a href="https://huduu.mn/gobi-altai">Huduu</a> · <a href="https://aa.usno.navy.mil/faq/eqtime">USNO</a> · <a href="calendar/review/mongolia-offsets.json">JSON</a></p><p>'+
+  t("A location check independent of the time zone compares June and December day lengths. The difference is 423.81 minutes in the calendar, 423.90 at the provincial capital and 396.90 at the southern district seat. Allowing two minutes after accounting for the 14-minute total margin gives 365/365 days at the capital and 39/365 in the south. This supports the city identity. Civil time remains a separate question.",
+  "Saat diliminden bağımsız konum kontrolünde haziran ve aralık gün uzunlukları arasındaki fark takvimde 423,81 dakika, il merkezinde 423,90 ve güneydeki ilçe merkezinde 396,90 dakika. Toplam 14 dakikalık payı hesaba katınca ±2 dakikada il merkezi 365/365, güneydeki ilçe 39/365 gün eşleşiyor. Bu sonuç şehir eşleşmesini destekliyor. Yerel saat sorusu ayrı kalıyor.")+
+  ' <a href="https://legalinfo.mn/mn/detail?lawId=17140840711681">Legalinfo · 19</a> · <a href="https://govi-altai.gazar.gov.mn/?p=2490">Govi-Altai</a> · <a href="calendar/review/altai-seat.json">JSON</a></p><p>'+
   t("Only the last column assumes the 2027 Altai timetable prints UTC+7. All 2,190 calculated instants remain identical in UTC. We still count all 365 days in the reviewed score using UTC+8. The scenario is separate from the calendar selector and does not change the catalog.",
   "Yalnız son sütun 2027 Altay takviminin UTC+7 kullandığını varsayıyor. Hesaplanan 2.190 anın tamamı UTC olarak aynı. Mevcut puanda UTC+8 ile 365 günün tümünü sayıyoruz. Bu deneme takvim seçicisinden bağımsızdır ve kataloğu değiştirmez.")+
   ' <a href="https://namazvakitleri.diyanet.gov.tr/en-US/15521/prayer-time-for-altay-govi-altay">Diyanet 15521</a> · <a href="https://data.iana.org/time-zones/tzdb/asia">IANA</a> · <a href="calendar/review/altai-utc.json">UTC JSON</a> · <a href="calendar/review/altai-reference.json">2027 JSON</a></p><div id="altaiTable"></div></details>'+
-  '<div id="regionTable"></div><details id="annualStudy"><summary>'+t("Which calendars changed?","Hangi takvimler değişti?")+'</summary><p>'+
+  '<p>'+t("The reviewed view and the full-year comparison use Əsgəran’s own calendar (33439). Older experiments retain their stated archive.",
+   "İncelenmiş görünüm ve tam yıl karşılaştırması Əsgəran’ın kendi takvimini (33439) kullanıyor. Önceki deneyler kendi arşivlerini koruyor.")+'</p>'+
+  '<details id="districtPairStudy"><summary>'+t("Əsgəran and Xankəndi · two annual calendars","Əsgəran ve Xankəndi · iki ayrı yıllık takvim")+'</summary><p>'+
+  t("The 2027 export for Xankəndi (11620) reproduces all 2,190 archived readings. The separate Əsgəran export (33439) differs on 843 readings. Both columns use the same calculation at the saved Əsgəran point (64C6Y). Only the reference calendar changes.",
+   "Xankəndi (11620) için indirilen 2027 dosyası arşivdeki 2.190 vaktin tamamını doğruladı. Əsgəran (33439) dosyasında 843 vakit farklı. İki sütunda da kayıtlı Əsgəran noktasında (64C6Y) aynı hesap kullanıldı. Yalnızca karşılaştırılan takvim değişti.")+
+  '</p><div id="districtPairRows"></div><p><a href="https://namazvakitleri.diyanet.gov.tr/tr-TR/33439/askeran-icin-namaz-vakti">Əsgəran · 33439</a> · <a href="https://namazvakitleri.diyanet.gov.tr/tr-TR/11620/xankandi-icin-namaz-vakti">Xankəndi · 11620</a> · <a href="calendar/review/district-coverage.json">JSON</a></p></details>'+
+  '<details id="geometryStudy"><summary>'+t("Asia and Oceania · can noon explain the twilight differences?","Asya ve Okyanusya · öğle saati alacakaranlık farklarını açıklıyor mu?")+'</summary><p>'+
+  t("2027 diagnostic only. We used 31 published Dhuhr times in January or December to estimate a constant time shift at fixed latitude. We removed those 31 readings from the Dhuhr score. All 365 dates remain for each other event. Altai’s nearly one-hour discrepancy exceeds the two-minute limit. It remains unresolved and receives no credit.",
+   "2027 için tanı deneyi. Enlemi sabit tutup ocak veya aralık ayındaki 31 öğle vaktinden sabit bir zaman farkı tahmin ettik. Öğle hesabında bu 31 günü çıkardık. Diğer her vakitte 365 günü koruduk. Altay’daki yaklaşık bir saatlik fark iki dakikalık sınırı aşıyor. Bu konum hâlâ açık ve başarılı sayılmadı.")+
+  '</p><h4>'+t("Within one minute · eligible observations","±1 dakika · deneye uygun gözlemler")+'</h4><div id="geometryRows"></div><p>'+
+  t("The model holds solar coordinates fixed for the day. PyEphem independently finds meridian transit. Both use the same calendars and five-minute noon margin. We ignore mean shifts up to 15 seconds. Neither calculation identifies the authority’s coordinates.",
+   "Model Güneş koordinatlarını gün boyunca sabit tutuyor. PyEphem meridyen geçişini bağımsız hesaplıyor. İkisi de aynı takvimleri ve beş dakikalık öğle payını kullanıyor. Ortalama fark 15 saniyeyi aşmazsa değişiklik yapmıyoruz. Bu hesaplar kurumun koordinatlarını belirlemiyor.")+
+  '</p><div id="geometryRisk"></div><p>'+
+  t("In Karazhar the PyEphem estimate drops from 15.7 seconds in January to 14.0 in December. Four Isha misses return. Namir still misses Fajr by two minutes on 30 May and 8 June. Fitting latitude as well from January sunrise and sunset lost 504 previously matching readings in Asia. We retained the original locations, calculator and scores.",
+   "Karazhar’da PyEphem tahmini ocakta 15,7 saniye, aralıkta 14,0 saniye. Bu yüzden dört yatsı yeniden sınır dışında. Namir’de 30 Mayıs ve 8 Haziran imsaklarında iki dakika fark sürüyor. Ocak doğuş ve akşam vakitlerinden enlemi de tahmin etmek Asya’da 504 doğru eşleşmeyi bozdu. Konumları, hesaplayıcıyı ve ana puanları koruduk.")+
+  '</p><h4>'+t("How much can rounding hide?","Yuvarlama ne kadar farkı gizleyebilir?")+'</h4><p>'+
+  t("For four affected sites we scanned −120 to +120 seconds in one-second steps. Each positive second moves the test longitude west by 1/240°. Ranges retain every previous ±1 minute match and require 362 or 365 matches per event over the full year. A range ending at 120 reaches the scan limit. These retrospective fits do not establish the correct location.",
+   "Dört konumda −120 ile +120 saniye arasını birer saniye adımlarla taradık. Her pozitif saniye, deneme boylamını 1/240° batıya taşır. Aralıklarda önceki tüm ±1 dakika eşleşmeleri korunuyor. Her vakit için yıl boyunca en az 362 veya 365 eşleşme gerekiyor. 120 ile biten aralık tarama sınırına ulaştı. Bu geriye dönük uyum doğru konumu belirlemiyor.")+
+  '</p><div id="geometryWindow"></div><p><a href="https://namazvakitleri.diyanet.gov.tr/en-US/15488/prayer-time-for-namir">Namir</a> · <a href="https://namazvakitleri.diyanet.gov.tr/en-US/12533/prayer-time-for-pingxiang-jiangxi">Pingxiang</a> · <a href="calendar/review/longitude-window.json">JSON</a>'+
+  '</p><p><a href="https://www.gml.noaa.gov/grad/solcalc/solareqns.PDF#page=2">NOAA</a> · <a href="https://namazvakitleri.diyanet.gov.tr/en-US/14935/prayer-time-for-karazharekibastuz">Karazhar</a> · <a href="https://namazvakitleri.diyanet.gov.tr/en-US/14949/prayer-time-for-amangeldy-taldy-kurgan">Amangeldy</a> · <a href="calendar/review/january-geometry.json">JSON</a></p></details>'+
+  '<details id="polarCellStudy"><summary>'+t("Nuuk and Inuvik · 815 additional readings","Nuuk ve Inuvik · 815 ek vakit")+'</summary><p>'+
+  t("The 2027 web tables, PDF and Excel show 1.00: without minutes for Maghrib in Nuuk from 31 May to 26 July and Inuvik from 1 May to 14 August. We checked the other five columns against both exports. They are copies of one timetable. We neither guessed the missing minutes nor counted either place as a complete year.",
+    "2027 web tablosu, PDF ve Excel’de Nuuk’ta 31 Mayıs–26 Temmuz, Inuvik’te 1 Mayıs–14 Ağustos arasında akşam vakti 1.00: olarak görünüyor. Dakikalar eksik. Diğer beş sütunu aynı takvimin iki çıktısında doğruladık. Eksik dakikaları tahmin etmedik. İki konumu da tam yıl saymadık.")+
+  '</p><p>'+t("The default and moving-sun-first give the same counts here at ±1 minute. For Isha we compare the clock printed on the row. The calculated event falls on the following civil day for all 163 recovered rows.",
+   "Burada varsayılan ve moving-sun-first için ±1 dakika sayıları aynı. Yatsı için satırda yazan saati karşılaştırdık. Kurtarılan 163 satırın tamamında hesaplanan yatsı ertesi takvim gününde.")+
+  '</p><div id="polarCellRows"></div><p><a href="https://namazvakitleri.diyanet.gov.tr/en-US/13452/prayer-time-for-nuuk">Nuuk</a> · <a href="https://namazvakitleri.diyanet.gov.tr/en-US/33338/prayer-time-for-inuvik">Inuvik</a> · <a href="calendar/review/polar-cells.json">JSON</a></p></details>'+
+  '<details id="autumnStudy"><summary>'+t("Autumn dawn · avoiding a backward jump","Sonbahar imsak geçişi · geriye sıçramayı önleme")+'</summary><p>'+
+  t("The optional autumn-dawn trial extends moving-sun-first. At northern polar sites, if dawn two days after the 20-day cap is still earlier than the capped estimate, we spread the same 20 minutes over the full transition. We retain the cap where the winter sunrise limit applies at the return. This is an experimental rule developed with the 2027 calendars.",
+   "Seçimlik autumn-dawn deneyi moving-sun-first üzerine kurulu. Kuzey kutup bölgelerinde 20 günlük sınırdan iki gün sonra astronomik imsak hâlâ sınırdaki tahminden erkense aynı 20 dakikayı geçişin tamamına yayıyoruz. Dönüşte kış doğuş sınırı devredeyse 20 günlük sınırı koruyoruz. Bu deneysel kuralı 2027 takvimleriyle geliştirdik.")+
+  '</p><p>'+t("The world table includes the 815 additional readings. Counts and percentages are fixed at ±1 minute. Among 385 changed dawns, 178 gained agreement and none lost it. Exact matches gained 305 and lost 22.",
+   "Dünya tablosuna 815 ek vakit dahil. Sayılar ve oranlar ±1 dakikada sabit. Değişen 385 imsaktan 178’i toleransa girdi, hiçbiri dışarı çıkmadı. 305 yeni birebir eşleşme kazanıldı, 22 birebir eşleşme kaybedildi.")+
+  '</p><div id="autumnEvents"></div><p>'+t("The next table counts complete sites passing all six events. The last two columns count individual dawns, including Inuvik’s 18 gains.",
+   "Sonraki tabloda altı vakitte de hedefi geçen tam yıllık konumları sayıyoruz. Son iki sütun Inuvik’teki 18 kazanım dahil tek tek imsakları sayıyor.")+
+  '</p><div id="autumnRows"></div><h4>'+t("Changed locations · Fajr","Değişen konumlar · İmsak")+'</h4><div id="autumnSites"></div><p>'+
+  t("At 29 catalog sites north of 65° in 2025–36, the largest day-to-day UTC change touching a modified dawn fell from 21 to 4 minutes. This checks continuity only. Only 2027 has calendar evidence here.",
+   "2025–36 döneminde 65° kuzeyin üzerindeki 29 katalog noktasında değişen imsakları içeren ardışık günlerde en büyük UTC farkı 21 dakikadan 4’e indi. Bu yalnız süreklilik kontrolü. Buradaki takvim verisi yalnızca 2027’ye ait.")+
+  ' <a href="calendar/review/autumn-dawn.json">2027 JSON</a> · <a href="calendar/review/autumn-years.json">2025–36 JSON</a></p></details>'+
+  '<div id="regionTable"></div><details id="fullYearStudy"><summary>'+t("How many locations meet 99% for every event?","Kaç konum her vakitte %99’a ulaşıyor?")+'</summary><p>'+
+  t("This table always uses reviewed districts. Each location must have 365 days and match at least 362 times per event. Counts use reviewed local clocks and the selected tolerance. The last six columns count locations passing each event with moving-sun-first. Nuuk and Inuvik have incomplete Maghrib columns. Their available dates still count in the regional totals above.",
+  "Bu tablo her zaman incelenmiş ilçe eşleşmelerini kullanıyor. Her konumda 365 gün ve her vakitte en az 362 eşleşme arıyoruz. Bu tablo incelenmiş yerel saatleri ve seçilen toleransı kullanır. Son altı sütun moving-sun-first ile ilgili vakitte hedefi geçen konum sayısını gösterir. Nuuk ve Inuvik’te akşam sütunu eksik. Mevcut günleri yukarıdaki bölge toplamlarına dahil ettik.")+
+  '</p><div id="fullYearRows"></div><h4>'+t("Trial misses by location","Denemede konum başına sapma sayısı")+'</h4><p>'+
+  t("Only incomplete locations or those below target are listed. Each event column counts days outside tolerance. At ±1 minute, Altai and Pingxiang account for 4,120 of 4,131 misses in Asia. Both remain in the score.",
+  "Yalnızca yılı eksik veya hedefin altında kalan konumları gösteriyoruz. Vakit sütunları toleransın dışındaki günleri sayar. Asya’da ±1 dakika dışındaki 4.131 vaktin 4.120’si Altay ve Pingxiang’da. Her ikisi de puana dahil.")+
+  ' <a href="calendar/review/district-coverage.json">JSON</a></p><div id="fullYearGaps"></div></details><details id="annualStudy"><summary>'+t("Which calendars changed?","Hangi takvimler değişti?")+'</summary><p>'+
   t("All six events moved one hour later on 365 days in Jargalant and one hour earlier on 183 days each in Welshpool, Croydon, Alice Well and Santa Teresa. Mandorah (listed as Mondorah) still differs by an hour on 183 days. The links open the source pages. The table follows the selected version.",
   "Jargalant’ta 365 gün boyunca altı vakit bir saat ileri alındı. Welshpool, Croydon, Alice Well ve Santa Teresa’da 183’er gün boyunca altı vakit bir saat erkene alındı. Diyanet’in Mondorah adıyla listelediği Mandorah’ta 183 günlük bir saat farkı sürüyor. Bağlantılar kaynak sayfaları açar. Tablo seçilen sürümü gösterir.")+
   ' <a href="calendar/review/annual-clock-refresh.json">JSON</a></p><div id="annualTable"></div></details>'+
@@ -1044,15 +1511,76 @@ function researchPage(){
   t("For Hargeisa the city service reports a geographic bearing of 337° and a distance of 1,434 km to the Kaaba. Across two Earth models and several rounding assumptions, the implied longitude corresponds to a clock 3.61–5.00 minutes earlier. The midpoint rounds to −4 minutes. The archived page gives 342° without specifying the same field. Using that angle with the same distance gives no shift. We kept both cities in the main score at their original coordinates and local time.",
   "Hargeisa için şehir servisi coğrafi kıble açısını 337°, Kâbe uzaklığını 1.434 km veriyor. İki Dünya modeli ve farklı yuvarlama varsayımlarıyla tahmin edilen boylam, saatin 3,61–5,00 dakika erken olmasına karşılık geliyor. Aralığın ortası −4 dakikaya yuvarlanıyor. Arşivdeki sayfada 342° yazıyor, ancak aynı alan olduğu belirtilmiyor. Aynı uzaklıkla bu açıyı kullanınca kayma çıkmıyor. Ana puanda her iki şehrin özgün koordinatlarını ve yerel saatlerini koruduk.")+
   ' <a href="https://awqatsalah.diyanet.gov.tr/files/56d83ac4-f7f5-4f6e-9b9e-b1ffeebf1b6a.pdf#page=10">Diyanet · 6.3.6</a> · <a href="https://www.getty.edu/vow/TGNFullDisplay?english=Y&amp;find=&amp;nation=&amp;place=nation&amp;subjectid=1092713">Getty · Hargeisa</a> · <a href="calendar/review/africa-points.json">JSON</a> · <a href="calendar/review/africa-solar.json">PyEphem</a></p></details>'+
+  '<details id="movingStudy"><summary>'+t("A reference night from the moving Sun","Güneş’in hareketiyle referans gecesi seçimi")+'</summary><p>'+
+  t("This separate trial uses the date and location without earlier clocks or Qibla data. In 750 locations it changed 465 dawns and 435 night times at four sites, with no losses at any tested tolerance. The 2025–36 screen tested schedule order and solar geometry. Only 2027 has calendar evidence. The rule was developed on that year.",
+    "Bu ayrı deneyde tarih ve konum yeterli. Önceki vakitler veya kıble verisi gerekmiyor. 750 konumda yalnız dört yerde 465 imsak ve 435 yatsı değişti. Denenen eşiklerde kayıp olmadı. 2025–36 taraması vakit sırasını ve Güneş geometrisini sınadı. Takvim karşılaştırması yalnızca kuralı geliştirdiğimiz 2027 yılına ait.")+
+  '</p><p>'+t("The moving-sun-first option uses the pre-midnight rule only when the reference ratio stays unchanged. In Aihui it brought 38 more dawns within one minute in 2027. Across 750 sites it gained 499 dawn and 427 night matches over the default, with no losses. In Aihui the 14 July 2027 estimate moves 133 minutes earlier to 23:43 on 13 July. No physical crossing occurs that night. The following estimate is 23:58 on 14 July, three minutes after the crossing. The comparison measures printed clocks. The 12-year check tests order only. We have no calendar comparison for the eight site-years where both rules would apply.",
+    "moving-sun-first seçeneği gece yarısı kuralını yalnız referans oranı değişmediğinde kullanır. 2027’de Aihui’de 38 imsak daha bir dakika içine girdi. 750 konumda varsayılana göre 499 imsak ve 427 yatsı kazanıldı, kayıp olmadı. Aihui’de 14 Temmuz 2027 tahmini 133 dakika erkene, 13 Temmuz 23.43’e taşındı. O gece gerçek geçiş yok. Sonraki imsak tahmini 14 Temmuz 23.58, geçişten üç dakika sonra. Karşılaştırma basılı saatleri ölçüyor. 12 yıllık kontrol vakit sırasını sınadı. İki kuralın aynı anda devreye gireceği sekiz konum-yıl için takvim karşılaştırması yok.")+
+  ' <a href="calendar/review/combined-current.json">2027 · JSON</a> · <a href="calendar/review/combined-screen.json">2025–36 · JSON</a></p><p id="motionLinks"></p><div id="motionRows"></div><p><a href="calendar/review/moving-current.json">2027 · JSON</a> · <a href="calendar/review/moving-screen.json">2025–36 · JSON</a> · <a href="calendar/review/moving-crossings.json">DE421 / PyEphem</a></p></details>'+
+  '<details id="conflictStudy"><summary>'+t("When both dawn rules apply · eight cases","İki imsak kuralı aynı yıla denk geldiğinde · sekiz örnek")+'</summary><p>'+
+  t("For each year we took the days changed by the pre-midnight rule. DE421 and PyEphem found a rising −18° crossing on 279 of 289 mornings. Ten mornings without a crossing are excluded from the solar counts. We have no Diyanet calendar for these windows.",
+  "Her yıl için gece yarısı kuralının değiştirdiği günleri aldık. DE421 ve PyEphem, 289 sabahın 279’unda yükselen Güneş’in −18° geçişini buldu. Geçiş olmayan 10 sabah astronomik eşleşme sayılarına girmiyor. Bu dönemlere ait Diyanet takvimi elimizde yok.")+
+  '</p><p>'+t("The three rule columns count times within 60 seconds of both solar calculations, including the date. Moving first gives priority to the spring reference night. The direct trial uses the calculated crossing when available. It moves 11 dawns to the previous civil evening. The final column compares the direct trial with moving-sun-first.",
+  "Üç kural sütunu, tarihi de dikkate alarak her iki Güneş hesabına 60 saniye içinde kalan vakitleri sayıyor. Hareket öncelikli seçenek ilkbahardaki referans gecesini koruyor. Doğrudan deneme varsa hesaplanan geçişi kullanıyor. 11 imsak önceki akşama denk geliyor. Son sütun bu deneme ile moving-sun-first arasındaki en büyük farkı gösteriyor.")+
+  '</p><div id="conflictWindows"></div><p>'+t("Aihui in 2027 is a separate calendar check. Only the pre-midnight rule applies. Using direct crossings on 37 mornings reduced annual agreement with the printed clocks from 365 to 358 within one minute, with 34 exact matches lost. We kept the existing calculation.",
+  "Aihui 2027 ayrı bir takvim kontrolü. Burada yalnız gece yarısı kuralı devreye giriyor. 37 sabah doğrudan geçişi kullanınca basılı takvime bir dakika içinde uyan imsak sayısı 365’ten 358’e düştü. 34 birebir eşleşme kayboldu. Mevcut hesabı koruduk.")+
+  ' <a href="https://ssd.jpl.nasa.gov/planets/eph_export.html">JPL</a> · <a href="https://rhodesmill.org/pyephem/rise-set.html">PyEphem</a> · <a href="https://namazvakitleri.diyanet.gov.tr/en-US/12422/aihui-heihe-prayer-times">Diyanet · Aihui</a> · <a href="calendar/review/combined-conflicts.json">JSON</a> · <a href="calendar/review/combined-control.json">2027 JSON</a></p></details>'+
+  '<details id="tangentStudy"><summary>'+t("Mongolia · Can two dawn misses be fixed together?","Moğolistan · İki imsak farkı birlikte düzeltilebilir mi?")+'</summary><p>'+
+  t("The moving Sun trial places the reference dawn two thirds of the way from model solar midnight to the rising −18° crossing. Namir is two minutes early on 30 May and 8 June 2027. We tested 1,001 equally spaced weights. Only 20 (0.593 to 0.612) match both towns within one minute throughout the year. Each loses at least 24 exact matches. All tables here use ±1 minute.",
+  "Hareketli Güneş denemesi referans imsak için modeldeki güneş gece yarısından yükselen −18° geçişine kadar geçen sürenin üçte ikisini kullanır. Namir’de 30 Mayıs ve 8 Haziran 2027’de iki dakika erken sonuç aldık. Eşit aralıklı 1.001 ağırlıktan yalnız 20’si (0,593–0,612) iki yerin de yıl boyunca bir dakika içinde kalmasını sağladı. Her biri en az 24 birebir eşleşmeyi kaybettirdi. Bu bölümde sınır ±1 dakika.")+
+  '</p><div id="tangentRows"></div><p>'+t("We selected all weights with the most exact dawn and night matches in one town, then tested them in the other. The ranges cover ties. A weight of 0.6 would also change 1,264 dawns and 1,017 nights in 44 location-years with no calendar check in 2025–36. We retained the existing trial.",
+  "Bir şehirde imsak ve yatsı toplamında en çok birebir eşleşme sağlayan ağırlıkları diğerinde sınadık. Aralıklar eşit puanlı seçenekleri gösteriyor. 0,6 ağırlığı ayrıca 2025–36 döneminde takvimle doğrulanmamış 44 konum-yılda 1.264 imsak ve 1.017 yatsıyı değiştiriyor. Mevcut denemeyi koruduk.")+
+  '</p><div id="tangentTransfer"></div><p><a href="calendar/review/tangent-weight.json">JSON</a> · <a href="https://namazvakitleri.diyanet.gov.tr/en-US/15488/prayer-time-for-namir">Namir</a> · <a href="https://namazvakitleri.diyanet.gov.tr/en-US/15485/prayer-time-for-hoshoot-olgiy">Höshööt</a></p></details>'+
+  '<details id="twilightArchive"><summary>'+t("2027 · Solar crossings and the 22 remaining differences","2027 · Güneş geçişleri ve kalan 22 fark")+'</summary><p>'+
+  t("At 272 sites we tested the rising Sun at −18° and the descending Sun at −16° or −17° against PyEphem. Gains and losses show what happens if a crossing replaces the moving-sun-first estimate wherever one exists. This table always uses ±1 minute. The calculator shows both clocks separately.",
+    "272 konumda Güneş’in yükselirken −18°, alçalırken −16° veya −17° geçişini PyEphem ile sınadık. Kazanım ve kayıp, geçiş bulunan günlerde moving-sun-first tahmini yerine bu saati kullansaydık takvim uyumunun nasıl değişeceğini gösterir. Bu tabloda sınır her zaman ±1 dakikadır. Hesaplayıcı iki saati ayrı gösterir.")+
+  '</p><div id="twilightSummary"></div><p>'+
+  t("The 22 rows below are all Asian dawn and night misses beyond one minute outside Altay and Pingxiang. Both cities remain in the totals. A negative value means earlier. The solar minute agreed with JPL DE421 in all 22 cases.",
+    "Aşağıda Asya’da Altay ve Pingxiang dışında bir dakikayı aşan 22 imsak ve yatsı farkının tamamı yer alıyor. İki şehir de toplamlara dahil. Eksi değer daha erken demektir. 22 geçişin tamamında astronomik dakika JPL DE421 ile eşleşti.")+
+  '</p><div id="twilightCases"></div><h4>Kazakhstan · 2027</h4><p>'+t("For BUN4C and SHJ5L, archived menu entries and district numbers agree with the villages. The annual file lacks the original URLs. All nine misses were two minutes early. Three alternatives within 190 m recovered at most one result. Moving to the larger cities lost 3,616 matches within one minute.",
+   "BUN4C ve SHJ5L için arşiv menüsü ve ilçe numaraları köylerle uyumlu. Yıllık dosyada ilk adresler yok. Dokuz farkın tamamı iki dakika erken. 190 metre içindeki üç alternatif nokta en fazla bir vakti düzeltti. Yakındaki büyük şehirlere geçince ±1 dakika içinde 3.616 eşleşme kaybedildi.")+
+  ' <a href="https://mapcarta.com/N10842133900">Mapcarta</a> · <a href="https://1kz.pro/kazakhstan/naselennye-punkty/oblast-zhetisu/koksuskiy-rayon/zylikhi-tamshybay-koksuskiy-rayon">1KZ · 14949</a> · <a href="https://1kz.pro/kazakhstan/naselennye-punkty/pavlodarskaya-oblast/ekibastuz-gorodskaya-administratsiya/karazhar-ekibastuz-gorodskaya-administratsiya">1KZ · 14935</a> · <a href="calendar/review/steppe-points.json">JSON</a></p><p><a href="calendar/review/twilight-inspection.json">PyEphem</a> · <a href="calendar/review/twilight-jpl.json">JPL DE421</a></p><h4>Əsgəran / Xankəndi</h4><p>'+
+  t("The original archive linked Əsgəran (64C6Y) to Xankəndi timetable 11620. We checked all 365 dates against the archived source. Both Xankəndi points match all 2,190 events within one minute. The separate comparison below uses GeoNames. It recovers 11 dawns, gains 805 exact matches and loses four exact matches by one minute. The catalog and original tables are unchanged.",
+    "İlk arşivde Əsgəran (64C6Y) ile Xankəndi takvimi 11620 eşleştirilmiş. Arşiv kaynağıyla 365 günü doğruladık. İki Xankəndi noktasında da 2.190 vaktin tamamı ±1 dakika içinde. Aşağıdaki ayrı karşılaştırmada GeoNames noktasını kullandık. 11 imsak toleransa girdi, 805 yeni birebir eşleşme kazanıldı ve dört eski birebir eşleşmede bir dakika fark oluştu. Katalog ve ilk tablolar değişmedi.")+
+  '</p><div id="askeranRows"></div><p><a href="https://namazvakitleri.diyanet.gov.tr/en-US/11620/xankandi-prayer-times">Diyanet 11620</a> · <a href="https://www.geonames.org/146970">GeoNames</a> · <a href="https://yandex.az/maps/geo/772094975/">Yandex</a> · <a href="calendar/review/askeran-comparison.json">JSON</a></p></details>'+
+  '<p>'+t("For Diyanet 11620 the historical district seat Xankəndi (39°49′ N, 46°45′ E) and four corners of its minute precision box each match all 2,190 times within ±1 minute. The Əsgəran fortress and office miss 9 and 13 dawns. The district seat changed in 1978. The calendar point remains unconfirmed, so the catalog stays unchanged.","Diyanet 11620 için eski ilçe merkezi Xankəndi (39°49′ K, 46°45′ D) ve koordinatın dakika hassasiyetindeki dört köşe noktası ayrı ayrı 2.190 vaktin tamamında ±1 dakika içinde. Əsgəran kalesinde 9, yerel idare noktasında 13 sabah sınır dışında. İlçe merkezi 1978’de değişti. Takvimin esas aldığı nokta doğrulanamadığı için kataloğu koruduk.")+
+  ' <a href="https://files.preslib.az/projects/azerbaijan/gl2.pdf#page=132">1978</a> · <a href="https://files.preslib.az/projects/shusha/az/a9.pdf#page=21">1991</a> · <a href="https://www.gov.pl/attachment/5f97a9da-6250-4675-8496-11d40ca234e7#page=1">Xankəndi</a> · <a href="calendar/review/askeran-seat.json">JSON</a></p>'+
+  '<details id="distanceStudy"><summary>'+t("Can a published distance locate the calendar point?","Yayımlanan uzaklık takvim noktasını belirler mi?")+'</summary><p>'+
+  t("Moving the point using the reported distance to the Kaaba lost 458 prior matches within ±1 minute at five Asian sites. With additional bearing and seasonal checks, all nine misses in Amangeldy and Karazhar disappeared with no loss in that group. The same rule lost 12 matches in eight other locations. No distance was available for Altai or Pingxiang. We kept the catalog unchanged.",
+  "Beş Asya konumunda noktayı Kâbe uzaklığına göre taşımak ±1 dakika içinde 458 eski eşleşmeyi bozdu. Yön ve mevsim kontrolleri eklenince Amangeldy ve Karazhar’daki dokuz farkın tamamı giderildi, bu grupta kayıp olmadı. Aynı kural diğer sekiz konumda 12 eşleşmeyi bozdu. Altay ve Pingxiang için uzaklık verisi yoktu. Kataloğu koruduk.")+
+  ' <a href="https://namazvakitleri.diyanet.gov.tr/">Diyanet</a> · <a href="calendar/review/transfer-controls.json">JSON</a></p></details>'+
+  '<details id="distanceConsensusStudy"><summary>'+t("Do three distance estimates agree on the same minute?","Üç uzaklık hesabı aynı dakikayı veriyor mu?")+'</summary><p>'+
+  t("For 13 sites with archived distance and direction data, we tried three ways to estimate the timetable point. At five sites the direction and seasonal checks passed. We changed an event only when all three estimates agreed on its UTC minute. Eight sites kept their original times.",
+    "Arşivde uzaklık ve yön bilgisi bulunan 13 konum için takvim noktasını üç yolla tahmin ettik. Beş konum yön ve mevsim kontrollerini geçti. Yalnızca üç tahmin aynı UTC dakikasını verdiğinde vakti değiştirdik. Sekiz konumun tüm vakitleri aynı kaldı.")+
+  '</p><div id="distanceConsensusRows"></div><p>'+t("Against 2027 calendars this recovers 35 readings within one minute without losing any at that tolerance. It loses 231 exact matches. The table uses a fixed one-minute tolerance and the moving-sun-first baseline.",
+   "2027 takvimlerinde 35 vakit daha bir dakika içine girdi. Bu toleransta kayıp yok, ancak 231 birebir eşleşme kayboldu. Tabloda tolerans ±1 dakikada sabit. Karşılaştırma moving-sun-first hesabına göre yapıldı.")+
+  '</p><p>'+t("Only Amangeldy (BUN4C) passed the longer simulation. Each candidate must preserve the dates without a model dawn and stay within one minute of the original calculation throughout 2025–36. This is a stability check. We have no additional calendar years for these sites. Results are excluded from the main score.",
+    "Uzun dönem denemesini yalnızca Amangeldi (BUN4C) geçti. Her adayın 2025–36 boyunca modelde imsak geçişi olmayan tarihleri korumasını ve ilk hesaptan en fazla bir dakika uzaklaşmasını istedik. Bu bir kararlılık kontrolü. Bu konumlar için ek yıllık takvim doğrulaması yok. Sonuçları ana puana katmadık.")+
+  '</p><p><a href="https://namazvakitleri.diyanet.gov.tr/en-US/14949/prayer-time-for-amangeldy-taldy-kurgan">Amangeldy</a> · <a href="https://namazvakitleri.diyanet.gov.tr/en-US/14935/prayer-time-for-karazharekibastuz">Karazhar</a> · <a href="calendar/review/distance-consensus.json">JSON</a></p></details>'+
+  '<details id="nightGaps"><summary>'+t("Asia · where the moving-Sun trial misses by more than one minute","Asya · hareketli Güneş denemesinde bir dakikayı aşan farklar")+'</summary><p>'+
+  t("Seven of 244 sites account for all 740 dawn and 691 Isha misses. Altay shows a one-hour pattern across all six clocks. Its civil offset remains disputed. In Pingxiang all six times are one or two minutes early. We retained both sites.",
+    "244 konumun yedisinde toplam 740 imsak ve 691 yatsı bir dakikayı aştı. Altay’da altı vakitte de bir saatlik fark var. Yerel saat konusunda kaynaklar çelişiyor. Pingxiang’da altı vakit bir veya iki dakika erken. İki yeri de ölçümde tuttuk.")+
+  '</p><div id="nightRemainder"></div><p>'+
+  t("A separate print forecast takes the median difference from three earlier Dhuhr times. It applies a 2–5 minute shift only if all three differences lie within one minute of that median. Using the first three readings in 2027 recovered 4,087 matches within one minute worldwide without losses. Updating daily lost two in Abuja. The forecast needs earlier timetables and has only one year of evidence.",
+    "Ayrı baskı tahmininde üç önceki öğle farkının ortancasını aldık. Farkların üçü de ortancaya bir dakika içindeyse ve ortancanın büyüklüğü 2–5 dakika ise o kadar kaydırdık. 2027 başındaki üç öğleyle dünya genelinde 4.087 vakit bir dakika sınırına girdi, kayıp olmadı. Her gün yenilendiğinde Abuja’da iki vakit sınırdan çıktı. Tahmin önceki takvimlere dayanıyor ve yalnız bir yılda sınandı.")+
+  ' <a href="calendar/review/three-noons.json">JSON</a></p><div id="noonControls"></div></details>'+
+  '<details id="distanceStudy"><summary>'+t("Asia without earlier timetable entries","Asya’da önceki takvim günleri olmadan")+'</summary><p>'+
+  t("We changed the reference night fraction at three sites. Two use a near-tangent solar crossing and Klyuchi also requires a published distance to the Kaaba. The selection used the 2027 differences. Only three of 50 candidate site-years have calendars. Replacing the distance check with a 30 arcsecond threshold lost 1,727 one-minute matches outside Asia. These trials do not change the default.",
+    "Üç konumda referans gecesi oranını değiştirdik. İki noktada teğete yakın Güneş geçişini, Klyuchi’de ise yayımlanan Kâbe uzaklığını kullandık. Seçimi 2027 farklarına bakarak yaptık. 50 aday konum-yılın yalnız üçünde takvim var. Mesafe kontrolünün yerine 30 yay saniyesi eşiği koymak Asya dışında 1.727 eşleşmeyi bir dakika sınırının dışına çıkardı. Varsayılan hesap değişmedi.")+
+  ' <a href="calendar/review/seasonal-controls.json">JSON</a></p><div id="ratioRows"></div></details>'+
   '<details id="springStudy"><summary>'+t("Full-year forecast with earlier observations","Önceki gözlemlerle tam yıl tahmini")+' · <span id="springLimit"></span></summary><p>'+
   t("All 750 locations and 273,587 observed days count, including the input weeks. We used the preceding seven dates for the spring transition and the first seven days without modelled dawn for later estimates. Without enough earlier data the default stands. All rows use the same verified local clock conversions. Altai and Pingxiang retain their differences.",
   "Girdi haftaları dahil 750 konumda gözlenen 273.587 günün tümünü saydık. İlkbahar geçişi için önceki yedi günü, sonraki tahminler için modelde imsak geçişi bulunmayan ilk yedi günü kullandık. Yeterli geçmiş veri yoksa varsayılanı koruduk. Tüm satırlarda aynı doğrulanmış yerel saat dönüşümleri geçerli. Altay ve Pingxiang farkları puanda kaldı.")+
   '</p><div id="springRows"></div><p>'+
   t("A −18° crossing still existed on 288 of the 355 spring dates with a change. The trial predicts a published schedule. At ten sites the combined trial gained 1,194 Fajr and 1,141 Isha matches within one minute worldwide. It lost no earlier matches at any displayed tolerance. Africa still falls below 99%. The trial requires a local calendar and uses the same year in which the rules were developed. This is separate from the default score.",
   "İlkbahar denemesinin değiştirdiği 355 günün 288’inde Güneş hâlâ −18° seviyesinden geçiyordu. Deneme takvim saatini tahmin eder. Üç dönemi birlikte değerlendirdiğimizde on konumda 1.194 imsak ve 1.141 yatsı daha ±1 dakikaya girdi. Gösterilen toleransların hiçbirinde önceki eşleşmelerden kayıp olmadı. Afrika hâlâ %99 altında. Deneme için yerel takvim gerekiyor. Kuralları geliştirdiğimiz yılı tekrar kullandık. Sonucu varsayılan puandan ayrı tuttuk.")+
-  '</p><p>'+t("The last row lets each twilight respond separately to two consecutive days of consistent signals when the paired rule is inactive. It adds 64 Fajr and 18 Isha matches within one minute worldwide without losing an earlier match. The same 2027 dates informed the rule. This is a forecast of the published timetable.",
-    "Son satırda ortak kural devreye girmediğinde iki gün üst üste tutarlı fark görülen imsak veya yatsıyı ayrı tahmin ettik. Dünya genelinde 64 imsak ve 18 yatsı daha bir dakika içine girdi. Önceki eşleşmeler korundu. Kuralı aynı 2027 tarihleriyle geliştirdik. Deneme yayımlanan takvimi tahmin ediyor.")+
-  '</p><p><a href="calendar/review/spring-independent.json">Independent onset · JSON</a> · <code>calculateDiyanetSpringTrial</code> · <a href="calendar/review/spring-week.json">JSON</a> · <a href="calendar/review/last-dawn-jpl.json">JPL / PyEphem</a></p></details>'+
+  '</p><p>'+t("The independent onset row lets each twilight respond separately to two consecutive days of consistent signals when the paired rule is inactive. It adds 64 Fajr and 18 Isha matches within one minute worldwide without losing an earlier match. The same 2027 dates informed the rule. This is a forecast of the published timetable.",
+    "Ayrı başlangıç satırında ortak kural devreye girmediğinde iki gün üst üste tutarlı fark görülen imsak veya yatsıyı ayrı tahmin ettik. Dünya genelinde 64 imsak ve 18 yatsı daha bir dakika içine girdi. Önceki eşleşmeler korundu. Kuralı aynı 2027 tarihleriyle geliştirdik. Deneme yayımlanan takvimi tahmin ediyor.")+
+  '</p><p>'+t("Adding the pre-midnight option recovered 38 additional dawns in Aihui. Across 273,587 days we found no overlap between the two adjustments and no lost matches. The forecast needs prior calendar data. It is not the default score.",
+  "Gece yarısı öncesi seçeneğiyle Aihui’de 38 imsak daha bir dakika içine girdi. 273.587 günde iki düzeltme çakışmadı, önceki eşleşmeler korundu. Tahmin için önceki takvim günleri gerekiyor. Bu sonuç varsayılan puana dahil değil.")+
+  '</p><p>'+t("At ±3 minutes, 2,190 of the 2,193 remaining Asian differences are in Altai, Mongolia. We kept the 59–61 minute gaps because clock sources conflict. Using fixed twilight angles for the other three cases gained three matches and lost 20 across 45 observations. Oceania had no misses.",
+  "±3 dakika sınırını aşan 2.193 Asya farkının 2.190’ı Moğolistan’ın Altay şehrinde. Saat kaynakları çeliştiği için 59–61 dakikalık farkları koruduk. Diğer üç fark için sabit açıları denediğimiz 45 vakitte üç eşleşme kazanıp 20 eşleşme kaybettik. Okyanusya’da sınırı aşan vakit kalmadı.")+
+  ' <a href="https://namazvakitleri.diyanet.gov.tr/en-US/12422/aihui-heihe-prayer-times">Aihui</a> · <a href="calendar/review/combined-forecast.json">JSON</a></p><p><a href="calendar/review/spring-independent.json">Independent onset · JSON</a> · <code>calculateDiyanetSpringTrial</code> · <a href="calendar/review/spring-week.json">JSON</a> · <a href="calendar/review/last-dawn-jpl.json">JPL / PyEphem</a></p></details>'+
   '<details id="weekStudy"><summary>'+t("Can seven days predict the next twilight times?","Yedi günden sonraki imsak ve yatsı tahmin edilebilir mi?")+'</summary><h4>2027 · <span id="weekLimit"></span></h4><p>'+
   t("Four new annual Diyanet files for Aihui, Bugt, Klyuchi and Höshööt matched the archive on all 8,760 readings. Namir was checked earlier. We used the first seven days without a modelled 18° dawn to estimate changes to both twilight intervals. Only later days in the same period are scored. We excluded 163 missing location-days. Oceania has no eligible location in this northern test.",
   "Aihui, Bugt, Klyuchi ve Höshööt için Diyanet’ten aldığımız dört yeni yıllık dosyadaki 8.760 vakit arşivle aynı. Namir’i daha önce kontrol ettik. Modelde 18° imsak geçişi bulunmayan ilk yedi günle iki alacakaranlık süresindeki farkı tahmin ettik. Yalnız aynı dönemdeki sonraki günleri puanladık. Verisi eksik 163 konum-günü dışarıda kaldı. Okyanusya’da bu kuzey denemesine uygun konum yok.")+
@@ -1103,6 +1631,16 @@ function researchPage(){
   "Her denemeyi başlangıç sonucuyla birlikte gösteriyoruz. Nötr renkli deney sonuçları ana puanları ve uygulamadaki vakitleri değiştirmiyor.")+
   '</p>'+
   '<h3 id="clockStudy">Diyanet · 2027 · '+t("Original archive studies","İlk arşiv incelemeleri")+'</h3>'+
+  '<details id="marlStudy"><summary>'+t("Hamm (Marl) · one name, two possible areas","Hamm (Marl) · tek ad, iki olası bölge")+'</summary><p>'+
+  t("The archive identifies district 10200 as Hamm (Marl). Parts of the former municipality went to Marl and Haltern. The first date without a modelled dawn is 23 May in Marl-Hamm and 22 May at three points in Haltern. That one-day change affects the seasonal estimates for both dawn and night.",
+   "Arşivde 10200 numaralı konum Hamm (Marl) olarak geçiyor. Eski Hamm belediyesinin toprakları Marl ve Haltern arasında paylaştırıldı. Modelde imsak geçişinin bulunmadığı ilk tarih Marl-Hamm’da 23 Mayıs, Haltern’deki üç noktada 22 Mayıs. Bir günlük fark hem imsak hem yatsı takdirini etkiliyor.")+
+  '</p><div id="marlRows"></div><p>'+t("All three Haltern points recover 246 matches within one minute, but each changes previously exact results. The authority’s reference point is unknown. We kept U3YA6 and all 246 misses in the main table.",
+   "Haltern’deki üç nokta da 246 vakti bir dakika içine getiriyor. Her birinde önceki birebir sonuçların bir kısmı değişiyor. Kurumun referans noktası bilinmiyor. Ana tabloda U3YA6 konumunu ve 246 farkı koruduk.")+
+  ' <a href="https://namazvakitleri.diyanet.gov.tr/en-US/10200/hamm-marl-prayer-times">Diyanet 10200</a> · <a href="https://recht.nrw.de/system/files/BH/4050-562.htm">NRW §§ 9–11</a> · <a href="https://www.haltern-am-see.de/bso?id=12224&amp;seite=angebot">Haltern am See</a> · <a href="https://marl.de/fileadmin/user_upload/240705-EHZK-Gesamtfassung.pdf#page=82">Marl</a> · <a href="calendar/review/marl-hamm.json">JSON</a></p></details>'+
+  '<details id="pointBiasStudy"><summary>'+t("Asia and Oceania · within one minute, but consistently early or late","Asya ve Okyanusya · bir dakika içinde kalan yönlü farklar")+'</summary><p>'+
+  t("We checked all 272 sites. Using council buildings as proxies gained 431 exact matches in Clarence with no loss. The same choice lost 74 exact matches in Knox and 87 in Salisbury. A different point in Yangibozor lost 160 matches within one minute. No points changed.",
+   "272 konumu taradık. Belediye binasını referans almak Clarence’ta kayıpsız 431 birebir eşleşme kazandırdı. Aynı seçim Knox’ta 74, Salisbury’de 87 birebir eşleşmeyi kaybettirdi. Yangibozor’da alternatif nokta 160 vakti bir dakika sınırının dışına çıkardı. Noktaları değiştirmedik.")+
+  ' <a href="https://www.ccc.tas.gov.au/your-council/governance/customer-service-charter/">Clarence</a> · <a href="https://mapcarta.com/W24411987">Knox</a> · <a href="https://mapcarta.com/W1015354137">Salisbury</a> · <a href="https://www.wikidata.org/wiki/Q4537930">Yangibozor</a> · <a href="calendar/review/asia-point-bias.json">JSON</a></p></details>'+
   '<h4 id="noonTest">'+t("Can one noon predict the archive clock?","Bir öğle vakti arşiv saatini açıklayabilir mi?")+' · <span id="noonWindow"></span></h4><p>'+
   t("At each location we compared 1 January 2027 Dhuhr with an independent solar transit plus five minutes. We tested the inferred hour difference on the remaining 364 days. For five Australian sites the seasonal test uses the Sydney summer dates. This reconstructs the printed clock only. The local schedule stays unchanged.",
   "Her konumda 1 Ocak 2027 öğlesini bağımsız hesaplanan güneş öğlesine beş dakika ekleyerek kontrol ettik. Çıkan saat farkını kalan 364 günde sınadık. Avustralya’daki beş noktada mevsim denemesi Sidney’in yaz saati tarihlerini kullanıyor. Bu yalnızca basılı saati tahmin ediyor. Yerel vakitler değişmedi.")+
@@ -1134,6 +1672,10 @@ function researchPage(){
   t("The archive comparison still falls below target. An hour shift is unsafe for local schedules. Even after alignment, 836 Asian dawns differ, including 323 in Pingxiang, Jiangxi.",
   "Ham arşiv karşılaştırması hâlâ hedefin altında. Yerel vakitleri bir saat kaydırmak güvenli değil. Saat farkı ayrıldıktan sonra bile Asya’da 836 sabah vakti farklı. Bunların 323’ü Jiangxi’deki Pingxiang’da.")+
   ' <a href="https://www.nsw.gov.au/about-nsw/daylight-saving">NSW</a> · <a href="https://lists.iana.org/hyperkitty/list/tz%40iana.org/message/OSNAR56SLKYIRPFPITFHKHLETBSTYOOS/">IANA</a> · <a href="https://time.is/Gagra">Gagra</a> · <a href="https://time.is/Gali">Gali</a></p>'+
+  '<h4 id="altayIdentity">'+t("Which Altay is in the archive?","Arşivde hangi Altay var?")+'</h4><p>'+
+  t("The menu separates Govi Altay (15521, AP9XQ) from Bayan Ölgii (15512, 3A9RX). We checked 60 catalog locations and a third namesake in Khovd at two offsets. Only AP9XQ at UTC+7 reproduced all 2,190 readings within one minute. Neither namesake matched any reading at either offset. This identifies the archive entry without resolving the civil time dispute. Search by province or ID.",
+  "Menüde Govi Altay (15521, AP9XQ) ile Bayan Ölgii (15512, 3A9RX) ayrı. İki saat farkıyla 60 katalog konumunu ve Hovd’daki bir başka Altay’ı sınadık. 2.190 vaktin tamamını bir dakika içinde yalnızca UTC+7 ile AP9XQ karşıladı. Diğer iki adaşta iki saat farkında da eşleşme olmadı. Bu sonuç arşiv kaydını belirliyor. Resmî yerel saat hâlâ belirsiz. Aramada il adını veya kimliği kullanın.")+
+  ' <a href="https://altai.bo.gov.mn/zdtg-taniltsuulga/">Bayan Ölgii</a> · <a href="https://govi-altai.gazar.gov.mn/?p=2490">Govi Altay</a> · <a href="https://namazvakitleri.diyanet.gov.tr/en-US/15521/altay-govi-altay-prayer-times">Diyanet 15521</a> · <a href="calendar/review/clock-identities.json">JSON</a></p>'+
   '<h4>'+t("Which clock fits western Mongolia?","Batı Moğolistan’da hangi saat geçerli?")+'</h4><p>'+
   t("The 2026 aviation tables use UTC+7 for airports in Govi-Altai and Zavkhan. We tried this clock on the 2027 archive while keeping coordinates fixed. Altai gained 365 matches per event. Both entries for Uliastai lost 365 per event. Counting each city once gives a tie. Airport tables do not establish local civil time. We kept UTC+8 in both cities.",
   "2026 havacılık tabloları Govi-Altay ve Zavhan’daki havaalanları için UTC+7 kullanıyor. 2027 arşivinde koordinatları sabit tutarak bu saati denedik. Altay’da her vakit için 365 eşleşme kazandık. Uliastay’ın iki kaydında da her vakit için 365 eşleşme kaybettik. Her şehri bir kez sayınca kazanç ve kayıp eşit. Havaalanı tabloları şehirde kullanılan saati kesinleştirmiyor. İki şehirde de UTC+8’i koruduk.")+
@@ -1147,10 +1689,48 @@ function researchPage(){
   t("The last row in each region keeps our point and compensates for the longitude difference at four minutes per degree, rounded to the closest quarter hour. It recovered 5,490 clocks in Oceania but lost 4,260 worldwide. Local schedules do not use these shifts.",
   "Her bölgenin son satırında konumumuzu koruyup boylam farkını derece başına dört dakikayla hesapladık ve en yakın çeyrek saate yuvarladık. Bu deneme Okyanusya’da 5.490 vakti geri kazandırdı ancak dünya genelinde 4.260 uyumlu sonucu bozdu. Yerel hesaplarda bu kaydırmayı uygulamıyoruz.")+
   ' <a href="https://github.com/MihrabHQ/mihrab-methods/blob/main/docs/diyanet.md">Mihrab</a> · <a href="https://www.macdonnell.nt.gov.au/our-communities/santa-teresa.aspx">Santa Teresa</a> · <a href="calendar/review/table-points.json">JSON</a></p>'+
+  '<p>'+t("In 13 Asian locations east of 120° E all 28,470 times already matched within one minute. Sampling each event separately lost one Isha match in Pyongyang. We kept the existing rule.","120° doğu boylamının doğusundaki 13 Asya konumunda 28.470 vaktin tamamı bir dakika içindeydi. Güneş konumunu her vakit için ayrı örneklemek Pyongyang’da bir yatsı eşleşmesini kaybettirdi. Mevcut kuralı koruduk.")+'</p>'+
+  '<details id="dateLineStudy"><summary>'+t("Tonga and Samoa · which day supplies the solar position?","Tonga ve Samoa · Güneş konumu hangi günden alınmalı?")+'</summary><p>'+
+  t("Solar noon in Nuku‘alofa and Apia is close to midnight UTC. The world profile still counts minutes from the preceding UTC date, but now samples the Sun at 00:00 UTC on the requested date. It previously sampled nearly a day before transit. Among 8,490 catalog entries only these two changed in 2027.",
+  "Nuku‘alofa ve Apia’da Güneş öğlesi UTC ile gece yarısına yakın. Dünya profilinde dakikaları önceki UTC gününden saymaya devam ediyoruz. Artık Güneş konumunu istenen tarihte UTC 00.00’da alıyoruz. Önceki hesap öğleden yaklaşık bir gün önceki konumu kullanıyordu. 2027’de 8.490 katalog kaydından yalnızca bu ikisi değişti.")+
+  '</p><p>'+t("After the separate clock review, all 61,320 readings across 28 Oceanian sites stay within one minute in 2027. Exact matches rise from 56,229 to 57,695. Each row covers 10,220 days. The table uses a fixed one-minute window.",
+  "Ayrı saat kontrolünden sonra 2027’de Okyanusya’daki 28 konumun 61.320 vaktinin tamamı bir dakika içinde kalıyor. Birebir eşleşmeler 56.229’dan 57.695’e çıktı. Tabloda her satır 10.220 günü kapsıyor. Sınır sabit bir dakika.")+
+  '</p><div id="dateLineRows"></div><p>'+t("We also compared 6,577 valid local days in nine selected years against PyEphem and JPL DE421 with the same margins. Both gave the same result within one minute. Of 39,462 events, 38 more sunsets and 86 more night prayers in Tonga reached ±1 minute with no losses at this threshold. Samoa skipped 30 December 2011. Only 2027 has a Diyanet comparison here.",
+  "Seçilen dokuz yılda 6.577 geçerli yerel günü aynı paylarla PyEphem ve JPL DE421 ile ayrıca karşılaştırdık. İki model de bir dakikalık sınırda aynı sayıları verdi. 39.462 vakitte Tonga’da 38 akşam ve 86 yatsı daha ±1 dakikaya girdi. Bu eşikte kayıp yok. Samoa’da 30 Aralık 2011 yaşanmadı. Buradaki Diyanet karşılaştırması yalnızca 2027’yi kapsıyor.")+
+  ' <a href="https://mcil.gov.ws/wp-content/uploads/2023/10/International-Date-Line-Act-2011.pdf#page=2">Samoa</a> · <a href="https://ago.gov.to/cms/images/LEGISLATION/PRINCIPAL/1903/1903-0006/InterpretationAct_3.pdf#page=14">Tonga</a> · <a href="https://rhodesmill.org/pyephem/">PyEphem</a> · <a href="calendar/review/date-line.json">JSON</a> · <a href="calendar/review/date-line-sky.json">DE421</a></p></details>'+
+  '<details id="archiveHorizon"><summary>'+t("Pingxiang · a separate check using astronomical sunrise and sunset","Pingxiang · astronomik doğuş ve batış ile ayrı kontrol")+'</summary><p>'+
+  t("Across 102 archived locations, only Jiangxi met the screen for a 90–300 second shift with sunrise and sunset offsets agreeing within 60 seconds. On 24 December 2026 the separately listed astronomical events were 113 and 129 seconds later than PyEphem. In Guangxi the gaps were 11 and 3 seconds. Applying the rounded two-minute midpoint difference to Jiangxi raises the 2027 replay from 260 to 2,190 matches within one minute. Both years come from the same publisher and we already knew the discrepancy. We did not change local times, coordinates or scores.",
+  "102 arşiv konumunda yalnız Jiangxi’de ortalama fark 90–300 saniye arasında kaldı ve doğuş ile batış farkları birbirine 60 saniyeden yakındı. 24 Aralık 2026’da ayrıca listelenen astronomik doğuş ve batış PyEphem hesabından 113 ve 129 saniye sonraydı. Guangxi’de farklar 11 ve 3 saniyeydi. Jiangxi’de ortalama farkı iki dakikaya yuvarlayıp uygulayınca 2027 denemesinde ±1 dakika eşleşmesi 260’tan 2.190’a çıktı. İki yılın kaynağı aynı ve farkı önceden biliyorduk. Yerel saatler, koordinatlar ve puanlar değişmedi.")+
+  ' <a href="https://namazvakitleri.diyanet.gov.tr/en-US/12533/pingxiang-jiangxi-prayer-times">12533</a> · <a href="https://namazvakitleri.diyanet.gov.tr/en-US/12532/pingxiang-gzar-prayer-times">12532</a> · <a href="https://gml.noaa.gov/grad/solcalc/calcdetails.html">NOAA</a> · <a href="calendar/review/archive-horizon.json">JSON</a></p></details>'+
+  '<p>'+t("The separately labelled astronomical fields reproduce ordinary sunrise and Maghrib with seven-minute margins at 100 of 102 sites. Reykjavík and Trondheim also require the five-hour minimum day. Reversing the margins on the ordinary times produces the same screening decision at all 102 sites. These fields cannot independently confirm the longitude.",
+  "Ayrı listelenen astronomik saatlere yedişer dakika pay uygulayınca 102 konumun 100’ünde doğuş ve akşam saatleri birebir elde ediliyor. Reykjavík ve Trondheim’da ayrıca beş saatlik asgari gündüz kuralı gerekiyor. Normal saatlerden payları geri alınca 102 konumda da aynı tarama sonucu çıktı. Bu alanlar boylamı bağımsız olarak doğrulamıyor.")+
+  ' <a href="calendar/review/calendar-crosschecks.json">JSON</a></p>'+
   '<h4>Pingxiang · 萍乡 · SXHWY</h4><p>'+
   t("The fitted longitude of 113.38° E is west of the municipality’s reported range, 113°35′–114°17′ E. Both the fit and a test at the westernmost longitude matched all 2,190 times within a minute. Only 435 were exact at that longitude, compared with 2,186 at the fit. Neither establishes the city centre. We kept the Jiangxi point and ID.",
   "Takvimden çıkarılan 113,38° doğu boylamı, belediye için verilen 113°35′–114°17′ doğu aralığının batısında. Hem bu noktada hem batı sınırının boylamında 2.190 vaktin tamamı bir dakika içindeydi. Sınır boylamında 435, takvimden çıkarılan noktada 2.186 birebir eşleşme var. İki sonuç da şehir merkezini belirlemiyor. Jiangxi noktasını ve kimliğini koruduk.")+
   ' <a href="https://www.weather.com.cn/cityintro/101240901.shtml">中国天气网</a> · <a href="https://szjyzx.nchu.edu.cn/sqjy/sqzl/gk/content_127351">南昌航空大学</a> · <a href="https://www.geonames.org/1798654/">GeoNames</a> · <a href="calendar/review/pingxiang.json">JSON</a></p><div id="pingxiang"></div>'+
+  '<details id="pingxiangMapStudy"><summary>'+t("Pingxiang · which districts can match all six events?","Pingxiang · altı vakit hangi ilçelerde uyuşuyor?")+'</summary><p>'+
+  t("The catalog point falls in Anyuan on this map. The earlier western test paired the city latitude with the western limit of the whole municipality. That combination lies outside the mapped polygons, as does the longitude fitted to the calendar.",
+    "Bu haritada katalog noktası Anyuan’da. Önceki batı sınırı denemesinde şehir merkezinin enlemini belediyenin batı uç boylamıyla birleştirdik. Hem bu nokta hem de takvime göre seçilen nokta haritadaki ilçe sınırlarının dışında kalıyor.")+
+  '</p><p>'+t("We sampled a 0.005° grid. At each point we counted days within one minute for each event and took the lowest count. The fourth column shows the best of those minima. A point needs 362 of 365 days for every event. The exact column is a separate maximum.",
+   "0,005° aralıklı her noktada vakit başına ±1 dakika içinde kalan günleri sayıp en düşük sayıyı aldık. Dördüncü sütun bu sayıların en yükseğini gösteriyor. Her vakitte 365 günün en az 362’si tutmalı. Birebir eşleşme sütunu ayrı bir en yüksek değer gösteriyor.")+
+  '</p><div id="pingxiangMapRows"></div><p>'+t("Only 24 of 13,962 sampled points passed, all in Xiangdong. The closest was about 22 km from the catalog point. Map precision and coordinate conventions can affect samples near the boundary. None of the five district centres passed.",
+   "Taranan 13.962 noktadan yalnızca 24’ü geçti. Hepsi Xiangdong’da, en yakını katalog noktasından yaklaşık 22 km uzakta. Haritanın hassasiyeti ve koordinat sistemi sınırdaki örnekleri etkileyebilir. Beş ilçe merkezinden hiçbiri geçmedi.")+
+  '</p><p>'+t("Even 0.01° west of Anyuan’s mapped extent, Dhuhr matched on 179 days. Moving east makes this model’s already early noon earlier. We kept the original point and score.",
+   "Anyuan’ın haritadaki batı sınırından 0,01° daha batıda bile öğle vakti 179 gün tuttu. Bu modelde doğuya gidildikçe zaten erken olan öğle vakti daha da erken oluyor. İlk noktayı ve puanı koruduk.")+
+  '</p><p><a href="https://geo.datav.aliyun.com/areas_v3/bound/360300_full.json">DataV · 360300</a> · <a href="https://namazvakitleri.diyanet.gov.tr/en-US/12533/prayer-time-for-pingxiang-jiangxi">Diyanet · 12533</a> · <a href="calendar/review/pingxiang-map.json">JSON</a></p></details>'+
+  '<details id="chinaNoonStudy"><summary>'+t("Two cities named Pingxiang · independent solar noon","Pingxiang adlı iki şehir · bağımsız güneş öğlesi")+'</summary><p>'+
+  t("For each printed Dhuhr we subtracted the unrounded solar transit plus five minutes. At the other 27 Chinese sites all 9,855 differences stayed within 90 seconds. At the Jiangxi point only 29 did. The two astronomy calculations agreed within 0.15 seconds. These seconds measure a different quantity from the rounded calendar score.",
+  "Basılı öğle vaktinden yuvarlanmamış güneş geçişi ile beş dakikalık payın toplamını çıkardık. Çin’deki diğer 27 konumun 9.855 ölçümü de 90 saniye içinde kaldı. Jiangxi noktasında yalnızca 29 gün bu aralıktaydı. İki astronomi hesabı arasındaki fark 0,15 saniyeden azdı. Saniye cinsinden bu kontrol yuvarlanmış takvim puanından ayrı.")+
+  '</p><div id="chinaNoon"></div><p>'+t("Even at the western limit, 242 days exceeded 40 seconds with DE421. That window allows half a minute for rounding and ten seconds for model differences. On 24–31 December 2026 all eight Jiangxi differences exceeded 90 seconds and all eight Guangxi differences stayed within 30 seconds. We retained both catalog points.",
+  "Batı sınırında bile DE421 ile 242 gün 40 saniyeyi aştı. Bu sınır yuvarlama için yarım dakika, model farkı için on saniye tanıyor. 24–31 Aralık 2026’da Jiangxi’de sekiz fark da 90 saniyeyi aştı. Guangxi’de sekizi de 30 saniye içindeydi. İki katalog noktasını koruduk.")+
+  '</p><p>'+t("Both Pingxiang archive URLs match the province and all 4,380 times in their respective annual files. A 2007 botanical study lists 113.83° E in Jiangxi. Reversing the last two digits to 113.38° at the catalog latitude reproduces 2,176 of 2,190 clocks exactly. We already knew the fitted value. There is no evidence the publisher copied or transposed those digits. All 1,930 misses remain.",
+  "İki Pingxiang arşiv adresi doğru bölgeyi gösteriyor. Toplam 4.380 saat yıllık dosyalarla aynı. 2007 tarihli botanik çalışmasında Jiangxi için 113,83° doğu yazıyor. Katalog enleminde son iki rakamı değiştirip 113,38° kullanınca 2.190 saatin 2.176’sı birebir eşleşiyor. Bu boylamı daha önce takvimden çıkarmıştık. Kurumun bu kaynaktan aktarma yaptığı veya rakamların yer değiştirdiği kanıtlanmadı. 1.930 farkı koruduk.")+
+  ' <a href="https://ir.xtbg.ac.cn/bitstream/353005/741/1/The%20relationship%20between%20geography%20and%20climate%20in%20the%20generic-level%20patterns%20of%20Chinese%20seed%20plants.pdf#page=25">2007 · 25</a> · <a href="https://namazvakitleri.diyanet.gov.tr/en-US/12532/pingxiang-gzar-prayer-times">Guangxi</a> · <a href="calendar/review/pingxiang-archive.json">JSON</a> ·'+
+  ' <a href="https://namazvakitleri.diyanet.gov.tr/en-US/12533/pingxiang-jiangxi-prayer-times">Jiangxi</a> · <a href="calendar/review/china-transit.json">JSON</a></p>'+
+  '<p>'+t("Two published positions for weather station 57786 lie within one kilometre of the catalog point. They matched 197 and 288 of 2,190 times within a minute. A hypothetical longitude of 113.38° is almost 47 km away. The apparent match does not establish a transcription error.",
+    "57786 numaralı meteoroloji istasyonu için yayımlanan iki konum da katalog noktasına bir kilometreden yakın. Bir dakika içinde kalan vakit sayıları 2.190 üzerinden 197 ve 288. Varsayımsal 113,38° boylamındaki nokta yaklaşık 47 km uzakta. Takvim uyumu bir yazım hatasını kanıtlamıyor.")+
+  ' <a href="https://image.data.cma.cn/static/doc/A/A.0012.0001/SURF_CHN_MUL_HOR_STATION.pdf#page=17">CMA</a> · <a href="https://qxb-img-osscache.qixin.com/qianlima/萍乡宝海锌营养科技有限公司硫酸锌搬迁升级改造项目环境影响评价文件全本公示-01（报批稿20220505）萍乡宝海锌营养科技有限公司硫酸锌搬迁升级改造项目环境影响报告书.pdf#page=154">2022 · 5.2-1</a> · <a href="calendar/review/pingxiang-station.json">JSON</a></p></details>'+
   '<p>'+t("Aihui, China · The trial places the first returning dawn before midnight using a fixed solar declination. Ending the transition immediately recovered 38 dawns in 2027, from 327/365 to 365/365. A 39th improved from one minute to exact. No other clock changed in the 750-place replay. Only one archived site tested this branch. A separate 2025–28 simulation across 3,060 locations changed 836 dawns. All followed the previous Isha by at least 153 minutes.",
   "Aihui, Çin · Deneme, Güneş’in dik açıklığını gün boyunca sabit kabul ederek ilk dönüşü gece yarısından önceye yerleştiriyor. Geçişi doğrudan bitirmek 2027’de 38 sabahı geri kazandırdı. Uyum 327/365’ten 365/365’e çıktı. Bir sabah daha bir dakika farktan birebir eşleşmeye geçti. 750 konumun kalan vakitleri aynı kaldı. Arşivde bu koşulu yalnız bir konum sağladı. 2025–28 için 3.060 konumluk ayrı simülasyonda 836 sabah değişti. Hepsi önceki yatsıdan en az 153 dakika sonraydı.")+
   ' <a href="https://mihrabhq.github.io/mihrab-methods/diyanet/">Mihrab Methods</a> · <a href="calendar/review/transition.json">JSON</a></p>'+
@@ -1160,17 +1740,24 @@ function researchPage(){
   '</p><p>'+t("Of 836 changed times, 36 lack a crossing. They include the last estimated night in all 26 site-years and the following night in ten. Only the other 800 can be compared with the unrounded crossing. This table measures solar timing, separately from the published calendar.",
   "Değişen 836 vaktin 36’sında geçiş yok. Bunlar 26 konum-yılın her birindeki son takdir gecesini ve onunda bir sonraki geceyi kapsıyor. Yalnızca kalan 800 vakti yuvarlanmamış geçişle karşılaştırabiliyoruz. Bu tabloda takvim uyumundan ayrı olarak Güneş’in konumuna göre zaman farkını ölçüyoruz.")+
   ' <a href="https://ssd.jpl.nasa.gov/planets/eph_export.html">JPL</a> · <a href="calendar/review/returning-dawn.json">PyEphem</a> · <a href="calendar/review/returning-dawn-jpl.json">DE421</a></p><div id="returnTable"></div><p>'+
-  t("The solar check recomputes the Sun’s position throughout the night. It withholds results within one arcminute of the threshold. On the changed dates it matched 796 of 800 physical crossings within 60 seconds. It recovered 12 of the 16 previous misses at ±3 minutes. Four uncertain crossings count as misses. Across all dates at the same 13 sites in 2025–28, 14,308 of 14,315 crossings matched within 60 seconds.",
-  "Astronomi kontrolü Güneş’in konumunu gece boyunca yeniden hesaplıyor. Eşiğe bir yay dakikası veya daha yakınsa saat vermiyor. Değişen tarihlerde 800 fiziksel geçişin 796’sı 60 saniye içinde kaldı. ±3 dakika sınırını aşan 16 vaktin 12’sini geri kazandık. Dört belirsiz geçişi kayıp saydık. Aynı 13 konumda 2025–28 döneminin tamamında 14.315 geçişin 14.308’i 60 saniye içinde eşleşti.")+
+  t("Near tangency the 2025–36 inspection uses interpolated solar declination from DE421. All 800 crossings in the changed sample matched the full DE421 calculation within 60 seconds. At the same 13 sites in 2025–28 all 14,315 crossings matched. In a separate four-date check covering 8,490 locations, all 31,170 PyEphem crossings matched within 60 seconds. One case remained uncertain without a reference crossing.",
+   "Teğete yakın geçişlerde 2025–36 kontrolü DE421’den ara değerle Güneş deklinasyonu alıyor. Değişen örnekteki 800 geçişin tamamı tam DE421 hesabına 60 saniye içinde uydu. Aynı 13 konumdaki 2025–28 döneminde 14.315 geçişin tamamı tuttu. Dört tarihte 8.490 konumu kapsayan ayrı kontrolde 31.170 PyEphem geçişinin tamamı 60 saniye içinde eşleşti. Referansta geçiş olmayan bir durumda sonuç belirsiz kaldı.")+
+  ' <a href="calendar/review/dawn-catalog.json">PyEphem · JSON</a>'+
   '</p><p>'+t("For Aihui in 2027 the solar check returned 320 times. Substituting these times would lose 43 matches against the printed timetable at ±1 minute and 35 at ±3. The calculator shows both readings separately.",
   "Aihui’de 2027 için astronomi kontrolü 320 saat verdi. Bunları basılı takvim tahmini yerine kullanırsak ±1 dakikada 43 ve ±3 dakikada 35 eşleşme kayboluyor. Hesaplayıcı iki sonucu ayrı gösteriyor.")+
   ' <a href="'+urlFor("calculator.html")+'&amp;dawn=7JHLD">'+t("Open Aihui · 14 July","Aihui · 14 Temmuz’u aç")+'</a> · <a href="calendar/review/dawn-inspection.json">JSON</a></p>'+
   '<h4>'+t("Southern summer · 2025–28","Güney yazı · 2025–28")+'</h4><p>'+
   t("The seasonal model returned no schedule on 840 of 4,383 city-days. The trial keeps local daytime events and estimates missing twilight. These cities have no matching calendar in our archive. This separate solar check uses a fixed ±3 minutes and contributes nothing to the official score.",
     "Mevsimsel hesap 4.383 şehir-günün 840’ında takvim üretemedi. Deneme gündüz vakitlerini yerel tutuyor ve eksik alacakaranlık vakitlerini takdir ediyor. Arşivimizde bu şehirlerin takvimi yok. Bu ayrı astronomi kontrolü sabit ±3 dakika kullanıyor ve resmî uyum puanına katılmıyor.")+
-  '</p><div id="southernTable"></div><p>'+t("PyEphem and JPL DE421 agree on 107 evening crossings. The trial matches 104 and treats three borderline crossings as uncertain. The shortest interval between Isha and the next Fajr was 64 minutes. Choosing the nearest latitude separately for each event in 0.1° steps left just six minutes.",
-    "PyEphem ve JPL DE421 aynı 107 yatsı geçişini buldu. Deneme 104’üyle uyuştu, sınırdaki üçünü belirsiz saydı. Yatsı ile sonraki imsak arasındaki en kısa süre 64 dakikaydı. Her vakit için ayrı ayrı 0,1° adımlarla en yakın enlemi seçince bu süre altı dakikaya indi.")+
+  '</p><div id="southernTable"></div><p>'+t("PyEphem and JPL DE421 agree on 107 evening crossings. With refined declination all 107 match within one rounded minute. The shortest interval between Isha and the next Fajr was 64 minutes. Choosing the nearest latitude separately for each event in 0.1° steps left just six minutes.",
+    "PyEphem ve JPL DE421 aynı 107 yatsı geçişini buldu. Hassas deklinasyonla 107 geçişin tamamı yuvarlanmış saate bir dakika içinde uydu. Yatsı ile sonraki imsak arasındaki en kısa süre 64 dakikaydı. Her vakit için ayrı ayrı 0,1° adımlarla en yakın enlemi seçince bu süre altı dakikaya indi.")+
   ' <a href="calendar/review/southern-twilight.json">JSON</a></p>'+
+  '<p>'+t("For 2025–36 we kept all 10,631 complete schedules. Of the 2,518 missing schedules, six had a newly resolved crossing. The trial also moved 52 estimates on nearby dates. The largest day-to-day Isha change rose from 22 to 26 minutes and the minimum overnight gap fell from 59 to 58 minutes.",
+    "2025–36 taramasında 10.631 tam takvim korundu. 2.518 eksik takvimin altısında yeni geçiş bulundu. Yakın tarihlerdeki 52 takdir vakti de değişti. Günler arasındaki en büyük yatsı farkı 22’den 26 dakikaya çıktı. Yatsı ile sonraki imsak arasındaki en kısa süre 59’dan 58 dakikaya indi.")+
+  ' <a href="calendar/review/southern-extended.json">2025–36 · JSON</a></p>'+
+  '<p>'+t("Of 9,600 synthetic PyEphem cases near the twilight limit, 2,400 remained uncertain. The trial identified 3,600 absent events and timed all 3,600 other crossings within 60 seconds. These are astronomical checks only.",
+    "Alacakaranlık sınırındaki 9.600 yapay PyEphem örneğinin 2.400’ü belirsiz kaldı. Deneme 3.600 geçişin oluşmadığını belirledi ve diğer 3.600 geçişin tamamını 60 saniye içinde hesapladı. Bu kontrol yalnızca astronomiyi ölçüyor.")+
+  ' <a href="calendar/review/tangent-grid.json">PyEphem · JSON</a></p>'+
   '<p>'+t("We replayed five solar models on 273,587 location-days. Comparing summer Isha with the night fraction broke 95 matches in Cuneo. A more detailed obliquity formula gained 16 and lost eight in Mongolia. None improved agreement in Oceania. The defaults remain unchanged.",
   "273.587 konum-günde beş güneş modeli denedik. Yazın yatsıyı geceden ayrılan payla karşılaştırmak Cuneo’da 95 eşleşmeyi bozdu. Eksen eğikliğini daha ayrıntılı hesaplamak Moğolistan’da 16 vakti düzeltip sekizini bozdu. Okyanusya’da hiçbiri tolerans içindeki vakit sayısını artırmadı. Varsayılanları koruduk.")+
   ' <a href="https://mihrabhq.github.io/mihrab-methods/methods.html#diyanet">Mihrab Methods</a> · <a href="calendar/review/solar-variants.json">JSON</a></p>'+
@@ -1200,10 +1787,20 @@ function researchPage(){
   t("Banuri Town prints Zawal. All 365 values mapped to 2026 were within a minute of both our noon calculation and an independent PyEphem transit. There were 300 exact matches with our calculation and 305 with PyEphem. The institution separately recommends waiting five minutes as a precaution. The table has no separate Dhuhr column, so we keep Dhuhr unscored.",
   "Banuri Town takvimindeki 365 zeval değerini 2026’ya eşledik. Hepsi hem öğle hesabımıza hem PyEphem ile bağımsız hesaplanan meridyen geçişine bir dakika içindeydi. Hesabımızla 300, PyEphem ile 305 değer birebir eşleşti. Kurum ayrıca ihtiyaten beş dakika beklemeyi tavsiye ediyor. Takvimde ayrı bir öğle sütunu bulunmadığı için bu kontrolü öğle puanına katmadık.")+
   ' <a href="https://cdn.banuri.edu.pk/banuri-panel/cdn/pdf/2020/04/20200427120241_2430.pdf#page=3">PDF</a> · <a href="https://www.banuri.edu.pk/readquestion/144112201338/12-08-2020">Banuri Town</a> · <a href="calendar/review/karachi-transit.json">JSON</a></p>'+
-  '<h3 id="kingLocation">'+t("Kingston · does location explain the gap?","Kingston · fark koordinatlardan mı kaynaklanıyor?")+'</h3><p>'+
+  '<p>'+t("Two indexed publisher pages explicitly list Hanafi beginning times under the Karachi method. Dhuhr matched exactly on 57 distinct dates. The December 2026 and 27 December–26 January samples overlap by five days. We assumed the catalog point for UrduPoint. These pages change and cannot supply the missing institutional column.",
+   "Karaçi yöntemiyle Hanefi başlangıç vakitlerini veren iki yayıncının dizin kopyalarında 57 ayrı tarihte öğle birebir tuttu. Aralık 2026 ve 27 Aralık–26 Ocak örneklerinde beş tarih ortak. UrduPoint için katalog noktasını varsaydık. Değişen bu sayfaları kurumun eksik sütununa eklemedik.")+
+  ' <a href="https://hamariweb.com/islam/karachi_prayer-timing1.aspx">Hamariweb</a> · <a href="https://www.urdupoint.com/islam/Karachi-prayer-timings.html">UrduPoint</a></p><div id="karachiControl"></div>'+
+  '<h3 id="tehranYear">'+t("University of Tehran · solar Hijri year 1405","Tahran Üniversitesi · Hicrî Şemsî 1405")+'</h3><p>'+
+  t("From 21 March 2026 to 20 March 2027 the four shared columns matched within a minute at both points. The university uses 35.70° N, 51.42° E. Its sunset and religious midnight columns do not supply Asr or Isha. Each row tests the same dates.",
+    "21 Mart 2026–20 Mart 2027 arasında ortak dört sütunda iki nokta da bir dakika içinde kaldı. Üniversite 35,70° K, 51,42° D kullanıyor. Gün batımı ve şerî gece yarısı sütunlarını ikindi ve yatsı yerine saymadık. İki satır aynı günleri sınar.")+
+  ' <a href="https://calendar.ut.ac.ir/documents/2139738/7098005/Tehran1405.pdf/326ce4fc-cf06-a78d-9d40-e45af83612a4?t=1771052762738">دانشگاه تهران · PDF</a></p><div id="tehranControl"></div>'+
+  '<h3 id="kingLocation">'+t("Kingston · does location explain the gap?","Kingston · fark koordinatlardan mı kaynaklanıyor?")+'</h3><p>'+t("Of 192 Fajr trials, 36 matched every Kingston morning in 2026 within one minute. Each lost at least 16 earlier Kingston matches and 53 elsewhere. We found no evidence that congregation needs caused the gap.","192 sabah denemesinden 36’sı Kingston’da 2026’nın her gününe bir dakika içinde uydu. Her biri Kingston’ın önceki yıllarında en az 16, diğer şehirlerde en az 53 eşleşmeyi kaybetti. Farkın cemaatin ihtiyaçlarından kaynaklandığına dair kanıt bulamadık.")+'</p><p>'+
   t("For all 365 days of 2026 we kept ISNA, the date and Toronto time fixed. Changing only the coordinates shifted each of the six events by at most one minute. At the centre, 125 dawns were two minutes early and 13 were three minutes early. The centre’s address does not establish which coordinates the publisher used.",
   "2026’nın 365 gününde ISNA yöntemini, tarihi ve Toronto saat dilimini sabit tuttuk. Yalnızca koordinatları değiştirdiğimizde altı vaktin her biri en fazla bir dakika oynadı. Merkez binasında 125 sabah takvimden iki dakika, 13 sabah üç dakika erken çıktı. Kurumun adresi takvim için hangi noktayı kullandığını göstermiyor.")+
-  ' <a href="calendar/review/kingston-location.json">JSON</a></p><div id="kingPoints"></div>'+
+  ' <a href="calendar/review/kingston-location.json">JSON</a></p><div id="kingPoints"></div><p>'+
+  t("The centre’s Mawaqit point lies 6.65 m from the building point. Across 973 dates in 2022 and 2024–26, all 5,100 observed event predictions stayed on the same minute. Fajr in 2026 still matched on 227 of 365 days at ±1 minute. The board does not identify the PDF calculation settings.",
+  "Merkezin Mawaqit noktası bina noktasından 6,65 m uzakta. 2022 ve 2024–26 dönemindeki 973 günde karşılaştırabildiğimiz 5.100 tahminin hiçbiri dakika değiştirmedi. 2026 sabahında ±1 dakikada yine 365 günün 227’si eşleşti. Ekran, PDF’nin hesap ayarlarını göstermiyor.")+
+  ' <a href="https://mawaqit.net/en/m/islamic-centre-of-kingston-kingston-k7l-4v4-canada">Mawaqit</a> · <a href="calendar/review/kingston-board.json">JSON</a></p>'+
   '<h3 id="austinStudy">ISNA · Austin · 2025 · <span id="austinWindow"></span></h3><p>'+
   t("ICGA hosts IslamicFinder calendars using ISNA angles of 15° at dawn and night. Five sheets print 30.1678, −97.8225. At that point 145 of 148 dawns agree within one minute, compared with 121 at the catalog point. Both reach 148 within two minutes.",
     "ICGA’nın paylaştığı IslamicFinder takvimleri sabah ve yatsıda ISNA’nın 15° açısını kullanıyor. Beş ayda 30,1678 ve −97,8225 koordinatları yazılı. Bu noktada 148 sabahın 145’i, katalog noktasında 121’i bir dakika içinde. İki dakikada iki nokta da 148’e ulaşıyor.")+
@@ -1213,6 +1810,65 @@ function researchPage(){
   '</p><p>'+t("The Austin print trial rounds the reflected time to the nearest minute and caps the delay at 55 seconds after the 15° crossing. On the 148 days with coordinates, exact dawns rose from 65 to 82. All 148 were within one minute, including 2, 5 and 13 September. No exact match was lost. The other five columns repeat the PDF point calculation. This retrospective comparison does not change ISNA.",
    "Austin baskı deneyi, akşamdan yansıtılan saati en yakın dakikaya yuvarlıyor ve 15° sabah geçişinden en fazla 55 saniye sonrasına izin veriyor. Koordinatı yazılı 148 günde birebir eşleşen sabah sayısı 65’ten 82’ye çıktı. 2, 5 ve 13 Eylül dahil 148 sabahın tamamı bir dakika içinde kaldı. Birebir eşleşme kaybı yok. Diğer beş sütun PDF noktasındaki hesabı tekrarlıyor. Bu geçmiş takvim deneyi ISNA’yı değiştirmiyor.")+
   '</p><p id="austinSources"></p><p><a href="calendar/review/austin-isna.json">JSON</a></p>'+
+  '<details id="dateProbeStudy"><summary>'+t("Newark · why a perfect sunrise match can mislead","Newark · doğuşta %100 uyum neden yanıltabilir?")+'</summary><p>'+
+  t("We checked the column headers in 18 PDFs against 2,920 readings. Kingston excludes the ICK congregation columns. Newark includes only Fajr Begins and Sunrise. Adhan and Iqama are excluded. The comparison below uses sunrise only and a fixed one-minute tolerance.",
+    "18 PDF’de sütun başlıklarına göre seçtiğimiz 2.920 saati arşivle doğruladık. Kingston’da ICK cemaat sütunlarını dışarıda bıraktık. Newark’ta yalnız Fajr Begins ve Sunrise sütunlarını aldık. Adhan ve Iqama saatleri puana girmiyor. Bu tabloda yalnız güneş doğuşu ve sabit ±1 dakika sınırı kullanılıyor.")+
+  ' <a href="calendar/review/isna-columns.json">'+t("Column checks","Sütun denetimi")+'</a></p><div id="dateProbeRows"></div><p>'+
+  t("The last experiment uses the preceding solar date during daylight saving time and keeps the requested date’s UTC offset. It rounds sunrise down. In Newark this matches every printed sunrise within a minute, but 146 results lie over 60 seconds from both solar calculations for the requested date. It loses 159 matches at three other centres. The source does not confirm this practice. We keep the original dates.",
+   "Son deneyde yaz saati döneminde önceki günün güneş doğuşunu, istenen günün UTC farkıyla hesaplayıp aşağı yuvarladık. Newark’ta bütün basılı doğuşlar bir dakika içine girdi. Ancak 146 sonuç istenen gündeki iki astronomik hesaptan da 60 saniyeden fazla uzaklaştı. Diğer üç merkezde 159 eşleşme kaybedildi. Kaynak böyle bir uygulamayı doğrulamıyor. Tarihleri değiştirmedik.")+
+  ' <a href="https://aa.usno.navy.mil/faq/RST_defs">USNO</a> · <a href="https://myisd.org/monthly-prayer-timings/index.html">Newark</a> · <a href="https://kingstonmuslims.ca/prayer-timings/">Kingston</a> · <a href="https://icnachicago.org/wp-content/uploads/2026/03/APRIL-TIME-TABLE-2026.pdf">ICNA</a> · <a href="https://firstclevelandmasjid.org/prayer-times">Cleveland</a> · <a href="calendar/review/isna-date-control.json">JSON</a></p></details>'+
+  '<details id="transitionStudy"><summary>'+t("Do clock changes explain dawn differences?","Saat değişimleri imsak farklarını açıklıyor mu?")+'</summary><p>'+
+  t("Across 2,151 location-days we found 11 changes with eight consecutive days on each side. Each number is the change in the mean difference between the DE421 crossing and the printed time, after minus before. Positive means the calculation moved later relative to the calendar. We used −15° for Fajr and −50′ for sunrise. Kingston and Yellowknife moved in opposite directions on March 9, 2025.",
+  "2.151 konum-günde iki yanında sekizer kesintisiz gün bulunan 11 saat geçişi bulduk. DE421 geçişinden basılı saati çıkardık. Tabloda sonraki sekiz günün ortalamasından önceki sekiz günün ortalamasını çıkarıyoruz. Artı değer hesabın takvime göre daha geçe kaydığını gösterir. İmsakta −15°, doğuşta −50′ kullandık. 9 Mart 2025’te Kingston ve Yellowknife ters yönlere kaydı.")+
+  '</p><div id="clockTransitionRows"></div><p>'+t("Using the previous solar day during daylight saving time in Kingston in 2025 raised sunrise matches from 129 to 177 of 177 within one minute but reduced dawn matches from 162 to 120. We kept the requested date.",
+  "Kingston’da 2025 yaz saatinde önceki güneş gününü kullanmak 177 günde ±1 dakikaya giren doğuşları 129’dan 177’ye çıkardı, imsakları 162’den 120’ye düşürdü. İstenen tarihi koruduk.")+
+  ' <a href="https://kingstonmuslims.ca/prayer-timings/">Kingston</a> · <a href="#canadaStudy">Yellowknife</a> · <a href="https://myisd.org/monthly-prayer-timings/index.html">Newark</a> · <a href="calendar/review/clock-identities.json">JSON</a></p></details>'+
+  '<details id="tracyStudy"><summary>Tracy · California · 2026</summary><p>'+
+  t("The center prints its coordinates, 15° for both twilight events, Hanafi Asr and a three-minute delay after sunset. All 30 Fajr starts agreed within one minute, including 28 exact matches. The JPL DE421 check gives the same rounded dawn as AzanAir on all 30 days. The local Maghrib rule applies only to this comparison. Iqama and the earlier eating cutoff are excluded.",
+    "Merkez koordinatlarını, sabah ve yatsı için 15° açıyı, Hanefi ikindisini ve güneş battıktan sonra üç dakikalık beklemeyi belirtiyor. 30 sabahın 28’i birebir, tamamı bir dakika içinde. JPL DE421 kontrolü 30 günün tamamında AzanAir ile aynı dakikayı verdi. Akşama üç dakika ekleme kuralı yalnızca bu karşılaştırmada geçerli. Kamet ve yemeği bırakma saatleri kapsam dışında.")+
+  ' <a href="https://www.tracyislamiccenter.org/ramadan2026.pdf">Tracy Islamic Center · PDF</a> · <a href="calendar/review/tracy.json">JSON</a></p><div id="tracyTable"></div></details>'+
+  '<details id="versionsStudy"><summary>ISNA · PrayTimes 1.2.1 / 2.5 / 3.2</summary><p>'+
+  t("All three versions gave the same dawn minute on 3,217 mornings. The arrow shows rounding up in version 3 and the loss column counts previous AzanAir matches outside the selected tolerance. The 2026 row is included in the Kingston total. We could not verify which program the center uses.",
+    "Üç sürüm 3.217 sabahın tamamında aynı dakikayı verdi. Ok, üçüncü sürümde yukarı yuvarlamayı gösteriyor. Kayıp sütunu, bu işlemle seçili toleransın dışına çıkan eski AzanAir eşleşmelerini sayıyor. Kingston toplamına 2026 dahil. Merkezin hangi yazılımı kullandığını doğrulayamadık.")+
+  ' <a href="https://praytimes.org/code/v1/js/PrayTime.js">1.2.1</a> · <a href="https://praytimes.org/code/v2/js/PrayTimes.js">2.5</a> · <a href="https://praytimes.org/code/praytime/src/praytime.js">3.2</a> · <a href="calendar/review/praytimes-versions.json">JSON</a></p><div id="versionsTable"></div></details>'+
+  '<details id="kingstonRamadan"><summary>'+t("Kingston · 18° Imsak and 15° Fajr at the spring clock change","Kingston · yaz saatine geçişte 18° imsak ve 15° sabah")+'</summary><p>'+
+  t("All 59 Fajr entries on two Ramadan sheets repeat the monthly calendar, so we count them once. The separate 18° Imsak column gives another check. On 9 March 2025 both clocks repeated the previous UTC minute, while DE421 predicts advances of 110 and 108 seconds. Using the previous solar date after the change matches 21/21 for both columns within ±1 minute. In 2026 both printed clocks advance two minutes at the change. The same test matches 0/12 in each column. The date shift does not transfer.",
+  "İki Ramazan çizelgesindeki 59 sabahın tamamı aylık takvimle aynı. Bunları bir kez saydık. Ayrı 18° imsak sütununu da kontrol ettik. 9 Mart 2025’te iki saat de UTC olarak önceki günü tekrarladı. DE421’e göre 110 ve 108 saniye erkene gelmeliydiler. Geçişten sonra önceki güne göre hesaplayınca her iki sütunda 21/21 gün ±1 dakika içinde kaldı. 2026 geçişinde iki sütun da iki dakika erkene geldi. Aynı deneme iki sütunda da 0/12 verdi. Gün kaymasını genellemedik.")+
+  ' <a href="https://kingstonmuslims.ca/wp-content/uploads/2025/01/ISK-Prayer-Timings-Ramadhan-1446-AH-2025.pdf">ISK 2025</a> · <a href="https://kingstonmuslims.ca/wp-content/uploads/2026/02/ISK-Prayer-Timings-Ramadhan-1447-AH-2026.pdf">ISK 2026</a> · <a href="calendar/review/kingston-ramadan.json">JSON</a></p></details>'+
+  '<details id="kingstonEditions"><summary>'+t("Kingston · did the printed dawn change?","Kingston · baskılar arasında sabah değişti mi?")+'</summary><p>'+
+  t("We checked 26 saved states of the twelve 2026 PDFs. All seven visible clock edits affected the Asr at ICK congregation column. None affected Fajr. The PDFs created in August 2025 account for 94 of the 138 dawn differences, those created in January 2026 for 44. Sharing the calendar through Mawaqit does not identify its calculation settings.",
+  "2026 yılına ait 12 PDF’nin dosyalarda saklanan 26 sürümünü inceledik. Değişen yedi saat hücresinin tamamı ICK ikindi ikameti sütunundaydı. Sabah başlangıcı değişmedi. 138 sabah farkının 94’ü Ağustos 2025’te, 44’ü Ocak 2026’da oluşturulan dosyalarda. Mawaqit üzerinden paylaşılması hesap ayarlarını göstermiyor.")+
+  ' <a href="https://kingstonmuslims.ca/prayer-timings/">ISK</a> · <a href="https://ummahx.org/snl/snl-nin08j">ISK · 30/10</a> · <a href="https://help.mawaqit.net/en/articles/9047426-why-are-prayer-times-different-from-one-mosque-to-another">Mawaqit</a> · <a href="calendar/review/kingston-editions.json">JSON</a></p></details>'+
+  '<details id="itlStudy"><summary>'+t("Kingston · fixed declination and rounding","Kingston · sabit deklinasyon ve yuvarlama")+'</summary><p>'+
+  t("Using DE421 to test the geometry of the Arabeyes ITL North America method reduced Kingston dawn agreement from 761/973 to 718/973 at ±1 minute. Rounding up above one second gave 721. In 2026 that variant recovered 31 dawns and lost 31, while Isha fell from 363 to 222 of 365. The external dawn check fell from 2,234 to 2,202 of 2,244. This isolates two rules. We have no evidence that Kingston uses ITL.",
+  "Arabeyes ITL Kuzey Amerika yönteminin geometrisini DE421 ile sınadık. Kingston’da ±1 dakika içindeki sabah sayısı 973’te 761’den 718’e indi. Bir saniyenin üzerinde yukarı yuvarlayınca 721 oldu. 2026’da bu seçenek 31 sabah kazandırıp 31 kaybettirdi. Yatsı 365’te 363’ten 222’ye düştü. Diğer 2.244 sabahta eşleşme 2.234’ten 2.202’ye indi. Yalnızca iki kuralı sınadık. Kingston’un ITL kullandığına dair kanıtımız yok.")+
+  ' <a href="https://github.com/arabeyes-org/ITL/blob/07de1851722d0818d1f981df234e1b585eb60e05/prayertime/prayer.c#L109-L159">ITL</a> · <a href="https://kingstonmuslims.ca/prayer-timings/">ISK</a> · <a href="calendar/review/transfer-controls.json">JSON</a></p></details>'+
+  '<details id="kingstonBox"><summary>'+t("Kingston 2026 · Can a different location explain Fajr?","Kingston 2026 · Sabah farkını konum açıklayabilir mi?")+'</summary><p>'+
+  t("In a search across 43–45.5° N and 78–75° W, a single fixed point gives an optimistic numerical limit of 313/365 dawns (85.75%) within ±1 printed minute. We allowed 90 seconds before rounding for a direct −15° crossing of the apparent solar centre without refraction. This only tests the location hypothesis for that rule. The reason for the remaining differences is unconfirmed. We excluded congregation times.",
+  "43–45,5° K ve 78–75° B aralığında tek sabit nokta için ±1 dakika uyumun iyimser sayısal üst sınırı 365 sabahın 313’ü (%85,75). Görünür Güneş merkezinin atmosferik kırılma olmadan −15° geçişine yuvarlama öncesinde 90 saniye pay verdik. Bu sonuç yalnızca bu kuraldaki konum varsayımını sınar. Kalan farkların nedeni doğrulanmadı. Cemaat saatleri karşılaştırmaya girmedi.")+
+  ' <a href="https://kingstonmuslims.ca/prayer-timings/">ISK</a> · <a href="https://ssd.jpl.nasa.gov/planets/eph_export.html">JPL DE421</a> · <a href="calendar/review/kingston-box.json">JSON</a></p></details>'+
+  '<details id="kingstonEquations"><summary>'+t("Kingston · simpler solar equations","Kingston · basitleştirilmiş Güneş denklemleri")+'</summary><p>'+
+  t("For 2026 dawn, the current calculation matched 227 of 365 starts within a minute. Substituting the NOAA noon approximation gave 96 and the FAO approximation gave 188. On 2,244 days elsewhere the counts were 2,234, 1,507 and 1,231. Even a table assigning the best possible UTC minute per month and day across years can match at most 922 of 973 Kingston mornings.",
+    "2026’da mevcut hesap 365 sabahın 227’sinde bir dakika içinde kaldı. NOAA öğle yaklaşımında 96, FAO yaklaşımında 188 eşleşme çıktı. Başka yerlerdeki 2.244 günde sayılar sırasıyla 2.234, 1.507 ve 1.231 oldu. Her ay ve gün için bütün yıllarda aynı UTC dakikasını kullanan bir tablo en iyi durumda bile Kingston’da 973 sabahın 922’sini karşılayabilir.")+
+  ' <a href="https://kingstonmuslims.ca/prayer-timings/">Kingston</a> · <a href="https://gml.noaa.gov/grad/solcalc/solareqns.PDF">NOAA</a> · <a href="https://www.fao.org/4/x0490e/x0490e07.htm">FAO</a> · <a href="calendar/review/solar-controls.json">JSON</a></p></details>'+
+  '<details id="kingstonProgram"><summary>'+t("Kingston · does an older gazetteer explain the gap?","Kingston · eski konum listesi farkı açıklıyor mu?")+'</summary><p>'+
+  t("Across 973 dawns AzanAir matches 761 within a minute. A reconstruction of Minaret 4 with its own Kingston point matches 726 and loses 51 previous matches. We could not verify which program generated the current sheets.",
+    "973 sabahın 761’i AzanAir ile bir dakika içinde. Minaret 4 hesabını kendi Kingston noktasında sınadığımızda 726 sabah sınır içinde kaldı ve eski eşleşmelerden 51’i kaybedildi. Güncel çizelgeleri hangi programın ürettiği doğrulanamadı.")+
+  ' <a href="https://github.com/KamalAbdali/minaret/tree/b6508942c1ae3bf3579f1f942768001cf623a849">Minaret 4</a> · <a href="https://kingstonmuslims.ca/prayer-timings/">Kingston</a></p></details>'+
+  '<details id="newarkStudy"><summary>ISNA · Newark, Delaware · 2026</summary><p>'+
+  t("The Islamic Society of Delaware lists IslamicFinder, ISNA and 39.6155°, −75.7044°. We used Fajr Begins and Sunrise. The four later adhan times reflect local scheduling. We exclude them from this comparison. Each row covers 365 days. Losses count dates that passed with ISNA but missed with the alternative.",
+  "Islamic Society of Delaware, IslamicFinder üzerinden ISNA yöntemini ve 39,6155°, −75,7044° noktasını belirtiyor. Fajr Begins ve Sunrise sütunlarını aldık. Diğer dört ezan saati yerel programa göre belirlendiği için karşılaştırmaya katmadık. Her satır 365 günü kapsıyor. Kayıp sütunu ISNA ile sınır içinde kalıp alternatifle dışına çıkan günleri gösteriyor.")+
+  '</p><div id="newarkRows"></div><p>'+t("On 24 November the −15° crossing was 05:38:29.91 with DE421 and 05:38:30.03 with PyEphem. The two round differently. The Austin trial gains this dawn but loses 11 exact matches. At sunrise both solvers use a fixed −50′ centre altitude. Both reproduce the same 48 misses beyond one minute as the library.",
+  "24 Kasım’da −15° geçişi DE421 ile 05.38.29,91 ve PyEphem ile 05.38.30,03 çıktı. İkisi farklı dakikalara yuvarlanıyor. Austin denemesi bu sabahı kazanırken 11 birebir eşleşmeyi kaybediyor. Doğuşta iki hesap da Güneş merkezi için sabit −50′ yüksekliğini kullanıyor. İkisi de kütüphanedeki aynı 48 günde bir dakikayı aşıyor.")+
+  '</p><p><a href="https://myisd.org/monthly-prayer-timings/index.html">Islamic Society of Delaware</a> · <a href="calendar/review/newark-isna.json">JSON</a> · <span id="newarkLinks"></span></p></details>'+
+  '<details id="austin24Study"><summary>'+t("Austin 2024 · testing the same rule on another year","Austin 2024 · aynı kuralın başka bir yılda sınanması")+'</summary><p>'+
+  t("The 2025 print estimate uses the same day’s evening crossing and a 55-second limit. We applied it unchanged to 2024. The five months with printed coordinates improved from 143 to 149 of 149 dawns within one minute. Exact matches rose from 64 to 83 with no losses. The furthest estimate was 54.43 seconds from the independent 15° crossing.",
+  "2025 baskı tahmininde aynı günün akşam geçişini ve 55 saniyelik sınırı kullandık. Kuralı değiştirmeden 2024’te sınadık. Koordinatları yazılı beş ayda ±1 dakikada eşleşen sabah sayısı 143’ten 149 günün tamamına çıktı. Birebir eşleşmeler 64’ten 83’e yükseldi, kayıp olmadı. Bağımsız 15° geçişine en uzak tahmin 54,43 saniye fark verdi.")+
+  '</p><p>'+t("The other seven months omit the coordinates. Assuming the same point improved agreement from 206 to 217 of 217. These dates stay separate. The experiment estimates a printed minute and leaves ISNA and fasting times unchanged.",
+  "Diğer yedi ayda koordinat görünmüyor. Aynı noktayı varsaydığımızda uyum 206’dan 217 günün tamamına çıktı. Bu günleri ayrı tutuyoruz. Deneme basılı dakikayı tahmin ediyor. ISNA hesabı ve imsak vakti değişmedi.")+
+  '</p><p>'+t("The two editions for February through July agree on all 1,092 times. We count each date once. All 89 dawns with printed coordinates fall within one minute. The three gains on 17, 26 and 31 July use assumed coordinates.",
+   "Şubat–temmuz döneminin iki baskısında 1.092 saat aynı. Her tarihi bir kez saydık. Koordinatı basılı 89 sabahın tamamı bir dakika içinde. 17, 26 ve 31 Temmuz’daki üç kazanım varsayılan koordinata dayanıyor.")+
+  ' <a href="https://austinmosque.org/wp-content/uploads/2024/01/Monthly-prayer-times-Jul-24.pdf">ICGA</a> · <a href="https://austinmosque.org/wp-content/uploads/2024/01/Monthly-prayer-times-Jul-24-1.pdf">ICGA (2)</a></p><div id="austin24Table"></div><p id="austin24Sources"></p><p><a href="calendar/review/austin-isna24.json">JSON</a></p></details>'+
   '<details id="austinMarchStudy"><summary>'+t("March 2025 · Can one clock shift explain the six dates?","Mart 2025 · Altı gündeki farklar saat diliminden mi?")+'</summary><p>'+
   t("Each cell shows Fajr / Isha in minutes relative to ICGA. Positive means later. The last column uses all six events. Even the best common shift chosen separately for each date leaves at least one error of 28–61 minutes against DE421 at the assumed point.",
     "Her hücrede ICGA’ya göre sabah / yatsı farkı dakika olarak gösteriliyor. Artı değer daha geç demek. Son sütunda altı vakti kullandık. Her gün için ayrı bir saat kaydırması seçsek bile varsayılan noktada DE421’e göre en az bir vakitte 28–61 dakika fark kalıyor.")+
@@ -1220,6 +1876,14 @@ function researchPage(){
   t("Both nearby calendars agree with the rounded 15° crossings within a minute at dawn and night on all available dates (31 and 29 days). Their locations differ and their calculation settings are unconfirmed. We keep all ICGA readings in the comparison. The clock advanced on 9 March.",
     "Yakındaki iki takvimde de mevcut tüm tarihlerde (31 ve 29 gün) sabah ve yatsı, dakikaya yuvarlanan 15° geçişleriyle bir dakika içinde uyuşuyor. Noktalar farklı ve hesap ayarları doğrulanmadı. ICGA’nın tüm kayıtlarını karşılaştırmada tuttuk. Saatler 9 Mart’ta ileri alındı.")+
   '</p><p><a href="'+reportData.austin.sources[2].url+'">ICGA</a> · <a href="'+reportData.austinMarch.sources.nam+'">NAMCC ('+t("indexed copy","dizin kopyası")+')</a> · <a href="'+reportData.austinMarch.sources.icb+'">ICBC</a> · <a href="https://www.timeanddate.com/time/change/usa/austin?year=2025">Austin DST</a> · <a href="calendar/review/austin-march.json">JSON</a></p></details>'+
+  '<h4>Austin · ICGA 2026</h4><p>'+
+  t("At the point printed in 2025, 103 of 204 times match exactly and all agree within a minute. Neither 2026 source specifies the coordinates or angles. These 34 days do not cover the September discrepancies.",
+    "2025’te basılı noktada 204 vaktin 103’ü birebir, tamamı bir dakika içinde. 2026 kaynakları koordinat veya açı vermiyor. Bu 34 gün eylül farklarını kapsamıyor.")+
+  ' <a href="https://austinmosque.org/wp-content/uploads/2026/02/ramadan-calendar.jpg">ICGA · 02–03/2026</a> · <a href="https://austinmosque.org/">ICGA · 12/2026</a></p><div id="icgaExtra"></div>'+
+  '<h4>ICNA Chicago · Oakbrook Terrace</h4><p>'+
+  t("The April and May 2026 sheets state ISNA 15°/15° with Hanafi Asr. Using either address estimate gives 122 exact times out of 366. All six events agree within one minute on every date. Count the two points once. The publisher does not specify its coordinates.",
+    "Nisan ve Mayıs 2026 takvimlerinde ISNA 15°/15° ve Hanefî ikindi belirtiliyor. İki adres noktasında da 366 vaktin 122’si birebir. Her gün altı vakit de bir dakika içinde. İki noktayı tek örneklem saydık. Kurum hesap koordinatını belirtmiyor.")+
+  ' <a href="https://icnachicago.org/wp-content/uploads/2026/03/APRIL-TIME-TABLE-2026.pdf">04/2026</a> · <a href="https://icnachicago.org/wp-content/uploads/2026/05/MAY-TIME-TABLE-2026.pdf">05/2026</a> · <a href="https://noormap.com/m/icna-center-mosque-oakbrook-terrace-il">NoorMap</a> · <a href="https://mosqueopedia.com/mosque/icna-center-mosque-oakbrook-terrace">Mosqueopedia</a></p><div id="oakTimes"></div>'+
   '<h3 id="minneapolisStudy">ISNA · Minneapolis · <span id="minneapolisWindow"></span></h3><p>'+
   t("Dar Omar Al-Farooq displays its own adhan schedule when available. Its calculator uses 15° otherwise. We compared the 62 published dates in December 2026 and January 2027 separately from 334 calculated dates in February–December 2027. Calculated days do not count as mosque observations.",
     "Dar Omar Al-Farooq varsa kendi ezan çizelgesini gösteriyor. Diğer günlerde 15° hesabını kullanıyor. Aralık 2026 ve Ocak 2027’deki 62 yayımlanmış günü, Şubat–Aralık 2027’deki 334 hesap gününden ayrı inceledik. Hesap günlerini caminin yayımladığı vakitlere eklemedik.")+
@@ -1231,6 +1895,41 @@ function researchPage(){
   t("The median December differences were +3 minutes at Fajr and +1 at Maghrib, zero elsewhere. Applying them to January matched all 186 clocks within a minute, but every adjusted Fajr was over 60 seconds from the crossing. Masjidal allows local adjustments. We cannot confirm this centre’s settings. The table tests +3 at Fajr alone. Defaults are unchanged.",
     "Aralık ayındaki ortanca fark imsakta +3, akşamda +1 dakika, diğer vakitlerde sıfırdı. Ocak ayında bu farklarla 186 vaktin tamamı bir dakika içine girdi. Ancak düzeltilen her imsak astronomik geçişten 60 saniyeden fazla uzaktı. Masjidal yerel ayarlara izin veriyor. Merkezin ayarlarını doğrulayamadık. Tabloda yalnız imsaka üç dakika ekledik. Varsayılanlar değişmedi.")+
   ' <a href="https://help.masjidal.com/knowledge-base/salah/">Masjidal</a> · <a href="calendar/review/minneapolis.json">JSON</a></p><div id="minneapolisTransfer"></div></details>'+
+  '<h3 id="dawnLimits">'+t("ISNA · what can a 15° dawn match?","ISNA · 15° hesabıyla hangi sabahlar eşleşebilir?")+'</h3><p>'+
+  t("First Cleveland Masjid lists the ISNA angles, location and start times. At its stated point all 2,190 events in 2026 were within one minute. Five dawns differed by one minute. In each case PyEphem placed the crossing within 1.01 seconds of the rounding threshold. The online table is calculated and may share software with other sources.",
+    "First Cleveland Masjid, ISNA açılarını, konumu ve başlangıç vakitlerini belirtiyor. Merkezin noktasında 2026 yılındaki 2.190 vaktin tamamı bir dakika içindeydi. Beş sabah bir dakika farklıydı. Her birinde PyEphem geçişi yuvarlama eşiğine en fazla 1,01 saniye uzaklıkta buldu. Çevrim içi tablo hesaplanıyor ve başka kaynaklarla aynı yazılımı kullanıyor olabilir.")+
+  ' <a href="https://firstclevelandmasjid.org/prayer-times">First Cleveland Masjid</a></p><div id="clevelandYear"></div><p>'+t("Moving to the city point puts 11 Asr times outside one minute. Both rows compare the same calendar.","Şehir noktasına geçince 11 ikindi bir dakikayı aşıyor. İki satır aynı takvimi karşılaştırıyor.")+'</p><p id="clevelandSources"></p><p>'+
+  t("The upper bound counts days when some whole minute falls within 60 seconds of both independent 15° crossings and within one minute of print. It is not a prediction. At the Kingston point 62 printed dawns in 2026 were too late to satisfy both conditions. No rounding choice can close those gaps.",
+   "Üst sınır, hem iki bağımsız 15° geçişine 60 saniye hem basılı vakte bir dakika içinde kalan en az bir tam dakika bulunan günleri sayıyor. Kingston noktasında 2026’nın 62 sabahında basılı saat iki koşulu birlikte sağlamak için fazla geçti. Bu farklar yuvarlamayla kapanamaz.")+
+  '</p><details><summary>'+t("Fajr by centre and year · fixed ±1 minute","Merkez ve yıl bazında sabah · sabit ±1 dakika")+'</summary><p>'+
+  t("Reflection uses evening twilight within the physical limits. The weekly test uses it only when the previous seven consecutive dawns at the same UTC offset all matched that way and the default missed at least one. It gained 38 matches with no losses, all in Kingston. The sample includes partial years. These are retrospective tests.",
+    "Yansıtmada akşam alacakaranlığından hesaplanan sabahı fiziksel sınırda tuttuk. Haftalık denemede, aynı saat farkındaki önceki yedi ardışık sabahın tümü böyle tutmuşsa ve varsayılan en az birini kaçırmışsa yansıtmayı kullandık. Tamamı Kingston’da 38 eşleşme kazandık, kayıp olmadı. Bazı yıllarda yalnız belirli aylar var. Bu denemeler geçmişe dönük.")+
+  ' <a href="https://ssd.jpl.nasa.gov/planets/eph_export.html">JPL DE421</a> · <a href="https://rhodesmill.org/pyephem/rise-set.html">PyEphem</a> · <a href="calendar/review/isna-limits.json">JSON</a></p><div id="isnaLimitTable"></div></details>'+
+  '<details id="sameDayIsnaStudy"><summary>'+t("Could one Fajr adjustment work across four centres?","Tek bir sabah ayarı dört merkezde işe yarar mı?")+'</summary><p>'+
+  t("In 2026 Kingston matched on 227 of 365 mornings. All 138 misses fell between June and December. The calendar was two minutes later on 125 days and three minutes later on 13. The other centres missed once in total.",
+    "Kingston’da 2026’da 365 sabahın 227’si uydu. Tolerans dışındaki 138 günün tamamı haziran ile aralık arasındaydı. Takvim 125 gün iki dakika, 13 gün üç dakika daha geçti. Diğer üç merkezde toplam bir gün sınırı aştı.")+
+  '</p><p>'+t("Cells count matches within one minute. Seconds show the monthly mean of printed Fajr minus the unrounded JPL DE421 crossing at −15°. Positive means later. The last column fits one shared delay per month before rounding, preserving every existing match within one minute.",
+    "Hücrelerde ±1 dakika içindeki günler yer alıyor. Saniye sütunu, basılı sabah vaktinden JPL DE421 ile hesaplanan yuvarlanmamış −15° geçişi çıkarıldığında bulunan aylık ortalamayı gösteriyor. Pozitif değer takvimin daha geç olduğunu gösterir. Son sütunda her ay için dört merkeze yuvarlamadan önce aynı ayarı uyguladık ve ±1 dakika içindeki tüm sonuçları koruduk.")+
+  '</p><div id="sameDayIsnaRows"></div><p>'+
+  t("Searching ±180 seconds in one-second steps gave Kingston 264/365 with one annual adjustment and 357/365 with monthly adjustments. The target is 362. We used the same calendars to choose and score adjustments, so these results cannot predict another year.",
+    "±180 saniyeyi birer saniye adımla taradık. Kingston’da yıl boyunca tek ayarla 264/365, aylık ayarlarla 357/365 elde ettik. Hedef 362 gün. Ayarları aynı takvimlerle seçip ölçtüğümüz için bu sonuçlar gelecek yılın başarısını göstermez.")+
+  '</p><p>'+t("Even allowing a different shared shift each day, 17 dates have no common solution after rounding to minutes. Before rounding that count falls to three in AzanAir, DE421 and PyEphem. This test cannot identify the cause of the local differences.",
+    "Her gün ayrı bir ortak ayara izin versek bile dakikaya yuvarladıktan sonra 17 tarihte dört merkez aynı anda toleransa giremiyor. Yuvarlamadan önce bu sayı AzanAir, DE421 ve PyEphem hesaplarının her birinde üçe iniyor. Bu test yerel farkın nedenini belirleyemez.")+
+  '</p><p><a href="https://kingstonmuslims.ca/prayer-timings/">Kingston</a> · <a href="https://icocnj.org/prayer-times/calendar">Ocean County</a> · <a href="https://firstclevelandmasjid.org/prayer-times">Cleveland</a> · <a href="https://myisd.org/monthly-prayer-timings/index.html">Newark</a> · <a href="calendar/review/isna-same-day.json">JSON</a></p></details>'+
+  '<details id="isnaThresholdStudy"><summary>'+t("How far from 15° would a 99% match take us?","%99 uyum için 15° geçişinden ne kadar uzaklaşmak gerekir?")+'</summary><p>'+
+  t("For each printed Fajr we checked three whole minutes, one minute earlier, the printed time and one minute later. For each option we used the larger distance to the two independent 15° crossings. The table shows the smallest time allowance needed to reach each target if we could always pick the best option. Partial years cover only the dates observed.",
+  "Basılı sabah vaktini, bir dakika öncesini ve bir dakika sonrasını sınadık. Her seçenek için iki bağımsız 15° hesabından daha uzakta olanına mesafeyi aldık. Tablo, her gün en iyi seçeneği önceden bilsek hedefe ulaşmak için gereken en küçük toleransı gösteriyor. Eksik yıllarda yalnız gözlenen günler var.")+
+  '</p><div id="isnaThresholds"></div><p>'+t("Kingston in 2026 needs 362 matches in 365 mornings. At least 59 would exceed 60 seconds from one or both crossings and at least one would need about 101.6 seconds. These are lower bounds. ISNA times remain unchanged.",
+  "Kingston’da 2026 için 365 sabahın 362’si tutmalı. En az 59 sabah bir veya iki geçişten 60 saniyeden fazla uzaklaşmak gerekiyor. En az bir sabah için yaklaşık 101,6 saniye gerekiyor. Bunlar alt sınırlar. ISNA vakitlerini değiştirmedik.")+
+  ' <a href="https://ssd.jpl.nasa.gov/planets/eph_export.html">JPL DE421</a> · <a href="https://rhodesmill.org/pyephem/rise-set.html">PyEphem</a> · <a href="calendar/review/isna-limits.json">JSON</a></p></details>'+
+  '<details id="priorFajr"><summary>'+t("Can five previous dawns predict the printed minute?","Önceki beş sabah basılı vakti öngörebilir mi?")+'</summary><p>'+
+  t("We used five consecutive differences between print and the calculated dawn. All five must point in the same direction, none may exceed three minutes and at least one must exceed one minute. We used the median, capped at two minutes. Missing dates reset the history. The calculation uses no clock from the forecast day.",
+    "Basılı saat ile hesap arasındaki önceki beş günün farkını aldık. Beşi de aynı yönde, en çok üç dakika olmalı ve en az biri bir dakikayı aşmalı. Ortancayı en çok iki dakika uyguladık. Eksik gün olunca baştan başladık. Tahmin gününün basılı saatini kullanmadık.")+
+  '</p><p>'+t("In Kingston in 2026 this matched 363 of 365 mornings within one minute, but 154 estimates were over 60 seconds from the 15° crossing. Selecting the window using other centres gave 360 matches. Limiting the five-day estimate to 55 seconds from the calculated crossing gave 285. The default matched 227. These forecasts do not set prayer times.",
+    "Kingston’da 2026’da 365 sabahın 363’ü bir dakika içinde kaldı. Ancak 154 tahmin 15° geçişinden 60 saniyeden fazla uzaktı. Gün sayısını diğer merkezlerden seçince 360 eşleşme kaldı. Beş günlük tahmini hesaplanan geçişten 55 saniyeyle sınırlayınca 285 eşleşme elde ettik. Varsayılan 227 idi. Bu tahminler namaz vakitlerini değiştirmiyor.")+
+  '</p><p>'+t("The centre and earlier-year tests choose the window on separate data, then use earlier clocks from the local calendar. The last column counts five-day forecasts beyond 60 seconds from either independent solar calculation. Partial years remain separate.",
+    "Merkez hariç ve önceki yıllar sütunlarında gün sayısını ayrı verilerden seçtik, sonra yerel takvimin önceki saatlerini kullandık. Son sütun iki bağımsız astronomi hesabından en az birine 60 saniyeden uzak beş günlük tahminleri sayıyor. Eksik yıllar ayrı gösterildi.")+
+  ' <a href="https://kingstonmuslims.ca/prayer-timings/">Kingston</a> · <a href="https://fiqhcouncil.org/the-suggested-calculation-method-for-fajr-and-isha/">FCNA</a> · <a href="calendar/review/isna-prior.json">JSON</a></p><div id="isnaPriorRows"></div></details>'+
   '<h3 id="usStudy">ISNA · New Jersey</h3><p>'+
   t("The Islamic Center of Ocean County publishes five adhan times each day. We checked them at the mosque coordinates, excluding congregation times. The dash for sunrise means the calendar omits it. This local calculation is not an independent observation of twilight.",
   "Ocean County İslam Merkezi her gün beş ezan vakti yayımlıyor. Cami koordinatlarında ezan saatlerini karşılaştırdık, cemaat saatlerini almadık. Takvimde doğuş yer almadığı için hücresi boş. Bu yerel hesap alacakaranlık gözlemi değildir.")+
@@ -1299,6 +1998,18 @@ function researchPage(){
     "853 sabahın 114’ünde tahmin 15° geçişinden 60 saniyeden fazla sonraydı. 1.096 günde en büyük gecikme 103,849 saniyeydi. Şubat ve Mayıs 2022 kontrollerinde ek gecikme gerekmedi. Bu deneme yalnızca basılı dakikayı tahmin ediyor. ISNA puanına ve vakit hesabına dahil etmedik.")+
   ' <a href="https://kingstonmuslims.ca/prayer-timings/">ISK</a> · <a href="calendar/review/kingston-print.json">JSON</a></p>'+
   '<h3 id="kingPaper">'+t("Kingston · when calendars disagree","Kingston · takvimler çeliştiğinde")+'</h3><p>'+
+  t("The 12 Kingston PDFs for 2026 contain 26 saved versions. Across 334 days with multiple versions, none of the six times changed. These include 114 of the 138 dawn differences over one minute. Printing software alone does not identify the calculator.",
+    "Kingston’ın 2026 yılına ait 12 PDF dosyasında 26 kayıtlı sürüm var. Birden fazla sürümü olan 334 günde altı vakit değişmedi. Bu günler, bir dakikayı aşan 138 sabah farkının 114’ünü içeriyor. Baskı yazılımından hesaplayıcıyı belirleyemedik.")+
+  ' <a href="https://kingstonmuslims.ca/prayer-timings/">ISK 2026</a></p><p>'+
+  t("Choosing a separate solar calculation time for each column matched all 2,190 Kingston events within one minute when each month was tested in turn on the other eleven. But 157 dawns were over 60 seconds from the 15° crossing. The same settings lost 64 one-minute dawn matches in 2025 and 21 in 2022. We kept standard ISNA.",
+    "Her sütuna ayrı Güneş hesap anı seçip her ayı diğer 11 ayla tahmin ettiğimizde 2.190 vaktin tamamı bir dakika içinde kaldı. Ancak 157 sabah 15° geçişine 60 saniyeden uzaktı. Aynı ayarlar 2025’te 64, 2022’de 21 sabah eşleşmesini kaybettirdi. Standart ISNA’yı koruduk.")+
+  ' <a href="https://kingstonmuslims.ca/wp-content/uploads/2025/01/ISK-Prayer-Timings-March-2025.pdf">ISK 03/2025</a></p><p>'+
+  t("We reran the fixed six epochs using the library’s solar coordinates. Kingston 2026 still matched within one minute throughout, with 1,715 exact readings. Here 158 dawns exceeded 60 seconds from the JPL crossing. On the other 9,825 readings the model gained 95 matches and lost 630. Rounding Fajr up alone lost 75. Other years and cities cover different months and columns.",
+    "Aynı altı hesap anını kütüphanenin Güneş koordinatlarıyla yeniden sınadık. Kingston 2026’da tüm vakitler bir dakika içinde kaldı, 1.715’i birebir tuttu. Bu hesapta 158 sabah JPL geçişinden 60 saniyeden fazla ayrıldı. Diğer 9.825 vakitte 95 eşleşme kazandık, 630 kaybettik. Yalnız sabahı yukarı yuvarlama 75 eşleşmeyi bozdu. Diğer yıl ve şehirlerde mevcut aylar ve sütunlar farklı.")+
+  ' <a href="calendar/review/transfer.json">JSON</a></p><details><summary>'+t("Compare by year and city","Yıl ve şehir bazında karşılaştır")+'</summary><div id="isnaControl"></div><p>'+
+  t("In Kingston itself the fixed trial lost 106 matches in 2025 and gained 24. A separate 2026 check at the Cleveland mosque lost 32 Fajr and 8 Asr matches at ±1 minute. All 40 still fall within ±2 minutes.",
+    "Sabit deneme Kingston’ın kendi 2025 örnekleminde 106 eşleşme kaybetti ve 24 kazandı. Cleveland camisindeki ayrı 2026 kontrolünde ±1 dakikada 32 sabah ve 8 ikindi eşleşmesi kayboldu. Bu 40 vaktin hepsi ±2 dakikada eşleşiyor.")+
+  ' <a href="https://firstclevelandmasjid.org/prayer-times">First Cleveland Masjid</a></p><div id="clevelandControl"></div></details><p>'+
   t("For 1 and 2 May 2022, the Ramadan sheet gives Fajr two minutes later than the May sheet. All six times on 2 May in the Ramadan sheet match 1 May in the monthly sheet. We show both, using the monthly sheet only once in the annual totals. January Dhuhr was two minutes early on the 29th and 30th.",
     "1 ve 2 Mayıs 2022’de Ramazan çizelgesindeki sabah vakti mayıs takviminden iki dakika geç. Ramazan çizelgesinin 2 Mayıs satırı, aylık takvimin 1 Mayıs satırıyla altı vakitte de aynı. İkisini de gösterdik. Yıllık hesapta bu günleri yalnız aylık takvimden aldık. 29 ve 30 Ocak’ta öğleyi iki dakika erken hesapladık.")+
   ' <a href="https://kingstonmuslims.ca/wp-content/uploads/2022/ISK-Prayer-Timings-January-2022.pdf">'+t("January","Ocak")+'</a> · <a href="https://kingstonmuslims.ca/wp-content/uploads/2022/03/ISK-Ramadan-1443-Calendar-2022.pdf">'+t("Ramadan","Ramazan")+'</a> · <a href="https://kingstonmuslims.ca/wp-content/uploads/2022/ISK-Prayer-Timings-May-2022.pdf">'+t("May","Mayıs")+'</a></p><div id="kingSheets"></div><p>'+
@@ -1332,11 +2043,32 @@ function researchPage(){
   '<p>'+t("The North American council recommends 15° in the US and 13° in Canada. Kingston explicitly prints 15°. At ISNA Canada’s Mississauga mosque, the 15° calculation was 12–15 minutes later than all 30 Ramadan dawns in 2026. The calendar does not state the angle. We kept it out of the 15° score.",
   "Kuzey Amerika Fıkıh Konseyi ABD için 15°, Kanada için 13° öneriyor. Kingston takviminde açıkça 15° yazıyor. ISNA Canada’nın Mississauga camisinde 15° hesabı 2026 Ramazan takvimindeki 30 sabahın tamamından 12–15 dakika geç. Takvimde açı belirtilmediği için bu örneği 15° puanına katmadık.")+
   ' <a href="https://www.isnacanada.com/wp-content/uploads/2026/01/Ramadan-Calendar-2026-1.pdf">ISNA Canada</a> · <a href="https://mapcarta.com/W32999667">Mississauga</a> · <a href="calendar/review/icc.json">JSON</a></p>'+
+  '<details id="canadaStudy"><summary>'+t("ISNA Canada · Yellowknife, Mississauga and Toronto, 2024–26","ISNA Kanada · Yellowknife, Mississauga ve Toronto, 2024–26")+'</summary><p>'+
+  t("At the Islamic Centre of Canada in Mississauga, the Moonsighting General twilight calculation matches all 89 Ramadan dawns within ±1 minute. With Dhuhr +5 minutes and Maghrib +3, all six events match in 2025 and 2026 using standard Asr. The 2024 column matches Hanafi Asr instead. These are retrospective comparisons. The calendars do not confirm a software setting.",
+  "Mississauga’daki Islamic Centre of Canada için Moonsighting genel şafak hesabı Ramazan’daki 89 sabahın tamamında ±1 dakika içinde. Öğleye beş, akşama üç dakika eklenen hesap, standart ikindiyle 2025 ve 2026’da altı vaktin tamamında bu sınırı sağlıyor. 2024’te ikindi sütunu Hanefî hesabıyla uyuşuyor. Bu geriye dönük karşılaştırma kurumun yazılım ayarlarını doğrulamıyor.")+
+  '</p><p>'+t("At Jami Mosque in Toronto, the same standard profile matches only one sunrise in 2025 and no dawns in 2024 within a minute. We keep all seven samples separate from the ISNA and Moonsighting scores. The date links open the original sources. We used the prayer starts, excluding iqama.",
+  "Toronto Jami Camisi’nde aynı standart seçenek 2025’te yalnızca bir doğuşta bir dakika içinde kaldı. 2024’te hiçbir sabah bu sınıra girmedi. Yedi örneklemi ISNA ve Moonsighting puanlarından ayrı tutuyoruz. Tarih bağlantıları özgün kaynakları açar. İkametleri dışarıda bırakarak başlangıç saatlerini kullandık.")+
+  '</p><p>'+t("For Toronto in 2025, the JPL DE421 sunrise check gives 1/29 within ±1 minute at the mosque, catalog and city points. Adding two minutes would reduce Mississauga from 29/29 to 1/29. The cause remains unconfirmed.",
+  "Toronto’da 2025 doğuşları için JPL DE421 kontrolü cami, katalog ve şehir noktalarında ±1 dakikada 1/29 verdi. İki dakika eklemek Mississauga’yı 29/29’dan 1/29’a düşürür. Neden doğrulanamadı.")+
+  ' <a href="https://geonames.nrcan.gc.ca/search-place-names/unique?id=FEUZB">Toronto</a></p><p>'+
+  t("At the Canadian government reference point for Yellowknife (ICYK), General with standard Asr misses all 59 dawns by 23–64 minutes, always late. ISNA 15° matches 8/59 within one minute. In 2025 all eight matches precede the March 9 clock change. The change in the pattern does not establish a time zone error. The city point may differ from the calendar reference.",
+  "Yellowknife (ICYK) için Kanada’nın şehir noktasında standart ikindili Genel profil 59 sabahın tamamında 23–64 dakika geç kaldı. ISNA 15° ile 59 sabahın sekizi ±1 dakika içinde. Sekizi de 2025’te 9 Mart saat değişiminden önce. Bu örüntü saat dilimi hatasını kanıtlamıyor. Şehir noktası takvimin referansından farklı olabilir.")+
+  ' <a href="https://geonames.nrcan.gc.ca/search-place-names/unique?id=LBAMG">Yellowknife</a> · <a href="calendar/review/yellowknife.json">ICYK JSON</a>'+
+  '</p><p>'+t("In Yellowknife, both −15° crossings still occur on April 6–9, 2024. Two different night-length rules fit all eight printed times within one minute. Neither was confirmed by the calendar, and the 2025 sample never reaches the same threshold.",
+  "Yellowknife’ta 6–9 Nisan 2024’te Güneş sabah ve akşam −15°’yi geçiyor. Gece uzunluğuna dayanan iki farklı kural sekiz vakti de bir dakika içinde veriyor. Takvim hangi kuralın kullanıldığını belirtmiyor. 2025 örnekleminde aynı eşiğe hiç ulaşılmıyor.")+
+  '</p><div id="canadaRows"></div><p><code>moonsightingProfile: "general-standard"</code> · <a href="https://github.com/batoulapps/adhan-js/blob/42f9e64c00b32866485fad369bb74edf4e03674b/src/CalculationMethod.ts">Adhan</a> · <a href="https://www.moonsighting.com/faq_pt.html">Moonsighting FAQ</a> · <a href="calendar/review/canada-calendar.json">JSON</a></p></details>'+
   dawnAngles()+
   '<h3 id="lisbonStudy">'+t("Lisbon · dawn within one minute of the solar crossing","Lizbon · Güneş geçişine bir dakika yakın imsak")+'</h3><p>'+
   t("The Lisbon trial limits the rounded reflection to within 60 seconds of the morning 18° crossing. It recovered 43 dawns in 2026 and 50 in 2027 with no losses outside tolerance. Ten exact matches became one minute apart. The printed dawn was two minutes later on 18 August 2026 and 19 August 2027. Independent PyEphem checks stayed within 60 seconds on all 730 dates. Only dawn and its associated imsak change.",
   "Lizbon denemesinde yansıtılan saati, sabahki 18° geçişine en fazla 60 saniye uzaklıkta tuttuk. 2026’da 43, 2027’de 50 sabah düzeldi. Tolerans dışına çıkan yeni vakit olmadı. On birebir eşleşme bir dakika ayrıldı. Basılı vakit 18 Ağustos 2026 ve 19 Ağustos 2027’de iki dakika daha geçti. Bağımsız PyEphem kontrolünde 730 günün tamamı 60 saniye içinde kaldı. Yalnız sabah ve ona bağlı imsak değişir.")+
   ' <a href="https://irp.cdn-website.com/cce0f1db/files/uploaded/lisboa_2026.pdf">CIL 2026</a> · <a href="https://irp.cdn-website.com/cce0f1db/files/uploaded/lisboa_2027.pdf">CIL 2027</a> · <a href="calendar/review/lisbon-geometry.json">PyEphem</a> · <a href="calendar/review/lisbon.json">JSON</a></p><div id="lisbonTable"></div>'+
+  '<p>'+t("In a separate February 2025 check, both calculations already matched all 168 prayer beginnings within one minute. Exact Fajr matches rose from 20 to 23. This month cannot validate the August discrepancy.",
+   "Ayrı Şubat 2025 kontrolünde iki hesap da 168 başlangıç vaktinin tamamını bir dakika içinde verdi. Birebir sabah sayısı 20’den 23’e çıktı. Bu ay ağustostaki farkı sınamıyor.")+
+  ' <a href="https://f6dd4b75-923b-46a3-95da-9bf7e9b0295b.filesusr.com/ugd/99b369_f3a829dd673541d8b8e281283d3f79c0.pdf">Mesquita Central de Lisboa · PDF</a></p><div id="lisbonControl"></div>'+
+  '<h3 id="jakartaExtra">Kemenag · SIMAS</h3><p>'+
+  t("Eight December 2026 city dates from indexed ministry pages confirm 48 archived times. We excluded district calendars. Combined with Ramadan this checks 38 of 365 days. The table shows the eight dates against AzanAir. The linked pages change over time.",
+   "Bakanlığın dizine alınmış şehir sayfalarında Aralık 2026’dan sekiz tarihte 48 arşiv vakti doğrulandı. İlçeler hariç. Ramazan dahil 365 günün 38’ini kontrol ettik. Tabloda sekiz günü AzanAir ile karşılaştırdık. Bağlantılardaki tarihler zamanla değişiyor.")+
+  '</p><div id="jakartaTimes"></div><details><summary>SIMAS · 2026</summary><p id="jakartaLinks"></p></details>'+
   '<h3 id="kelantanStudy">'+t("Kelantan · Isha by angle and point","Kelantan · açı ve noktaya göre yatsı")+'</h3><p>'+
   t("All 203 Isha differences beyond three minutes in the 12-zone 2026 sample were in KTN01 and KTN02. The federal mufti describes 17° for Kelantan. At the same city points this recovered all 203 but lost 13 one-minute matches in KTN02. Using the candidate zone points and 17° together retained every one-minute match. The city baseline stays separate.",
   "2026’da 12 bölgenin yatsı karşılaştırmasında üç dakikayı aşan 203 farkın hepsi KTN01 ve KTN02’deydi. Federal Müftülük Kelantan için 17° belirtiyor. Aynı şehir noktalarında 17° ile 203 fark kapandı ancak KTN02’de 13 vakit ±1 dakikanın dışına çıktı. Aday bölge noktaları ve 17° birlikte kullanıldığında ±1 dakika içinde kalan hiçbir vakit kaybedilmedi. Şehir hesabını ayrı gösteriyoruz.")+
@@ -1362,11 +2094,30 @@ function researchPage(){
   "Bölge noktalarında 18° sabah hesabı bir dakika içinde 2.920/2.920 eşleşti. Eski 19° ve 20° ölçütleriyle bu sınırda eşleşme yoktu. Karşılaştırma yayımlanmış saatlere dayanıyor. Gökyüzü gözlemi yapmadık.")+
   ' <a href="calendar/review/kelantan-intervals.json">JSON</a></p><div id="kelantanIntervals"></div>'+
   '<h3 id="myStudy">'+t("Malaysia · 29 zones in 2026","Malezya · 2026’da 29 bölge")+'</h3><p>'+
-  t("Across 29 e-Solat calendars, 63,459 of 63,510 clocks were within a minute. All 27 zones available in the historical trial reached 365/365 per event. We retained the two Kedah controls with 51 differences. 45 of the 51 misses were Asr. Using the yearbook alone misses 11 dawns and two afternoons each in WLY01 and SGR01. Both retain the Tanjung Rhu proxy. Choose a zone code for its survey reference or a linked city to open the calculator.",
-  "29 e-Solat takviminde 63.510 vaktin 63.459’u bir dakika içinde kaldı. Tarihsel denemede sunulan 27 bölgenin her vaktinde 365/365 uyum var. 51 farkın bulunduğu iki Kedah bölgesini de tabloda tuttuk. 51 farkın 45’i ikindide. Yalnız yıllıktaki noktaları kullanınca WLY01 ve SGR01’in her birinde 11 imsak ve iki ikindi toleransı aşıyor. İkisinde de Tanjung Rhu için seçtiğimiz yaklaşık noktayı koruduk. Bölge kodu yıllıktaki referans sayfasını, şehir bağlantısı hesaplayıcıyı açar.")+
-  '</p><p>'+t("For 29 of 31 catalog locations the optional zone calculation gained 17,451 matches without losing a one-minute match. Of the original exact results, 1,028 moved by a minute. Locations sharing a calendar count once in the zone table. The other twelve-zone study overlaps this one. The main method score still uses point calculations.",
-  "31 katalog konumunun 29’unda seçimlik bölge hesabı 17.451 eşleşme kazandırdı. Tolerans kaybı yok, önceki birebir sonuçların 1.028’i bir dakika değişti. Ortak takvimler bölge tablosuna bir kez girdi. On iki bölgeli diğer çalışma bu örneklemle örtüşüyor. Ana yöntemin puanı hâlâ nokta hesabını kullanıyor.")+
+  t("Across 29 e-Solat calendars, 63,459 of 63,510 clocks were within a minute. All 27 zones in the original trial reached 365/365 per event. We retained the two Kedah controls with 51 differences. 45 of the 51 misses were Asr. Using the yearbook alone misses 11 dawns and two afternoons each in WLY01 and SGR01. Both retain the Tanjung Rhu proxy. Choose a zone code for its survey reference or a linked city to open the calculator.",
+  "29 e-Solat takviminde 63.510 vaktin 63.459’u bir dakika içinde kaldı. İlk denemedeki 27 bölgenin her vaktinde 365/365 uyum var. 51 farkın bulunduğu iki Kedah bölgesini de tabloda tuttuk. 51 farkın 45’i ikindide. Yalnız yıllıktaki noktaları kullanınca WLY01 ve SGR01’in her birinde 11 imsak ve iki ikindi toleransı aşıyor. İkisinde de Tanjung Rhu için seçtiğimiz yaklaşık noktayı koruduk. Bölge kodu yıllıktaki referans sayfasını, şehir bağlantısı hesaplayıcıyı açar.")+
+  '</p><p>'+t("In the original 29-location sample the optional zone calculation gained 17,451 matches without losing a one-minute match. Of the original exact results, 1,028 moved by a minute. Locations sharing a calendar count once in the zone table. The other twelve-zone study overlaps this one. The main method score still uses point calculations.",
+  "İlk 29 konumluk örneklemde seçimlik bölge hesabı 17.451 eşleşme kazandırdı. Tolerans kaybı yok, önceki birebir sonuçların 1.028’i bir dakika değişti. Ortak takvimler bölge tablosuna bir kez girdi. On iki bölgeli diğer çalışma bu örneklemle örtüşüyor. Ana yöntemin puanı hâlâ nokta hesabını kullanıyor.")+
   ' <a href="https://www.e-solat.gov.my/">JAKIM e-Solat</a> · <a href="calendar/review/malaysia-catalog.json">JSON</a></p><details id="myDetail"><summary>'+t("Show all 29 zones","29 bölgeyi göster")+'</summary><div id="myCatalog"></div></details>'+
+  '<details id="kulimStudy"><summary>Kulim · KDH05 · 2021–27</summary><p>'+
+  t("In 2023–26 the optional zone estimate matches 8,751 of 8,766 times within ±1 minute, up from 7,529 at the city point. No previous ±1 match was lost, though 365 exact matches moved one minute. PyEphem reproduces all 1,461 Fajr and Asr matches each. The rule failed in other years. Fajr missed 27 days in 2021 and 28 in 2022. In 2027 Asr missed 30 days and Maghrib and Isha missed 14 each. We have no confirmation of the underlying calendar rule.",
+  "2023–26 döneminde şehir noktasında 8.766 vaktin 7.529’u, isteğe bağlı bölge hesabında 8.751’i ±1 dakika içinde. Bu aralıkta kayıp yok, ancak tam eşleşen 365 vakit bir dakika kaydı. PyEphem ile 1.461 günün tümünde sabah ve ikindi aynı toleransı sağladı. Diğer yıllarda kural başarısız oldu. 2021’de 27, 2022’de 28 sabah, 2027’de 30 ikindi, 14 akşam ve 14 yatsı sınırı aştı. Kurumun uyguladığı kural doğrulanmadı.")+
+  ' <a href="https://mufti.kedah.gov.my/wp-content/uploads/2024/03/KDH-05.pdf#page=1">Kedah KDH05</a> · <a href="https://www.e-solat.gov.my/">JAKIM</a> · <a href="calendar/review/kulim.json">JSON</a> · <a href="calendar/review/kulim-solar.json">PyEphem</a></p><div id="kulimTable"></div></details>'+
+  '<details id="sungaiStudy"><summary>Sungai Petani · KDH02 · 2023–26</summary><p>'+
+  t("The 30th catalog option uses the Kuala Muda zone. Across four years, 7,380 city times and 8,763 zone times matched within one minute out of 8,766. The zone gained 1,385 matches and lost two. These are the same calendars as the monthly Asr study below.",
+    "30. katalog seçeneği Kuala Muda bölgesini kullanıyor. Dört yılda 8.766 vaktin şehir hesabında 7.380’i, bölge hesabında 8.763’ü bir dakika içinde kaldı. Bölge hesabı 1.385 yeni eşleşme kazandı, ikisini kaybetti. Aşağıdaki aylık ikindi çalışması da aynı takvimleri kullanıyor.")+
+  '</p><p>'+t("On 27 August 2025 both calculations gave Isha two minutes early. On 30 November and 5 December the point was one minute late and the zone two minutes late. JPL DE421 reproduced all three zone gaps. The point calculation remains available.",
+    "27 Ağustos 2025’te iki hesap da yatsıyı iki dakika erken verdi. 30 Kasım ve 5 Aralık’ta şehir bir, bölge iki dakika geç kaldı. JPL DE421 üç bölge farkını da doğruladı. Şehir hesabı kullanılmaya devam edilebilir.")+
+  ' <a href="https://pbt.kedah.gov.my/index.php/latar-belakang-mpsp/">Sungai Petani</a> · <a href="https://mufti.kedah.gov.my/wp-content/uploads/2024/03/KDH-02-WAKTU-SOLAT.pdf#page=1">KDH02</a> · <a href="calendar/review/kedah-city.json">JSON</a> · <a href="calendar/review/kedah-isha.json">DE421</a></p><div id="sungaiTable"></div></details>'+
+  '<details id="kedahHistory"><summary>KDH02 · 2023–26 · '+t("Historical zone","Tarihsel bölge")+'</summary><p>'+
+  t("For Asr only, take the largest calculated difference from KDH01 during the part of each Hijri month in the calendar year. Round that difference to the nearest minute and add it to the calculated KDH01 time. The input dates come from Malaysian calendars. No printed prayer times enter the estimate.",
+    "Yalnız ikindi için her hicrî ayın takvim yılı içinde kalan bölümünde KDH01’e göre hesaplanan en büyük farkı alıyoruz. Farkı en yakın dakikaya yuvarlayıp hesaplanan KDH01 ikindisine ekliyoruz. Malezya takvimlerinden yalnızca ay sınırlarını kullanıyoruz.")+
+  '</p><p>'+t("All 1,461 afternoons matched within a minute, gaining 107 with no losses at this threshold. Fifty exact matches moved one minute. We obtained 2023 after fixing the rule. Isha still differs by two minutes on 27 August, 30 November and 5 December 2025. We exclude 2027 because the rule lost 37 afternoon matches.",
+    "1.461 ikindinin tamamı bir dakika içinde kaldı. Bu sınırda 107 kazanım oldu, kayıp olmadı. Birebir tutan 50 ikindi bir dakika değişti. 2023 takvimini kuralı belirledikten sonra aldık. 27 Ağustos, 30 Kasım ve 5 Aralık 2025’te yatsı hâlâ iki dakika farklı. 2027’de 37 ikindi eşleşmesi kaybolduğu için o yılı desteklemiyoruz.")+
+  '</p><p>'+t("An independent PyEphem calculation using the same month boundaries and points also matched all 1,461 afternoons within a minute. It missed 20 in 2027.",
+   "Aynı ay sınırları ve noktalarla yapılan bağımsız PyEphem hesabı da 1.461 ikindinin tamamında bir dakika içinde kaldı. 2027’de 20 ikindide sınırı aştı.")+
+  ' <a href="calendar/review/kedah-shadow.json">PyEphem</a> ·'+
+  ' <a href="https://mufti.kedah.gov.my/wp-content/uploads/2024/03/KDH-02-WAKTU-SOLAT.pdf">KDH02 · 2024</a> · <a href="https://www.e-solat.gov.my/">e-Solat</a> · <a href="calendar/review/kedah-monthly.json">JSON</a></p><div id="kedahAnnual"></div></details>'+
   '<h4>'+t("Kedah · testing monthly offsets","Kedah · aylık farkların sınanması")+'</h4><p>'+
   t("For each Hijri month, we used its first available day to measure differences from KDH01. We then added those differences to calculated KDH01 times for the remaining days. All 8,460 clocks were within one minute in 2024 and 2026. This requires calendar input. We excluded the 13 calibration dates per zone and year from both columns. This gained 155 matches within a minute without losing any, while 415 exact matches shifted by one minute. The model stays out of the library.",
   "Her hicrî ayın ilk mevcut gününde KDH01 ile farkı ölçtük. Kalan günlerde hesaplanan KDH01 saatlerine bu farkları ekledik. 2024 ve 2026’da 8.460 vakit bir dakika içinde kaldı. Bu hesap takvim verisi gerektiriyor. Her yıl ve bölge için kullanılan 13 günü iki karşılaştırmadan da çıkardık. 155 vakit toleransa girdi, hiçbiri çıkmadı. 415 birebir eşleşme bir dakika kaydı. Model kütüphaneye eklenmedi.")+
@@ -1375,7 +2126,129 @@ function researchPage(){
   t("For each Hijri month within a calendar year, we rounded the largest unrounded Asr difference from KDH01 to the nearest minute. We added that shift to each calculated KDH01 time. The calendar supplies month boundaries only. PyEphem and the library agreed on every shift. The same rule matched all 1,095 dates within one minute in three new zones. In KDH05 on 11 and 18 April 2024 it changed a one-minute delay to two minutes. This remains a research result.",
   "Yıl içindeki her hicrî ay için KDH01’e göre ham ikindi farklarının en büyüğünü en yakın dakikaya yuvarladık. Bu farkı hesaplanan günlük KDH01 vaktine ekledik. Takvimden yalnız ay sınırlarını aldık. PyEphem ve kütüphane aynı aylık farkları verdi. Üç yeni bölgede 1.095 günün tamamı bir dakika içinde kaldı. KDH05’te 11 ve 18 Nisan 2024’te bir dakikalık gecikme iki dakikaya çıktı. Bu yüzden kuralı araştırma aşamasında tuttuk.")+
   ' <a href="calendar/review/kedah-asr.json">JSON</a></p><div id="myAsr"></div>'+
+  '<h4>'+t("Kedah · Asr near the rounding boundary","Kedah · yuvarlama sınırında ikindi")+'</h4><p>'+
+  t("When the monthly difference is within one second of a half minute, we tried the daily calculation instead. We chose the boundary after reviewing 2024 and 2026. The first 2025 follow-up never reached it. Further checks deliberately target months near that boundary. Only Hijri dates enter from the calendars. In 2027 the fallback lost 37 daily matches within one minute in KDH02 and KDH05. Splitting months at equinoxes gained 35 matches and lost 41 across the 13 zone-years. This rule remains experimental.",
+    "Aylık fark yarım dakika sınırına en fazla bir saniye yaklaştığında günlük hesabı denedik. Eşiği 2024 ve 2026’yı inceledikten sonra seçtik. İlk 2025 kontrolünde eşik hiç tetiklenmedi. Sonraki kontrolleri özellikle bu sınıra yaklaşan aylardan seçtik. Hesaba takvimlerden yalnız hicrî tarihler giriyor. 2027’de KDH02 ve KDH05’te günlük hesabın bir dakika içinde kalan 37 eşleşmesi kayboldu. Ayları ekinoksta bölmek 13 bölge-yılda 35 eşleşme kazandırdı ve 41 eşleşme kaybettirdi. Kural deneysel kaldı.")+
+  ' <a href="https://www.e-solat.gov.my/">e-Solat</a> · <a href="calendar/review/seasonal-controls.json">JSON</a></p><div id="kedahGuard"></div>'+
   '<h3 id="malaysiaStudy">'+t("Malaysia · changing zone boundaries","Malezya · değişen bölge sınırları")+'</h3>'+
+  '<details id="kedahOther"><summary>'+t("Kedah · the other five events","Kedah · diğer beş vakit")+'</summary><p>'+
+  t("Of 14,610 times outside the separate Asr study, 59 missed by more than one minute. PyEphem reproduced 57 misses, including all six in KDH05 in 2026. Rounding the difference from KDH01 by direction fixed those six while losing 38 other matches in the same year and zone.",
+  "Ayrı ikindi çalışması dışındaki 14.610 vaktin 59’unda fark bir dakikayı aştı. PyEphem 57 farkı doğruladı. 2026 KDH05 bölgesindeki altı fark buna dahil. KDH01’e göre farkı vakte göre aşağı veya yukarı yuvarlamak altısını düzeltti ancak aynı yıl ve bölgede 38 eşleşmeyi bozdu.")+
+  ' <a href="https://www.jupem.gov.my/storage/upload/pdf/alamanak2025.pdf#page=176">JUPEM</a> · <a href="calendar/review/profile-controls.json">JSON</a></p><div id="kedahFive"></div></details>'+
+  '<h4>JAKIM · 2025</h4><p>'+
+  t("Using the same 12 zone codes as in 2026, the city calculation matched 20,757 of 26,280 times within one minute. Explicit zones matched 26,278. PyEphem found the same two exceptions. In Perlis the export lists Fajr at 18:23 on 1 March, after sunrise. On 21 March sunrise is three minutes earlier than calculated. We retained both differences. Overlapping checks below count the same dates.",
+    "2026’daki 12 bölgeyi 2025’te de sınadık. 26.280 vaktin şehir hesabıyla 20.757’si, bölge açıkça seçildiğinde 26.278’i bir dakika içinde kaldı. PyEphem de aynı iki farkı buldu. Perlis’te 1 Mart sabahı kaynakta doğuştan sonra 18.23 görünüyor. 21 Mart doğuşu hesaptan üç dakika erken. İki farkı da koruduk. Aşağıdaki kontrollerde bazı günler tekrar yer alıyor.")+
+  ' <a href="https://www.e-solat.gov.my/">e-Solat</a> · <a href="https://muftiwp.gov.my/images/falak/takwim/jadual-waktu-solat/Labuan/JADUAL-WAKTU-SOLAT-LBN-2025.pdf">Labuan</a> · <a href="calendar/review/malaysia-annual25.json">JSON</a></p><div id="annual25"></div>'+
+  '<h4>'+t("15 more zones in 2025","2025’te 15 ek bölge")+'</h4><p>'+
+  t("Choose a code to calculate times for that zone. Thirteen e-Solat exports and two Selangor calendars give 32,849 matches within a minute out of 32,850. In SGR03, Asr on 16 September was two minutes later in print. The two tables together cover 27 distinct zones.",
+    "Bölge hesabını açmak için bir kod seçin. 13 e-Solat takviminde ve Selangor’un iki cetvelinde 32.850 vaktin 32.849’u bir dakika içinde. 16 Eylül’de SGR03 ikindisi basılı cetvelde iki dakika daha geç. İki tablo birlikte 27 farklı bölgeyi kapsıyor.")+
+  ' <a href="https://www.muftiselangor.gov.my/wp-content/uploads/2024/11/zon2-tahun2025.pdf">SGR02</a> · <a href="https://www.muftiselangor.gov.my/wp-content/uploads/2024/11/zon3-tahun2025.pdf">SGR03</a> · <a href="calendar/review/malaysia-extra25.json">JSON</a></p><div id="extra25"></div>'+
+  '<details id="federalEarlyStudy"><summary>'+t("2014–17 · Kuala Lumpur and Putrajaya","2014–17 · Kuala Lumpur ve Putrajaya")+'</summary><p>'+
+  t("The historical WLY01 trial uses Gedangsa in 2014–15 and adds Keramat Wangsa in 2016–18. We checked the 2015 choice against 2014. Both models use 20° for Fajr. A separate DE421 check matches every printed Fajr within one minute. Agreement cannot identify the original settings.",
+    "WLY01 tarihsel denemesi 2014–15’te Gedangsa’yı kullanıyor. 2016–18’de Keramat Wangsa da ekleniyor. 2015’te seçtiğimiz noktayı 2014’te ayrıca sınadık. Her iki modelde sabah açısı 20°. Bağımsız DE421 kontrolünde her sabah vakti ±1 dakika içinde. Bu uyum kurumun ayarlarını kanıtlamıyor.")+
+  '</p><div id="federalEarlyRows"></div><p>'+
+  t("Three readings in the 2015 PDF text are one hour earlier than both estimates. These are sunrise on 11 and 13 October and Maghrib on 21 December. We kept all three as misses. On 27 November 2014 the reminder precedes Subuh by nine minutes. Only Subuh enters the Fajr score. The two rows for each year use the same calendar.",
+    "2015 PDF metninde 11 ve 13 Ekim doğuşları ile 21 Aralık akşamı her iki tahminden bir saat erken. Üçünü de uyumsuz saydık. 27 Kasım 2014’te uyarı ile sabah arasında dokuz dakika var. Sabah puanında yalnız Subuh sütununu kullandık. Her yılın iki satırı aynı takvime dayanıyor.")+
+  '</p><p><a href="calendar/review/federal-early.json">JSON</a></p></details>'+
+  '<details id="my18Study"><summary>'+t("2018 · Which reference points reproduce the calendar?","2018 · Hangi noktalar takvimle uyuşuyor?")+'</summary><p>'+
+  t("At 20° dawn, two points for WLY01 and three for SGR01 match every event within one minute on all 365 days. Adding the southern point in WLY01 loses 12 matches. Removing it in SGR01 loses 18. PyEphem confirms all six events and DE421 confirms dawn. The point selection is retrospective. The archive does not establish the original software settings. SGR01 still lacks a full 2017 control.",
+  "Sabah açısı 20° iken WLY01’de iki, SGR01’de üç nokta 365 gün boyunca her vakitte ±1 dakikayı sağlıyor. Güney noktasını WLY01’e eklemek 12, SGR01’den çıkarmak 18 eşleşme kaybettiriyor. PyEphem altı vakti, DE421 sabahı doğruluyor. Noktaları geçmiş takvimle karşılaştırarak seçtik. Kurumun yazılım ayarlarını doğrulayamadık. SGR01 için 2017 tam yıl kontrolü hâlâ eksik.")+
+  '</p><div id="my18Rows"></div><p><a href="https://www.e-solat.gov.my/">e-Solat</a> · <a href="https://ppkt.eng.usm.my/iSolat/makluman_terkini/index.html">USM iSolat</a> · <a href="calendar/review/malaysia-2018.json">JSON</a></p></details>'+
+  '<details id="my19Study"><summary>'+t("2019 · When did Fajr change from 20° to 18°?","2019 · Sabah açısı 20°’den 18°’ye ne zaman geçti?")+'</summary><p>'+
+  t("For Kuala Lumpur and Putrajaya the e-Solat series changes on 30 November. Selangor approved the change on 28 November for use from 29 November. On 28 November e-Solat already prints 05:51. The historical estimate follows the notice and returns 05:43. This eight-minute difference stays in the score. Links open that date.",
+  "Kuala Lumpur ve Putrajaya için e-Solat dizisi 30 Kasım’da değişiyor. Selangor’da 28 Kasım’da onaylanan karar 29 Kasım’da yürürlüğe girdi. e-Solat 28 Kasım’da 05:51 gösteriyor. Tarihsel hesap duyuruya göre 05:43 veriyor. Sekiz dakikalık farkı puanlamaya dahil ettik. Bağlantılar o günü açıyor.")+
+  '</p><div id="my19Rows"></div><p>'+t("At ±1 minute the independent DE421 dawn calculation also matches 365/365 in WLY01 and 364/365 in SGR01. Adding eight minutes to the old calculation after each change gives the same counts, but exact matches change from 322 to 341 and from 340 to 315 respectively. The historical option uses the angles.",
+  "Bağımsız DE421 sabah hesabı da ±1 dakikada WLY01’de 365/365, SGR01’de 364/365 eşleşiyor. Geçişten sonra eski hesaba sekiz dakika eklemek aynı oranları veriyor, ancak birebir eşleşmeler sırasıyla 322’den 341’e ve 340’tan 315’e değişiyor. Tarihsel seçenekte açıları kullanıyoruz.")+
+  ' <a href="https://www.e-solat.gov.my/">e-Solat</a> · <a href="https://www.muftiselangor.gov.my/wp-content/uploads/2024/01/Edisi-12-c.pdf#page=9">Mufti Selangor</a> · <a href="https://mais.gov.my/wp-content/uploads/2021/02/LAPORAN-TAHUNAN-MAIS-2019.pdf#page=125">MAIS</a> · <a href="https://ppkt.eng.usm.my/iSolat/makluman_terkini/index.html">USM</a> · <a href="https://www.1media.my/2019/11/subuh-di-wilayah-persekutuan-turut.html">Wilayah Persekutuan</a> · <a href="calendar/review/malaysia-2019.json">JSON</a></p></details>'+
+  '<details id="labuan19Study"><summary>'+t("Labuan · two conflicting calendar entries in 2019","Labuan · 2019 takviminde iki uyuşmazlık")+'</summary><p>'+
+  t("The federal announcement covers Labuan as well as Kuala Lumpur and Putrajaya from 30 November. In Labuan 2,188 of 2,190 estimates match e-Solat within a minute. DE421 and PyEphem independently reproduce the two differences. Both match all 365 dawns within one minute.",
+  "30 Kasım’dan itibaren geçerli federal duyuru Kuala Lumpur ve Putrajaya ile birlikte Labuan’ı da kapsıyor. Labuan’da 2.190 vaktin 2.188’i e-Solat ile ±1 dakika içinde. DE421 ve PyEphem iki farkı da bağımsız olarak doğruluyor. Her ikisi de sabahın 365 gününde bir dakika içinde.")+
+  ' <a href="https://www.muftiwp.gov.my/ms/arkib/akhbar">Mufti WP · 29/11/2019</a> · <a href="https://www.yadim.com.my/v2/masuk-waktu-subuh-di-kl-labuan-dan-putrajaya-lewat-8-minit-bermula-esok/">YADIM</a></p><p>'+
+  '<a href="'+urlFor("calculator.html")+'&amp;jakimZone=WLY02&amp;date=2019-01-06">06/01/2019</a> · '+t("Sunrise at 06:29 agrees with the federal table. e-Solat gives 06:57.","Doğuş 06.29 ile federal tabloya uyuyor. e-Solat 06.57 gösteriyor.")+
+  ' <a href="https://muftiwp.gov.my/images/falak/takwim/jadual-waktu-solat/Labuan/JADUAL-WAKTU-SOLAT-LBN-2019.pdf#page=2">PDF · 2</a></p><p>'+
+  '<a href="'+urlFor("calculator.html")+'&amp;jakimZone=WLY02&amp;date=2019-06-27">27/06/2019</a> · '+t("Maghrib at 18:36 is two hours later than both archived sources. We retain both discrepancies.","Akşam hesabı 18.36 ile iki arşiv kaydından da iki saat sonra. Her iki farkı sayımda tuttuk.")+
+  ' <a href="https://muftiwp.gov.my/images/falak/takwim/jadual-waktu-solat/Labuan/JADUAL-WAKTU-SOLAT-LBN-2019.pdf#page=7">PDF · 7</a> · <a href="calendar/review/labuan-2019.json">JSON</a></p></details>'+
+  '<details id="myNoonStudy"><summary>'+t("Dhuhr · 60 or 64 seconds after transit?","Öğle · meridyen geçişinden 60 mı, 64 saniye mi sonra?")+'</summary><p>'+
+  t("Selangor describes 64 seconds for the mean solar radius to clear the meridian. This is a geometric explanation, with no confirmation of the software settings. We count exact WLY01 minutes once per date. Both options stay within ±1 minute. In the separate 2019 check, 64 seconds gains 24 exact matches and loses five. Even keeping the previous minute near the boundary (63 seconds) loses two. We kept the original calculation.",
+  "Selangor Müftülüğü, ortalama Güneş yarıçapının meridyeni geçişini 64 saniye olarak açıklıyor. Bu geometrik açıklama yazılımın ayarlarını doğrulamıyor. WLY01’de her tarihi bir kez saydık. İki hesap da ±1 dakikada kaldı. Ayrı 2019 kontrolünde 64 saniye 24 yeni birebir eşleşme sağladı, beşini kaybettirdi. Sınırda önceki dakikayı koruyan 63 saniye denemesi de iki kayıp verdi. Mevcut hesabı koruduk.")+
+  ' <a href="https://www.muftiselangor.gov.my/wp-content/uploads/2025/08/Buletin-At-Taqwa-35.2024-FULL3.pdf#page=21">At-Taqwa · 21</a> · <a href="https://www.jupem.gov.my/storage/upload/almanak/alamanak2023-1732247110.pdf#page=181">JUPEM</a> · <a href="calendar/review/malaysia-noon.json">JSON</a></p><div id="myNoonRows"></div></details>'+
+  '<details id="klRiseStudy"><summary>'+t("2020–26 · seven years of sunrise in WLY01 and SGR01","2020–26 · WLY01 ve SGR01 için yedi yıllık doğuş kontrolü")+'</summary><p>'+
+  t("Counts within one minute at the same three trial points per zone. The earliest crossing at −50′ is rounded down. Links open the federal tables for Kuala Lumpur and Putrajaya. * The 2022 SGR01 replay is diagnostic only and remains unavailable in the historical zone option.",
+    "Her bölge için aynı üç deneme noktasında ±1 dakikaya giren doğuş sayıları. −50′ düzeyindeki en erken geçiş aşağı yuvarlanıyor. Bağlantılar Kuala Lumpur ve Putrajaya federal takvimlerini açıyor. * SGR01 için 2022 satırı yalnızca inceleme amaçlı. Geçmiş yıl seçeneğinde bu yıl desteklenmiyor.")+
+  '</p><div id="klRiseRows"></div><p>'+t("On 11 February and 20 March 2021 the e-Solat sunrise was 10 and 6 minutes earlier than the federal PDF. Both independent solvers reproduce the federal minute after rounding down. The two sources remain separate. In SGR01, both solvers miss 108 sunrises in 2022 and the trial misses 106.",
+    "11 Şubat ve 20 Mart 2021’de e-Solat doğuşu federal PDF’den 10 ve 6 dakika erken. İki bağımsız hesap da aşağı yuvarlandığında federal dakikayı veriyor. İki kaynağı ayrı tuttuk. SGR01’de 2022 yılında iki bağımsız hesap da 108, deneme ise 106 doğuşta sınırı aşıyor.")+
+  ' <a href="https://www.e-solat.gov.my/">e-Solat</a> · <a href="calendar/review/kl-rise.json">JSON</a></p></details>'+
+  '<details id="federalStudy"><summary>'+t("2020–24 · Kuala Lumpur and Labuan","2020–24 · Kuala Lumpur ve Labuan")+'</summary><p>'+
+  t("At ±1 minute the optional zone calculation matched 21,923 of 21,924 published times. It gained 3,781 matches in Kuala Lumpur and lost none in either city. Of the previously exact results, 823 moved one minute. In Labuan on 28 December 2020 the PDF gives 16:44 for Asr. Both calculations and PyEphem give 15:44. We kept the miss.",
+  "İsteğe bağlı bölge hesabı ±1 dakikada basılı 21.924 vaktin 21.923’ünü karşıladı. Kuala Lumpur’da 3.781 ek eşleşme sağladı. İki şehirde de bu eşikte kayıp olmadı. Birebir tutan 823 vakit bir dakika değişti. Labuan’da 28 Aralık 2020 ikindisi PDF’de 16.44, iki hesapta ve PyEphem’de 15.44. Farkı puanda tuttuk.")+
+  '</p><p>'+t("Kuala Lumpur’s e-Solat archive differs from the PDF on four dates in 2021. Sunrise is ten minutes earlier on 11 February and six minutes earlier on 20 March. Maghrib is one minute earlier on 23 and 24 January. We report the two sources separately. Select a city and year to try the zone calculation.",
+  "Kuala Lumpur için 2021 e-Solat arşivi dört tarihte PDF’den ayrılıyor. Doğuş 11 Şubat’ta on, 20 Mart’ta altı dakika erken. Akşam 23 ve 24 Ocak’ta bir dakika erken. Kaynakları ayrı gösteriyoruz. Bölge hesabını denemek için şehir ve yılı seçin.")+
+  ' <a href="https://www.e-solat.gov.my/">e-Solat</a> · <a href="calendar/review/malaysia-federal.json">JSON</a></p><div id="federalCatalog"></div></details>'+
+  '<p>'+t("In Selangor the five 2027 dawn gaps disappear at about 18.00452°. Testing that angle on 2023–26 lost 36 exact matches and gained 24. We kept the published 18°.",
+  "Selangor’da yaklaşık 18,00452° ile 2027’deki beş sabah farkı bir dakika içine giriyor. Aynı açıyı 2023–26’da deneyince 36 birebir eşleşme kayboldu, 24 yeni eşleşme geldi. Yayımlanan 18° değerini koruduk.")+
+  ' <a href="https://www.muftiselangor.gov.my/fatwa/pandangan-hukum-syarak-penilaian-semula-nilai-altitud-matahari-di-bawah-ufuk-bagi-penentuan-awal-waktu-solat-subuh-di-negeri-selangor/">Mufti Selangor</a> · <a href="calendar/review/solar-controls.json">JSON</a></p>'+
+  '<details id="earlierStudy"><summary>2022–24 · Kota Bharu · Klang</summary><p>'+
+  t("The optional catalog calculation gained 2,139 one-minute matches in Kota Bharu from 2022 and 208 in Klang from 2023. It retained every previous one-minute match. Of the exact matches, 74 moved one minute. Six exceptions remain in Kota Bharu in 2022. Four differ by twelve hours and two Fajr times equal the published imsak reminder.",
+    "İsteğe bağlı katalog hesabıyla Kota Bharu’da 2022’den itibaren 2.139, Klang’da 2023’ten itibaren 208 vakit daha bir dakika içine girdi. Bu sınırda kayıp olmadı. Birebir eşleşen 74 vakit bir dakika değişti. Kota Bharu’da 2022’de altı fark kaldı. Dördü on iki saatlik fark. İki sabah vakti ise takvimdeki imsak uyarısıyla aynı.")+
+  ' <a href="https://www.kelantanlibrary.gov.my/v4/images/download/aktiviti/20240311/imsakiyah.pdf#page=1">Kelantan · Zon 1</a> · <a href="calendar/review/malaysia-catalog-history.json">JSON</a></p><div id="earlierCatalog"></div></details>'+
+  '<details id="catalog25Study"><summary>'+t("2025 · Initial 29 catalog locations in 24 zones","2025 · 24 bölgede ilk 29 katalog konumu")+'</summary><p>'+
+  t("Select a city to try its zone. Using the zone gained 17,424 one-minute matches without losing any, but moved 888 exact readings by one minute. One Perlis sunrise changed from two to three minutes late. Shared calendars repeat here. No location or automatic settings changed.",
+    "Bölgesini denemek için şehri seçin. Bölge hesabıyla 17.424 vakit daha bir dakika içine girdi, bu sınırda kayıp olmadı. 888 birebir eşleşme bir dakika değişti. Perlis’te bir doğuşun gecikmesi iki dakikadan üçe çıktı. Ortak takvimler burada tekrarlanıyor. Konumlar ve otomatik ayarlar değişmedi.")+
+  '</p><p>'+t("WLY01, SGR01 and SGR03 each agree with the corresponding PDF on all 2,190 readings. These are duplicate publications. SGR01 has no reviewed catalog entry and remains available by explicit zone.",
+    "WLY01, SGR01 ve SGR03 için 2.190’ar vakit aynı bölgenin PDF belgesiyle birebir uyuşuyor. Bunlar aynı takvimlerin kopyaları. SGR01 için doğrulanmış katalog kaydı yok. Bölge koduyla seçilebilir.")+
+  ' <a href="https://www.muftiwp.gov.my/images/falak/takwim/jadual-waktu-solat/KL-dan-Putrajaya/JADUAL-WAKTU-SOLAT-WPKLPTJ-2025.pdf">WLY01</a> · <a href="https://www.muftiselangor.gov.my/wp-content/uploads/2024/11/zon1-tahun2025.pdf">SGR01</a> · <a href="https://www.muftiselangor.gov.my/wp-content/uploads/2024/11/zon3-tahun2025.pdf">SGR03</a> · <a href="calendar/review/malaysia-catalog25.json">JSON</a></p><div id="catalog25"></div></details>'+
+  '<p>'+t("Adding Keramat Wangsa to Gedangsa brings WLY01 sunrise from 175 to 365 one-minute matches in 2018. WLY02 in 2019 had no change at one minute. These results do not resolve SGR01.","Gedangsa’ya Keramat Wangsa eklenince 2018’de WLY01 doğuşlarında ±1 dakika uyumu 175’ten 365 güne yükseldi. 2019’da WLY02 için ±1 dakika sayısı değişmedi. SGR01 farkı bu denemeyle çözülemedi.")+' <a href="https://www.jupem.gov.my/storage/upload/almanak/almanak2021-1732504965.pdf#page=178">JUPEM</a> · <a href="https://ijie.um.edu.my/index.php/RIS/article/download/27353/12400/61519#page=13">UM</a></p>'+
+  '<details id="sgrRamadanStudy"><summary>'+t("Selangor · do the 2018 points also fit 2017?","Selangor · 2018 noktaları 2017’ye de uyuyor mu?")+'</summary><p>'+
+  t("The 2017 Zone 1 fasting schedule gives Imsak and Iftar from 27 May to 24 June. We subtract ten minutes from calculated Fajr to compare Imsak and compare Maghrib with Iftar. The 2018 control uses the same civil dates in e-Solat, irrespective of Ramadan.",
+    "2017 tarihli 1. bölge çizelgesinde 27 Mayıs–24 Haziran için imsak ve iftar var. Malezya’daki imsakla karşılaştırmak için hesaplanan sabah vaktinden on dakika çıkardık. İftarı akşam vaktiyle karşılaştırdık. 2018 kontrolünde Ramazan’dan bağımsız olarak e-Solat’taki aynı miladi tarihleri kullandık.")+
+  '</p><div id="sgrRamadanRows"></div><p>'+t("At 20°, adding the southern point to Gedangsa and Broga loses three matches in 2017 but gains eight in 2018. This does not identify the official points or establish annual coverage. Neither fasting column counts as a direct Fajr observation.",
+    "20° hesabında Gedangsa ve Broga’ya güney noktasını eklemek 2017’de üç imsak eşleşmesini kaybettirirken 2018’de sekiz eşleşme kazandırıyor. Bu sonuç resmî noktaları veya yıllık kapsamı doğrulamıyor. Oruç çizelgesini doğrudan sabah vakti ölçümlerine katmadık.")+
+  '</p><p><a href="https://www.islam.gov.my/images/documents/Waktu_Imsak_dan_Berbuka_Puasa_1438H-Selangor.pdf">JAKIM 2017</a> · <a href="https://muftiwp.gov.my/ms/artikel/irsyad-hukum/edisi-ramadhan/1054-irsyad-al-fatwa-khas-ramadhan-76-adakah-bermulanya-puasa-setelah-masuk-waktu-imsak">Mufti WP · 10 min</a> · <a href="https://www.e-solat.gov.my/">e-Solat 2018</a> · <a href="calendar/review/selangor-ramadan.json">JSON</a></p></details>'+
+  '<details id="sgrLimits"><summary>'+t("SGR01 · can coordinates explain the 2022 sunrise gap?","SGR01 · 2022 doğuş farkı koordinatlarla açıklanabilir mi?")+'</summary><p>'+
+  t("Taking two minutes off the western sunrise fixed 106 misses in 2022 but lost 261 in the other six years. Among 762 candidate points, 4,598 pairs reached 99% within one minute in every year using the earlier sunrise. Even the pair with the fewest exact losses moved 816 previously exact readings. This search cannot identify official points. We left 2022 unsupported.",
+    "Batı noktasının doğuşundan iki dakika çıkarmak 2022’de 106 farkı kapattı, diğer altı yılda 261 eşleşmeyi bozdu. 762 aday arasında 4.598 nokta çifti, iki doğuştan erken olanı alarak her yıl bir dakika içinde %99’a ulaştı. En az kayıp veren çift bile 816 birebir eşleşmeyi bozdu. Bu tarama resmî noktaları belirleyemiyor. 2022 desteği eklemedik.")+
+  ' <a href="https://www.muftiselangor.gov.my/soalan-lazim/">Mufti Selangor</a> · <a href="https://www.islam.gov.my/images/ePenerbitan/jurnal_falak_bil1_2015.pdf#page=90">Jurnal Falak</a> · <a href="https://www.masjidsaidinaali.com.my/TakwimZon12022.pdf">2022</a> · <a href="calendar/review/selangor-sensitivity.json">JSON</a></p><p>'+t("Days within one minute · fixed threshold","Bir dakika içindeki günler · sabit eşik")+'</p><div id="sgrBounds"></div>'+
+  '<h5>'+t("Could a single digit explain the 2022 pattern?","2022’deki farkları tek rakam açıklayabilir mi?")+'</h5><p>'+
+  t("We changed one digit at a time in the two published coordinates, keeping the southern point fixed. Of 164 valid substitutions only one matched at least 99% of sunrises within one minute. Changing Broga’s latitude from 2°56′24″ to 3°56′24″ moved 251 sunrises and lost two exact matches. The other five events stayed unchanged. The runner-up matched 320 days.",
+  "Yayımlanmış iki koordinatta her seferinde bir rakam değiştirdik. Güney noktasını sabit tuttuk. Geçerli 164 değişiklikten yalnızca biri doğuşta ±1 dakika içinde %99’a ulaştı. Broga enlemini 2°56′24″ yerine 3°56′24″ alınca 251 doğuş değişti, iki birebir eşleşme kayboldu. Diğer beş vakit aynı kaldı. İkinci sıradaki deneme 320 güne uydu.")+
+  '</p><div id="sgrDigitRows"></div><p>'+t("The 2022 almanac gives 2°56′24″. The trial point is outside Selangor. The clock pattern cannot establish a transcription error. The last two rows use only that point for sunrise. Neither trial changes our coordinates or enables 2022.",
+  "2022 almanağında 2°56′24″ yazıyor. Deneme noktası Selangor dışında kalıyor. Saatlerin benzerliği bir aktarım hatası olduğunu kanıtlamıyor. Son iki satırda doğuş için yalnızca bu noktayı kullandık. Koordinatları koruduk ve 2022’yi desteğe eklemedik.")+
+  ' <a href="https://www.jupem.gov.my/storage/upload/almanak/almanak2022-1732505769.pdf#page=179">JUPEM 2022</a> · <a href="https://www.muftiselangor.gov.my/wp-content/uploads/2024/07/FULL-soalan-falak-240624-1.pdf#page=16">Mufti Selangor</a> · <a href="https://github.com/atifmustaffa/malaysia-geojson/blob/master/malaysia.district.min.geojson">'+t("Map","Harita")+'</a> · <a href="calendar/review/selangor-digits.json">JSON</a></p>'+
+  '<h5>'+t("Can one western point explain all six events?","Tek batı noktası altı vakti açıklıyor mu?")+'</h5><p>'+
+  t("The western point with a two-minute deduction at sunrise loses 11 dawns and two Asr readings in 2022. Counts below use a fixed ±1 minute. Seven other zones reproduced the full row on only two of the 106 disputed dates. Two SelangorKini issues confirm all 84 prayer and sunrise times across 14 days, including nine disputed sunrises. These are additional copies of the schedule, not additional days.",
+  "2022’de batı noktasını alıp doğuştan iki dakika çıkarınca 11 imsak ve iki ikindi sınır dışında kalıyor. Aşağıdaki sayılarda sınır ±1 dakika. Diğer yedi bölge 106 tartışmalı günün yalnızca ikisinde altı vaktin tamamıyla eşleşti. İki SelangorKini sayısında 14 günün 84 vakti e-Solat ile birebir aynı. Dokuz tartışmalı doğuş da bunlara dahil. Bu günleri ikinci kez saymadık.")+
+  '</p><div id="sgrWestRows"></div><p><a href="https://selangorkini.my/wp-content/uploads/2022/01/SelangorKini-6-12-Januari-2022-NEW.pdf#page=4">SelangorKini · 01/2022</a> · <a href="https://selangorkini.my/wp-content/uploads/2022/06/Selangorkini-9-15-Jun-2022.pdf#page=4">06/2022</a> · <a href="https://www.islam.gov.my/images/ePenerbitan/jurnal_falak_bil1_2015.pdf#page=90">Jurnal Falak</a> · <a href="calendar/review/clock-identities.json">JSON</a></p>'+
+  '<h5>'+t("What if only sunrise changes?","Yalnızca doğuş değişirse ne olur?")+'</h5><p>'+
+  t("Keeping the other five events and using the western sunrise minus two minutes gives 365/365 within one minute for each event in 2022. Three exact sunrises become one minute off. The same rule loses 345 matches in eight other years. The 2022 JUPEM almanac lists Gedangsa and Broga, without confirming this rule.",
+  "Diğer beş vakti koruyup yalnız doğuş için batı noktasından iki dakika çıkarınca 2022’de altı vaktin her biri 365/365 gün ±1 dakikada kalıyor. Üç birebir doğuş bir dakika sapıyor. Diğer sekiz yılda aynı kural 345 eşleşme kaybettiriyor. JUPEM 2022 almanağı Gedangsa ve Broga’yı listeliyor. Bu kuralı doğrulamıyor.")+
+  '</p><div id="sgrOnlyRows"></div><p>'+t("The trial is later than the earliest modeled sunrise at our three points on 141 days in 2022. On 46 days even one minute before print is too late under both DE421 and PyEphem. If we never exceed that first sunrise, at most 319/365 can match. This limit assumes a flat horizon at −50′ and excludes local terrain. We did not enable the trial.",
+  "2022’de deneme 141 gün üç noktadaki en erken doğuştan geç. 46 günde hem DE421 hem PyEphem’e göre takvimden bir dakika öncesi bile geç kalıyor. En erken doğuşu aşmazsak en fazla 319/365 gün eşleşebilir. Bu sınır düz ufukta −50′ varsayımına dayanıyor, arazi etkisini içermiyor. Denemeyi etkinleştirmedik.")+
+  ' <a href="https://www.jupem.gov.my/storage/upload/almanak/almanak2022-1732505769.pdf#page=178">JUPEM 2022</a> · <a href="calendar/review/selangor-rise-only.json">JSON</a></p>'+
+  '<h5>'+t("Sunrise order across two zones","İki bölgede doğuş sırası")+'</h5><p>'+
+  t("In 2022 the three-point model puts sunrise in SGR01 about 11–51 seconds before WLY01. Even if both clocks shift by the same amount each day, rounding down can only give the same minute or one minute earlier. The calendars break this rule on 135 days. This tests exact relative order, separate from the 106 individual misses beyond one minute. The other five times agree on 364 days.",
+    "2022’de üç nokta hesabında SGR01 doğuşu WLY01’den yaklaşık 11–51 saniye önce. Her gün iki saate aynı düzeltmeyi uygulasak bile aşağı yuvarlayınca aynı dakika veya bir dakika öncesi çıkar. Takvimlerde 135 gün bu kurala uymuyor. Bu sayı iki bölgenin dakika farkını ölçüyor. Tek başına SGR01’de bir dakikayı aşan 106 sapmadan ayrı. Diğer beş vakit 364 gün aynı.")+
+  ' <a href="calendar/review/selangor-paired.json">PyEphem · JSON</a></p><div id="sgrPaired"></div><h4>'+t("Sunrise to sunset in SGR01 alone","Yalnız SGR01 için gündüz süresi")+'</h4><p>'+
+  t("A common clock shift cancels when subtracting sunrise from Maghrib. Rounding sunrise down and sunset up adds less than two minutes to the calculated duration. Even allowing ten more seconds either way, 182 days in 2022 and two in the other six years fall outside this range. The 2022 reference point remains uncertain.",
+  "Akşamdan doğuşu çıkarınca ortak saat kayması etkisiz kalır. Doğuşu aşağı, akşamı yukarı yuvarlamak hesaplanan süreyi iki dakikadan az uzatır. İki yönde onar saniye ek payla bile 2022’de 182, diğer altı yılda toplam iki gün bu aralığın dışında. 2022’de kullanılan doğuş noktası belirsiz.")+
+  ' <a href="https://muftiwp.gov.my/ms/artikel/bayan-al-falak/5088-bayan-al-falak-siri-ke-5-isu-ketepatan-waktu-solat-dalam-takwim-waktu-solat-pejabat-mufti">90°50′</a> · <a href="https://www.muftiselangor.gov.my/soalan-lazim/">Selangor</a> · <a href="calendar/review/selangor-duration.json">JSON</a></p><div id="sgrDuration"></div><h4>'+t("Did the sunrise come from Raub?","Doğuş saati Raub’dan mı geldi?")+'</h4><p>'+
+  t("Of 117 distinct almanac points only PHG04 matched all 365 SGR01 sunrises within one minute in 2022. The two printed calendars agreed exactly on only 88 sunrises. The five gazetteer places nearest the test point one degree north were all in Raub, Pahang. None is documented as the Selangor reference. These are comparison points only.",
+  "Almanaktaki 117 ayrı noktadan yalnız PHG04, 2022’de SGR01’in 365 doğuşuyla ±1 dakikada eşleşti. Basılı iki takvimin yalnız 88 doğuşu birebir aynıydı. Bir derece kuzeydeki deneme noktasına en yakın beş yer adı da Pahang’ın Raub ilçesinde. Hiçbirini Selangor’un kullandığını gösteren belge bulamadık. Noktaları yalnız karşılaştırma için kullandık.")+
+  ' <a href="https://www.jupem.gov.my/storage/upload/almanak/almanak2025-1732247258.pdf#page=190">JUPEM</a> · <a href="https://mygeoname.mygeoportal.gov.my/exportpdf00.jsp?kodnegeri=06">Pahang</a> · <a href="calendar/review/selangor-raub.json">JSON</a></p><div id="raubRows"></div></details>'+
+  '<p>'+t("For SGR01 in 2022 we also tested 41,975 date shifts across 105 other calendar series. None reproduced the year exactly. Using the following day’s model sunrise raised one-minute agreement from 259 to 282 days but lost 10 previous matches. We retained the civil dates.",
+    "SGR01 için 2022 doğuşlarını 105 başka takvim dizisiyle 41.975 tarih kaydırmasında karşılaştırdık. Hiçbiri yılı birebir vermedi. Ertesi günün hesaplanan doğuşunu kullanmak bir dakika içindeki günleri 259’dan 282’ye çıkardı ancak 10 eski eşleşme kayboldu. Tarihleri koruduk.")+'</p>'+
+  '<h4>SGR01 · 2022</h4><p>'+t("MAIS identifies Gedangsa as the general zone reference in 2019. The 2021 western-point explanation concerns breaking the fast. Neither establishes the 2022 sunrise point. The mosque PDF carries October 2021 metadata and agrees with e-Solat on all 365 sunrises. The 106 two-minute discrepancies remain.",
+  "MAIS 2019’da genel bölge referansı olarak Gedangsa’yı veriyor. 2021’deki batı noktası açıklaması iftarla ilgili. İki kaynak da 2022 doğuş noktasını doğrulamıyor. Cami PDF’sinin metaverisi Ekim 2021’i gösteriyor ve 365 doğuş e-Solat ile aynı. İki dakikalık 106 fark sürüyor.")+
+  ' <a href="https://mais.gov.my/wp-content/uploads/2020/06/Artikel-Khas-Bil.7.2019-Mendasari-Ilmu-Falak.pdf#page=1">MAIS</a> · <a href="https://emusykil.muftiselangor.gov.my/index.php/site/jawapan?id=2950">Selangor</a> · <a href="https://www.masjidsaidinaali.com.my/TakwimZon12022.pdf">PDF</a></p>'+
+  '<h4>Selangor · 2027</h4><p>'+t("The state PDFs and e-Solat agree on 19,710 clocks across nine districts. At the western test points the five missed dawns cross −18° between 60.77 and 61.86 seconds after the printed time. Rounding up gives a two-minute gap. Using eastern points fixes five but loses 98 matches. The official coordinates remain unconfirmed.",
+    "Dokuz ilçede eyalet PDF’leriyle e-Solat’ın 19.710 saati aynı. Beş sabah farkında batıdaki deneme noktalarında −18° geçişi basılı saatten 60,77–61,86 saniye sonra. Yukarı yuvarlama farkı iki dakikaya çıkarıyor. Doğu noktaları beşini düzeltirken 98 eşleşme kaybettiriyor. Resmî koordinatlar henüz doğrulanmadı.")+
+  ' <a href="https://www.muftiselangor.gov.my/takwim-solat/">Selangor</a> · <a href="https://www.e-solat.gov.my/">e-Solat</a></p>'+
+  '<h4>JAKIM · SGR01 / WLY01 · 2020–25</h4><p>'+
+  t("The SGR01 three-point trial matched all 4,386 events within a minute in 2020–21. In 2022, 106 sunrises missed by two minutes. The mosque copy agrees with e-Solat, so the historical option skips 2022. On 11 February and 20 March 2021 the WLY01 sunrise calculation agrees with the federal PDF. The API is 10 and 6 minutes earlier. Both discrepancies remain in this table.",
+   "SGR01 üç nokta denemesi 2020–21’de 4.386 vaktin tamamını bir dakika içinde karşıladı. 2022’de 106 doğuş iki dakika farklıydı. Cami nüshası e-Solat ile aynı. Bu nedenle geçmiş bölge seçeneği 2022’yi atlıyor. WLY01’de 11 Şubat ve 20 Mart 2021 doğuş hesabı Federal Müftülük belgesiyle birebir aynı. API sırasıyla 10 ve 6 dakika erken. İki fark da tabloda kaldı.")+
+  ' <a href="https://www.e-solat.gov.my/">JAKIM</a> · <a href="https://blog.utem.edu.my/library/wp-content/uploads/sites/136/2020/04/JADUAL_WIBP_2020_1441_Selangor.pdf">UTeM 2020</a> · <a href="https://www.mpsepang.gov.my/en/jadual-waktu-solat-negeri-selangor-zon-1-tahun-2021/">Sepang 2021</a> · <a href="https://www.masjidsaidinaali.com.my/TakwimZon12022.pdf">SGR01 2022</a> · <a href="https://muftiwp.gov.my/images/falak/takwim/jadual-waktu-solat/KL-dan-Putrajaya/Jadual-Waktu-Solat-WPKL-PTJ-2021.pdf">WLY01 2021</a> · <a href="calendar/review/additional-calendars.json">JSON</a></p><div id="historyTimes"></div>'+
+  '<p>'+t("For 2022, rounding sunrise down at the western reference and subtracting two minutes gives 365/365 within one minute at either published point. The other five years lose 203 matches at the FAQ point or 219 at the almanac point. The paper discusses this option. Adoption in 2022 remains unverified.",
+  "2022’de batı referansında doğuşu aşağı yuvarlayıp iki dakika çıkarınca iki kaynak noktasında da 365/365 sonuç bir dakika içinde kaldı. Diğer beş yılda SSS noktasıyla 203, almanak noktasıyla 219 eşleşme kayboldu. Makale bu seçeneği tartışıyor. 2022’de kullanıldığı doğrulanamadı.")+
+  ' <a href="https://www.islam.gov.my/images/ePenerbitan/jurnal_falak_bil1_2015.pdf#page=90">Jurnal Falak 2015 · 79</a> · <a href="https://www.muftiselangor.gov.my/soalan-lazim/">Selangor FAQ</a> · <a href="https://www.jupem.gov.my/storage/upload/pdf/alamanak2025.pdf#page=181">JUPEM</a></p>'+
   '<h4>'+t("JAKIM · 33 annual calendars in 2027 · ","JAKIM · 2027 yılı için 33 takvim · ")+'<span id="jakimAnnualLimit"></span></h4><p>'+
   t("The area calculations matched 72,265 of 72,270 times within one minute and all within two. Both Kelantan areas use 17° for Isha. These are area estimates, separate from the 2026 city table. The links open verified catalog entries.",
     "Bölge hesabında 72.270 vaktin 72.265’i bir dakika, tamamı iki dakika içinde. İki Kelantan bölgesinde yatsı 17° ile hesaplandı. Bu sonuçlar 2026 şehir tablosundan ayrı tutuldu. Bağlantılar doğrulanan katalog kayıtlarını açar.")+
@@ -1383,6 +2256,10 @@ function researchPage(){
   '<p>'+t("Sarawak changed from nine state zones to twelve on 1 January 2027. SWK codes refer to the e-Solat exports. For Miri, 741 of 2,190 times in a secondary copy of the state schedule were one minute later. For Sibu, Lubok Antu and Kuching every time agreed. This separate check does not add observations to the score.",
     "Sarawak 1 Ocak 2027’de 9 eyalet bölgesinden 12’ye geçti. SWK kodları e-Solat takvimlerini gösterir. Miri için eyalet takviminin ikincil kopyasında 2.190 vaktin 741’i bir dakika daha geç. Sibu, Lubok Antu ve Kuching’de tüm saatler aynı. Bu kontrolü puana ikinci kez katmadık.")+
   ' <a href="https://ukas.sarawak.gov.my/web/subpage/news_view/55803">UKAS</a> · <a href="https://www.bernama.com/bm/news.php?id=2649621">Bernama</a> · <a href="https://muftinegeri.sarawak.gov.my/web/subpage/webpage_view/206">Mufti Sarawak</a> · <a href="https://www.24local.com.my/ms/waktu-solat-sarawak-2027/">24local</a> · <a href="calendar/review/sarawak-2027.json">JSON</a></p><div id="jakimAnnual"></div>'+
+  '<details id="petalingPair"><summary>'+t("WLY01 and Petaling · shared clocks in 2027","WLY01 ve Petaling · 2027’de ortak saatler")+'</summary><p>'+
+  t("The federal and district PDFs give the same Fajr, Dhuhr, Asr, Maghrib and Isha on 365 days. Sunrise agrees exactly on 264 days. Adding the western Petaling point increases exact Dhuhr matches from 81 to 350. DE421 also shows a gain, from 84 to 353. But exact Fajr matches fall from 248 to 17. We retained the original points. Agreement alone does not establish a shared calculation point.",
+  "Federal ve ilçe PDF’lerinde 365 gün boyunca sabah, öğle, ikindi, akşam ve yatsı aynı. Doğuş 264 günde birebir eşleşiyor. Petaling’in batı noktası eklenince öğlede tam eşleşme 81’den 350’ye, DE421 ile 84’ten 353’e çıktı. Ancak sabahta 248’den 17’ye düştü. Mevcut noktaları koruduk. Ortak saatler tek başına aynı hesap noktasının kullanıldığını kanıtlamıyor.")+
+  ' <a href="https://www.muftiwp.gov.my/images/falak/takwim/jadual-waktu-solat/KL-dan-Putrajaya/JADUAL_WAKTU_SOLAT_WP_KL-PUTRAJAYA_2027.pdf">WLY01</a> · <a href="https://www.muftiselangor.gov.my/wp-content/uploads/2026/11/PETALING.pdf">Petaling</a> · <a href="calendar/review/calendar-crosschecks.json">JSON</a></p></details>'+
   '<details id="selangorChange"><summary>'+t("Selangor · what if a saved code is reused?","Selangor · kayıtlı kod tekrar kullanılırsa ne olur?")+'</summary><p>'+
   t("On 1 January 2027 three zones became nine districts. We compared each e-Solat export with all nine state PDFs. Each had exactly one complete match. SGR01 appears in both datasets and counts once. Klang now matches SGR08. Its old SGR03 returns Petaling.",
    "1 Ocak 2027’de üç bölgenin yerini dokuz ilçe aldı. Her e-Solat dosyasını dokuz eyalet PDF’siyle karşılaştırdık. Her dosya tek bir ilçeyle tamamen eşleşti. İki veri kümesindeki SGR01’i bir kez saydık. Klang artık SGR08 ile eşleşiyor. Eski SGR03 kodu Petaling’i veriyor.")+
@@ -1513,6 +2390,10 @@ function researchPage(){
   '</p><p>'+t("On 17, 20, 21, 24 and 26–28 February the indexed Maghrib is ten minutes earlier than the trial and four minutes before modelled sunset at Sweileh. We retained all seven differences. The airport table has an ambiguous clock convention and contributes no prayer times to the score.",
   "17, 20, 21, 24 ve 26–28 Şubat’ta dizindeki akşam saati denemeden on dakika, Süveylah için hesaplanan gün batımından dört dakika erken. Yedi farkı da koruduk. Havalimanı tablosunda saatlerin hangi zaman diliminde verildiği belirsiz olduğundan bu tabloyu puana katmadık.")+
   ' <a href="https://www.awqaf.gov.jo/ebv4.0/root_storage/ar/eb_list_page/%D8%A7%D9%84%D8%AA%D9%82%D9%88%D9%8A%D9%85_2026_%D9%83%D8%A7%D9%85%D9%84_-%D9%85%D8%B6%D8%BA%D9%88%D8%B7.pdf#page=37">Awqaf · 02/2026</a> · <a href="https://carc.gov.jo/sites/default/files/inline-files/GEN_2.7_Sunrise-Sunset_Tables.pdf#page=2">CARC · GEN 2.7</a> · <a href="calendar/review/amman-month.json">JSON</a></p>'+
+  '<details id="ammanEvidence"><summary>'+t("Seven February discrepancies","Şubat ayındaki yedi fark")+'</summary><p>'+
+  t("Amman Arab University covers six dates. Its times are eight or nine minutes later than the ministry index. The ministry scan remains unverified. We kept the original entries and excluded the second source from the score.",
+    "Amman Arap Üniversitesi altı tarihi kapsıyor. Saatleri bakanlık dizininden sekiz veya dokuz dakika geç. Bakanlığın taranmış sayfalarını doğrulayamadık. Mevcut kayıtları koruduk, ikinci kaynağı puana katmadık.")+
+  ' <a href="https://www.aau.edu.jo/ar/node/9791">جامعة عمان العربية</a></p><div id="ammanSource"></div></details>'+
   '<h4>'+t("Sunrise in Irbid and Aqaba","İrbid ve Akabe’de doğuş")+'</h4><p>'+
   t("Each arrow compares the city calculation with a trial. Losses count earlier matches that moved outside the selected tolerance. April uses a clear horizon at the mapped elevation. In January and July we separately tested a three-minute advance, the only whole-minute shift matching every April sunrise in Aqaba within one minute.",
     "Oklar şehir hesabından denemeye geçişi gösteriyor. Kayıp, seçili sınırın dışına çıkan eski eşleşme sayısı. Nisanda haritadaki rakımla açık ufku denedik. Ocak ve temmuzda ise doğuşu üç dakika erkene aldık. Akabe’de nisan doğuşlarının hepsini ±1 dakikaya getiren tek tam dakika değişikliği buydu.")+
@@ -1575,6 +2456,17 @@ function researchPage(){
   '</p><p>'+t("The same rule loses 22 matches in the other years. The largest delay from the independent JPL one-shadow calculation is 90.971 seconds. This is a retrospective calendar estimate. MUIS publishes the clocks and fasting dates. Its use of this rule is unconfirmed.",
    "Aynı kural diğer yıllarda 22 eşleşme kaybettiriyor. JPL ile bağımsız hesaplanan tek gölge vaktine göre en büyük gecikme 90,971 saniye. Bu deneme geçmiş takvimi tahmin ediyor. MUIS saatleri ve oruç tarihlerini yayımlıyor. Bu kuralı kullandığını doğrulayamadık.")+
   ' <a href="calendar/review/singapore-timetable.json">JSON</a></p><p>'+t("MUIS fasting dates","MUIS oruç tarihleri")+' · <span id="singaporeFasting"></span></p>'+
+  '<p>'+t("Separate check for 2023 using the archived MUIS calendar and fasting dates from 23 March through 21 April. Without retuning, the trial gained 284 matches within one minute and lost none. It moved 108 exact readings by one minute. Extending the 2025 Asr delay would break 12 matches.",
+   "Ayrı 2023 kontrolünde arşivdeki MUIS takvimini ve 23 Mart–21 Nisan oruç günlerini kullandık. Ayarları değiştirmeden bir dakika içinde 284 eşleşme kazandık, kayıp olmadı. Birebir tutan 108 vakit bir dakika kaydı. 2025 ikindi gecikmesi bu yıla taşınırsa 12 eşleşme bozuluyor.")+
+  ' <a href="https://web.archive.org/web/20230811111847id_/https://www.muis.gov.sg/-/media/Files/Corporate-Site/Prayer-Timetable-2023.ashx">MUIS 2023</a> · <a href="https://www.muis.gov.sg/resources/media-releases/22-mar-23-ramadan-announcement_eng/">Ramadan</a> · <a href="https://www.muis.gov.sg/resources/media-releases/20-apr-23-syawal-announcement_eng/">Syawal</a></p><div id="singaporeControl"></div>'+
+  '<details id="sgDateStudy"><summary>'+t("Singapore and Malaysia · does the calendar date explain Asr?","Singapur ve Malezya · ikindi farkını takvim tarihi açıklıyor mu?")+'</summary><p>'+
+  t("For each year we chose the solar date with the most exact January and February Asr matches. The table counts exact matches on the remaining 306 days. We kept each printed date’s fasting rule and omitted the 2025 Singapore delay. These calendars had already been studied.",
+  "Her yıl ocak ve şubat ikindilerinde en çok birebir eşleşen Güneş hesabı tarihini seçtik. Tabloda kalan 306 günün birebir eşleşmeleri var. Oruç kuralında basılı tarihi koruduk. Singapur’a özel 2025 ikindi gecikmesini uygulamadık. Bu takvimler daha önce incelendi.")+
+  '</p><div id="sgDateRows"></div><p>'+t("In Singapore, using the adjacent day for all six events gave 9,241 exact matches out of 10,956. It lost 689 exact matches from the local trial. On 334 days Asr moved more than 60 seconds away from the requested day’s airless one-shadow time. In both Malaysian zones the same day won every year. We kept the requested date.",
+  "Singapur’da komşu günün hesabı altı vakitte 10.956 saatin 9.241’ine birebir uydu. Yerel denemeye göre 689 birebir eşleşme kayboldu. 334 ikindi, istenen günün kırılmasız tek gölge vaktinden 60 saniyeden fazla uzaklaştı. Malezya’nın iki bölgesinde de her yıl aynı gün daha iyi sonuç verdi. İstenen tarihi koruduk.")+
+  '</p><p>'+t("The first three columns after the year use the requested day. We rounded Asr upward after calculating the noon and afternoon shadows with the same atmospheric assumptions. The counts show matches within ±1 minute of print. DE421 and PyEphem gave identical annual totals. Both refraction models still missed 17 and 18 September 2025. The final two columns measure the separate date shift.",
+  "Yıldan sonraki ilk üç sütunda istenen günü kullandık. Öğle ve ikindi gölgelerini aynı atmosfer varsayımıyla hesaplayıp ikindiyi yukarı yuvarladık. Sayılar basılı saate ±1 dakika içinde uyan ikindileri gösteriyor. DE421 ve PyEphem aynı yıllık toplamları verdi. İki kırılma modelinde de 17 ve 18 Eylül 2025 sınır dışında kaldı. Son iki sütun ayrı tarih kaydırma denemesini gösteriyor.")+
+  '</p><div id="sgShadowRows"></div><p><a href="https://www.muis.gov.sg/resources/islamic-calendar/">MUIS</a> · <a href="https://www.e-solat.gov.my/">JAKIM</a> · <a href="https://rhodesmill.org/skyfield/positions.html#adjusting-altitude-for-atmospheric-refraction">Skyfield</a> · <a href="calendar/review/singapore-date-window.json">JSON</a></p></details>'+
   '<details id="sgNoonDetail"><summary>'+t("Dhuhr across Singapore · 2024–27","Singapur’da konuma göre öğle · 2024–27")+'</summary><p>'+
   t("We reused the same 1,461 MUIS noon readings at four points. Rounding local transit up and adding a minute lost three prior matches at Tuas Link. It missed 40 readings at Changi Airport. The calendar trial uses the catalog point QWGZH throughout.",
    "Aynı 1.461 MUIS öğle saatini dört noktada sınadık. Yerel meridyen geçişini yukarı yuvarlayıp bir dakika ekleyince Tuas Link’te üç eşleşme kayboldu. Changi Havalimanı’nda 40 saat tolerans dışında kaldı. Takvim denemesi her satırda katalogdaki QWGZH noktasını kullanıyor.")+
@@ -1605,12 +2497,24 @@ function researchPage(){
   t("The 2026 Kairouan evening-only rule matched 21/24 when carried back to 2025. Using all four crossings for 2025 brought that to 24/24. On four further dates chosen after this change, 15 January and 15 July of both years, the year-specific trial matched 24/24 within one minute. No official rule change has been confirmed.",
   "Kayrevan’da yalnız akşamı değiştiren 2026 kuralı, 2025’e uygulandığında 21/24 tuttu. 2025’te dört vakti birlikte değiştirmek sonucu 24/24’e çıkardı. Bu ayrımdan sonra seçilen dört tarihte, her iki yılın 15 Ocak ve 15 Temmuz günlerinde, 24 vaktin tamamı bir dakika içinde kaldı. Kurumun kural değiştirdiğine dair doğrulama yok.")+
   '</p><div id="tnYears"></div><p><code>calculateTunisiaTimetableTrial({date, site})</code> · <a href="calendar/review/tunisia-years.json">JSON</a> · <a href="https://www.sat.tn/wp-content/uploads/2014/12/ezzij-Tn-2016.pdf#page=37">SAT §5</a></p>'+
+  '<h3 id="moonOptions">'+t("Moonsighting · match the provider option","Moonsighting · sağlayıcının seçeneğiyle eşleştirme")+'</h3><p>'+
+  t("The London archive uses option 2. Matching it with method-2 improves one-minute agreement from 1,197 to 2,190 of 2,190. Across four cities, each option matched its corresponding profile within one minute throughout. The three options repeat the same 1,460 city-days. Ten previously exact readings moved by a minute. This comparison excludes polar sites.",
+    "Londra arşivinde 2 numaralı seçenek kullanılmış. method-2 ile bir dakika içindeki eşleşme 1.197’den 2.190’ın tamamına çıktı. Dört şehirde her seçenek karşılık gelen profille bir dakika içinde tam uydu. Üç seçenek aynı 1.460 şehir-günü tekrar ediyor. Önceden birebir tutan on vakit bir dakika kaydı. Bu karşılaştırma kutup bölgelerini kapsamıyor.")+
+  ' <a href="https://www.moonsighting.com/pray.php">Moonsighting</a> · <a href="calendar/review/profile-controls.json">JSON</a></p><div id="moonModeRows"></div>'+
   '<h3 id="polarStudy">Moonsighting · 2026–28</h3><h4>'+t("Six cities · 2027 · ","Altı şehir · 2027 · ")+'<span id="moonWorldLimit"></span></h4><p>'+
   t("Each pair uses the same city coordinates, time zone and Asr rule. The first row uses the library default for that Asr rule. The next matches the committee option. Options 0 and 1 use Hanafi Asr with General and white twilight respectively. Option 2 uses standard Asr and red twilight. All three add five minutes at noon and three at sunset.",
   "Her satır çiftinde aynı koordinatlar, saat dilimi ve ikindi kuralı kullanıldı. İlk satır o ikindi kuralıyla kütüphanenin varsayılanını, ikincisi komitenin seçeneğine uygun profili gösteriyor. 0 ve 1 Hanefî ikindiyle sırasıyla genel ve beyaz şafak, 2 standart ikindiyle kırmızı şafak kullanıyor. Üçünde de öğleye beş ve gün batımına üç dakika ekleniyor.")+
   '</p><p>'+t("The 12 annual comparisons overlap. In Berlin, 13 white-twilight Isha clocks fall after midnight and count on the next day. Six formerly exact readings across all comparisons shifted by one minute. No ±1 match was lost. Auckland’s six events differ by 59–60 minutes on 3 April and 25 September, one day before each local clock change. The table uses verified local time. Raw scores are available below. These trials do not change the London headline or establish polar accuracy.",
   "2027 için karşılaştırılan 12 takvimde tarihler örtüşüyor. Berlin’de beyaz şafakla 13 yatsı gece yarısını geçtiği için ertesi güne ait. Tüm karşılaştırmalarda birebir eşleşen altı vakit bir dakika kaydı. ±1 içinde kayıp yok. Auckland’da 3 Nisan ve 25 Eylül’de, saat değişimlerinden birer gün önce, altı vakitte 59–60 dakika fark var. Tablo doğrulanmış yerel saati kullanıyor. Ham puanlar aşağıda. Bu denemeler Londra ana puanını değiştirmiyor ve kutuplardaki doğruluğu göstermiyor.")+
   ' <a href="https://www.moonsighting.com/pray.php">Moonsighting</a> · <a href="https://www.govt.nz/browse/recreation-and-the-environment/daylight-saving/">Govt.nz</a> · <a href="calendar/review/moonsighting-world.json">JSON</a></p><div id="moonWorldTable"></div>'+
+  '<details id="moonDateStudy"><summary>'+t("Moonsighting method-2 · which date applies in the Pacific?","Moonsighting method-2 · Pasifik’te hangi tarih geçerli?")+'</summary><p>'+
+  t("The seasonal limits now follow the local calendar date even when the solar calculation starts on the preceding UTC date. The DE421 row checks the Sun independently with the same twilight limits and margins. It does not measure agreement with the published calendar.",
+  "Güneş hesabı UTC’ye göre önceki günden başlasa da mevsimsel sınırlar artık yerel takvim tarihini izliyor. DE421 satırında aynı alacakaranlık sınırları ve paylarla Güneş konumunu bağımsız olarak kontrol ettik. Bu satır basılı takvimle uyumu ölçmüyor.")+'</p><div id="moonDateRows"></div><p>'+
+  t("New Zealand switched clocks on 5 April and 27 September 2026. For the local rows we added an hour to the printed times on 4 April and subtracted one on 26 September. The other two cities needed no clock adjustment.",
+  "Yeni Zelanda’da saatler 5 Nisan ve 27 Eylül 2026’da değişti. Yerel satırlarda 4 Nisan’da basılı saatlere bir saat ekledik, 26 Eylül’de bir saat çıkardık. Apia ve Nuku‘alofa’da saat düzeltmesi gerekmedi.")+'</p><p>'+
+  t("Waitangi still has 385 differences over one minute. The civil date brought 50 times inside ±1 minute and moved 33 outside. Using tomorrow’s times would match all 2,190 printed times within one minute here but only 1,855 in Wellington. The cause remains unconfirmed. We kept the requested date.",
+  "Waitangi’de hâlâ bir dakikayı aşan 385 fark var. Yerel tarih düzeltmesiyle 50 vakit ±1 dakika içine girdi, 33 vakit dışına çıktı. Ertesi günün hesabı burada basılı 2.190 vaktin tamamına bir dakika içinde uyuyor, Wellington’da ise yalnızca 1.855’ine uyuyor. Farkın nedeni henüz doğrulanmadı. İstenen tarihi koruduk.")+
+  ' <span id="moonDateLinks"></span> · <a href="https://www.govt.nz/browse/recreation-and-the-environment/daylight-saving/governing-legislation/">Govt.nz</a> · <a href="https://static.charts.linz.govt.nz/tide-tables/maj-ports/pdf/Waitangi%20-%20Chatham%20Island%202026.pdf#page=3">LINZ</a> · <a href="calendar/review/moonsighting-date-line.json">JSON</a></p></details>'+
   '<details id="moonClockStudy"><summary>'+t("Raw and local clocks · Sydney and Auckland","Ham ve yerel saatler · Sidney ve Auckland")+'</summary><p>'+
   t("For Sydney in 2026 we added one hour to the printed clocks on 4 April and subtracted one on 3 October. For Auckland in 2027 the corresponding dates were 3 April and 25 September. The official changes were the following mornings. All 730 dates remain. After conversion, sunrise, noon and sunset with the committee margins agreed with independent solar calculations within 34 seconds. The provider’s internal cause is unknown.",
   "Sidney’de 2026’da 4 Nisan’da basılı saatlere bir saat ekledik, 3 Ekim’de bir saat çıkardık. Auckland’da 2027’de aynı işlemi 3 Nisan ve 25 Eylül’de yaptık. Resmî geçişler ertesi sabahlardaydı. 730 tarihin tamamı korundu. Dönüşümden sonra doğuş, öğle ve akşam bağımsız güneş hesabıyla komitenin payları uygulandığında en fazla 34 saniye farklıydı. Sağlayıcıdaki neden bilinmiyor.")+

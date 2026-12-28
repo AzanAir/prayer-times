@@ -112,11 +112,27 @@
     "countryCode": "TN"
   },
   {
+    "id": "365FH",
+    "city": "Kulim",
+    "latitude": 5.388635,
+    "longitude": 100.56181,
+    "timezone": "Asia/Kuala_Lumpur",
+    "countryCode": "MY"
+  },
+  {
     "id": "36NKC",
     "city": "Sandakan",
     "latitude": 5.865902,
     "longitude": 118.068549,
     "timezone": "Asia/Kuching",
+    "countryCode": "MY"
+  },
+  {
+    "id": "5AHSG",
+    "city": "Sungai Petani",
+    "latitude": 5.64643,
+    "longitude": 100.497881,
+    "timezone": "Asia/Kuala_Lumpur",
     "countryCode": "MY"
   },
   {
@@ -374,5 +390,37 @@
     "longitude": -69.22966,
     "timezone": "America/Argentina/Rio_Gallegos",
     "countryCode": "AR"
+  },
+  {
+    "id": "2BJ64",
+    "city": "博克图 · China",
+    "latitude": 48.75723,
+    "longitude": 121.90911,
+    "timezone": "Asia/Shanghai",
+    "countryCode": "CN"
+  },
+  {
+    "id": "5QKY5",
+    "city": "Хөшөөт · Mongolia",
+    "latitude": 48.94776,
+    "longitude": 89.14358,
+    "timezone": "Asia/Hovd",
+    "countryCode": "MN"
+  },
+  {
+    "id": "9QUML",
+    "city": "Ключи · Kazakhstan",
+    "latitude": 51.50059,
+    "longitude": 71.43529,
+    "timezone": "Asia/Almaty",
+    "countryCode": "KZ"
+  },
+  {
+    "id": "Z9DYF",
+    "city": "Намир · Mongolia",
+    "latitude": 49.10641,
+    "longitude": 91.71782,
+    "timezone": "Asia/Hovd",
+    "countryCode": "MN"
   }
 ]

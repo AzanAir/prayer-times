@@ -33,3 +33,24 @@ writeFileSync(
     ";\nconst catalogCountryCodes = " + JSON.stringify(groups) +
     ";\n",
 );
+
+// Generate links by symbol so adding an API entry cannot shift unrelated links.
+const guideFile = "site/libraries.js";
+const guide = readFileSync(guideFile, "utf8");
+const symbols = {};
+for (const name of ["index","methods","ramadan"]) {
+  const file = "src/" + name + ".ts";
+  readFileSync(file, "utf8").split("\n").forEach((line,i)=>{
+    const key = /^(?:export (?:function|const) (\w+)|  (\w+)\?: )/.exec(line);
+    if (key) symbols[key[1] || key[2]] ??= file + "#L" + (i+1);
+  });
+}
+const api = guide.split("const entries=[")[1].split('[["locations"')[0];
+const links = {};
+for (const [,name] of api.matchAll(/^\s*\[\[?["'](\w+)/gm)) {
+  if (!symbols[name]) throw Error("No source for "+name);
+  links[name] = symbols[name];
+}
+const line = "  const prayerSources = " + JSON.stringify(links) + ";";
+if (!/^  const prayerSources = .*;$/m.test(guide)) throw Error("Missing library source map");
+writeFileSync(guideFile, guide.replace(/^  const prayerSources = .*;$/m, line));

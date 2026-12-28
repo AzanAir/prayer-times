@@ -1,0 +1,1121 @@
+{
+  "year": 2027,
+  "days": 365,
+  "solar": "PyEphem 4.2.1",
+  "revision": "8e1bff8ae049dc1dca31a4c02ba5cc8204e1aa88",
+  "totals": {
+    "physical": {
+      "exact": 7376,
+      "within": 7665,
+      "peak": 1
+    },
+    "servicePhysical": {
+      "exact": 2101,
+      "within": 6917,
+      "peak": 4
+    },
+    "datedPhysical": {
+      "exact": 1658,
+      "within": 6247,
+      "peak": 5
+    },
+    "noonPhysical": {
+      "exact": 6979,
+      "within": 7665,
+      "peak": 1
+    },
+    "dated": {
+      "exact": 6362,
+      "within": 7665,
+      "peak": 1
+    },
+    "noon": {
+      "exact": 2454,
+      "within": 7183,
+      "peak": 4
+    },
+    "point": {
+      "exact": 2073,
+      "within": 6622,
+      "peak": 4
+    },
+    "estimated": 365,
+    "withinServiceRules": 379,
+    "remaining": 664,
+    "policyGain": 369,
+    "policyLoss": 6
+  },
+  "rows": [
+    {
+      "method": "karachi",
+      "id": 1,
+      "hash": "f287e79e6a9ba3e7bcfa1d28f6768fead39a3839706cc34a22e4f1b89c6c38c2",
+      "localTimes": {
+        "09:01:01": 365
+      },
+      "dated": {
+        "exact": 341,
+        "within": 365,
+        "peak": 1
+      },
+      "estimated": 0,
+      "withinServiceRules": 0,
+      "remaining": 0,
+      "policyGain": 0,
+      "policyLoss": 0,
+      "noon": {
+        "exact": 251,
+        "within": 365,
+        "peak": 1
+      },
+      "point": {
+        "exact": 226,
+        "within": 365,
+        "peak": 1
+      },
+      "physical": {
+        "exact": 360,
+        "within": 365,
+        "peak": 1
+      },
+      "servicePhysical": {
+        "exact": 227,
+        "within": 365,
+        "peak": 1
+      },
+      "datedPhysical": {
+        "exact": 203,
+        "within": 365,
+        "peak": 1
+      },
+      "noonPhysical": {
+        "exact": 341,
+        "within": 365,
+        "peak": 1
+      },
+      "offsets": {
+        "0": 365
+      }
+    },
+    {
+      "method": "isna",
+      "id": 2,
+      "hash": "2e629f8bb45de47c0d4ae95093ff6528b886eb4108e029925c38b56a2e996b30",
+      "localTimes": {
+        "09:01:01": 365
+      },
+      "dated": {
+        "exact": 299,
+        "within": 365,
+        "peak": 1
+      },
+      "estimated": 0,
+      "withinServiceRules": 1,
+      "remaining": 12,
+      "policyGain": 0,
+      "policyLoss": 0,
+      "noon": {
+        "exact": 128,
+        "within": 365,
+        "peak": 1
+      },
+      "point": {
+        "exact": 93,
+        "within": 352,
+        "peak": 2
+      },
+      "physical": {
+        "exact": 354,
+        "within": 365,
+        "peak": 1
+      },
+      "servicePhysical": {
+        "exact": 94,
+        "within": 352,
+        "peak": 2
+      },
+      "datedPhysical": {
+        "exact": 73,
+        "within": 307,
+        "peak": 2
+      },
+      "noonPhysical": {
+        "exact": 318,
+        "within": 365,
+        "peak": 1
+      },
+      "offsets": {
+        "0": 365
+      }
+    },
+    {
+      "method": "mwl",
+      "id": 3,
+      "hash": "b96b9f89da9b462cd164360107b94c10b6602af692782ee6bc4b5465fc92f94e",
+      "localTimes": {
+        "09:01:01": 365
+      },
+      "dated": {
+        "exact": 252,
+        "within": 365,
+        "peak": 1
+      },
+      "estimated": 0,
+      "withinServiceRules": 2,
+      "remaining": 162,
+      "policyGain": 0,
+      "policyLoss": 0,
+      "noon": {
+        "exact": 66,
+        "within": 232,
+        "peak": 3
+      },
+      "point": {
+        "exact": 50,
+        "within": 201,
+        "peak": 3
+      },
+      "physical": {
+        "exact": 358,
+        "within": 365,
+        "peak": 1
+      },
+      "servicePhysical": {
+        "exact": 51,
+        "within": 202,
+        "peak": 3
+      },
+      "datedPhysical": {
+        "exact": 38,
+        "within": 153,
+        "peak": 3
+      },
+      "noonPhysical": {
+        "exact": 307,
+        "within": 365,
+        "peak": 1
+      },
+      "offsets": {
+        "0": 365
+      }
+    },
+    {
+      "method": "umm-al-qura",
+      "id": 4,
+      "hash": "cca1775308bf24bfd64e09743e0bf09e4e267da902dc8c8751655845c6d5727f",
+      "localTimes": {
+        "09:01:01": 365
+      },
+      "dated": {
+        "exact": 306,
+        "within": 365,
+        "peak": 1
+      },
+      "estimated": 0,
+      "withinServiceRules": 0,
+      "remaining": 0,
+      "policyGain": 0,
+      "policyLoss": 0,
+      "noon": {
+        "exact": 160,
+        "within": 365,
+        "peak": 1
+      },
+      "point": {
+        "exact": 141,
+        "within": 365,
+        "peak": 1
+      },
+      "physical": {
+        "exact": 355,
+        "within": 365,
+        "peak": 1
+      },
+      "servicePhysical": {
+        "exact": 139,
+        "within": 365,
+        "peak": 1
+      },
+      "datedPhysical": {
+        "exact": 96,
+        "within": 349,
+        "peak": 2
+      },
+      "noonPhysical": {
+        "exact": 344,
+        "within": 365,
+        "peak": 1
+      },
+      "offsets": {
+        "0": 365
+      }
+    },
+    {
+      "method": "egypt",
+      "id": 5,
+      "hash": "57f6a7428bae1c09866683c0860a2bade65705aff6d6c4bb095192b882323b46",
+      "localTimes": {
+        "09:01:01": 365
+      },
+      "dated": {
+        "exact": 305,
+        "within": 365,
+        "peak": 1
+      },
+      "estimated": 0,
+      "withinServiceRules": 0,
+      "remaining": 3,
+      "policyGain": 0,
+      "policyLoss": 0,
+      "noon": {
+        "exact": 122,
+        "within": 365,
+        "peak": 1
+      },
+      "point": {
+        "exact": 101,
+        "within": 362,
+        "peak": 2
+      },
+      "physical": {
+        "exact": 361,
+        "within": 365,
+        "peak": 1
+      },
+      "servicePhysical": {
+        "exact": 99,
+        "within": 362,
+        "peak": 2
+      },
+      "datedPhysical": {
+        "exact": 76,
+        "within": 325,
+        "peak": 2
+      },
+      "noonPhysical": {
+        "exact": 339,
+        "within": 365,
+        "peak": 1
+      },
+      "offsets": {
+        "0": 365
+      }
+    },
+    {
+      "method": "tehran",
+      "id": 7,
+      "hash": "944c1d86ad05bf8ff91e280be1f39bbf2521fb4cfc0ad03e5fa718295b5c49f9",
+      "localTimes": {
+        "09:01:01": 365
+      },
+      "dated": {
+        "exact": 309,
+        "within": 365,
+        "peak": 1
+      },
+      "estimated": 0,
+      "withinServiceRules": 1,
+      "remaining": 28,
+      "policyGain": 0,
+      "policyLoss": 0,
+      "noon": {
+        "exact": 98,
+        "within": 350,
+        "peak": 2
+      },
+      "point": {
+        "exact": 84,
+        "within": 336,
+        "peak": 2
+      },
+      "physical": {
+        "exact": 361,
+        "within": 365,
+        "peak": 1
+      },
+      "servicePhysical": {
+        "exact": 85,
+        "within": 335,
+        "peak": 2
+      },
+      "datedPhysical": {
+        "exact": 68,
+        "within": 296,
+        "peak": 2
+      },
+      "noonPhysical": {
+        "exact": 337,
+        "within": 365,
+        "peak": 1
+      },
+      "offsets": {
+        "0": 365
+      }
+    },
+    {
+      "method": "gulf",
+      "id": 8,
+      "hash": "84bf5588a908914d7e4905a6518aee73124813cee49535380cb6a7c4812e4eb7",
+      "localTimes": {
+        "09:01:01": 365
+      },
+      "dated": {
+        "exact": 312,
+        "within": 365,
+        "peak": 1
+      },
+      "estimated": 0,
+      "withinServiceRules": 0,
+      "remaining": 1,
+      "policyGain": 0,
+      "policyLoss": 0,
+      "noon": {
+        "exact": 123,
+        "within": 365,
+        "peak": 1
+      },
+      "point": {
+        "exact": 100,
+        "within": 364,
+        "peak": 2
+      },
+      "physical": {
+        "exact": 362,
+        "within": 365,
+        "peak": 1
+      },
+      "servicePhysical": {
+        "exact": 103,
+        "within": 364,
+        "peak": 2
+      },
+      "datedPhysical": {
+        "exact": 77,
+        "within": 337,
+        "peak": 2
+      },
+      "noonPhysical": {
+        "exact": 344,
+        "within": 365,
+        "peak": 1
+      },
+      "offsets": {
+        "0": 365
+      }
+    },
+    {
+      "method": "kuwait",
+      "id": 9,
+      "hash": "91623c1c7125dfbeaae6964df41ac31cd636276c855b041a76923eaf7b57e116",
+      "localTimes": {
+        "09:01:01": 365
+      },
+      "dated": {
+        "exact": 320,
+        "within": 365,
+        "peak": 1
+      },
+      "estimated": 0,
+      "withinServiceRules": 1,
+      "remaining": 6,
+      "policyGain": 0,
+      "policyLoss": 0,
+      "noon": {
+        "exact": 108,
+        "within": 365,
+        "peak": 1
+      },
+      "point": {
+        "exact": 90,
+        "within": 358,
+        "peak": 2
+      },
+      "physical": {
+        "exact": 358,
+        "within": 365,
+        "peak": 1
+      },
+      "servicePhysical": {
+        "exact": 93,
+        "within": 358,
+        "peak": 2
+      },
+      "datedPhysical": {
+        "exact": 72,
+        "within": 334,
+        "peak": 2
+      },
+      "noonPhysical": {
+        "exact": 343,
+        "within": 365,
+        "peak": 1
+      },
+      "offsets": {
+        "0": 365
+      }
+    },
+    {
+      "method": "qatar",
+      "id": 10,
+      "hash": "577a317e25d31604d2b1e928be52f0232e8011ad1dd55d7f253434038c6d7f4a",
+      "localTimes": {
+        "09:01:01": 365
+      },
+      "dated": {
+        "exact": 310,
+        "within": 365,
+        "peak": 1
+      },
+      "estimated": 0,
+      "withinServiceRules": 0,
+      "remaining": 2,
+      "policyGain": 0,
+      "policyLoss": 0,
+      "noon": {
+        "exact": 118,
+        "within": 365,
+        "peak": 1
+      },
+      "point": {
+        "exact": 105,
+        "within": 363,
+        "peak": 2
+      },
+      "physical": {
+        "exact": 358,
+        "within": 365,
+        "peak": 1
+      },
+      "servicePhysical": {
+        "exact": 101,
+        "within": 362,
+        "peak": 2
+      },
+      "datedPhysical": {
+        "exact": 72,
+        "within": 336,
+        "peak": 2
+      },
+      "noonPhysical": {
+        "exact": 345,
+        "within": 365,
+        "peak": 1
+      },
+      "offsets": {
+        "0": 365
+      }
+    },
+    {
+      "method": "singapore",
+      "id": 11,
+      "hash": "245b38d51cc928e40a8e251d62a4e95f7ed254bd7d64406a1d3d62d79338ebb0",
+      "localTimes": {
+        "09:01:01": 365
+      },
+      "dated": {
+        "exact": 314,
+        "within": 365,
+        "peak": 1
+      },
+      "estimated": 0,
+      "withinServiceRules": 0,
+      "remaining": 2,
+      "policyGain": 0,
+      "policyLoss": 0,
+      "noon": {
+        "exact": 130,
+        "within": 361,
+        "peak": 2
+      },
+      "point": {
+        "exact": 122,
+        "within": 363,
+        "peak": 2
+      },
+      "physical": {
+        "exact": 360,
+        "within": 365,
+        "peak": 1
+      },
+      "servicePhysical": {
+        "exact": 126,
+        "within": 362,
+        "peak": 2
+      },
+      "datedPhysical": {
+        "exact": 101,
+        "within": 336,
+        "peak": 2
+      },
+      "noonPhysical": {
+        "exact": 350,
+        "within": 365,
+        "peak": 1
+      },
+      "offsets": {
+        "0": 365
+      }
+    },
+    {
+      "method": "france",
+      "id": 12,
+      "hash": "ba8865a080bd8b4a6879f791d8d9328a6c6044f48f30124348e59b0b241b5f59",
+      "localTimes": {
+        "09:01:01": 365
+      },
+      "dated": {
+        "exact": 263,
+        "within": 365,
+        "peak": 1
+      },
+      "estimated": 0,
+      "withinServiceRules": 1,
+      "remaining": 140,
+      "policyGain": 0,
+      "policyLoss": 0,
+      "noon": {
+        "exact": 70,
+        "within": 270,
+        "peak": 2
+      },
+      "point": {
+        "exact": 59,
+        "within": 224,
+        "peak": 2
+      },
+      "physical": {
+        "exact": 359,
+        "within": 365,
+        "peak": 1
+      },
+      "servicePhysical": {
+        "exact": 58,
+        "within": 221,
+        "peak": 2
+      },
+      "datedPhysical": {
+        "exact": 47,
+        "within": 164,
+        "peak": 3
+      },
+      "noonPhysical": {
+        "exact": 304,
+        "within": 365,
+        "peak": 1
+      },
+      "offsets": {
+        "0": 365
+      }
+    },
+    {
+      "method": "diyanet",
+      "id": 13,
+      "hash": "c21cffaaebf457b9e274b4a251646d640b17f7021f3551faa07fc84fd056c352",
+      "localTimes": {
+        "09:01:01": 365
+      },
+      "dated": {
+        "exact": 304,
+        "within": 365,
+        "peak": 1
+      },
+      "estimated": 365,
+      "withinServiceRules": 0,
+      "remaining": 0,
+      "policyGain": 0,
+      "policyLoss": 0,
+      "noon": {
+        "exact": 96,
+        "within": 342,
+        "peak": 2
+      },
+      "point": {
+        "exact": 170,
+        "within": 365,
+        "peak": 1
+      },
+      "physical": {
+        "exact": 202,
+        "within": 365,
+        "peak": 1
+      },
+      "servicePhysical": {
+        "exact": 77,
+        "within": 305,
+        "peak": 2
+      },
+      "datedPhysical": {
+        "exact": 64,
+        "within": 257,
+        "peak": 2
+      },
+      "noonPhysical": {
+        "exact": 309,
+        "within": 365,
+        "peak": 1
+      },
+      "offsets": {
+        "4": 365
+      }
+    },
+    {
+      "method": "russia",
+      "id": 14,
+      "hash": "5073f9910048408c7a65e4b98445a490f109deee3f1b21e4984199aafc3144d5",
+      "localTimes": {
+        "09:01:01": 365
+      },
+      "dated": {
+        "exact": 229,
+        "within": 365,
+        "peak": 1
+      },
+      "estimated": 0,
+      "withinServiceRules": 4,
+      "remaining": 219,
+      "policyGain": 0,
+      "policyLoss": 0,
+      "noon": {
+        "exact": 48,
+        "within": 172,
+        "peak": 4
+      },
+      "point": {
+        "exact": 37,
+        "within": 142,
+        "peak": 4
+      },
+      "physical": {
+        "exact": 350,
+        "within": 365,
+        "peak": 1
+      },
+      "servicePhysical": {
+        "exact": 39,
+        "within": 144,
+        "peak": 4
+      },
+      "datedPhysical": {
+        "exact": 34,
+        "within": 118,
+        "peak": 5
+      },
+      "noonPhysical": {
+        "exact": 296,
+        "within": 365,
+        "peak": 1
+      },
+      "offsets": {
+        "0": 365
+      }
+    },
+    {
+      "method": "dubai",
+      "id": 16,
+      "hash": "9d60a5f2ccfc38882db9d0c12457b7aea2007ca9c847dc2d9c314de257097597",
+      "localTimes": {
+        "09:01:01": 365
+      },
+      "dated": {
+        "exact": 312,
+        "within": 365,
+        "peak": 1
+      },
+      "estimated": 0,
+      "withinServiceRules": 1,
+      "remaining": 1,
+      "policyGain": 0,
+      "policyLoss": 0,
+      "noon": {
+        "exact": 120,
+        "within": 365,
+        "peak": 1
+      },
+      "point": {
+        "exact": 101,
+        "within": 363,
+        "peak": 2
+      },
+      "physical": {
+        "exact": 355,
+        "within": 365,
+        "peak": 1
+      },
+      "servicePhysical": {
+        "exact": 105,
+        "within": 363,
+        "peak": 2
+      },
+      "datedPhysical": {
+        "exact": 81,
+        "within": 334,
+        "peak": 2
+      },
+      "noonPhysical": {
+        "exact": 348,
+        "within": 365,
+        "peak": 1
+      },
+      "offsets": {
+        "0": 365
+      }
+    },
+    {
+      "method": "jakim",
+      "id": 17,
+      "hash": "46ed72be817212691d52d55d4662a4114a95495e19e008a495fac9766bc35d14",
+      "localTimes": {
+        "09:01:01": 365
+      },
+      "dated": {
+        "exact": 322,
+        "within": 365,
+        "peak": 1
+      },
+      "estimated": 0,
+      "withinServiceRules": 50,
+      "remaining": 0,
+      "policyGain": 52,
+      "policyLoss": 2,
+      "noon": {
+        "exact": 128,
+        "within": 362,
+        "peak": 2
+      },
+      "point": {
+        "exact": 131,
+        "within": 315,
+        "peak": 2
+      },
+      "physical": {
+        "exact": 362,
+        "within": 365,
+        "peak": 1
+      },
+      "servicePhysical": {
+        "exact": 122,
+        "within": 363,
+        "peak": 2
+      },
+      "datedPhysical": {
+        "exact": 99,
+        "within": 343,
+        "peak": 2
+      },
+      "noonPhysical": {
+        "exact": 352,
+        "within": 365,
+        "peak": 1
+      },
+      "offsets": {
+        "0": 365
+      }
+    },
+    {
+      "method": "tunisia",
+      "id": 18,
+      "hash": "eb8ed8c874d2e99577e4f8cf6af5c84728808fee526743ca128a3258f7c8acbb",
+      "localTimes": {
+        "09:01:01": 365
+      },
+      "dated": {
+        "exact": 316,
+        "within": 365,
+        "peak": 1
+      },
+      "estimated": 0,
+      "withinServiceRules": 0,
+      "remaining": 32,
+      "policyGain": 0,
+      "policyLoss": 0,
+      "noon": {
+        "exact": 110,
+        "within": 355,
+        "peak": 2
+      },
+      "point": {
+        "exact": 91,
+        "within": 333,
+        "peak": 2
+      },
+      "physical": {
+        "exact": 361,
+        "within": 365,
+        "peak": 1
+      },
+      "servicePhysical": {
+        "exact": 89,
+        "within": 333,
+        "peak": 2
+      },
+      "datedPhysical": {
+        "exact": 69,
+        "within": 304,
+        "peak": 2
+      },
+      "noonPhysical": {
+        "exact": 322,
+        "within": 365,
+        "peak": 1
+      },
+      "offsets": {
+        "0": 365
+      }
+    },
+    {
+      "method": "algeria",
+      "id": 19,
+      "hash": "26d916b144b93dce3760e30030fd85caedd16d3e1a1d2773c45b48a3933ff8d9",
+      "localTimes": {
+        "09:01:01": 365
+      },
+      "dated": {
+        "exact": 302,
+        "within": 365,
+        "peak": 1
+      },
+      "estimated": 0,
+      "withinServiceRules": 0,
+      "remaining": 21,
+      "policyGain": 0,
+      "policyLoss": 0,
+      "noon": {
+        "exact": 108,
+        "within": 365,
+        "peak": 1
+      },
+      "point": {
+        "exact": 86,
+        "within": 344,
+        "peak": 2
+      },
+      "physical": {
+        "exact": 360,
+        "within": 365,
+        "peak": 1
+      },
+      "servicePhysical": {
+        "exact": 84,
+        "within": 343,
+        "peak": 2
+      },
+      "datedPhysical": {
+        "exact": 65,
+        "within": 299,
+        "peak": 2
+      },
+      "noonPhysical": {
+        "exact": 319,
+        "within": 365,
+        "peak": 1
+      },
+      "offsets": {
+        "0": 365
+      }
+    },
+    {
+      "method": "kemenag",
+      "id": 20,
+      "hash": "1418923d733a71a65fe7b34a8324053dbaab1eddf8cf8fab8f26370d1a6903f2",
+      "localTimes": {
+        "09:01:01": 365
+      },
+      "dated": {
+        "exact": 325,
+        "within": 365,
+        "peak": 1
+      },
+      "estimated": 0,
+      "withinServiceRules": 314,
+      "remaining": 1,
+      "policyGain": 317,
+      "policyLoss": 4,
+      "noon": {
+        "exact": 127,
+        "within": 362,
+        "peak": 2
+      },
+      "point": {
+        "exact": 0,
+        "within": 50,
+        "peak": 4
+      },
+      "physical": {
+        "exact": 362,
+        "within": 365,
+        "peak": 1
+      },
+      "servicePhysical": {
+        "exact": 123,
+        "within": 360,
+        "peak": 2
+      },
+      "datedPhysical": {
+        "exact": 101,
+        "within": 342,
+        "peak": 2
+      },
+      "noonPhysical": {
+        "exact": 357,
+        "within": 365,
+        "peak": 1
+      },
+      "offsets": {
+        "0": 365
+      }
+    },
+    {
+      "method": "morocco",
+      "id": 21,
+      "hash": "0b32e731f2f0e4035fee5f91928cddcc982827d756d701cec502e11b909f0980",
+      "localTimes": {
+        "09:01:01": 365
+      },
+      "dated": {
+        "exact": 309,
+        "within": 365,
+        "peak": 1
+      },
+      "estimated": 0,
+      "withinServiceRules": 2,
+      "remaining": 6,
+      "policyGain": 0,
+      "policyLoss": 0,
+      "noon": {
+        "exact": 129,
+        "within": 365,
+        "peak": 1
+      },
+      "point": {
+        "exact": 106,
+        "within": 357,
+        "peak": 2
+      },
+      "physical": {
+        "exact": 357,
+        "within": 365,
+        "peak": 1
+      },
+      "servicePhysical": {
+        "exact": 105,
+        "within": 358,
+        "peak": 2
+      },
+      "datedPhysical": {
+        "exact": 78,
+        "within": 329,
+        "peak": 2
+      },
+      "noonPhysical": {
+        "exact": 334,
+        "within": 365,
+        "peak": 1
+      },
+      "offsets": {
+        "0": 365
+      }
+    },
+    {
+      "method": "portugal",
+      "id": 22,
+      "hash": "631d89d4612b681d718fe205f78a7f563b7d539ef94489e1ad34fb601a7bce09",
+      "localTimes": {
+        "09:01:01": 365
+      },
+      "dated": {
+        "exact": 297,
+        "within": 365,
+        "peak": 1
+      },
+      "estimated": 0,
+      "withinServiceRules": 2,
+      "remaining": 18,
+      "policyGain": 0,
+      "policyLoss": 0,
+      "noon": {
+        "exact": 109,
+        "within": 362,
+        "peak": 2
+      },
+      "point": {
+        "exact": 90,
+        "within": 345,
+        "peak": 2
+      },
+      "physical": {
+        "exact": 362,
+        "within": 365,
+        "peak": 1
+      },
+      "servicePhysical": {
+        "exact": 91,
+        "within": 347,
+        "peak": 2
+      },
+      "datedPhysical": {
+        "exact": 73,
+        "within": 297,
+        "peak": 2
+      },
+      "noonPhysical": {
+        "exact": 332,
+        "within": 365,
+        "peak": 1
+      },
+      "offsets": {
+        "0": 365
+      }
+    },
+    {
+      "method": "jordan",
+      "id": 23,
+      "hash": "dc0600899394f31ce32e9cfe8b4ae1668975fb9cdea923b166d31f799a3b3d29",
+      "localTimes": {
+        "09:01:01": 365
+      },
+      "dated": {
+        "exact": 315,
+        "within": 365,
+        "peak": 1
+      },
+      "estimated": 0,
+      "withinServiceRules": 0,
+      "remaining": 10,
+      "policyGain": 0,
+      "policyLoss": 0,
+      "noon": {
+        "exact": 105,
+        "within": 365,
+        "peak": 1
+      },
+      "point": {
+        "exact": 90,
+        "within": 355,
+        "peak": 2
+      },
+      "physical": {
+        "exact": 359,
+        "within": 365,
+        "peak": 1
+      },
+      "servicePhysical": {
+        "exact": 90,
+        "within": 353,
+        "peak": 2
+      },
+      "datedPhysical": {
+        "exact": 71,
+        "within": 322,
+        "peak": 2
+      },
+      "noonPhysical": {
+        "exact": 338,
+        "within": 365,
+        "peak": 1
+      },
+      "offsets": {
+        "0": 365
+      }
+    }
+  ]
+}
