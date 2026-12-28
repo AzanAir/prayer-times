@@ -557,7 +557,7 @@ We compared archived [federal schedules](https://muftiwp.gov.my/ms/awam/perkhidm
 
 Each of the 120 event and calendar pairs exceeded 99%. The [December 2020 Labuan table](https://muftiwp.gov.my/images/falak/takwim/jadual-waktu-solat/Labuan/Jadual-Waktu-Solat-LBN-2020.pdf#page=13) shows Asr at 16:44 on December 28 between 15:44 and 15:45 on the adjacent dates. Both the zone calculation and an independent one-shadow model give 15:44. We counted that mismatch. The [2021 table](https://muftiwp.gov.my/images/falak/takwim/jadual-waktu-solat/Labuan/Jadual-Waktu-Solat-LBN-2021.pdf#page=3) repeats February 28 under a nonexistent February 29, which supplies no observation.
 
-The calculation gained 6,849 matches and kept all existing within-minute matches. Of the prior exact matches, 1,404 moved one minute. PyEphem 4.2.1 agreed within a minute on all 43,830 comparisons at the same candidate points. This validates the solar calculation under the chosen conventions. It cannot certify the authority’s coordinates.
+The calculation gained 6,847 matches and kept all existing within-minute matches. Of the prior exact matches, 1,404 moved one minute. PyEphem 4.2.1 agreed within a minute on all 43,830 comparisons at the same candidate points. This validates the solar calculation under the chosen conventions. It cannot certify the authority’s coordinates.
 
 ### Moscow calendar trial
 
@@ -995,3 +995,9 @@ node research/january-geometry.mjs test-data/private/swarm/paired6/diyanet-2027.
 ```
 
 Run `node research/longitude-window.mjs` for the four eligible sites with at least one original miss in the January noon comparison. The separate full-year scan tries 241 longitude displacements in 1/240° increments, equivalent to −120 through +120 seconds of solar time. It compares all 2,190 cells per location. The protected ranges require 362 matches per event without removing any prior one-minute matches. For 365 per event the minimum exact losses are six in Karazhar, three in Amangeldy and 290 in Namir. Pingxiang starts with no exact matches to lose. No fitted point enters the catalog.
+
+### Can one printed day explain Fajr?
+
+For each [Kingston](https://kingstonmuslims.ca/prayer-timings/) date, compare that row’s printed sunrise and Maghrib in UTC minutes from midnight with the unrounded horizon crossings for the stated solar date and the previous one, each relative to its own UTC midnight. Minimize the sum of absolute errors, keeping the stated date on ties. Reflect the selected evening −15° crossing about its solar transit and round upward. No earlier printed row or target Fajr enters the selection. The bounded version clips this minute to the whole minutes within 60 seconds of the library’s moving morning crossing on the stated date.
+
+Of 973 observed mornings, 761 matched within a minute by default, 908 with this reconstruction and 847 with the limit. The reconstruction gained 170 and lost 23, including 17 losses in 2025. It departed from the calculated morning crossing by over 60 seconds on 247 dates. The [Austin](https://austinmosque.org/wp-content/uploads/2024/01/Monthly-prayer-times-Feb-24-1.pdf) coordinate-bearing controls above gained nine matches across 297 mornings but displaced four exact matches. London and ICNA are separate controls. Ocean County lacks a sunrise column in this extract. These are repeated observations, not new coverage. This diagnostic needs an existing timetable and leaves ISNA unchanged.

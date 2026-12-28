@@ -496,7 +496,7 @@ function methodBreakdown(d){
 function groupStudies(){
  // Split the shared long-form panels at their existing link targets.
  for(const [panel,sections] of [
-  ["validation",{clockStudy:"diyanet",karachiStudy:"karachi",tehranYear:"tehran",kingLocation:"isna",austinStudy:"isna",minneapolisStudy:"isna",usStudy:"isna",dawnLimits:"isna",dawnStudy:"isna",kingPaper:"isna",lisbonStudy:"portugal",jakartaExtra:"kemenag",kelantanStudy:"jakim",myStudy:"jakim",malaysiaStudy:"jakim"}],
+  ["validation",{clockStudy:"diyanet",karachiStudy:"karachi",tehranYear:"tehran",kingLocation:"isna",austinStudy:"isna",minneapolisStudy:"isna",usStudy:"isna",dawnLimits:"isna",dawnStudy:"isna",kingPaper:"isna",kingHorizon:"isna",lisbonStudy:"portugal",jakartaExtra:"kemenag",kelantanStudy:"jakim",myStudy:"jakim",malaysiaStudy:"jakim"}],
   ["experiments",{dohaStudy:"qatar",singaporeStudy:"singapore",tunisStudy:"tunisia",moonOptions:"moonsighting",polarStudy:"moonsighting",allZones:"jakim"}]
  ]){
   let group;
@@ -818,6 +818,11 @@ function kingstonClocks(){
  const names={subset:t("Kingston · 749 again","Kingston · aynı 749 gün"),NJ:"Ocean County · 2025–27",London:"London, ON · 12/2026"};
  byId("kingFree").innerHTML=table("ISNA · Fajr",[t("Sample","Örneklem"),t("Default","Varsayılan"),t("Same date","Aynı gün"),t("Lost","Kayıp"),t("Previous day in summer time","Yaz saatinde önceki gün"),t("Lost","Kayıp"),t("Delay only","Yalnız geciktirme"),t("Lost","Kayıp")],
   Object.entries(columns.free.rows).map(([id,r])=>[names[id]||"Kingston · "+id,r.raw.within+"/"+r.days,r.same.within+"/"+r.days,r.same.loss,r.summer.within+"/"+r.days,r.summer.loss,r.later.within+"/"+r.days,r.later.loss]));
+ const horizonNames={london:"London, ON · 2026",icna:"ICNA",austin:"Austin · 2025",austin24:"Austin · 2024"};
+ byId("kingHorizonWindow").textContent=minuteLabel(minutes);
+ byId("kingHorizonTable").innerHTML=table("ISNA · Fajr",
+  t(["Sample","Default","Same sheet","Lost","Exact losses","60 s limit"],["Örneklem","Varsayılan","Aynı takvim","Kayıp","Birebir kayıp","60 sn sınırı"]),
+  Object.entries(columns.horizon).map(([id,r])=>[horizonNames[id]||"Kingston · "+id,r.raw.hits[minutes]+"/"+r.days,r.printed.hits[minutes]+"/"+r.days,r.printed.loss[minutes],r.printed.loss[0],r.bounded.hits[minutes]+"/"+r.days]));
  const {trials,control}=columns.rolling;
  byId("kingRollingWindow").textContent=minuteLabel(minutes);
  byId("kingRolling").innerHTML=table("ISNA · Fajr",[t("Sample","Örneklem"),t("Default","Varsayılan"),t("Forecast","Tahmin"),t("Lost","Kayıp"),t("Exact losses","Birebir kayıp"),t("60 s limit","60 sn sınırı")],
@@ -2040,6 +2045,13 @@ function researchPage(){
   '</p><p>'+t("We removed all calendar inputs and rounded the reflected time up. In 2025 using the preceding date during daylight saving time worked best. In 2024 and 2026 the same date worked better. The calendars still name ISNA 15°. We found no confirmation of a formula change. Losses count previously matching dates that moved outside one minute. The 749 dates are a subset.",
   "Takvimden saat almadan yansıtılan vakti yukarı yuvarladık. 2025’te yaz saatinde önceki günü kullanmak, 2024 ve 2026’da aynı günü kullanmak daha iyi sonuç verdi. Takvimlerde yine ISNA 15° yazıyor. Formülün değiştiğini doğrulayamadık. Kayıp, önceden bir dakika içinde kalan ve denemede sınırı aşan gün sayısıdır. 749 gün yıllık satırların alt kümesidir.")+
   ' <a href="calendar/review/kingston-free.json">JSON</a></p><div id="kingFree"></div>'+
+  '<details id="kingHorizon"><summary>'+t("Can one printed day explain Fajr?","Tek günlük takvim imsak farkını açıklıyor mu?")+' · <span id="kingHorizonWindow"></span></summary><p>'+
+  t("We used only that day’s printed sunrise and Maghrib to choose which solar date fit better, the stated date or one day earlier. We reflected the evening 15° crossing around solar noon and rounded up. This requires a published timetable.",
+  "Yalnız o gün basılı olan güneş doğuşu ve akşam vaktine bakarak takvim tarihiyle bir önceki tarihten hangisinin daha iyi uyduğunu seçtik. Akşam 15° geçişini güneş öğlesine göre sabaha yansıtıp yukarı yuvarladık. Bu işlem için yayımlanmış bir takvim gerekiyor.")+
+  '</p><div id="kingHorizonTable"></div><p>'+
+  t("Within one minute, Kingston gained 170 matches and lost 23 across 973 mornings. The 60-second limit around the calculated morning crossing left 847 matches. All 297 Austin mornings with printed coordinates matched within one minute, but four exact matches moved. These dates overlap earlier studies and do not change the ISNA scores.",
+  "Kingston’da 973 sabahın 170’i bir dakika sınırına girdi, 23’ü sınırın dışına çıktı. Hesaplanan sabah geçişine 60 saniye sınırı koyunca 847 eşleşme kaldı. Austin’de koordinatları basılı 297 sabahın tamamı bir dakika içinde kaldı ama dört birebir eşleşme kayboldu. Bu tarihler önceki incelemelerle örtüşüyor ve ISNA puanını değiştirmiyor.")+
+  ' <a href="https://kingstonmuslims.ca/prayer-timings/">ISK</a> · <a href="#austinStudy">Austin</a> · <a href="calendar/review/kingston-horizon.json">JSON</a></p></details>'+
   '<h4>'+t("Forecast using earlier dates only","Yalnız önceki günlerle tahmin")+' · <span id="kingRollingWindow"></span></h4><p>'+
   t("The 973 mornings include the earlier 749 and the first week of each month. If both sunrise and sunset over the last seven available consecutive days fit the previous solar date better in UTC, we use that date for the reflection. A repeated pair at the spring clock change carries forward from the following day until daylight saving ends.",
   "973 sabah, önceki 749 gözlemi ve her ayın ilk haftasını kapsıyor. Geriye doğru en fazla yedi ardışık günde hem doğuş hem batış UTC olarak önceki güne daha yakınsa yansıtmayı o tarihle yapıyoruz. Yaz saatine geçişte iki saat de UTC olarak tekrarlanırsa ertesi günden yaz saati sonuna kadar önceki günü kullanıyoruz.")+
@@ -2153,7 +2165,7 @@ function researchPage(){
     "2026’daki 12 bölgeyi 2025’te de sınadık. 26.280 vaktin şehir hesabıyla 20.757’si, bölge açıkça seçildiğinde 26.278’i bir dakika içinde kaldı. PyEphem de aynı iki farkı buldu. Perlis’te 1 Mart sabahı kaynakta doğuştan sonra 18.23 görünüyor. 21 Mart doğuşu hesaptan üç dakika erken. İki farkı da koruduk. Aşağıdaki kontrollerde bazı günler tekrar yer alıyor.")+
   ' <a href="https://www.e-solat.gov.my/">e-Solat</a> · <a href="https://muftiwp.gov.my/images/falak/takwim/jadual-waktu-solat/Labuan/JADUAL-WAKTU-SOLAT-LBN-2025.pdf">Labuan</a> · <a href="calendar/review/malaysia-annual25.json">JSON</a></p><div id="annual25"></div>'+
   '<h4>'+t("15 more zones in 2025","2025’te 15 ek bölge")+'</h4><p>'+
-  t("Choose a code to calculate times for that zone. Thirteen e-Solat exports and two Selangor calendars give 32,849 matches within a minute out of 32,850. In SGR03, Asr on 16 September was two minutes later in print. The two tables together cover 27 distinct zones.",
+  t("Choose a code to calculate times for that zone. Thirteen e-Solat exports and two Selangor calendars give 32,847 matches within a minute out of 32,850. In SGR03, Asr on 16 September was two minutes later in print. The two tables together cover 27 distinct zones.",
     "Bölge hesabını açmak için bir kod seçin. 13 e-Solat takviminde ve Selangor’un iki cetvelinde 32.850 vaktin 32.849’u bir dakika içinde. 16 Eylül’de SGR03 ikindisi basılı cetvelde iki dakika daha geç. İki tablo birlikte 27 farklı bölgeyi kapsıyor.")+
   ' <a href="https://www.muftiselangor.gov.my/wp-content/uploads/2024/11/zon2-tahun2025.pdf">SGR02</a> · <a href="https://www.muftiselangor.gov.my/wp-content/uploads/2024/11/zon3-tahun2025.pdf">SGR03</a> · <a href="calendar/review/malaysia-extra25.json">JSON</a></p><div id="extra25"></div>'+
   '<details id="federalEarlyStudy"><summary>'+t("2014–17 · Kuala Lumpur and Putrajaya","2014–17 · Kuala Lumpur ve Putrajaya")+'</summary><p>'+

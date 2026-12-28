@@ -245,6 +245,7 @@ export function eventReport(labels){
  const kedahAsr=read("review/kedah-asr").map(r=>({...r,id:r.zone+"-"+r.year,days:r.trial[0],events:keys.map((_,i)=>i===3?r.trial:[0,0,0])}));
  const kedah=read("review/kedah").map(r=>({...r,id:r.zone+"-"+r.year,events:r.trial}));
  const kingColumns=read("review/kingston-columns");
+ kingColumns.horizon=read("review/kingston-horizon");
  kingColumns.rolling=read("review/kingston-rolling");
  kingColumns.free=read("review/kingston-free");
  const dawnRows=(rows,k)=>rows.map(r=>({...r,id:r.id??r.year,events:keys.map((_,i)=>i===0?r[k]:[0,0,0])}));

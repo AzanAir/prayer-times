@@ -520,3 +520,21 @@ test("Selangor whole-second agreements change dates in Klang even when totals ag
  const edge=h.misses.find(r=>r.date==="2027-03-28");
  assert.ok(edge.jplSeconds<60&&edge.ephemSeconds>60);
 });
+
+test("Same-row reconstruction keeps horizon losses and separate Austin controls visible",()=>{
+ const data=read("kingston-horizon");
+ const years=["2022","2024","2025","2026"].map(y=>data[y]);
+ const sum=fn=>years.reduce((n,r)=>n+fn(r),0);
+ assert.deepEqual([sum(r=>r.days),sum(r=>r.raw.hits[1]),sum(r=>r.printed.hits[1]),sum(r=>r.printed.loss[1]),
+  sum(r=>r.bounded.hits[1]),sum(r=>r.printed.far)],[973,761,908,23,847,247]);
+ assert.equal(data["2025"].printed.loss[1],17);
+ assert.deepEqual([data.austin24.printed.hits[1],data.austin.printed.hits[1]],[149,148]);
+ assert.equal(data.austin24.printed.loss[0]+data.austin.printed.loss[0],4);
+ for(const r of Object.values(data)){
+  assert.equal(r.bounded.far,0);
+  for(const key of ["raw","printed","bounded"])for(const [i,n] of r[key].hits.entries()){
+   assert.ok(n<=(r[key].hits[i+1]??r.days));
+   assert.ok(r[key].loss[i]<=r.raw.hits[i]);
+  }
+ }
+});
