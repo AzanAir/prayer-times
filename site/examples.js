@@ -214,12 +214,13 @@ const examples = [
     "policy": {
       "fajr": 18.2,
       "isha": 18.2,
+      "sunriseAdjustment": -3,
       "noonDelay": 3,
       "maghribDelay": 3
     },
     "times": [
       "05:44",
-      "07:17",
+      "07:14",
       "13:16",
       "16:34",
       "19:13",
@@ -230,16 +231,18 @@ const examples = [
   {
     "method": "jakim",
     "policy": {
-      "fajr": 20,
-      "isha": 18
+      "fajr": 18,
+      "isha": 18,
+      "directionalRounding": true,
+      "noonDelay": 1
     },
     "times": [
-      "05:34",
-      "07:17",
-      "13:13",
+      "05:45",
+      "07:16",
+      "13:15",
       "16:34",
-      "19:10",
-      "20:42"
+      "19:11",
+      "20:43"
     ],
     "hanafi": "17:24"
   },
@@ -279,29 +282,32 @@ const examples = [
     "method": "kemenag",
     "policy": {
       "fajr": 20,
-      "isha": 18
+      "isha": 18,
+      "directionalRounding": true,
+      "ikhtiyat": 2
     },
     "times": [
-      "05:34",
-      "07:17",
-      "13:13",
-      "16:34",
-      "19:10",
-      "20:42"
+      "05:37",
+      "07:14",
+      "13:16",
+      "16:36",
+      "19:13",
+      "20:45"
     ],
-    "hanafi": "17:24"
+    "hanafi": "17:26"
   },
   {
     "method": "morocco",
     "policy": {
       "fajr": 19,
       "isha": 17,
+      "sunriseAdjustment": -2,
       "noonDelay": 5,
       "maghribDelay": 5
     },
     "times": [
       "05:40",
-      "07:17",
+      "07:15",
       "13:18",
       "16:34",
       "19:15",

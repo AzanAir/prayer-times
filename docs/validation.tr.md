@@ -1,8 +1,16 @@
 # Sonuçları nasıl doğruladık?
 
+## Bölgesel hedef
+
+Her karşılaştırılabilir vakit bir gözlemdir. %99 için gereken sayı toplamın 0,99 ile çarpılıp yukarı yuvarlanmasıyla bulunur. Birebir, ±1 dakika ve altı vaktin birlikte tuttuğu günler ayrı ölçülür. Diyanet için otomatik seçilen Türkiye ve Almanya’da 107.310 vaktin 107.064’ü bir dakika içindeydi. Bu sayı 750 konumun tamamına ait değildir. Yerel takvim, yazılım ve astronomi karşılaştırmaları birbirine eklenmez.
+
 [English](validation.md) · [API](api.tr.md) · [Araştırma rehberi](https://github.com/AzanAir/prayer-times/blob/main/research/README.tr.md)
 
 `npm test` paketi derler ve dışarıya açılan işlevleri sınar. Testler 21 yöntemi, iki ikindi kuralını, Londra’daki PR 243 düzeltmesini, sabit süreleri, geçersiz girdileri, tarih değiştirme çizgisini, kesirli saat farklarını ve yaz saati geçişlerini kapsar. CI farklı sistem saat dilimlerinde çalışır.
+
+## Yayımlanmış takvimler
+
+[Takvim karşılaştırmaları](https://docs.azanair.com/accuracy?lang=tr) 21 standart yöntem ile deneysel Diyanet profilini kapsar. Vakitleri, tarihleri, takvimi yayımlayan kurumu ve ölçüm sayılarını görmek için yöntemi seçin. Eksik gözlemler oranlara girmez. Kaynaklar ve örneklem büyüklükleri farklı olduğundan yüzdelerle yöntemleri sıralamak yanıltıcı olur.
 
 ## Önceki hesap motoruyla karşılaştırma
 

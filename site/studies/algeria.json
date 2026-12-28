@@ -1,0 +1,49 @@
+{
+  "sources": [
+    {
+      "title": "معايير مواقيت الصلاة في الجزائر",
+      "by": "نسيم سخواني",
+      "year": "2019",
+      "url": "https://asjp.cerist.dz/en/downArticle/728/17/2/220114",
+      "kind": "paper",
+      "en": "The article gives solar depressions of 18° for Fajr and 17° for Isha in Algeria, matching AzanAir. It also describes adding three minutes to sea-level sunset to allow for differences in elevation within a city. The unreleased Algeria method applies this margin in Africa/Algiers unless another country is specified.",
+      "tr": "Makalede Cezayir için verilen 18° sabah ve 17° yatsı açıları AzanAir ile örtüşüyor. Yazar, şehir içindeki rakım farklarını hesaba katmak için deniz seviyesinde hesaplanan gün batımına üç dakika eklendiğini de belirtiyor. Yayımlanmamış Cezayir yönteminde başka bir ülke belirtilmedikçe Africa/Algiers saat diliminde bu pay uygulanıyor."
+    },
+    {
+      "title": "البيان رقم 13",
+      "by": "اللجنة الوزارية للفتوى",
+      "year": "2020",
+      "url": "https://asjp.cerist.dz/en/downArticle/728/18/2/151646#page=29",
+      "kind": "institution",
+      "en": "Responding to claims that dawn came 20 to 30 minutes after the published time, Algeria’s ministerial fatwa committee reaffirmed the 18° Fajr criterion used by AzanAir. The committee discusses the difficulty of seeing dawn under artificial lighting.",
+      "tr": "Fecrin takvimdeki vakitten 20 ila 30 dakika sonra doğduğu iddiasını değerlendiren Cezayir Bakanlık Fetva Komisyonu, AzanAir’in de kullandığı 18° sabah vakti açısını teyit etti. Komisyon, yapay aydınlatmanın fecri görmeyi zorlaştırdığına da dikkat çekiyor."
+    }
+  ],
+  "en": "The Algeria and Muslim World League methods share twilight angles. In Africa/Algiers the new Algeria calculation adds three minutes to Maghrib for the local convention. Elsewhere it retains sunset by default. This is a fixed allowance for differences in elevation within a city. No site elevation is measured.",
+  "tr": "Cezayir ve Dünya İslam Birliği yöntemlerinin tan açıları aynı. Yeni Cezayir hesabı Africa/Algiers saat diliminde yerel uygulama gereği akşama üç dakika ekliyor. Diğer yerlerde varsayılan olarak gün batımını koruyor. Şehir içi yükseklik farkları için sabit pay kullanılıyor. Noktanın rakımı ölçülmüyor.",
+  "origin": {
+    "authority": {
+      "en": "Algeria’s ministerial fatwa committee defended the 18° dawn criterion. A study of Algerian timekeeping documents the 17° Isha convention. These sources do not date the original adoption of both angles.",
+      "tr": "Cezayir’de bakanlığa bağlı fetva kurulu sabah için 18° ölçütünü savundu. Cezayir’de vakit hesabını inceleyen çalışma yatsı için 17° kullanımını belgeliyor. İki açının ilk kez hangi tarihte birlikte kabul edildiği bu kaynaklardan anlaşılmıyor.",
+      "refs": [
+        2,
+        1
+      ]
+    },
+    "rationale": {
+      "en": "The committee addressed reports that dawn appeared later than the calendar. It explained that artificial lighting can mask the first light. Its defence of 18° does not explain the choice of 17° in the evening.",
+      "tr": "Kurul, fecrin takvimden daha geç görüldüğü itirazlarını ele aldı. Yapay aydınlatmanın ilk ışığı görmeyi güçleştirdiğini açıkladı. Sabah için 18°’yi savunan bu gerekçe, yatsıdaki 17° seçimini açıklamıyor.",
+      "refs": [
+        2
+      ]
+    },
+    "scope": {
+      "en": "The evidence concerns Algeria. Outside Algeria the profile reproduces the angle pair where the crossings occur. Check local sunset allowances separately, even in cities that use the same angles.",
+      "tr": "Belgeler Cezayir uygulamasını ele alıyor. Başka ülkelerde gerekli açılar oluşuyorsa aynı açılarla hesap yapılabilir. Aynı açıları kullanan şehirlerde bile gün batımına eklenen süreyi yerel takvimden ayrıca kontrol etmek gerekir.",
+      "refs": [
+        1,
+        2
+      ]
+    }
+  }
+}

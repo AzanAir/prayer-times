@@ -1,0 +1,98 @@
+{
+  "sources": [
+    {
+      "title": "Kriteria Waktu Subuh -20 Derajat Benar Secara Fikih dan Sains",
+      "by": "Kementerian Agama Republik Indonesia",
+      "year": "2020",
+      "url": "https://sulteng.kemenag.go.id/berita/66jl/kriteria-waktu-subuh-20-derajat-benar-secara-fikih-dan-sains",
+      "kind": "institution",
+      "en": "The ministry cited dawn observations in Labuan Bajo and Banyuwangi when explaining why it used 20° below the horizon for Fajr. AzanAir uses that morning angle. The statement addresses Fajr alone.",
+      "tr": "Endonezya Din İşleri Bakanlığı, sabah namazı için Güneş’in ufkun 20° altında olduğu anı esas almasını Labuan Bajo ve Banyuwangi’deki fecir gözlemlerine dayandırıyor. AzanAir de sabah vakti için aynı açıyı kullanıyor. Açıklama yalnızca sabah namazını ele alıyor."
+    },
+    {
+      "title": "Kajian Perangkat Hisab Rukyat Nusantara (Rubu’ Mujayyab dan Astrolabe dalam Hisab Awal Waktu Salat)",
+      "by": "Moelki Fahmi Ardliansyah",
+      "year": "2015",
+      "url": "https://jurnalbimasislam.kemenag.go.id/index.php/jbi/article/download/166/114#page=15",
+      "kind": "paper",
+      "en": "On page 15, Ardliansyah uses the astrolabe’s 18° twilight line for Isha. For Fajr he describes the 20° convention common in Indonesia and subtracts eight minutes from the instrument’s morning reading at 18°.",
+      "tr": "Ardliansyah, 15. sayfada yatsı için usturlabın 18° alacakaranlık çizgisini kullanıyor. Sabah vakti için Endonezya’da yaygın olan 20° ölçütünü açıklıyor ve aletin 18° çizgisinde okunan sabah saatinden sekiz dakika çıkarıyor."
+    },
+    {
+      "title": "Identifying the Shadiq Dawn Appearance Using the Sky Quality Meter in Medan City from 2017-2023",
+      "by": "Marataon Ritonga, Arwin Juli Rakhmadi, Hariyadi Putraga, Muhammad Hidayat, Abu Yazid Raisal",
+      "year": "2025",
+      "url": "https://jurnal.umsu.ac.id/index.php/insis/article/view/23372",
+      "kind": "paper",
+      "en": "Using sky brightness measurements from Medan in 2017–2023, the authors identified true dawn when the Sun was 11° to 14° below the horizon. That is later than AzanAir’s 20° crossing, and the study covers one city.",
+      "tr": "Araştırmacılar, Medan’da 2017–2023 yıllarında ölçülen gökyüzü parlaklığına göre fecr-i sadıkın Güneş ufkun 11° ila 14° altındayken belirdiğini bildiriyor. Bu, AzanAir’in esas aldığı 20° eşiğinden daha geç bir ana karşılık geliyor. Çalışma tek bir şehri kapsıyor."
+    },
+    {
+      "title": "Kemenag Jelaskan Fakta Ilmiah dan Fikih di Balik Penetapan Waktu Subuh Indonesia",
+      "by": "Ditjen Bimas Islam · Kementerian Agama Republik Indonesia",
+      "year": "2025",
+      "url": "https://bimasislam.kemenag.go.id/artikel/kemenag-jelaskan-fakta-ilmiah-dan-fikih-di-balik-penetapan-waktu-subuh-indonesia",
+      "kind": "institution",
+      "en": "The ministry reports repeated sightings of horizontal dawn light at solar depressions of 19° to 20° at several sites. It also acknowledges that other researchers report different angles.",
+      "tr": "Bakanlık, birkaç noktada Güneş ufkun 19° ila 20° altındayken yatay tan aydınlığının tekrar tekrar görüldüğünü belirtiyor. Başka araştırmacıların farklı açılar bildirdiğini de aktarıyor."
+    },
+    {
+      "title": "Southeast Asian calculation methods · Swift 057c9d1",
+      "by": "Batoul Apps",
+      "year": "2026",
+      "url": "https://github.com/batoulapps/Adhan/blob/3636315555304e133e0c7d110974f2a4156284a3/References/Decisions.md",
+      "kind": "technical",
+      "en": "Swift revision 057c9d1 uses a 1° evening depression and distinct minute adjustments. AzanAir uses the 50′ sunset and applies the handbook’s two-minute prayer margin.",
+      "tr": "Swift’in 057c9d1 sürümü akşam için 1° ve vakte göre değişen dakika düzeltmeleri kullanıyor. AzanAir gün batımında 50′ değerini ve kılavuzdaki iki dakikalık ihtiyatı uyguluyor."
+    },
+    {
+      "title": "Jakarta · 2026",
+      "by": "Batoul Apps",
+      "year": "2026",
+      "url": "https://github.com/batoulapps/Adhan/blob/3636315555304e133e0c7d110974f2a4156284a3/References/Indonesia/README.md",
+      "kind": "technical",
+      "en": "We compared all six times for 365 days in 2026 at 6.1751° S, 106.8272° E. Of 2,190 values, 2,189 were within one minute of the transcribed Kemenag timetable. Dhuhr on 21 March was two minutes early.",
+      "tr": "2026’da 6,1751° güney, 106,8272° doğu noktasında 365 gün boyunca altı vakti karşılaştırdık. 2.190 vaktin 2.189’u aktarılan Kemenag takviminden en fazla bir dakika saptı. 21 Mart’ta öğle iki dakika erken çıktı."
+    },
+    {
+      "by": "Kementerian Agama Republik Indonesia",
+      "title": "Buku Saku Hisab Rukyat · pp. 82–84",
+      "year": "2013",
+      "url": "https://simbi.kemenag.go.id/eliterasi/storage/perpustakaan/slims/repository/03f85417caf65e123a2d5f552fdd0102.pdf#page=92",
+      "en": "Section C.5 rounds prayer times up and adds two minutes. Sunrise is rounded down and moved two minutes earlier. AzanAir adopts these margins. The handbook also models horizon dip, while the profile keeps fixed 20° and 18° angles at zero observer height.",
+      "tr": "C.5 bölümünde namaz vakitleri yukarı yuvarlanıp iki dakika ekleniyor. Doğuş aşağı yuvarlanıp iki dakika geri alınıyor. AzanAir bu ihtiyat kuralını uyguluyor. Kitap ufuk alçalmasını da hesaba katıyor. Profil ise gözlemci yüksekliğini sıfır alıp 20° ve 18° açılarını koruyor.",
+      "kind": "institution"
+    }
+  ],
+  "en": "AzanAir calculates Fajr at 20° and Isha at 18° below the horizon. It uses the morning angle directly, so the eight-minute correction in the astrolabe example would count the difference twice. The Medan measurements concern dawn alone. The separate imsak field remains an AzanAir reminder ten minutes before the adjusted Fajr. One city cannot establish nationwide agreement.",
+  "tr": "AzanAir sabah vaktini Güneş ufkun 20° altındayken, yatsıyı 18° altındayken hesaplar. Sabah hesabında doğrudan 20° kullanıldığı için usturlap örneğindeki sekiz dakikayı bir kez daha çıkarmak aynı farkı iki kez hesaba katmak olur. Medan’daki ölçümler yalnızca tan vaktini kapsıyor. Ayrı imsak alanı, düzeltilmiş sabah vaktinden on dakika önceki AzanAir hatırlatmasıdır. Tek şehirden ülke geneli için uyum sonucu çıkarılamaz.",
+  "origin": {
+    "authority": {
+      "en": "Indonesia’s Ministry of Religious Affairs says its astronomy team agreed on 20° for Fajr in the national timetable. Ardliansyah documents 18° for Isha. The original decision on the evening angle remains unclear.",
+      "tr": "Endonezya Din İşleri Bakanlığı, astronomi ekibinin ülke takviminde sabah için 20° üzerinde uzlaştığını bildiriyor. Ardliansyah yatsı için 18° kullanıldığını gösteriyor. Yatsı açısını ilk kimin belirlediği belirsiz.",
+      "refs": [
+        1,
+        2,
+        4
+      ]
+    },
+    "rationale": {
+      "en": "The ministry looked for a band of light spreading across the eastern horizon and growing brighter. Its observers repeatedly saw this sign at 19° to 20° below the horizon. For Isha, the astrolabe method uses the western twilight line at 18°.",
+      "tr": "Bakanlık doğu ufkunda yatay olarak yayılan ve giderek parlaklaşan aydınlığı esas aldı. Gözlemcileri bu belirtiyi Güneş ufkun 19° ila 20° altındayken birçok kez gördü. Usturlapla yatsı hesabında ise batıdaki 18° alacakaranlık çizgisi kullanılıyor.",
+      "refs": [
+        2,
+        4,
+        7
+      ]
+    },
+    "scope": {
+      "en": "The ministry sought a common timetable for Indonesia. Even within the country, the Medan study reported dawn at 11° to 14°. Applying the Indonesian criterion abroad calls for checking local observations.",
+      "tr": "Bakanlık Endonezya için ortak bir takvim oluşturmayı amaçladı. Ülke içinde bile Medan araştırması tanın 11° ila 14° arasında belirdiğini bildiriyor. Bu ölçütü başka bir ülkede kullanırken yerel gözlemlerle karşılaştırmak gerekir.",
+      "refs": [
+        3,
+        4,
+        6
+      ]
+    }
+  }
+}

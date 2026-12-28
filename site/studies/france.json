@@ -1,0 +1,69 @@
+{
+  "sources": [
+    {
+      "title": "Pourquoi le 12e degré de latitude pour déterminer l’horaire du Ichaa et du Soubh ?",
+      "by": "Dar al-Fatwa de l’UOIF (Saphirnews)",
+      "year": "2012",
+      "url": "https://www.saphirnews.com/Pourquoi-le-12e-degre-de-latitude-pour-determiner-l-horaire-du-Ichaa-et-du-Soubh_a14908.html",
+      "kind": "institution",
+      "en": "In a statement published on 27 July 2012, the UOIF’s Dar al-Fatwa credits Faysal Mawlawi with initiating the discussion of 12°. It reports a majority vote in 1994 and explains why the UOIF favoured this angle while acknowledging the 18° alternative.",
+      "tr": "UOIF’in fetva kurulu, 27 Temmuz 2012’de yayımlanan açıklamasında 12° önerisini tartışmaya açan kişinin Faysal Mevlevî olduğunu belirtiyor. Kurul, 1994’teki çoğunluk kararını ve UOIF’in 12° tercihinin gerekçelerini anlatıyor. Ayrıca 18° seçeneğine de yer veriyor."
+    },
+    {
+      "title": "How should the times of Fajr and Isha be calculated?",
+      "by": "Fiqh Council of North America",
+      "year": "2021",
+      "url": "https://fiqhcouncil.org/the-suggested-calculation-method-for-fajr-and-isha/",
+      "kind": "institution",
+      "en": "The council’s comparison table attributes 12° for both Fajr and Isha to the Union des Organisations Islamiques de France. AzanAir uses this pair in its France preset. The council’s own recommendations concern the United States and Canada.",
+      "tr": "Konseyin karşılaştırma tablosuna göre Union des Organisations Islamiques de France, sabah ve yatsı için 12° kullanıyor. AzanAir’ın Fransa seçeneğinde de her iki açı 12°. Konseyin kendi tavsiyeleri ise ABD ve Kanada’yı kapsıyor."
+    },
+    {
+      "title": "Les temps des prières",
+      "by": "Mostafa Brahami",
+      "year": "2020",
+      "url": "https://www.ujm.fr/wp-content/uploads/2020/04/Temps-prieres_-Presentation_2020_B.pdf#page=58",
+      "kind": "technical",
+      "en": "In Brahami’s Marseille example, Fajr falls 59 minutes later at AzanAir’s 12° setting than at 18°. The table compares calculations for a single example, so the gap cannot be applied as a fixed correction throughout the year. On page 69, Brahami himself favours 16.5° for Fajr below 49° N.",
+      "tr": "Brahami’nin Marsilya örneğinde AzanAir’ın kullandığı 12° ile hesaplanan sabah, 18° ile hesaplanandan 59 dakika sonraya denk geliyor. Tablodaki bu fark tek bir örneğe ait olduğu için yıl boyunca sabit bir düzeltme olarak kullanılamaz. Brahami, 69. sayfada 49° kuzey enleminin güneyinde sabah için 16,5°’yi öneriyor."
+    },
+    {
+      "title": "Prayer Times Library 1.0.29 · src/PrayerTimes/Method.php",
+      "by": "Islamic Network",
+      "year": "2024",
+      "url": "https://packagist.org/packages/islamic-network/prayer-times#1.0.29",
+      "kind": "technical",
+      "en": "In the PHP library used by AlAdhan, METHOD_FRANCE (12) specifies 12° for each twilight. The number in parentheses identifies the preset. The UOIF statement explains the choice of angle.",
+      "tr": "AlAdhan’ın PHP kütüphanesinde METHOD_FRANCE kaydının kimliği 12. Sabah ve yatsı açıları ayrı alanlarda 12° olarak tanımlı. Açının tercih gerekçesi UOIF açıklamasında yer alıyor."
+    }
+  ],
+  "en": "Where both angles occur, using 12° instead of 18° moves Fajr later and Isha earlier. The difference in minutes depends on the date and latitude. When comparing a local timetable with AzanAir, check which angle it uses for each prayer and how it handles short nights.",
+  "tr": "Güneş’in her iki açıya da ulaştığı gecelerde 18° yerine 12° kullanıldığında sabah vakti daha geç, yatsı daha erken olur. Aradaki dakika farkı tarihe ve enleme göre değişir. Yerel bir takvimi AzanAir ile karşılaştırırken her vakit için hangi açıyı kullandığını ve kısa gecelerde nasıl hesap yaptığını kontrol edin.",
+  "origin": {
+    "authority": {
+      "en": "According to the Union des Organisations Islamiques de France (UOIF), a majority at its 1994 conference in Château-Chinon backed 12° for Fajr and Isha. The UOIF’s fatwa committee recounted the vote in 2012.",
+      "tr": "Fransa İslami Kuruluşlar Birliğinin (UOIF) aktardığına göre, 1994’te Château-Chinon’da düzenlediği toplantıda katılımcıların çoğu sabah ve yatsı için 12° kullanılmasını destekledi. Birliğin fetva kurulu oylamayı 2012 tarihli açıklamasında anlattı.",
+      "refs": [
+        1,
+        2
+      ]
+    },
+    "rationale": {
+      "en": "On short summer nights in northern France, the Sun can reach 12° below the horizon without reaching 18°. The UOIF wanted one rule it could use all year and a longer interval for rest between Isha and Fajr.",
+      "tr": "Kuzey Fransa’nın kısa yaz gecelerinde Güneş ufkun 12° altına inebildiği hâlde 18°’ye ulaşamayabilir. UOIF, yıl boyunca aynı kuralı kullanmayı ve yatsı ile sabah namazı arasında dinlenmeye daha çok zaman bırakmayı amaçladı.",
+      "refs": [
+        1,
+        3
+      ]
+    },
+    "scope": {
+      "en": "The UOIF recommended this timetable for Muslims in France and acknowledged that some prefer 18°. The France preset follows the UOIF’s angles. Local timetables may use other angles or special summer rules.",
+      "tr": "UOIF bu takvimi Fransa’daki Müslümanlara önerdi ve 18°’yi tercih edenlerin de olduğunu belirtti. AzanAir’ın Fransa seçeneği UOIF’in açılarını kullanıyor. Yerel takvimler farklı açılar veya yaza özgü kurallar uygulayabilir.",
+      "refs": [
+        1,
+        2,
+        3
+      ]
+    }
+  }
+}

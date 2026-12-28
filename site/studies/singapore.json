@@ -1,0 +1,80 @@
+{
+  "sources": [
+    {
+      "title": "Prayer Times for Singapore Year 2026",
+      "by": "Majlis Ugama Islam Singapura (MUIS)",
+      "year": "2026",
+      "url": "https://isomer-user-content.by.gov.sg/48/f989baef-c5eb-440e-b3bb-874626a0664e/Prayer%20timetable%202026.pdf",
+      "kind": "institution",
+      "en": "On 1 January 2026 (05:44, 07:08, 19:11, 20:25), the MUIS timetable places Subuh 84 minutes before sunrise and Isyak 74 minutes after Maghrib. These intervals provide a check on AzanAir’s results for that date, but the table gives no rounding rule.",
+      "tr": "MUIS takviminde 1 Ocak 2026’da (05.44, 07.08, 19.11, 20.25) sabah namazı vakti (Subuh) güneşin doğuşundan 84 dakika önce, yatsı (Isyak) ise akşam namazı vaktinden 74 dakika sonra başlıyor. Bu süreler AzanAir’in o günkü sonuçlarıyla karşılaştırılabilir. Takvimde yuvarlama kuralı belirtilmiyor."
+    },
+    {
+      "title": "Tracing the Concept of Fajr in the Islam Mosaic and Modern Science",
+      "by": "Susiknan Azhari",
+      "year": "2018",
+      "url": "https://journal2.uinjkt.ac.id/index.php/ahkam/article/viewFile/9819/5260#page=16",
+      "kind": "paper",
+      "en": "Azhari lists Singapore among the countries using a 20° solar depression for Fajr, the same angle AzanAir uses. Table 5 compares published times for 12 November 2017 and provides no local observations of dawn in Singapore.",
+      "tr": "Azhari, sabah namazı için Güneş’in ufkun 20° altında olmasını esas alan ülkeler arasında Singapur’u da sayıyor. AzanAir de aynı açıyı kullanıyor. Tablo 5, 12 Kasım 2017 için yayımlanan vakitleri karşılaştırıyor ancak Singapur’da yapılmış bir tan yeri gözlemi sunmuyor.",
+      "doi": "10.15408/ajis.v18i1.9819",
+      "journal": "AHKAM 18(1)"
+    },
+    {
+      "title": "Adhan Kotlin Multiplatform",
+      "by": "Batoul Apps",
+      "year": "",
+      "url": "https://github.com/batoulapps/adhan-kotlin#calculationmethod",
+      "kind": "technical",
+      "en": "Adhan Kotlin documents 20° for Fajr and 18° for Isha in its Singapore method. This confirms that the two libraries share the same angles but leaves open how MUIS derives its published times.",
+      "tr": "Adhan Kotlin’in Singapur yönteminde sabah namazı için 20°, yatsı için 18° belirtiliyor. İki kütüphane aynı açıları kullanıyor ancak bu bilgi MUIS’in takvimdeki vakitleri nasıl hesapladığını açıklamıyor."
+    },
+    {
+      "title": "Southeast Asian calculation methods · Swift 057c9d1",
+      "by": "Batoul Apps",
+      "year": "2026",
+      "url": "https://github.com/batoulapps/Adhan/blob/3636315555304e133e0c7d110974f2a4156284a3/References/Decisions.md",
+      "kind": "technical",
+      "en": "Swift revision 057c9d1 uses 20° and 18°, adds one minute at noon and rounds up. AzanAir uses the same angles with nearest-minute rounding and no noon adjustment. The software choices do not establish MUIS policy.",
+      "tr": "Swift’in 057c9d1 sürümü 20° ve 18° kullanıyor, öğleye bir dakika ekliyor ve zamanları yukarı yuvarlıyor. AzanAir aynı açılarla en yakın dakikaya yuvarlıyor ve öğleye süre eklemiyor. MUIS’in kuralı bu yazılım tercihlerinden çıkarılamaz."
+    },
+    {
+      "title": "CalculationMethod.Singapore",
+      "by": "Batoul Apps",
+      "year": "",
+      "kind": "technical",
+      "url": "https://github.com/batoulapps/adhan-js/blob/42f9e64c00b32866485fad369bb74edf4e03674b/src/CalculationMethod.ts#L73-L78",
+      "en": "The JavaScript implementation specifies upward rounding and one additional minute at Dhuhr. These are software choices. The MUIS timetable alone cannot identify its algorithm.",
+      "tr": "JavaScript uygulaması yukarı yuvarlama ve öğleye bir dakika ekleme kuralını tanımlıyor. Bunlar yazılım tercihleri. MUIS takvimi tek başına kurumun algoritmasını göstermiyor."
+    }
+  ],
+  "en": "For 1 January 2026 at 1.3521° N, 103.8198° E, AzanAir’s Singapore profile reproduces both intervals in the MUIS timetable, yet Fajr and Isha each fall one minute earlier. Switching to the Karachi profile at the same point moves Fajr nine minutes later because the morning angle changes from 20° to 18°. Isha stays the same because both profiles use 18° in the evening. A single day cannot establish a year-round correction. The separate preview uses the Adhan JS rounding convention. The three-year comparison above uses the catalog point.",
+  "tr": "1 Ocak 2026’da 1,3521° kuzey ve 103,8198° doğu koordinatlarında AzanAir’in Singapur profiliyle hesaplanan iki süre de MUIS takvimindekiyle aynı olsa da sabah ve yatsı vakitleri birer dakika erken çıkıyor. Aynı noktada Karaçi profiline geçince sabah vakti açısı 20°’den 18°’ye düştüğü için sabah namazı vakti dokuz dakika ileri kayıyor. Her iki profil de yatsıda 18° kullandığından yatsı vakti değişmiyor. Tek günlük karşılaştırmadan bütün yıl için geçerli bir düzeltme çıkarılamaz. Ayrı önizleme Adhan JS yuvarlama kuralını kullanıyor. Yukarıdaki üç yıllık karşılaştırmada katalog noktası kullanıldı.",
+  "origin": {
+    "authority": {
+      "en": "The Islamic Religious Council of Singapore (MUIS) publishes the local timetable. Azhari documents the 20° dawn convention. The 20° and 18° pair appears in Adhan Kotlin. The timetable does not identify a vote or decree adopting this precise pair.",
+      "tr": "Singapur İslam Din Konseyi (MUIS) yerel takvimi yayımlıyor. Azhari 20° sabah uygulamasını belgeliyor. 20° ve 18° birlikte Adhan Kotlin belgelerinde yer alıyor. Takvimde bu iki açıyı kabul eden bir oylama veya karar belirtilmiyor.",
+      "refs": [
+        1,
+        2,
+        3
+      ]
+    },
+    "rationale": {
+      "en": "A 20° depression marks an earlier morning crossing than 18° in Singapore. The published times let us test the resulting interval, but they do not tell us why MUIS chose its parameters or how it rounds each time.",
+      "tr": "Singapur’da sabah 20° eşiğine 18°’den önce ulaşılır. Yayımlanan vakitler aradaki süreyi sınamaya imkân verir. MUIS’in hangi gerekçeyle parametre seçtiği veya vakitleri nasıl yuvarladığı bu tablodan anlaşılamaz.",
+      "refs": [
+        1,
+        2
+      ]
+    },
+    "scope": {
+      "en": "The MUIS timetable covers Singapore. Near the equator, both crossings normally occur throughout the year. At higher latitudes, the 20° crossing may disappear in summer. A substituted time there requires a local decision on estimation.",
+      "tr": "MUIS takvimi Singapur içindir. Ekvator yakınında iki eşik de normalde yıl boyunca oluşur. İleri enlemlerde yazın 20° eşiği kaybolabilir. Bu durumda hangi takdir kuralının kullanılacağı yerel olarak belirlenmelidir.",
+      "refs": [
+        1,
+        3
+      ]
+    }
+  }
+}

@@ -1,0 +1,452 @@
+{
+  "change": [
+    {
+      "n": 6513,
+      "base": 4707,
+      "preview": 5578,
+      "better": 989,
+      "worse": 10,
+      "lost": 0
+    },
+    {
+      "n": 5922,
+      "base": 5260,
+      "preview": 5557,
+      "better": 408,
+      "worse": 0,
+      "lost": 0
+    },
+    {
+      "n": 7665,
+      "base": 7665,
+      "preview": 7665,
+      "better": 0,
+      "worse": 0,
+      "lost": 0
+    },
+    {
+      "n": 7665,
+      "base": 5637,
+      "preview": 6725,
+      "better": 1150,
+      "worse": 4,
+      "lost": 0
+    },
+    {
+      "n": 5920,
+      "base": 5231,
+      "preview": 5519,
+      "better": 409,
+      "worse": 0,
+      "lost": 0
+    },
+    {
+      "n": 6508,
+      "base": 5333,
+      "preview": 6214,
+      "better": 981,
+      "worse": 18,
+      "lost": 0
+    }
+  ],
+  "annual": [
+    {
+      "n": 6513,
+      "base": 4720,
+      "preview": 5578,
+      "better": 975,
+      "worse": 10,
+      "lost": 0
+    },
+    {
+      "n": 5922,
+      "base": 5274,
+      "preview": 5557,
+      "better": 394,
+      "worse": 0,
+      "lost": 0
+    },
+    {
+      "n": 7665,
+      "base": 0,
+      "preview": 7665,
+      "better": 7665,
+      "worse": 0,
+      "lost": 0
+    },
+    {
+      "n": 7665,
+      "base": 5649,
+      "preview": 6725,
+      "better": 1209,
+      "worse": 63,
+      "lost": 26
+    },
+    {
+      "n": 5920,
+      "base": 133,
+      "preview": 5519,
+      "better": 5764,
+      "worse": 156,
+      "lost": 133
+    },
+    {
+      "n": 6508,
+      "base": 1443,
+      "preview": 6214,
+      "better": 4894,
+      "worse": 156,
+      "lost": 0
+    }
+  ],
+  "sixty": [
+    {
+      "n": 2312,
+      "base": 1516,
+      "preview": 0,
+      "better": 12,
+      "worse": 2300,
+      "lost": 1516
+    },
+    {
+      "n": 0,
+      "base": 0,
+      "preview": 0,
+      "better": 0,
+      "worse": 0,
+      "lost": 0
+    },
+    {
+      "n": 0,
+      "base": 0,
+      "preview": 0,
+      "better": 0,
+      "worse": 0,
+      "lost": 0
+    },
+    {
+      "n": 0,
+      "base": 0,
+      "preview": 0,
+      "better": 0,
+      "worse": 0,
+      "lost": 0
+    },
+    {
+      "n": 0,
+      "base": 0,
+      "preview": 0,
+      "better": 0,
+      "worse": 0,
+      "lost": 0
+    },
+    {
+      "n": 2312,
+      "base": 2133,
+      "preview": 0,
+      "better": 42,
+      "worse": 2270,
+      "lost": 2133
+    }
+  ],
+  "localHorizon": [
+    {
+      "n": 410,
+      "base": 0,
+      "preview": 284,
+      "better": 402,
+      "worse": 8,
+      "lost": 0
+    },
+    {
+      "n": 408,
+      "base": 0,
+      "preview": 297,
+      "better": 408,
+      "worse": 0,
+      "lost": 0
+    },
+    {
+      "n": 410,
+      "base": 410,
+      "preview": 410,
+      "better": 0,
+      "worse": 0,
+      "lost": 0
+    },
+    {
+      "n": 410,
+      "base": 47,
+      "preview": 47,
+      "better": 0,
+      "worse": 0,
+      "lost": 0
+    },
+    {
+      "n": 409,
+      "base": 0,
+      "preview": 288,
+      "better": 409,
+      "worse": 0,
+      "lost": 0
+    },
+    {
+      "n": 410,
+      "base": 0,
+      "preview": 295,
+      "better": 395,
+      "worse": 15,
+      "lost": 0
+    }
+  ],
+  "shadow": [
+    {
+      "n": 0,
+      "base": 0,
+      "preview": 0,
+      "better": 0,
+      "worse": 0,
+      "lost": 0
+    },
+    {
+      "n": 0,
+      "base": 0,
+      "preview": 0,
+      "better": 0,
+      "worse": 0,
+      "lost": 0
+    },
+    {
+      "n": 0,
+      "base": 0,
+      "preview": 0,
+      "better": 0,
+      "worse": 0,
+      "lost": 0
+    },
+    {
+      "n": 1175,
+      "base": 82,
+      "preview": 1170,
+      "better": 1150,
+      "worse": 4,
+      "lost": 0
+    },
+    {
+      "n": 0,
+      "base": 0,
+      "preview": 0,
+      "better": 0,
+      "worse": 0,
+      "lost": 0
+    },
+    {
+      "n": 0,
+      "base": 0,
+      "preview": 0,
+      "better": 0,
+      "worse": 0,
+      "lost": 0
+    }
+  ],
+  "moved": [
+    {
+      "n": 118,
+      "base": 13,
+      "preview": 102,
+      "better": 103,
+      "worse": 1,
+      "lost": 0
+    },
+    {
+      "n": 59,
+      "base": 14,
+      "preview": 47,
+      "better": 45,
+      "worse": 0,
+      "lost": 0
+    },
+    {
+      "n": 118,
+      "base": 0,
+      "preview": 118,
+      "better": 118,
+      "worse": 0,
+      "lost": 0
+    },
+    {
+      "n": 118,
+      "base": 26,
+      "preview": 14,
+      "better": 59,
+      "worse": 59,
+      "lost": 26
+    },
+    {
+      "n": 59,
+      "base": 1,
+      "preview": 46,
+      "better": 58,
+      "worse": 1,
+      "lost": 1
+    },
+    {
+      "n": 118,
+      "base": 0,
+      "preview": 105,
+      "better": 115,
+      "worse": 3,
+      "lost": 0
+    }
+  ],
+  "capped": [
+    {
+      "n": 118,
+      "base": 13,
+      "preview": 13,
+      "better": 0,
+      "worse": 0,
+      "lost": 0
+    },
+    {
+      "n": 59,
+      "base": 14,
+      "preview": 14,
+      "better": 0,
+      "worse": 0,
+      "lost": 0
+    },
+    {
+      "n": 118,
+      "base": 0,
+      "preview": 118,
+      "better": 118,
+      "worse": 0,
+      "lost": 0
+    },
+    {
+      "n": 118,
+      "base": 26,
+      "preview": 26,
+      "better": 0,
+      "worse": 0,
+      "lost": 0
+    },
+    {
+      "n": 59,
+      "base": 1,
+      "preview": 12,
+      "better": 13,
+      "worse": 46,
+      "lost": 1
+    },
+    {
+      "n": 118,
+      "base": 0,
+      "preview": 12,
+      "better": 56,
+      "worse": 62,
+      "lost": 0
+    }
+  ],
+  "nightSample": [
+    {
+      "n": 59,
+      "base": 0,
+      "preview": 59,
+      "better": 59,
+      "worse": 0,
+      "lost": 0
+    },
+    {
+      "n": 0,
+      "base": 0,
+      "preview": 0,
+      "better": 0,
+      "worse": 0,
+      "lost": 0
+    },
+    {
+      "n": 0,
+      "base": 0,
+      "preview": 0,
+      "better": 0,
+      "worse": 0,
+      "lost": 0
+    },
+    {
+      "n": 0,
+      "base": 0,
+      "preview": 0,
+      "better": 0,
+      "worse": 0,
+      "lost": 0
+    },
+    {
+      "n": 0,
+      "base": 0,
+      "preview": 0,
+      "better": 0,
+      "worse": 0,
+      "lost": 0
+    },
+    {
+      "n": 59,
+      "base": 0,
+      "preview": 59,
+      "better": 59,
+      "worse": 0,
+      "lost": 0
+    }
+  ],
+  "nightControl": [
+    {
+      "n": 530,
+      "base": 0,
+      "preview": 528,
+      "better": 528,
+      "worse": 2,
+      "lost": 0
+    },
+    {
+      "n": 0,
+      "base": 0,
+      "preview": 0,
+      "better": 0,
+      "worse": 0,
+      "lost": 0
+    },
+    {
+      "n": 0,
+      "base": 0,
+      "preview": 0,
+      "better": 0,
+      "worse": 0,
+      "lost": 0
+    },
+    {
+      "n": 0,
+      "base": 0,
+      "preview": 0,
+      "better": 0,
+      "worse": 0,
+      "lost": 0
+    },
+    {
+      "n": 0,
+      "base": 0,
+      "preview": 0,
+      "better": 0,
+      "worse": 0,
+      "lost": 0
+    },
+    {
+      "n": 530,
+      "base": 0,
+      "preview": 527,
+      "better": 527,
+      "worse": 3,
+      "lost": 0
+    }
+  ]
+}

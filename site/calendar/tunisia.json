@@ -1,0 +1,103 @@
+{
+  "locations": 8,
+  "days": 68,
+  "start": "2026-01-19",
+  "end": "2026-12-21",
+  "points": [
+    [
+      "INM Tunis",
+      "INM Tunis",
+      36.8,
+      10.183,
+      "Africa/Tunis"
+    ],
+    [
+      "INM Sfax",
+      "INM Sfax",
+      34.733,
+      10.75,
+      "Africa/Tunis"
+    ],
+    [
+      "INM Kairouan",
+      "INM Kairouan",
+      35.677,
+      10.097,
+      "Africa/Tunis"
+    ],
+    [
+      "INM Bizerte",
+      "INM Bizerte",
+      37.276,
+      9.873,
+      "Africa/Tunis"
+    ],
+    [
+      "INM Sousse",
+      "INM Sousse",
+      35.833,
+      10.639,
+      "Africa/Tunis"
+    ],
+    [
+      "INM Gabès",
+      "INM Gabès",
+      33.893,
+      10.103,
+      "Africa/Tunis"
+    ],
+    [
+      "INM Gafsa",
+      "INM Gafsa",
+      34.421,
+      8.787,
+      "Africa/Tunis"
+    ],
+    [
+      "INM Raoued",
+      "INM Raoued",
+      36.953,
+      10.188,
+      "Africa/Tunis"
+    ]
+  ],
+  "hist": [
+    {
+      "0": 18,
+      "1": 17,
+      "2": 1,
+      "3": 3,
+      "4": 1
+    },
+    {
+      "0": 18,
+      "1": 18,
+      "2": 1,
+      "3": 3
+    },
+    {
+      "0": 35,
+      "1": 3,
+      "-1": 2
+    },
+    {
+      "0": 23,
+      "1": 10,
+      "-1": 7
+    },
+    {
+      "0": 32,
+      "-1": 31,
+      "-2": 1,
+      "-3": 2,
+      "-4": 2
+    },
+    {
+      "0": 18,
+      "-1": 18,
+      "-3": 2,
+      "-4": 1,
+      "-2": 1
+    }
+  ]
+}

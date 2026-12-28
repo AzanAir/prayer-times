@@ -1,0 +1,242 @@
+[
+  {
+    "id": "ISK",
+    "latitude": 44.28452,
+    "longitude": -76.54206,
+    "url": "https://mapcarta.com/W656853729",
+    "events": [
+      {
+        "within": [
+          110,
+          227,
+          352,
+          365
+        ],
+        "loss": 0,
+        "gain": 0,
+        "changed": 0,
+        "maxShift": 0
+      },
+      {
+        "within": [
+          268,
+          365,
+          365,
+          365
+        ],
+        "loss": 0,
+        "gain": 0,
+        "changed": 0,
+        "maxShift": 0
+      },
+      {
+        "within": [
+          115,
+          365,
+          365,
+          365
+        ],
+        "loss": 0,
+        "gain": 0,
+        "changed": 0,
+        "maxShift": 0
+      },
+      {
+        "within": [
+          120,
+          365,
+          365,
+          365
+        ],
+        "loss": 0,
+        "gain": 0,
+        "changed": 0,
+        "maxShift": 0
+      },
+      {
+        "within": [
+          107,
+          365,
+          365,
+          365
+        ],
+        "loss": 0,
+        "gain": 0,
+        "changed": 0,
+        "maxShift": 0
+      },
+      {
+        "within": [
+          132,
+          363,
+          365,
+          365
+        ],
+        "loss": 0,
+        "gain": 0,
+        "changed": 0,
+        "maxShift": 0
+      }
+    ]
+  },
+  {
+    "id": "C3AEE",
+    "latitude": 44.263277,
+    "longitude": -76.524396,
+    "url": null,
+    "events": [
+      {
+        "within": [
+          107,
+          222,
+          357,
+          365
+        ],
+        "loss": 7,
+        "gain": 2,
+        "changed": 35,
+        "maxShift": 1
+      },
+      {
+        "within": [
+          289,
+          365,
+          365,
+          365
+        ],
+        "loss": 0,
+        "gain": 0,
+        "changed": 21,
+        "maxShift": 1
+      },
+      {
+        "within": [
+          90,
+          365,
+          365,
+          365
+        ],
+        "loss": 0,
+        "gain": 0,
+        "changed": 25,
+        "maxShift": 1
+      },
+      {
+        "within": [
+          98,
+          365,
+          365,
+          365
+        ],
+        "loss": 0,
+        "gain": 0,
+        "changed": 22,
+        "maxShift": 1
+      },
+      {
+        "within": [
+          80,
+          365,
+          365,
+          365
+        ],
+        "loss": 0,
+        "gain": 0,
+        "changed": 27,
+        "maxShift": 1
+      },
+      {
+        "within": [
+          96,
+          357,
+          365,
+          365
+        ],
+        "loss": 6,
+        "gain": 0,
+        "changed": 42,
+        "maxShift": 1
+      }
+    ]
+  },
+  {
+    "id": "OSM",
+    "latitude": 44.2333,
+    "longitude": -76.52,
+    "url": "https://wiki.openstreetmap.org/wiki/Canada%3AOntario%3AKingston",
+    "events": [
+      {
+        "within": [
+          93,
+          226,
+          362,
+          365
+        ],
+        "loss": 7,
+        "gain": 6,
+        "changed": 64,
+        "maxShift": 1
+      },
+      {
+        "within": [
+          297,
+          365,
+          365,
+          365
+        ],
+        "loss": 0,
+        "gain": 0,
+        "changed": 45,
+        "maxShift": 1
+      },
+      {
+        "within": [
+          85,
+          365,
+          365,
+          365
+        ],
+        "loss": 0,
+        "gain": 0,
+        "changed": 30,
+        "maxShift": 1
+      },
+      {
+        "within": [
+          95,
+          365,
+          365,
+          365
+        ],
+        "loss": 0,
+        "gain": 0,
+        "changed": 45,
+        "maxShift": 1
+      },
+      {
+        "within": [
+          71,
+          365,
+          365,
+          365
+        ],
+        "loss": 0,
+        "gain": 0,
+        "changed": 44,
+        "maxShift": 1
+      },
+      {
+        "within": [
+          74,
+          347,
+          365,
+          365
+        ],
+        "loss": 16,
+        "gain": 0,
+        "changed": 74,
+        "maxShift": 1
+      }
+    ]
+  }
+]

@@ -1,10 +1,11 @@
 mount(()=>{
   const items=[
-    ["Prayer Times","0.4.0",t("The experimental model uses country codes and seasonal thresholds. The library checks events across midnight.","Deneysel model ülke kodunu ve mevsimsel eşikleri kullanır. Kütüphane gece yarısını aşan vakitlerin sırasını kontrol eder."),t("21 stable methods. Some dates in polar regions may have no result. The Diyanet estimate is experimental. Use official calendars for authoritative schedules.","21 kararlı yöntem var. Kutup bölgelerinde bazı günler için vakit hesaplanamayabilir. Diyanet tahmini deneyseldir. Resmî vakitler için yayımlanan takvime başvurun."),"diyanet/index.html"],
+    ["Prayer Times","0.5.0",t("The experimental model uses country codes and seasonal thresholds. The library checks events across midnight.","Deneysel model ülke kodunu ve mevsimsel eşikleri kullanır. Kütüphane gece yarısını aşan vakitlerin sırasını kontrol eder."),t("21 stable methods. Some dates in polar regions may have no result. The Diyanet estimate is experimental. Use official calendars for authoritative schedules.","21 kararlı yöntem var. Kutup bölgelerinde bazı günler için vakit hesaplanamayabilir. Diyanet tahmini deneyseldir. Resmî vakitler için yayımlanan takvime başvurun."),"diyanet/index.html"],
     ["Location Catalog","1.4.1",t("8,490 distinct positions, 306 IANA zones and 204 country or territory codes.","8.490 farklı konum, 306 IANA saat dilimi ve 204 ülke veya bölge kodu."),t("Representative points can differ from city centers. Horst and Mabula have nearby alternatives. Amur is a region. The operating system supplies time zone rules.","Temsili konumlar şehir merkezinden farklı olabilir. Horst ve Mabula için yakın adaylar var. Amur bir bölgedir. Saat dilimi kurallarını işletim sistemi sağlar."),"map.html"],
   ];
   const logs=[
     [
+      ["0.5.0","Revised defaults for Algeria, Tunisia, Dubai, Morocco, Malaysia and Indonesia. Refresh cached schedules. New optional timetable comparisons and per-event research for 22 methods.","Cezayir, Tunus, Dubai, Fas, Malezya ve Endonezya varsayılanları değişti. Kayıtlı takvimleri yeniden hesaplayın. İsteğe bağlı takvim karşılaştırmaları ve 22 yöntem için vakit bazında araştırma eklendi."],
       ["0.4.0","Removed seasonal-horizon. Choose seasonal explicitly for the daily polar model. Existing seasonal times are unchanged.","seasonal-horizon kaldırıldı. Günlük kutup modeli için seasonal seçin. Mevcut seasonal vakitleri değişmedi."],
       ["0.3.0","Worldwide estimates, two polar options, updated clock rules and default UTC validation.","Dünya genelinde tahmin, iki kutup seçeneği, güncel saat kuralları ve varsayılan UTC doğrulaması."],
       ["0.2.2","Updated documentation links and npm homepage.","Dokümantasyon bağlantıları ve npm ana sayfası güncellendi."],
@@ -26,6 +27,7 @@ mount(()=>{
   ];
   main.innerHTML=heading("AzanAir",t("Changelog","Sürüm geçmişi"),t("Release highlights and known limits for both libraries.","İki kütüphanenin sürümlerindeki önemli değişiklikler ve bilinen sınırlar."))+
   `<div class="actions"><a href="#prayer-times">Prayer Times</a><a href="#location-catalog">Location Catalog</a></div>
+  <p><a href="${urlFor("catalog.html")}">${t("Location Catalog 1.4.2 preview · 11 corrected points in AZLC 33. The release links below still refer to published packages.","Location Catalog 1.4.2 önizlemesi · AZLC 33 için 11 nokta düzeltildi. Sürüm bağlantıları yayımlanmış paketleri gösterir.")}</a></p>
   <div class="content-grid">` + items.map(([name,v,news,limit,path],i)=>{
     const id=name.toLowerCase().replace(" ","-");
     return `<article id="${id}" class="panel"><small><a href="https://www.npmjs.com/package/@azanair/${id}/v/${v}">npm · v${v} ↗</a></small><h2>${name}</h2>

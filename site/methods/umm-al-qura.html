@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>umm-al-qura prayer times · AzanAir</title>
   <!-- metadata -->
-  <meta name="description" content="umm-al-qura prayer times, Fajr and Isha settings and a worked example.">
+  <meta name="description" content="Umm al-Qura prayer times, research sources and the history and geographic scope of the calculation method.">
   <link rel="canonical" href="https://docs.azanair.com/methods/umm-al-qura">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="article">
   <meta property="og:title" content="Umm al-Qura · AzanAir">
-  <meta property="og:description" content="umm-al-qura prayer times, Fajr and Isha settings and a worked example.">
+  <meta property="og:description" content="Umm al-Qura prayer times, research sources and the history and geographic scope of the calculation method.">
   <meta property="og:url" content="https://docs.azanair.com/methods/umm-al-qura">
   <meta property="og:image" content="https://docs.azanair.com/share.png">
   <meta property="og:image:alt" content="AzanAir offline prayer times and location catalog">
@@ -27,6 +27,128 @@
 <body data-section="methods" data-root="../" data-method="umm-al-qura">
   <header></header>
   <main><noscript>Enable JavaScript to explore the guide. <a href="https://github.com/AzanAir/prayer-times">GitHub</a></noscript></main>
+  <!-- study --><div id="calendar"><section class="panel calendar-panel" lang="en"><h2>Comparison by prayer time</h2><p><strong>Institutional calendar</strong> · Makkah, Riyadh, Jeddah and Dammam · Dec 20, 2026 – Dec 26, 2026 · 5 location-days</p><p>Institution or provider · <a href="https://ummulqura.org.sa/ar/">تقويم أم القرى</a> &nbsp; Calendar · <a href="https://ummulqura.org.sa/ar/prayer-times/makkah">Umm Al-Qura</a></p><p>Five dated readings across four cities. The published Maghrib to Isha interval was 90 minutes in all five. No Ramadan nights are included. City pages change daily.</p><p>Fajr is the start of the dawn prayer. The separate imsak field is ten minutes earlier and is excluded.</p><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Event</th><th scope="col">Compared</th><th scope="col">Exact</th><th scope="col">±1</th><th scope="col">±2</th><th scope="col">Earlier</th><th scope="col">Later</th><th scope="col">Mean |Δ|</th><th scope="col">Max |Δ|</th></tr></thead><tbody><tr><th scope="row">Fajr</th><td>5</td><td>0%</td><td>100%</td><td>100%</td><td>5</td><td>0</td><td>1.00</td><td>1</td></tr><tr><th scope="row">Sunrise</th><td>5</td><td>80.00%</td><td>100%</td><td>100%</td><td>0</td><td>1</td><td>0.20</td><td>1</td></tr><tr><th scope="row">Dhuhr</th><td>5</td><td>40.00%</td><td>100%</td><td>100%</td><td>3</td><td>0</td><td>0.60</td><td>1</td></tr><tr><th scope="row">Asr</th><td>5</td><td>40.00%</td><td>100%</td><td>100%</td><td>3</td><td>0</td><td>0.60</td><td>1</td></tr><tr><th scope="row">Maghrib</th><td>5</td><td>20.00%</td><td>100%</td><td>100%</td><td>4</td><td>0</td><td>0.80</td><td>1</td></tr><tr><th scope="row">Isha</th><td>5</td><td>20.00%</td><td>100%</td><td>100%</td><td>4</td><td>0</td><td>0.80</td><td>1</td></tr><tr><th scope="row">Total</th><td>30</td><td>33.33%</td><td>100%</td><td>100%</td><td>19</td><td>1</td><td>0.67</td><td>1</td></tr></tbody></table></div><p>Earlier and later count AzanAir readings relative to the reference. A dash means no comparable reading.</p><details><summary>Calculation coordinates and time zones</summary><ul><li>مكة المكرمة · Saudi Arabia (9TBAN) · 21.399587, 39.820917 · Asia/Riyadh</li><li>الرياض · Saudi Arabia (PALSX) · 24.664126, 46.814232 · Asia/Riyadh</li><li>جدة · Saudi Arabia (GL2FT) · 21.505879, 39.271699 · Asia/Riyadh</li><li>الدمام · Saudi Arabia (HARGS) · 26.43442, 50.10326 · Asia/Riyadh</li></ul></details><h3>Regional check · 99% target</h3><p>Count each available clock once, including exact matches and differences of one minute either way. A complete day requires six matches out of six published clocks. A sample cannot certify an entire region.</p><p><a href="../research.html?lang=en#methods">Research · results by prayer and region →</a></p><p>AlAdhan listed Isha 30 minutes later on 29 nights. Setting ramadanNight for 8 February to 8 March matched all 365 evening readings in that software. Confirm the dates locally.</p><p>±1 · 30/30 (100.00%). Required 30. All six within tolerance 5/5.</p><p>PyEphem 4.2.1 using the same angles, allowances and points, excluding estimates · 30/30 (±1). </p><p><a href="https://aladhan.com/calculation-methods">AlAdhan 4</a> · 2027 · 2,161/2,190 (±1). One point, software comparison only.</p><p>Default regression checks · 8,490 × 5 + 578 × 365 (2027, |φ| ≥ 55°). Changed results 0. Unresolved 0.</p><p><a href="https://ummulqura.org.sa/ar/prayer-times/riyadh">riyadh</a> · <a href="https://ummulqura.org.sa/ar/prayer-times/jeddah">jeddah</a> · <a href="https://ummulqura.org.sa/ar/prayer-times/dammam">dammam</a> · <a href="https://rhodesmill.org/pyephem/">PyEphem</a> · <a href="../calendar/review/umm-al-qura.json">JSON</a> · <a href="../calendar/review/implementation.json">AlAdhan JSON</a> · <a href="../calendar/review/stress.json">Regression JSON</a></p><p class="note">±1 and ±2 include exact matches. Mean and maximum absolute differences use minutes on the local clock. Each observation counts once.</p><p class="calendar-advice">If unsure, check the official timetable for your location or ask your local religious authority.</p><a href="../calendar/umm-al-qura.csv">Download counts (CSV)</a> · <a href="../accuracy.html?lang=en#calendars">All methods</a></section><section class="panel calendar-panel" lang="tr"><h2>Vakit bazında karşılaştırma</h2><p><strong>Kurum takvimi</strong> · Mekke, Riyad, Cidde ve Dammam · 20 Ara 2026 – 26 Ara 2026 · 5 konum-gün</p><p>Kurum veya sağlayıcı · <a href="https://ummulqura.org.sa/ar/">تقويم أم القرى</a> &nbsp; Takvim · <a href="https://ummulqura.org.sa/ar/prayer-times/makkah">Umm Al-Qura</a></p><p>Dört şehirde beş şehir-gün örneğinde akşam ile yatsı arası 90 dakikaydı. Ramazan geceleri bu ölçümde yok. Şehir sayfaları her gün değişir.</p><p>Sabah satırında namazın başlangıcı olan fajr değerini kullandık. On dakika önceki ayrı imsak değerini karşılaştırmaya katmadık.</p><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Vakit</th><th scope="col">Ölçüm</th><th scope="col">Birebir</th><th scope="col">±1</th><th scope="col">±2</th><th scope="col">Erken</th><th scope="col">Geç</th><th scope="col">Ort. |Δ|</th><th scope="col">En büyük |Δ|</th></tr></thead><tbody><tr><th scope="row">Sabah (Fajr)</th><td>5</td><td>0%</td><td>100%</td><td>100%</td><td>5</td><td>0</td><td>1,00</td><td>1</td></tr><tr><th scope="row">Güneş</th><td>5</td><td>80,00%</td><td>100%</td><td>100%</td><td>0</td><td>1</td><td>0,20</td><td>1</td></tr><tr><th scope="row">Öğle</th><td>5</td><td>40,00%</td><td>100%</td><td>100%</td><td>3</td><td>0</td><td>0,60</td><td>1</td></tr><tr><th scope="row">İkindi</th><td>5</td><td>40,00%</td><td>100%</td><td>100%</td><td>3</td><td>0</td><td>0,60</td><td>1</td></tr><tr><th scope="row">Akşam</th><td>5</td><td>20,00%</td><td>100%</td><td>100%</td><td>4</td><td>0</td><td>0,80</td><td>1</td></tr><tr><th scope="row">Yatsı</th><td>5</td><td>20,00%</td><td>100%</td><td>100%</td><td>4</td><td>0</td><td>0,80</td><td>1</td></tr><tr><th scope="row">Toplam</th><td>30</td><td>33,33%</td><td>100%</td><td>100%</td><td>19</td><td>1</td><td>0,67</td><td>1</td></tr></tbody></table></div><p>Erken ve geç sütunları AzanAir’in referanstan önce ve sonra verdiği vakitleri sayar. Çizgi, karşılaştırılabilir veri olmadığını gösterir.</p><details><summary>Hesaplama koordinatları ve saat dilimleri</summary><ul><li>مكة المكرمة · Saudi Arabia (9TBAN) · 21.399587, 39.820917 · Asia/Riyadh</li><li>الرياض · Saudi Arabia (PALSX) · 24.664126, 46.814232 · Asia/Riyadh</li><li>جدة · Saudi Arabia (GL2FT) · 21.505879, 39.271699 · Asia/Riyadh</li><li>الدمام · Saudi Arabia (HARGS) · 26.43442, 50.10326 · Asia/Riyadh</li></ul></details><h3>Bölgesel kontrol · %99 hedefi</h3><p>Birebir tutan ve en fazla bir dakika erken veya geç olan her vakti bir kez sayıyoruz. Tam gün başarısı için yayımlanan altı vaktin altısı da sınırda kalmalı. Örneklem bütün bölgeyi doğrulamaz.</p><p><a href="../research.html?lang=tr#methods">Araştırma · vakit ve bölge sonuçları →</a></p><p>AlAdhan 29 gece yatsıyı 30 dakika geç verdi. 8 Şubat–8 Mart için ramadanNight seçilince yazılımdaki 365 yatsı da tuttu. Tarihleri yerel takvimden doğrulayın.</p><p>±1 · 30/30 (100,00%). Gereken 30. Altı vakti de tutan günler 5/5.</p><p>Aynı açılar, paylar ve noktalarda takdirler hariç PyEphem 4.2.1 kontrolü · 30/30 (±1). </p><p><a href="https://aladhan.com/calculation-methods">AlAdhan 4</a> · 2027 · 2.161/2.190 (±1). Tek noktada yazılım karşılaştırması.</p><p>Varsayılanların regresyon kontrolü · 8.490 × 5 + 578 × 365 (2027, |φ| ≥ 55°). Değişen sonuç 0. Sonuç alınamayan 0.</p><p><a href="https://ummulqura.org.sa/ar/prayer-times/riyadh">riyadh</a> · <a href="https://ummulqura.org.sa/ar/prayer-times/jeddah">jeddah</a> · <a href="https://ummulqura.org.sa/ar/prayer-times/dammam">dammam</a> · <a href="https://rhodesmill.org/pyephem/">PyEphem</a> · <a href="../calendar/review/umm-al-qura.json">JSON</a> · <a href="../calendar/review/implementation.json">AlAdhan JSON</a> · <a href="../calendar/review/stress.json">Regresyon JSON</a></p><p class="note">±1 ve ±2 dakika birebir eşleşmeleri içerir. Ortalama ve en büyük mutlak fark yerel saate göre dakika cinsindendir. Her ölçüm bir kez sayılır.</p><p class="calendar-advice">Emin değilseniz bulunduğunuz yerin resmî namaz vakitlerini kontrol edin veya yerel dinî kuruma danışın.</p><a href="../calendar/umm-al-qura.csv">Sayıları indir (CSV)</a> · <a href="../accuracy.html?lang=tr#calendars">Tüm yöntemler</a></section></div><div id="study"><article lang="en" class="study-paper" aria-labelledby="en-title">
+    <div class="study-meta">AzanAir · Technical study · v0.5.0 · Not peer reviewed</div>
+    <h2 id="en-title">Umm al-Qura · Origins and use of the calculation method</h2>
+    <div class="origin">
+    <section><h3><span>01</span> Who set the rule?</h3><p>The Umm al-Qura calendar publishes city times in Saudi Arabia. In 2016 the Saudi Press Agency reported Makkah’s Ramadan instruction. This documents the extended interval, while the origin of the preset’s 18.5° dawn angle remains unverified. <a class="cite" href="#en-ref-1">[1]</a> <a class="cite" href="#en-ref-2">[2]</a></p></section>
+    <section><h3><span>02</span> Why these values?</h3><p>The Ramadan instruction specifies two hours between calls to prayer. This is a scheduling rule. Neither the notice nor the Hail observations explain the initial selection of 90 minutes on ordinary evenings. <a class="cite" href="#en-ref-2">[2]</a> <a class="cite" href="#en-ref-3">[3]</a></p></section>
+    <section><h3><span>03</span> Where does it apply?</h3><p>The examples concern Saudi Arabia. Outside that setting, confirm both the local start of Ramadan and the interval observed by mosques. A fixed interval can extend past midnight or even conflict with the next dawn on short nights. <a class="cite" href="#en-ref-1">[1]</a> <a class="cite" href="#en-ref-2">[2]</a></p></section>
+    </div>
+    <h3><span>04</span> What the sources establish</h3>
+    <p>The Makkah page indexed for 26 December 2026 showed Maghrib at 17:47 and Isha at 19:17. This 90-minute interval agrees with the ordinary preset on this date. The daily page changes and does not specify the Fajr angle. <a class="cite" href="#en-ref-1">[1]</a></p>
+<p>The Saudi Press Agency reported that Makkah mosques were instructed to call Isha two hours after the Maghrib call during Ramadan. AzanAir counts the same interval from calculated sunset, so a difference in the starting time carries through to Isha. <a class="cite" href="#en-ref-2">[2]</a></p>
+<p>On 32 mornings selected for very good visibility in Hail, observers saw dawn when the Sun was 13.48° to 14.69° below the horizon. AzanAir’s 18.5° Fajr threshold occurs earlier at that site. The sample covers only selected conditions in 2014 and 2015. <a class="cite" href="#en-ref-3">[3]</a></p>
+    <h3><span>05</span> Calculation and results</h3>
+    <p>The nominal morning threshold is 18.5° below the horizon. Isha follows sunset by 90 minutes in this experiment. <a href="https://github.com/AzanAir/prayer-times/blob/v0.5.0/src/methods.ts">Profile definition ↗</a></p>
+    <p>We compared Makkah with Oslo to see how changing the location affects this profile. These are test coordinates, not recommendations for either city.</p>
+    <p>We evaluated 365 local dates per point, January 1 through December 31, 2027. We subtracted rounded UTC minutes before converting the intervals to ranges. Each row gives the minimum and maximum across the year.</p>
+    <ul><li>Makkah · 21.399587° N, 39.820917° E · Asia/Riyadh · SA</li><li>Oslo · 59.912453° N, 10.768211° E · Europe/Oslo · NO</li></ul>
+    <p>Here Fajr denotes the morning prayer. The separate imsak reminder precedes it by ten minutes and is excluded from the table. </p>
+    <p><code>calculatePrayerEvents</code> · umm-al-qura · standard · ramadanNight = false · <a href="../methods/index.html?lang=en#study">Shared protocol and solar geometry</a></p>
+    <details><summary>Reproduce the daily intervals in JavaScript</summary><pre><code>import { calculatePrayerEvents } from "@azanair/prayer-times";
+
+for (const point of [
+  {
+    "latitude": 21.399587,
+    "longitude": 39.820917,
+    "timezone": "Asia/Riyadh",
+    "countryCode": "SA"
+  },
+  {
+    "latitude": 59.912453,
+    "longitude": 10.768211,
+    "timezone": "Europe/Oslo",
+    "countryCode": "NO"
+  }
+]) {
+  for (let d = 1; d &lt;= 365; d++) {
+    const date = new Date(Date.UTC(2027, 0, d)).toISOString().slice(0, 10);
+    const e = calculatePrayerEvents({
+      ...point, date,
+      method: "umm-al-qura", madhab: "standard", ramadanNight: false
+    });
+    console.log(date, point.timezone,
+      e.sunrise.utcMinute - e.fajr.utcMinute,
+      e.isha.utcMinute - e.maghrib.utcMinute,
+      e.isha.dayOffset);
+  }
+}</code></pre></details>
+    <table><caption>Intervals in minutes and number of days with Isha after midnight</caption>
+    <thead><tr><th scope="col">City</th><th scope="col">Fajr to sunrise</th><th scope="col">Maghrib to Isha</th><th scope="col">Next day</th></tr></thead>
+    <tbody><tr><th scope="row">Makkah</th><td>75–88</td><td>90</td><td>0</td></tr><tr><th scope="row">Oslo</th><td>95–185</td><td>90</td><td>37</td></tr></tbody></table>
+    <p>The library marked Fajr or Isha as estimated on 0 days in Makkah and 145 days in Oslo.</p>
+    <a class="dataset" download href="../studies/umm-al-qura.csv">Download the 730 daily calculations · CSV ↓</a>
+    <h3><span>06</span> Discussion and limitations</h3>
+    <p>AzanAir uses the Sun’s position for Fajr and a fixed interval after sunset for Isha. The application supplies the first evening of Ramadan and the eve of Eid. If it marks either boundary one evening too early or too late, Isha shifts by 30 minutes on the affected evening while the Fajr angle stays the same. <a class="cite" href="#en-ref-1">[1]</a> <a class="cite" href="#en-ref-2">[2]</a> <a class="cite" href="#en-ref-3">[3]</a></p>
+    <p>These two locations illustrate the model’s response to latitude and season. They cannot establish local religious practice or the accuracy of an observed dawn. The literature selection is a narrative review and may omit unpublished decisions or studies in other languages.</p>
+    <h3><span>07</span> References</h3>
+    <ol class="study-refs"><li id="en-ref-1"><small>Institution</small> <bdi>تقويم أم القرى</bdi>. <a href="https://ummulqura.org.sa/prayer-times"><bdi>Prayer Times by City or Location · Makkah</bdi></a></li>
+<li id="en-ref-2"><small>Institution</small> <bdi>وكالة الأنباء السعودية</bdi> (2016). <a href="https://www.spa.gov.sa/1505281"><bdi>عام / الشؤون الإسلامية بمكة المكرمة تهيئ الجوامع والمساجد استعداداً لشهر رمضان</bdi></a></li>
+<li id="en-ref-3"><small>Research</small> <bdi>N.S. Khalifa, A.H. Hassan, A.I. Taha</bdi> (2018). <a href="https://doi.org/10.1016/j.nrjag.2018.01.001"><bdi>Twilight observation by the naked eye of the dawn sincere at Hail and other areas in Saudi Arabia</bdi></a> · NRIAG Journal of Astronomy and Geophysics 7(1), 22–26 · DOI 10.1016/j.nrjag.2018.01.001</li></ol>
+    <p class="study-meta">Suggested citation · AzanAir. Umm al-Qura. Technical study, v0.5.0. <a href="https://docs.azanair.com/methods/umm-al-qura?lang=en#study">Article link</a></p>
+  </article>
+<article lang="tr" class="study-paper" aria-labelledby="tr-title">
+    <div class="study-meta">AzanAir · Teknik inceleme · v0.5.0 · Hakem değerlendirmesinden geçmedi</div>
+    <h2 id="tr-title">Ümmü’l-Kurâ · Yöntemin kökeni ve kullanım alanı</h2>
+    <div class="origin">
+    <section><h3><span>01</span> Kuralı kim belirledi?</h3><p>Ümmü’l-Kurâ takvimi Suudi Arabistan’daki şehirlerin vakitlerini yayımlıyor. Suudi Arabistan Haber Ajansı 2016’da Mekke’deki Ramazan talimatını aktardı. Talimat uzatılmış süreyi belgeliyor. Profildeki 18,5° sabah açısının ilk kaynağını doğrulayamadık. <a class="cite" href="#tr-ref-1">[1]</a> <a class="cite" href="#tr-ref-2">[2]</a></p></section>
+    <section><h3><span>02</span> Bu değerler neden seçildi?</h3><p>Ramazan talimatı iki ezan arasında iki saat öngörüyor. Bu bir zamanlama kuralıdır. Diğer akşamlarda 90 dakikanın başlangıçta neden seçildiği duyurudan veya Hail gözlemlerinden anlaşılamıyor. <a class="cite" href="#tr-ref-2">[2]</a> <a class="cite" href="#tr-ref-3">[3]</a></p></section>
+    <section><h3><span>03</span> Nerede uygulanabilir?</h3><p>Örnekler Suudi Arabistan’a ait. Başka yerlerde Ramazan’ın yerel başlangıcını ve camilerde uygulanan süreyi ayrı ayrı doğrulayın. Kısa gecelerde sabit süre gece yarısını aşabilir, hatta ertesi sabah vaktiyle çakışabilir. <a class="cite" href="#tr-ref-1">[1]</a> <a class="cite" href="#tr-ref-2">[2]</a></p></section>
+    </div>
+    <h3><span>04</span> Kaynaklar neyi doğruluyor?</h3>
+    <p>26 Aralık 2026 için dizine alınan Mekke sayfasında akşam 17.47, yatsı 19.17 olarak görünüyor. Aradaki 90 dakika o gün için standart süreyle uyumlu. Günlük sayfa değişiyor ve sabah açısını belirtmiyor. <a class="cite" href="#tr-ref-1">[1]</a></p>
+<p>Suudi Arabistan Haber Ajansına göre Mekke’deki camilere Ramazan’da yatsı ezanını akşam ezanından iki saat sonra okumaları talimatı verildi. AzanAir aynı süreyi hesaplanan gün batımından başlatır. Başlangıçtaki fark yatsı vaktine de yansır. <a class="cite" href="#tr-ref-2">[2]</a></p>
+<p>Hail’de görüşün çok iyi olduğu 32 sabahta gözlemciler, Güneş ufkun 13,48° ile 14,69° altındayken fecri çıplak gözle gördü. AzanAir’in sabah vakti için kullandığı 18,5° eşiğine bu konumda daha erken ulaşılır. Örneklem 2014 ve 2015 yıllarında seçilen sabahlarla sınırlıdır. <a class="cite" href="#tr-ref-3">[3]</a></p>
+    <h3><span>05</span> Hesaplama ve bulgular</h3>
+    <p>Sabah için temel eşik ufkun 18,5° altındadır. Bu deneyde yatsı gün batımından 90 dakika sonra başlar. <a href="https://github.com/AzanAir/prayer-times/blob/v0.5.0/src/methods.ts">Profil tanımı ↗</a></p>
+    <p>Mekke ve Oslo örneklerinde aynı yöntemin konuma göre nasıl değiştiğini inceledik. Bu noktaları hesaplamayı sınamak için seçtik. Deney iki şehir için de yöntem önerisi anlamına gelmiyor.</p>
+    <p>Her noktada 1 Ocak–31 Aralık 2027 arasındaki 365 yerel günü hesapladık. Yuvarlanmış UTC dakikalarının farklarını aldık. Her satırda yılın en kısa ve en uzun süreleri yer alıyor.</p>
+    <ul><li>Mekke · 21.399587° N, 39.820917° E · Asia/Riyadh · SA</li><li>Oslo · 59.912453° N, 10.768211° E · Europe/Oslo · NO</li></ul>
+    <p>Burada sabah vaktini fajr alanından aldık. On dakika önceki imsak hatırlatmasını tabloya katmadık. </p>
+    <p><code>calculatePrayerEvents</code> · umm-al-qura · standard · ramadanNight = false · <a href="../methods/index.html?lang=tr#study">Ortak deney düzeni ve Güneş geometrisi</a></p>
+    <details><summary>Günlük süreleri JavaScript ile yeniden hesapla</summary><pre><code>import { calculatePrayerEvents } from "@azanair/prayer-times";
+
+for (const point of [
+  {
+    "latitude": 21.399587,
+    "longitude": 39.820917,
+    "timezone": "Asia/Riyadh",
+    "countryCode": "SA"
+  },
+  {
+    "latitude": 59.912453,
+    "longitude": 10.768211,
+    "timezone": "Europe/Oslo",
+    "countryCode": "NO"
+  }
+]) {
+  for (let d = 1; d &lt;= 365; d++) {
+    const date = new Date(Date.UTC(2027, 0, d)).toISOString().slice(0, 10);
+    const e = calculatePrayerEvents({
+      ...point, date,
+      method: "umm-al-qura", madhab: "standard", ramadanNight: false
+    });
+    console.log(date, point.timezone,
+      e.sunrise.utcMinute - e.fajr.utcMinute,
+      e.isha.utcMinute - e.maghrib.utcMinute,
+      e.isha.dayOffset);
+  }
+}</code></pre></details>
+    <table><caption>Dakika cinsinden süreler ve yatsının ertesi güne geçtiği gün sayısı</caption>
+    <thead><tr><th scope="col">Şehir</th><th scope="col">Sabah – doğuş</th><th scope="col">Akşam – yatsı</th><th scope="col">Ertesi gün</th></tr></thead>
+    <tbody><tr><th scope="row">Mekke</th><td>75–88</td><td>90</td><td>0</td></tr><tr><th scope="row">Oslo</th><td>95–185</td><td>90</td><td>37</td></tr></tbody></table>
+    <p>Sabah veya yatsının tahmin olarak işaretlendiği gün sayısı Mekke için 0, Oslo için 145 oldu.</p>
+    <a class="dataset" download href="../studies/umm-al-qura.csv">730 günlük hesaplamayı indir · CSV ↓</a>
+    <h3><span>06</span> Tartışma ve sınırlılıklar</h3>
+    <p>AzanAir sabah vakti için Güneş’in konumunu, yatsı için gün batımından sonra geçen sabit süreyi esas alır. Ramazan’ın başladığı akşamı ve bayram arifesinin akşamını uygulama belirler. Bu tarihlerden biri bir gün erken ya da geç seçilirse ilgili akşam yatsı vakti 30 dakika kayar. Sabah açısı aynı kalır. <a class="cite" href="#tr-ref-1">[1]</a> <a class="cite" href="#tr-ref-2">[2]</a> <a class="cite" href="#tr-ref-3">[3]</a></p>
+    <p>Bu iki konum modelin enlem ve mevsime verdiği yanıtı gösterir. Yerel dinî uygulamayı ya da gözlenen fecrin doğruluğunu tek başına belirleyemez. Kaynakları anlatı derlemesi biçiminde seçtik. Yayımlanmamış kararlar ve başka dillerdeki çalışmalar eksik kalabilir.</p>
+    <h3><span>07</span> Kaynakça</h3>
+    <ol class="study-refs"><li id="tr-ref-1"><small>Kurum</small> <bdi>تقويم أم القرى</bdi>. <a href="https://ummulqura.org.sa/prayer-times"><bdi>Prayer Times by City or Location · Makkah</bdi></a></li>
+<li id="tr-ref-2"><small>Kurum</small> <bdi>وكالة الأنباء السعودية</bdi> (2016). <a href="https://www.spa.gov.sa/1505281"><bdi>عام / الشؤون الإسلامية بمكة المكرمة تهيئ الجوامع والمساجد استعداداً لشهر رمضان</bdi></a></li>
+<li id="tr-ref-3"><small>Araştırma</small> <bdi>N.S. Khalifa, A.H. Hassan, A.I. Taha</bdi> (2018). <a href="https://doi.org/10.1016/j.nrjag.2018.01.001"><bdi>Twilight observation by the naked eye of the dawn sincere at Hail and other areas in Saudi Arabia</bdi></a> · NRIAG Journal of Astronomy and Geophysics 7(1), 22–26 · DOI 10.1016/j.nrjag.2018.01.001</li></ol>
+    <p class="study-meta">Önerilen atıf · AzanAir. Ümmü’l-Kurâ. Teknik inceleme, v0.5.0. <a href="https://docs.azanair.com/methods/umm-al-qura?lang=tr#study">Makale bağlantısı</a></p>
+  </article></div><!-- end study -->
   <footer>AzanAir &nbsp; / &nbsp; <a href="https://github.com/AzanAir/prayer-times">@azanair/prayer-times</a> &nbsp; · &nbsp; MIT</footer>
 </body>
 </html>

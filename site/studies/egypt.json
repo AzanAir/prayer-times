@@ -1,0 +1,62 @@
+{
+  "sources": [
+    {
+      "title": "فتوى دار الإفتاء المصرية في توقيت الفجر",
+      "by": "دار الإفتاء المصرية",
+      "year": "2017",
+      "url": "https://www.dar-alifta.org/ar/Fatwa/Details/13816/فتوى-دار-الإفتاء-المصرية-في-توقيت-الفجر",
+      "kind": "institution",
+      "en": "Egypt’s Dar al-Ifta describes dawn as the first thin horizontal streak of light along the eastern horizon and endorses a solar depression of 19.5°. This matches AzanAir’s Fajr setting. The ruling addresses dawn and gives no basis for inferring an Isha angle from it.",
+      "tr": "Mısır Dârü’l-İftâsı, fecrin doğu ufkunda ince bir ışık çizgisinin yatay olarak belirmesiyle başladığını belirtir ve Güneş’in ufkun 19,5° altında olduğu vakti esas alır. Bu değer AzanAir’ın sabah namazı ayarıyla örtüşür. Bu hükümden yatsı açısı çıkarılamaz."
+    },
+    {
+      "title": "Naked eye determination of the dawn for Sinai and Assiut of Egypt",
+      "by": "A.H. Hassan, I.A. Issa, M. Mousa, Yasser A. Abdel-Hadi",
+      "year": "2016",
+      "url": "https://doi.org/10.1016/j.nrjag.2016.02.001",
+      "kind": "paper",
+      "en": "The authors attribute the 19.5° Fajr and 17.5° Isha angles used by AzanAir to the Egyptian survey authority. In their own fieldwork, observers first distinguished dawn with the naked eye at 14.61° in northern Sinai and 13.665° in Assiut. The observations covered 2010–2012 in Sinai and 2012–2014 in Assiut.",
+      "tr": "Yazarlar, AzanAir’ın kullandığı 19,5° sabah ve 17,5° yatsı açılarını Mısır Harita Kurumuna dayandırıyor. Kendi saha çalışmalarında gözlemciler fecri çıplak gözle ilk kez Kuzey Sina’da 14,61°, Asyut’ta 13,665° açıyla ayırt edebilmiş. Gözlemler Sina’da 2010–2012, Asyut’ta 2012–2014 yıllarında yapılmış.",
+      "journal": "NRIAG Journal of Astronomy and Geophysics 5(1), 9–15"
+    },
+    {
+      "title": "Brightness and color variation for evening and morning twilights at Bahria of Egypt IV",
+      "by": "A.H. Hassan, Yasser A. Abdel-Hadi, I.A. Issa, N.Y. Hassanin",
+      "year": "2014",
+      "url": "https://doi.org/10.1016/j.nrjag.2014.02.004",
+      "kind": "paper",
+      "en": "Photoelectric observations at Bahria from 1983 to 1985 showed a minimum in the evening sky’s colour index at a solar depression of 12.5°. This measurement alone cannot establish when Isha begins or validate AzanAir’s 17.5° threshold.",
+      "tr": "Bahria’da 1983 ile 1985 arasında yapılan fotoelektrik ölçümlerde akşam göğünün renk indeksi, Güneş ufkun 12,5° altındayken en düşük değerine ulaştı. Bu ölçüm tek başına yatsının başlangıcını belirlemeye veya AzanAir’ın 17,5° eşiğini doğrulamaya yetmez.",
+      "journal": "NRIAG Journal of Astronomy and Geophysics 3(1), 37–45"
+    }
+  ],
+  "en": "As the Sun rises towards the horizon, it crosses 19.5° below it before reaching either of the angles reported by the observers in Sinai and Assiut. AzanAir therefore places Fajr earlier than those local visibility estimates. The gap in minutes varies with latitude and season, so the two observations cannot justify a fixed correction across Egypt.",
+  "tr": "Sabah Güneş ufka yaklaşırken önce 19,5° eşiğinden, ardından Sina ve Asyut’taki gözlemcilerin bildirdiği açılardan geçer. Bu yüzden AzanAir’da sabah namazı vakti, bu iki bölgede fecrin gözle seçilebildiği zamandan daha erken başlar. Aradaki dakika farkı enleme ve mevsime göre değiştiğinden bu gözlemlerle Mısır’ın tamamı için sabit bir düzeltme belirlenemez.",
+  "origin": {
+    "authority": {
+      "en": "Egypt’s Dar al-Ifta endorsed the existing 19.5° Fajr criterion in 2017. Hassan and colleagues attribute the 19.5° and 17.5° pair to the Egyptian survey authority. The fatwa is a defence of the dawn criterion, not a record of the first adoption of both angles.",
+      "tr": "Mısır Dârü’l-İftâsı 2017’de yürürlükteki 19,5° sabah ölçütünü savundu. Hassan ve çalışma arkadaşları 19,5° ile 17,5° çiftini Mısır Harita İdaresine atfediyor. Fetva sabah ölçütünü açıklıyor. İki açının ilk kabul tarihini vermiyor.",
+      "refs": [
+        1,
+        2
+      ]
+    },
+    "rationale": {
+      "en": "Dar al-Ifta identifies true dawn with the first thin horizontal band of light in the east. It defends 19.5° as corresponding to that sign. Field observers reported different visibility thresholds. The fatwa does not justify the 17.5° evening setting.",
+      "tr": "Dârü’l-İftâ doğuda beliren ince, yatay ışık çizgisini fecrin başlangıcı kabul ediyor ve 19,5°’nin bu belirtiye karşılık geldiğini savunuyor. Saha gözlemlerinde farklı görünürlük eşikleri bildirildi. Fetva yatsı için 17,5° seçimini gerekçelendirmiyor.",
+      "refs": [
+        1,
+        2
+      ]
+    },
+    "scope": {
+      "en": "These sources concern Egyptian practice and observations in particular Egyptian regions. Applying the same angles in another country needs a separate local check, particularly where summer twilight never reaches 19.5°.",
+      "tr": "Kaynaklar Mısır’daki uygulamayı ve belirli bölgelerdeki gözlemleri ele alıyor. Aynı açıların başka bir ülkede kullanımı, özellikle yaz gecelerinde Güneş’in 19,5°’ye ulaşmadığı yerlerde ayrıca değerlendirilmelidir.",
+      "refs": [
+        1,
+        2,
+        3
+      ]
+    }
+  }
+}

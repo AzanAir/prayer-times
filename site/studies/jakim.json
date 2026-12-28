@@ -1,0 +1,149 @@
+{
+  "sources": [
+    {
+      "title": "Bayan Al-Falak Siri Ke-8 : Isu-Isu Falak Syarie di Malaysia",
+      "by": "Jabatan Mufti Wilayah Persekutuan",
+      "year": "2022",
+      "url": "https://muftiwp.gov.my/ms/artikel/bayan-al-falak/5360-bayan-al-falak-siri-ke-8-isu-isu-falak-syarie-di-malaysia",
+      "kind": "institution",
+      "en": "In section 15, the Federal Territories Mufti’s Office describes a general convention of 20° for Fajr and 18° for Isha, with 19° and 17° for Kelantan. The article does not mention Johor’s change to 18° for Fajr.",
+      "tr": "Federal Bölgeler Müftülüğü 15. maddede sabah ve yatsı için genel olarak 20° ve 18°, Kelantan için 19° ve 17° değerlerini veriyor. Yazıda Johor’un sabah vakti için 18° ölçütüne geçişinden söz edilmiyor."
+    },
+    {
+      "title": "Perubahan Waktu Solat Subuh di Negeri Johor",
+      "by": "Jabatan Mufti Johor",
+      "year": "",
+      "url": "https://said.johor.gov.my/perkhidmatan/paparan_detail_fatwa.php?id=630",
+      "kind": "institution",
+      "en": "Johor changed its Fajr angle from 20° to 18° effective 1 January 2020, moving the state’s published time eight minutes later. AzanAir now uses 18°.",
+      "tr": "Johor eyaleti 1 Ocak 2020’den itibaren sabah vakti açısını 20°’den 18°’ye indirerek takvimdeki sabah vaktini sekiz dakika ileri aldı. AzanAir de 18° kullanıyor."
+    },
+    {
+      "title": "Penilaian Semula Hitungan Waktu Subuh di Alam Melayu",
+      "by": "Kassim Bahali, Abdul Latif Samian, Nazri Muslim & Nurul Shazana Abdul Hamid",
+      "year": "2019",
+      "url": "https://www.ukm.my/jatma/wp-content/uploads/makalah/jatma-2019-0702-04.pdf",
+      "kind": "paper",
+      "en": "Using DSLR images from 22 sites in Malaysia, Indonesia and southern Thailand, the authors detected dawn when the Sun averaged 17.15° below the horizon. That regional mean is 0.85° shallower than AzanAir’s Fajr angle. The study did not test Isha.",
+      "tr": "Araştırmacılar Malezya, Endonezya ve Tayland’ın güneyindeki 22 noktada DSLR kameralarla çektikleri görüntülerde, tan ağarmaya başladığında Güneş’in ortalama 17,15° ufkun altında olduğunu saptadı. Bu bölgesel ortalama AzanAir’in sabah vakti açısından 0,85° daha küçük. Çalışma yatsı vaktini incelemedi.",
+      "doi": "10.17576/jatma-2019-0702-04",
+      "journal": "International Journal of the Malay World and Civilisation 7(2), 37–48"
+    },
+    {
+      "title": "#15 Taudhih Al-Falak: Fajar Sadiq dalam Menentukan Permulaan Waktu Solat Subuh",
+      "by": "Nabeela Akrasha binti Surtahman · Jabatan Mufti Negeri Selangor",
+      "year": "2025",
+      "url": "https://www.muftiselangor.gov.my/taudhih/15-taudhih-al-falak-fajar-sadiq-dalam-menentukan-permulaan-waktu-solat-subuh/",
+      "kind": "institution",
+      "en": "The Selangor Mufti’s Office quotes Tahir Jalaluddin’s 20° and 18° rules and traces the 2019 change in the Fajr angle to a JAKIM study led by the University of Malaya.",
+      "tr": "Selangor Müftülüğü, Tahir Celaleddin’in 20° ve 18° ölçütlerini aktarıyor. Sabah açısındaki 2019 değişikliğini Malaya Üniversitesi öncülüğünde yürütülen JAKIM araştırmasına dayandırıyor."
+    },
+    {
+      "title": "Prayer Times Library 1.0.29 · src/PrayerTimes/Method.php",
+      "by": "Islamic Network",
+      "year": "2024",
+      "url": "https://packagist.org/packages/islamic-network/prayer-times#1.0.29",
+      "kind": "technical",
+      "en": "METHOD_JAKIM (17) in PHP 1.0.29 retains 20° for dawn. AzanAir 0.4.0 used that angle too. The revised profile follows the 2019 decision.",
+      "tr": "PHP 1.0.29 sürümünde METHOD_JAKIM (17) sabah için 20° kullanıyor. AzanAir 0.4.0 da bu açıyı kullanıyordu. Yeni hesap 2019 kararını izliyor."
+    },
+    {
+      "title": "Southeast Asian calculation methods · Swift 057c9d1",
+      "by": "Batoul Apps",
+      "year": "2026",
+      "url": "https://github.com/batoulapps/Adhan/blob/3636315555304e133e0c7d110974f2a4156284a3/References/Decisions.md",
+      "kind": "technical",
+      "en": "Swift uses 18° for Fajr and 17° for Isha in Kelantan, with 18° Isha elsewhere. Its sunrise adjustment followed by upward rounding can differ from rounding down at an exact minute.",
+      "tr": "Swift sabah için 18°, yatsı için Kelantan’da 17°, diğer bölgelerde 18° kullanıyor. Doğuşta bir dakika çıkarıp yukarı yuvarlamak, tam dakikada aşağı yuvarlamadan farklı sonuç verebilir."
+    },
+    {
+      "title": "Malaysia prayer time investigation · 2026",
+      "by": "Batoul Apps",
+      "year": "2026",
+      "url": "https://github.com/batoulapps/Adhan/blob/3636315555304e133e0c7d110974f2a4156284a3/References/Malaysia/README.md",
+      "kind": "technical",
+      "en": "Across 12 city points and 365 dates in 2026, 20,708 of 26,280 times were within one minute of the zone tables, up from 11,213 in 0.4.0. At eight single candidate reference points, all 17,520 were within one minute when Kelantan was selected for KTN01 and KTN02.",
+      "tr": "2026’da 12 şehir noktasında 26.280 vaktin 20.708’i bölge takvimlerinden en fazla bir dakika saptı. 0.4.0’da bu sayı 11.213’tü. Tek aday referans noktası verilen sekiz bölgede KTN01 ve KTN02 için Kelantan seçildiğinde 17.520 vaktin tamamı bu sınırda kaldı."
+    },
+    {
+      "by": "Jabatan Mufti Wilayah Persekutuan",
+      "title": "Al-Kafi #1638 · Pasca perubahan waktu Subuh",
+      "year": "",
+      "url": "https://muftiwp.gov.my/ms/artikel/al-kafi-li-al-fatawi/4271-al-kafi-1638-pasca-perubahan-waktu-subuh-adakah-waktu-syuruk-dan-imsak-berubah",
+      "en": "The Federal Territories Mufti’s Office reports that the 116th MKI meeting on 20–21 November 2019 adopted 18° for Fajr. Eight minutes was the average change from 20°.",
+      "tr": "Federal Bölgeler Müftülüğüne göre 20–21 Kasım 2019’daki 116. MKI toplantısında sabah için 18° benimsendi. Sekiz dakika, 20°’den geçişteki ortalama farktı.",
+      "kind": "institution"
+    },
+    {
+      "by": "Jabatan Mufti Negeri Selangor",
+      "title": "Soalan-soalan lazim berkaitan falak",
+      "year": "2024",
+      "url": "https://www.muftiselangor.gov.my/wp-content/uploads/2024/07/FULL-soalan-falak-240624-1.pdf",
+      "en": "Selangor describes rounding prayer times up and sunrise down to whole minutes. Its table on p. 17 gives 18° for both twilights. A separate precautionary margin is possible locally.",
+      "tr": "Selangor Müftülüğü namaz vakitlerini bir üst dakikaya, doğuşu alt dakikaya yuvarlıyor. 17. sayfadaki tabloda iki açı da 18°. Yerel takvimde ayrıca ihtiyat payı uygulanabiliyor.",
+      "kind": "institution"
+    },
+    {
+      "by": "Jabatan Mufti Wilayah Persekutuan",
+      "title": "Waktu Solat",
+      "year": "",
+      "url": "https://www.muftiwp.gov.my/ms/unit-falak2/149-soalan-soalan-lazim-falak/4021-waktu-solat",
+      "en": "Dhuhr begins as the Sun’s eastern limb clears the local meridian. AzanAir approximates that passage with one minute after centre transit, as in the Swift comparison. The office does not prescribe that fixed offset here.",
+      "tr": "Öğle, Güneş’in doğu kenarı yerel meridyeni geçtiğinde başlıyor. AzanAir bu geçişi Swift örneğindeki gibi merkez geçişinden bir dakika sonrası olarak yaklaşık hesaplıyor. Müftülük burada sabit bir dakika şartı koymuyor.",
+      "kind": "institution"
+    },
+    {
+      "by": "Jabatan Ukur dan Pemetaan Malaysia",
+      "title": "Almanak Falak Syarie Malaysia · §9",
+      "year": "2025",
+      "kind": "institution",
+      "url": "https://www.jupem.gov.my/storage/upload/almanak/almanak2025-1732247258.pdf#page=174",
+      "en": "Survey reference points for zone tests. The yearbook alone does not establish every point used in 2026.",
+      "tr": "Bölge denemelerinin referans koordinatları. Yıllık tek başına 2026’da kullanılan tüm noktaları doğrulamıyor."
+    },
+    {
+      "by": "JAKIM",
+      "title": "e-Solat",
+      "year": "2026",
+      "kind": "institution",
+      "url": "https://www.e-solat.gov.my/",
+      "en": "Zone names, district coverage and published prayer clocks for the annual comparison.",
+      "tr": "Yıllık karşılaştırmadaki bölge adları, kapsanan ilçeler ve yayımlanmış vakitler."
+    }
+  ],
+  "en": "AzanAir calculates 18° directly. Adding eight minutes again would count the change twice. In Kuching, only 26 of 2,190 city results met the one-minute threshold against SWK08, down from 67. At the candidate reference point all 2,190 met it. The library keeps the coordinates supplied by the caller.",
+  "tr": "AzanAir doğrudan 18° hesabı yapıyor. Sekiz dakika daha eklemek değişikliği iki kez uygulamak olur. Kuching şehir merkezinde SWK08 takvimine bir dakika içinde uyan vakit sayısı 2.190 içinde 67’den 26’ya düştü. Aday referans noktasında ise 2.190 vaktin tamamı bu sınırda kaldı. Kütüphane verilen koordinatları koruyor.",
+  "origin": {
+    "authority": {
+      "en": "Malaysia’s national MKI committee adopted 18° for Fajr in November 2019 after a JAKIM study. The earlier 20° and 18° pair appears in Tahir Jalaluddin’s manual.",
+      "tr": "Malezya’da ulusal MKI komitesi JAKIM araştırmasının ardından Kasım 2019’da sabah için 18°’yi benimsedi. Önceki 20° ve 18° ikilisi Tahir Celaleddin’in kılavuzunda yer alıyor.",
+      "refs": [
+        3,
+        4,
+        8
+      ]
+    },
+    "rationale": {
+      "en": "The angles represent the first horizontal light of dawn and the disappearance of evening redness. The manual gives no derivation in the passage quoted. After a JAKIM study, a national astronomy meeting endorsed 18° for Fajr in 2019.",
+      "tr": "Bu açılar sabah ufukta yatay aydınlığın belirmesini, akşam kızıllığın kaybolmasını temsil ediyor. Kılavuzdan aktarılan bölümde sayıların nasıl belirlendiği açıklanmıyor. JAKIM araştırmasının ardından 2019’daki ulusal astronomi toplantısında sabah için 18° kabul edildi.",
+      "refs": [
+        1,
+        4,
+        9,
+        10
+      ]
+    },
+    "scope": {
+      "en": "The default uses 18° for both prayers. Set jakimRegion to \"kelantan\" for 17° Isha in Kelantan. A city point need not match a zone reference. The optional 2026 catalog trial covers 29 reviewed locations. KDH02 and KDH05 remain outside it.",
+      "tr": "Varsayılan hesapta iki açı da 18°. Kelantan’da yatsı için 17° kullanmak üzere jakimRegion alanına \"kelantan\" verin. Şehir merkezi ile bölgenin takvim noktası farklı olabilir. 2026 katalog denemesi doğrulanmış 29 konumu kapsıyor. KDH02 ve KDH05 kapsam dışında.",
+      "refs": [
+        1,
+        6,
+        7,
+        9,
+        11,
+        12
+      ]
+    }
+  }
+}

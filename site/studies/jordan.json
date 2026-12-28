@@ -1,0 +1,59 @@
+{
+  "sources": [
+    {
+      "title": "تحديد موعد حلول الفجر الصادق في الأردن بالرصد الفلكي المباشر بالعين المجردة",
+      "by": "Abdulkader M. Abed",
+      "year": "2015",
+      "url": "https://astronomycenter.net/pdf/aabed_2015.pdf",
+      "kind": "paper",
+      "en": "Across 12 observing sessions at four sites in Jordan in 2009–2010, some observers saw true dawn four to five minutes after the Amman call to prayer. On one occasion the whole group saw it after five minutes. Abed suggested that better visibility could have revealed dawn earlier and recommended retaining the 18° Fajr angle that AzanAir also uses. He also considered a five-minute delay in the dawn call acceptable as a precaution.",
+      "tr": "Ürdün’de 2009–2010 yıllarında dört noktada yapılan 12 gözlemde bazı gözlemciler fecr-i sadıkı Amman’daki sabah ezanından dört ila beş dakika sonra gördü. Bir gözlemde ekibin tamamı beşinci dakikada fecri gördü. Abed, görüş koşulları daha iyi olsaydı fecrin daha erken görülebileceğini belirterek AzanAir’in de kullandığı 18° açının korunmasını önerdi. İhtiyat amacıyla sabah ezanının beş dakika geciktirilmesini de uygun gördü."
+    },
+    {
+      "title": "يجب الاعتماد على مواقيت الصلاة الصادرة عن الجهات المعتمدة",
+      "by": "Jordan General Iftaa Department",
+      "year": "2025",
+      "url": "https://www.aliftaa.jo/QuestionPrint.aspx?QuestionId=3970",
+      "kind": "institution",
+      "en": "In fatwa 3970 on conflicting Fajr times abroad, Jordan’s General Iftaa Department says Muslims must follow a recognized timetable for the place of residence. It attributes 18° to the Muslim World League and gives no specification for the evening rules in AzanAir’s Jordan profile.",
+      "tr": "Ürdün İftâ Dairesi, yurt dışında sabah namazı vakitlerinin farklılık göstermesi üzerine verdiği 3970 sayılı fetvada, yaşanılan yer için yetkili bir kurumun hazırladığı takvime uyulması gerektiğini belirtiyor. Fetva 18° açısını Dünya İslam Birliği yöntemine atfediyor ve AzanAir’in Ürdün profilindeki akşam ve yatsı kurallarını ele almıyor."
+    },
+    {
+      "title": "التقويم السنوي لعام 2025",
+      "by": "وزارة الأوقاف والشؤون والمقدسات الإسلامية، الأردن",
+      "year": "2025",
+      "url": "https://awqaf.gov.jo/EBV4.0/Root_Storage/AR/EB_Calendar/%D8%AA%D9%82%D9%88%D9%8A%D9%85_2025_%D8%A7%D9%84%D9%86%D8%B3%D8%AE%D8%A9_%D8%A7%D9%84%D8%A7%D8%AE%D9%8A%D8%B1%D8%A9.pdf#page=2",
+      "kind": "institution",
+      "en": "The calendar committee explains how it selects reference locations for major cities. In Amman it uses Marka for Fajr and sunrise, and Sweileh for the other prayers.",
+      "tr": "Takvim komisyonu büyük şehirlerde hesap noktalarını nasıl seçtiğini açıklıyor. Amman’da sabah vakti ve gün doğumu için Marka’yı, diğer vakitler için Süveylah’ı esas alıyor."
+    }
+  ],
+  "en": "The Jordanian field study helps explain the choice of 18° for Fajr, but its observations cover dawn alone. AzanAir calculates Isha independently when the Sun reaches 18° below the western horizon. The profile’s five-minute delay applies only to Maghrib, so it shortens the interval from Maghrib to Isha by five minutes without changing Isha itself.",
+  "tr": "Ürdün’deki saha çalışması sabah namazı için 18° seçimini açıklamaya yardımcı oluyor, ancak gözlemler yalnızca tan vaktini kapsıyor. AzanAir, yatsı vaktini Güneş’in batı ufkunun 18° altına indiği ana göre ayrıca hesaplıyor. Profil yalnızca akşam namazını gün batımından beş dakika sonraya aldığı için akşam ile yatsı arasındaki süre beş dakika kısalıyor, yatsı vakti değişmiyor.",
+  "origin": {
+    "authority": {
+      "en": "Jordan’s Ministry of Awqaf publishes the national calendar with the International Astronomical Center. Its introduction identifies the calendar committee but gives no decision adopting the full set of rules in this profile.",
+      "tr": "Ürdün Vakıflar Bakanlığı ülke takvimini Uluslararası Astronomi Merkezi ile birlikte hazırlıyor. Girişte takvim komisyonu tanıtılıyor ancak profildeki kuralların tümünü benimseyen bir karar yer almıyor.",
+      "refs": [
+        3
+      ]
+    },
+    "rationale": {
+      "en": "Abed supported keeping 18° for Fajr because visibility could delay the first sighting. His optional five-minute precaution concerned the dawn call. The sources do not explain the profile’s five minutes after sunset or its 18° Isha angle.",
+      "tr": "Abed, görüş koşullarının fecrin görülmesini geciktirebileceği gerekçesiyle sabah için 18°’nin korunmasını önerdi. İsteğe bağlı beş dakikalık ihtiyat sabah ezanıyla ilgiliydi. Profilde akşamın gün batımından beş dakika sonraya alınmasının ve yatsı için 18° seçilmesinin gerekçesi kaynaklarda yer almıyor.",
+      "refs": [
+        1,
+        2,
+        3
+      ]
+    },
+    "scope": {
+      "en": "The 2025 calendar covers 18 areas in Jordan and uses separate eastern and western reference points in major cities. A calculation for one coordinate may therefore differ even in Amman. Abroad, Jordan’s Iftaa Department directs residents to their local timetable.",
+      "tr": "2025 takvimi Ürdün’de 18 bölgeyi kapsıyor ve büyük şehirlerde doğuda ve batıda ayrı hesap noktaları kullanıyor. Bu yüzden tek koordinatla yapılan hesap Amman’da bile farklı çıkabilir. Ürdün İftâ Dairesi yurt dışında yaşayanları yerel takvime yönlendiriyor.",
+      "refs": [
+        2,
+        3
+      ]
+    }
+  }
+}

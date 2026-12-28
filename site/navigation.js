@@ -23,7 +23,7 @@ function navigation(turkish) {
   };
   const path = file => root + file + "?lang=" + lang;
   const footer = document.querySelector("footer");
-  if (footer) footer.innerHTML = `<strong>AzanAir</strong> · <a href="${path("libraries.html")}">API</a> · <a href="${path("accuracy.html")}">${turkish?"Diyanet takvimiyle uyum":"Diyanet calendar agreement"}</a> · <a href="${path("status.html")}">${turkish?"Sürüm geçmişi":"Changelog"}</a> · <a href="https://github.com/AzanAir">GitHub ↗</a>`;
+  if (footer) footer.innerHTML = `<strong>AzanAir</strong> · <a href="${path("libraries.html")}">API</a> · <a href="${path("accuracy.html")}">${turkish?"Takvim karşılaştırmaları":"Calendar comparisons"}</a> · <a href="${path("status.html")}">${turkish?"Sürüm geçmişi":"Changelog"}</a> · <a href="https://github.com/AzanAir">GitHub ↗</a>`;
   const activeSection = section === "catalog" ? "libraries" : ["diyanet", "chart"].includes(section) ? "methods" : section;
   nav.querySelector(".links").innerHTML = [
     ["libraries","libraries.html","Libraries","Kütüphaneler"],
@@ -31,6 +31,7 @@ function navigation(turkish) {
     ["calculator", "calculator.html", "Calculator", "Hesapla"],
     ["compare","compare.html","Compare","Karşılaştır"],
     ["guide", "guide.html", "Guide", "Rehber"],
+    ["research","research.html","Research","Araştırma"],
     ["methods", "methods/index.html", "Methods", "Yöntemler"],
   ]
     .map(

@@ -1,0 +1,172 @@
+[
+  {
+    "name": "Tuas Link",
+    "latitude": 1.34028,
+    "longitude": 103.636806,
+    "url": "https://en.wikipedia.org/wiki/Tuas_Link_MRT_station",
+    "days": 1461,
+    "base": {
+      "exact": 305,
+      "within": 1387,
+      "exactLost": 0,
+      "lost": 0,
+      "before": 705,
+      "min": -30.645,
+      "max": 30.986
+    },
+    "point": {
+      "exact": 555,
+      "within": 1458,
+      "exactLost": 305,
+      "lost": 3,
+      "before": 0,
+      "min": 58.542,
+      "max": 120.065
+    },
+    "reference": {
+      "exact": 1066,
+      "within": 1461,
+      "exactLost": 43,
+      "lost": 0,
+      "before": 0,
+      "min": 7.669,
+      "max": 69.293
+    },
+    "printed": {
+      "exact": 1461,
+      "within": 1461,
+      "exactLost": 0,
+      "lost": 0,
+      "before": 5,
+      "min": -3.489,
+      "max": 109.318
+    }
+  },
+  {
+    "name": "Example",
+    "latitude": 1.3521,
+    "longitude": 103.8198,
+    "days": 1461,
+    "base": {
+      "exact": 0,
+      "within": 600,
+      "exactLost": 0,
+      "lost": 0,
+      "before": 748,
+      "min": -29.906,
+      "max": 30.706
+    },
+    "point": {
+      "exact": 1142,
+      "within": 1461,
+      "exactLost": 0,
+      "lost": 0,
+      "before": 0,
+      "min": 59.116,
+      "max": 120.224
+    },
+    "reference": {
+      "exact": 1066,
+      "within": 1461,
+      "exactLost": 0,
+      "lost": 0,
+      "before": 0,
+      "min": 51.582,
+      "max": 113.21
+    },
+    "printed": {
+      "exact": 1461,
+      "within": 1461,
+      "exactLost": 0,
+      "lost": 0,
+      "before": 0,
+      "min": 40.444,
+      "max": 153.251
+    }
+  },
+  {
+    "name": "QWGZH",
+    "latitude": 1.28967,
+    "longitude": 103.85007,
+    "days": 1461,
+    "base": {
+      "exact": 0,
+      "within": 458,
+      "exactLost": 0,
+      "lost": 0,
+      "before": 733,
+      "min": -30.134,
+      "max": 30.84
+    },
+    "point": {
+      "exact": 1066,
+      "within": 1461,
+      "exactLost": 0,
+      "lost": 0,
+      "before": 0,
+      "min": 58.846,
+      "max": 120.475
+    },
+    "reference": {
+      "exact": 1066,
+      "within": 1461,
+      "exactLost": 0,
+      "lost": 0,
+      "before": 0,
+      "min": 58.846,
+      "max": 120.475
+    },
+    "printed": {
+      "exact": 1461,
+      "within": 1461,
+      "exactLost": 0,
+      "lost": 0,
+      "before": 0,
+      "min": 47.711,
+      "max": 160.519
+    }
+  },
+  {
+    "name": "Changi Airport",
+    "latitude": 1.3575,
+    "longitude": 103.98833,
+    "url": "https://en.wikipedia.org/wiki/Changi_Airport_MRT_station",
+    "days": 1461,
+    "base": {
+      "exact": 0,
+      "within": 31,
+      "exactLost": 0,
+      "lost": 0,
+      "before": 704,
+      "min": -30.418,
+      "max": 31.168
+    },
+    "point": {
+      "exact": 381,
+      "within": 1421,
+      "exactLost": 0,
+      "lost": 0,
+      "before": 0,
+      "min": 59.257,
+      "max": 120.413
+    },
+    "reference": {
+      "exact": 1066,
+      "within": 1461,
+      "exactLost": 0,
+      "lost": 0,
+      "before": 0,
+      "min": 92.023,
+      "max": 153.656
+    },
+    "printed": {
+      "exact": 1461,
+      "within": 1461,
+      "exactLost": 0,
+      "lost": 0,
+      "before": 0,
+      "min": 80.904,
+      "max": 193.712
+    }
+  }
+]

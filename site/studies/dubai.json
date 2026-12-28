@@ -1,0 +1,79 @@
+{
+  "sources": [
+    {
+      "title": "دُلوك DXB: لمواقيت الصلاة",
+      "by": "دائرة الشؤون الإسلامية والعمل الخيري بدبي",
+      "year": "",
+      "url": "https://ipt.iacad.gov.ae/",
+      "kind": "institution",
+      "en": "Dubai’s Islamic Affairs and Charitable Activities Department says its Dulook DXB app offers several methods and accounts for location and elevation. The page gives no angles or minute adjustments that would establish a match with AzanAir’s Dubai preset.",
+      "tr": "Dubai İslami İşler ve Hayır Faaliyetleri Dairesi, Dulook DXB uygulamasının birden fazla hesaplama yöntemi sunduğunu, konumu ve rakımı dikkate aldığını belirtiyor. Sayfada AzanAir’ın Dubai ayarıyla karşılaştırılabilecek açı veya dakika düzeltmeleri yer almıyor."
+    },
+    {
+      "title": "Calculation Parameters Guide",
+      "by": "Batoul Apps",
+      "year": "",
+      "url": "https://github.com/batoulapps/adhan-swift/blob/main/METHODS.md?plain=1",
+      "kind": "technical",
+      "en": "Adhan Swift lists 18.2° for both twilights and a three-minute adjustment at sunrise, noon, Asr and Maghrib. AzanAir now subtracts three minutes at sunrise and adds three at noon and Maghrib. We retain unadjusted Asr because it already agrees within one minute on all 30 dates tested.",
+      "tr": "Adhan Swift iki alacakaranlık için 18,2° ve doğuş, öğle, ikindi ile akşam için üçer dakikalık düzeltme tanımlıyor. AzanAir doğuştan üç dakika çıkarıyor, öğle ve akşama üç dakika ekliyor. İkindi 30 günün tamamında zaten bir dakika sınırında kaldığından ikindiye süre eklemedik."
+    },
+    {
+      "title": "إشكاليات فلكية وفقهية حول تحديد مواقيت الصلاة",
+      "by": "محمد شوكت عودة",
+      "year": "2010",
+      "url": "https://astronomycenter.net/pdf/Salat_Problems_2010.pdf",
+      "kind": "paper",
+      "en": "In a paper presented at the second Emirates Astronomical Conference, Odeh reviews dawn observations and examines how observer elevation and distant mountains affect sunset. These factors matter when comparing local sunset with AzanAir’s Maghrib time, but the abstract gives no fixed correction for Dubai.",
+      "tr": "Odeh, İkinci Emirlikler Astronomi Konferansı’nda sunduğu bildiride tan gözlemlerini değerlendiriyor, gözlemcinin rakımının ve ufuktaki dağların gün batımına etkisini inceliyor. Yerel gün batımını AzanAir’ın akşam vaktiyle karşılaştırırken bu etkenler önem taşıyor. Bildirinin özetinde Dubai için sabit bir düzeltme belirtilmiyor."
+    },
+    {
+      "by": "دائرة الشؤون الإسلامية والعمل الخيري بدبي",
+      "title": "دبي تهدي المسلمين تطبيقاً لحساب مواقيت الصلاة حول العالم",
+      "year": "2024",
+      "url": "https://iacad.gov.ae/ar/media/news/dubai-presents-muslims-with-an-application-to-calculate-prayer-times-around-the-world",
+      "en": "Dubai’s department names the International Astronomical Center as its partner for the global Dulook DXB app. The launch announcement does not give a single pair of angles for every city.",
+      "tr": "Dubai’nin din işleri kurumu dünya genelinde çalışan Dulook DXB’yi Uluslararası Astronomi Merkezi ile birlikte geliştirdiğini belirtiyor. Tanıtım duyurusunda her şehir için geçerli tek bir açı çifti açıklanmıyor.",
+      "kind": "institution"
+    },
+    {
+      "by": "دائرة الشؤون الإسلامية والعمل الخيري بدبي",
+      "title": "إمساكية شهر رمضان المبارك 1447هـ · مدينة دبي",
+      "year": "2026",
+      "url": "https://iacad.gov.ae/assets/b4d53ecb/ramadan-in-dubai-2026-ad-1447-ah.aspx#page=3",
+      "en": "In the department’s Dubai city timetable for 18 February–19 March 2026, all 30 sunrises were 3–4 minutes earlier than in AzanAir 0.4.0. With the three-minute sunrise allowance, all 180 times at our Dubai point are within one minute. The table gives times without specifying the underlying algorithm.",
+      "tr": "Kurumun Dubai şehri için 18 Şubat–19 Mart 2026 çizelgesinde 30 doğuşun tamamı AzanAir 0.4.0’dan 3–4 dakika erkendi. Doğuşu üç dakika erkene alınca Dubai örneğimizde 180 vaktin tamamı bir dakika sınırında kaldı. Çizelge vakitleri veriyor, algoritmayı açıklamıyor.",
+      "kind": "institution"
+    }
+  ],
+  "en": "The sunrise adjustment changes the time shown in the timetable. The physical horizon remains at −50′ and the twilight angles stay at 18.2°. The same 30 days informed the change and its evaluation. Agreement in other seasons remains untested against the department’s calendar.",
+  "tr": "Doğuş düzeltmesi takvimde gösterilen saati değiştiriyor. Astronomik doğuş eşiği −50′, alacakaranlık açıları 18,2° olarak kaldı. Düzeltmeyi seçerken ve değerlendirirken aynı 30 günü kullandık. Kurum takvimiyle diğer mevsimlerdeki uyumu henüz sınamadık.",
+  "origin": {
+    "authority": {
+      "en": "Dubai’s Islamic Affairs and Charitable Activities Department publishes Dulook DXB. The 18.2° pair is documented in Adhan Swift. The department’s public description does not establish that it adopted AzanAir’s exact settings.",
+      "tr": "Dubai İslam İşleri ve Hayır Faaliyetleri Dairesi Dulook DXB’yi yayımlıyor. İki vakit için 18,2° değeri Adhan Swift belgelerinde yer alıyor. Dairenin tanıtım metni AzanAir’deki ayarların aynısını kabul ettiğini göstermiyor.",
+      "refs": [
+        1,
+        2,
+        4
+      ]
+    },
+    "rationale": {
+      "en": "A deeper solar angle moves dawn earlier and nightfall later where both crossings occur. The sources give no decision explaining the extra 0.2° over 18°. The separate three-minute corrections cannot be inferred from that difference.",
+      "tr": "Güneş iki eşiğe de ulaştığında daha büyük açı sabahı erkene, yatsıyı ileriye taşır. Kaynaklarda 18° yerine neden 18,2° seçildiğini açıklayan bir karar bulunmuyor. Üç dakikalık düzeltmeler bu açı farkından çıkarılamaz.",
+      "refs": [
+        2,
+        3,
+        5
+      ]
+    },
+    "scope": {
+      "en": "The preset models a convention associated with Dubai. Even within the emirate, the official app can consider observer elevation. For a different city, verify its own horizon and time adjustments before using this profile.",
+      "tr": "Profil Dubai ile ilişkilendirilen bir hesabı temsil ediyor. Emirlik içinde bile resmî uygulama gözlemcinin yüksekliğini dikkate alabiliyor. Başka bir şehirde uygulamadan önce yerel ufku ve vakit düzeltmelerini kontrol edin.",
+      "refs": [
+        1,
+        3
+      ]
+    }
+  }
+}

@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>russia prayer times · AzanAir</title>
   <!-- metadata -->
-  <meta name="description" content="russia prayer times, Fajr and Isha settings and a worked example.">
+  <meta name="description" content="Russia prayer times, research sources and the history and geographic scope of the calculation method.">
   <link rel="canonical" href="https://docs.azanair.com/methods/russia">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="article">
   <meta property="og:title" content="Russia · AzanAir">
-  <meta property="og:description" content="russia prayer times, Fajr and Isha settings and a worked example.">
+  <meta property="og:description" content="Russia prayer times, research sources and the history and geographic scope of the calculation method.">
   <meta property="og:url" content="https://docs.azanair.com/methods/russia">
   <meta property="og:image" content="https://docs.azanair.com/share.png">
   <meta property="og:image:alt" content="AzanAir offline prayer times and location catalog">
@@ -27,6 +27,144 @@
 <body data-section="methods" data-root="../" data-method="russia">
   <header></header>
   <main><noscript>Enable JavaScript to explore the guide. <a href="https://github.com/AzanAir/prayer-times">GitHub</a></noscript></main>
+  <!-- study --><div id="calendar"><section class="panel calendar-panel" lang="en"><h2>Comparison by prayer time</h2><p><strong>Institutional calendar</strong> · Moscow · Apr 13, 2021 – May 12, 2021 · 30 location-days</p><p>Institution or provider · <a href="https://dumrf.ru/">ДУМ РФ</a> &nbsp; Calendar · <a href="https://dumrf.ru/img/ramadan2021/ramadan2021time.pdf">ДУМ РФ</a></p><p>The night limit affected both twilight prayers on 17 dates. The table measures the 2021 Ramadan calendar only. The winter example and optional historical Moscow trial are separate.</p><p>Fajr is the start of the dawn prayer. The separate imsak field is ten minutes earlier and is excluded.</p><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Event</th><th scope="col">Compared</th><th scope="col">Exact</th><th scope="col">±1</th><th scope="col">±2</th><th scope="col">Earlier</th><th scope="col">Later</th><th scope="col">Mean |Δ|</th><th scope="col">Max |Δ|</th></tr></thead><tbody><tr><th scope="row">Fajr</th><td>30</td><td>23.33%</td><td>40.00%</td><td>40.00%</td><td>18</td><td>5</td><td>2.50</td><td>4</td></tr><tr><th scope="row">Sunrise</th><td>30</td><td>36.67%</td><td>100%</td><td>100%</td><td>0</td><td>19</td><td>0.63</td><td>1</td></tr><tr><th scope="row">Dhuhr</th><td>30</td><td>0%</td><td>60.00%</td><td>100%</td><td>30</td><td>0</td><td>1.40</td><td>2</td></tr><tr><th scope="row">Asr</th><td>30</td><td>30.00%</td><td>100%</td><td>100%</td><td>21</td><td>0</td><td>0.70</td><td>1</td></tr><tr><th scope="row">Maghrib</th><td>30</td><td>43.33%</td><td>100%</td><td>100%</td><td>17</td><td>0</td><td>0.57</td><td>1</td></tr><tr><th scope="row">Isha</th><td>30</td><td>10.00%</td><td>43.33%</td><td>96.67%</td><td>27</td><td>0</td><td>1.50</td><td>3</td></tr><tr><th scope="row">Total</th><td>180</td><td>23.89%</td><td>73.89%</td><td>89.44%</td><td>113</td><td>24</td><td>1.22</td><td>4</td></tr></tbody></table></div><p>Earlier and later count AzanAir readings relative to the reference. A dash means no comparable reading.</p><details><summary>Calculation coordinates and time zones</summary><ul><li>Москва · Russia (629V5) · 55.741469, 37.615561 · Europe/Moscow</li></ul></details><h3>Regional check · 99% target</h3><p>Count each available clock once, including exact matches and differences of one minute either way. A complete day requires six matches out of six published clocks. A sample cannot certify an entire region.</p><p><a href="../research.html?lang=en#methods">Research · results by prayer and region →</a></p><p><a href="../research.html?lang=en#moscowLocalStudy">Moscow · local trial over 790 dates</a></p><p><a href="../research.html?lang=en#moscowStudy">Moscow · 2020, 2021 and 2026</a></p><p>The half-night limit matched 134/180 and one seventh matched 108/180. Changing the night limit cannot repair the 12 midday misses. Moscow does not represent every regional council.</p><p>±1 · 133/180 (73.89%). Required 179. All six within tolerance 6/30.</p><p>PyEphem 4.2.1 using the same angles, allowances and points, excluding estimates · 146/146 (±1). </p><p>Best possible with one fixed integer shift per prayer while retaining every previous ±1 match · 161/180. This uses the test data itself and cannot establish a local rule.</p><p><a href="https://aladhan.com/calculation-methods">AlAdhan 14</a> · 2027 · 1,967/2,190 (±1). One point, software comparison only.</p><p>On dates when Asr differed by more than a minute from AlAdhan, AzanAir agreed with the independent shadow calculation using AzanAir’s margins and rounding · 223/223 (±1).</p><p>Default regression checks · 8,490 × 5 + 578 × 365 (2027, |φ| ≥ 55°). Changed results 0. Unresolved 0.</p><p><a href="../calendar/review/offsets.json">Fixed shifts</a> · <a href="../calendar/review/shadow.json">Shadow check</a> · <a href="https://rhodesmill.org/pyephem/">PyEphem</a> · <a href="../calendar/review/russia.json">JSON</a> · <a href="../calendar/review/implementation.json">AlAdhan JSON</a> · <a href="../calendar/review/dawn-date.json">Dawn date test</a> · <a href="../calendar/review/trials.json">Trials</a> · <a href="../calendar/review/stress.json">Regression JSON</a></p><p class="note">±1 and ±2 include exact matches. Mean and maximum absolute differences use minutes on the local clock. Each observation counts once.</p><p class="calendar-advice">If unsure, check the official timetable for your location or ask your local religious authority.</p><a href="../calendar/russia.csv">Download counts (CSV)</a> · <a href="../accuracy.html?lang=en#calendars">All methods</a></section><section class="panel calendar-panel" lang="tr"><h2>Vakit bazında karşılaştırma</h2><p><strong>Kurum takvimi</strong> · Moskova · 13 Nis 2021 – 12 May 2021 · 30 konum-gün</p><p>Kurum veya sağlayıcı · <a href="https://dumrf.ru/">ДУМ РФ</a> &nbsp; Takvim · <a href="https://dumrf.ru/img/ramadan2021/ramadan2021time.pdf">ДУМ РФ</a></p><p>17 gün hem sabah hem yatsıda gece payı sınırı devreye girdi. Tablo yalnızca 2021 Ramazan takvimini ölçüyor. Kış örneği ve isteğe bağlı Moskova denemesi ayrı.</p><p>Sabah satırında namazın başlangıcı olan fajr değerini kullandık. On dakika önceki ayrı imsak değerini karşılaştırmaya katmadık.</p><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Vakit</th><th scope="col">Ölçüm</th><th scope="col">Birebir</th><th scope="col">±1</th><th scope="col">±2</th><th scope="col">Erken</th><th scope="col">Geç</th><th scope="col">Ort. |Δ|</th><th scope="col">En büyük |Δ|</th></tr></thead><tbody><tr><th scope="row">Sabah (Fajr)</th><td>30</td><td>23,33%</td><td>40,00%</td><td>40,00%</td><td>18</td><td>5</td><td>2,50</td><td>4</td></tr><tr><th scope="row">Güneş</th><td>30</td><td>36,67%</td><td>100%</td><td>100%</td><td>0</td><td>19</td><td>0,63</td><td>1</td></tr><tr><th scope="row">Öğle</th><td>30</td><td>0%</td><td>60,00%</td><td>100%</td><td>30</td><td>0</td><td>1,40</td><td>2</td></tr><tr><th scope="row">İkindi</th><td>30</td><td>30,00%</td><td>100%</td><td>100%</td><td>21</td><td>0</td><td>0,70</td><td>1</td></tr><tr><th scope="row">Akşam</th><td>30</td><td>43,33%</td><td>100%</td><td>100%</td><td>17</td><td>0</td><td>0,57</td><td>1</td></tr><tr><th scope="row">Yatsı</th><td>30</td><td>10,00%</td><td>43,33%</td><td>96,67%</td><td>27</td><td>0</td><td>1,50</td><td>3</td></tr><tr><th scope="row">Toplam</th><td>180</td><td>23,89%</td><td>73,89%</td><td>89,44%</td><td>113</td><td>24</td><td>1,22</td><td>4</td></tr></tbody></table></div><p>Erken ve geç sütunları AzanAir’in referanstan önce ve sonra verdiği vakitleri sayar. Çizgi, karşılaştırılabilir veri olmadığını gösterir.</p><details><summary>Hesaplama koordinatları ve saat dilimleri</summary><ul><li>Москва · Russia (629V5) · 55.741469, 37.615561 · Europe/Moscow</li></ul></details><h3>Bölgesel kontrol · %99 hedefi</h3><p>Birebir tutan ve en fazla bir dakika erken veya geç olan her vakti bir kez sayıyoruz. Tam gün başarısı için yayımlanan altı vaktin altısı da sınırda kalmalı. Örneklem bütün bölgeyi doğrulamaz.</p><p><a href="../research.html?lang=tr#methods">Araştırma · vakit ve bölge sonuçları →</a></p><p><a href="../research.html?lang=tr#moscowLocalStudy">Moskova · 790 günlük yerel deneme</a></p><p><a href="../research.html?lang=tr#moscowStudy">Moskova · 2020, 2021 ve 2026</a></p><p>Yarım gece sınırı 134/180, yedide bir 108/180 verdi. Gece sınırı öğledeki 12 farkı gideremez. Moskova her bölge kurulunu temsil etmiyor.</p><p>±1 · 133/180 (73,89%). Gereken 179. Altı vakti de tutan günler 6/30.</p><p>Aynı açılar, paylar ve noktalarda takdirler hariç PyEphem 4.2.1 kontrolü · 146/146 (±1). </p><p>Daha önce ±1 içinde kalan her vakti koruyup her vakit türüne tek sabit tam dakika ekleyerek veya çıkararak ulaşılabilen en yüksek sayı · 161/180. Bu sonuç aynı veriye göre seçildiği için yerel bir kuralı doğrulamaz.</p><p><a href="https://aladhan.com/calculation-methods">AlAdhan 14</a> · 2027 · 1.967/2.190 (±1). Tek noktada yazılım karşılaştırması.</p><p>AlAdhan ile ikindide bir dakikadan fazla fark olan günlerde AzanAir’in pay ve yuvarlama kurallarıyla bağımsız gölge hesabına uyumu · 223/223 (±1).</p><p>Varsayılanların regresyon kontrolü · 8.490 × 5 + 578 × 365 (2027, |φ| ≥ 55°). Değişen sonuç 0. Sonuç alınamayan 0.</p><p><a href="../calendar/review/offsets.json">Sabit düzeltmeler</a> · <a href="../calendar/review/shadow.json">Gölge kontrolü</a> · <a href="https://rhodesmill.org/pyephem/">PyEphem</a> · <a href="../calendar/review/russia.json">JSON</a> · <a href="../calendar/review/implementation.json">AlAdhan JSON</a> · <a href="../calendar/review/dawn-date.json">Sabah tarihi deneyi</a> · <a href="../calendar/review/trials.json">Denemeler</a> · <a href="../calendar/review/stress.json">Regresyon JSON</a></p><p class="note">±1 ve ±2 dakika birebir eşleşmeleri içerir. Ortalama ve en büyük mutlak fark yerel saate göre dakika cinsindendir. Her ölçüm bir kez sayılır.</p><p class="calendar-advice">Emin değilseniz bulunduğunuz yerin resmî namaz vakitlerini kontrol edin veya yerel dinî kuruma danışın.</p><a href="../calendar/russia.csv">Sayıları indir (CSV)</a> · <a href="../accuracy.html?lang=tr#calendars">Tüm yöntemler</a></section></div><div id="study"><article lang="en" class="study-paper" aria-labelledby="en-title">
+    <div class="study-meta">AzanAir · Technical study · v0.5.0 · Not peer reviewed</div>
+    <h2 id="en-title">Russia · Origins and use of the calculation method</h2>
+    <div class="origin">
+    <section><h3><span>01</span> Who set the rule?</h3><p>AlAdhan attributes method 14 to the Spiritual Administration of Muslims of Russia. The administration’s own guidance describes prayer signs. We could not verify a formal decision adopting 16° and 15°. <a class="cite" href="#en-ref-1">[1]</a> <a class="cite" href="#en-ref-4">[4]</a></p></section>
+    <section><h3><span>02</span> Why these values?</h3><p>The administration describes true dawn as light spreading across the horizon and Isha as beginning when the evening glow fades. Its article does not explain why software represents these events at 16° and 15°. <a class="cite" href="#en-ref-1">[1]</a> <a class="cite" href="#en-ref-4">[4]</a> <a class="cite" href="#en-ref-6">[6]</a></p></section>
+    <section><h3><span>03</span> Where does it apply?</h3><p>Regional practice varies even within Russia. For summer nights without the usual signs, Tatarstan’s council reported a 2011 decision to use a comparison region at 45° N. At similar latitudes elsewhere, check the local summer rule separately. <a class="cite" href="#en-ref-2">[2]</a> <a class="cite" href="#en-ref-3">[3]</a> <a class="cite" href="#en-ref-5">[5]</a> <a class="cite" href="#en-ref-7">[7]</a></p></section>
+    </div>
+    <h3><span>04</span> What the sources establish</h3>
+    <p>AlAdhan lists method 14 with the same angles as AzanAir’s Russia profile, 16° for Fajr and 15° for Isha. The API entry alone cannot establish which rules a local mosque uses in summer. <a class="cite" href="#en-ref-1">[1]</a></p>
+<p>The Tatarstan council describes summer nights in Kazan when evening twilight merges into dawn and the Sun stays within 12° of the horizon overnight. On those nights neither of AzanAir’s two angles is reached. <a class="cite" href="#en-ref-2">[2]</a></p>
+<p>The authors describe how mosques in the Russian Arctic historically followed the prayer schedule of a reference city such as Tyumen, Krasnoyarsk or Mecca. Choosing a city this way differs from AzanAir’s default search toward the equator when a day cannot be resolved. <a class="cite" href="#en-ref-3">[3]</a></p>
+<p>Sections 1 and 5 describe dawn and the end of evening twilight. The article also discusses using a nearby place with distinct day and night during polar night. <a class="cite" href="#en-ref-4">[4]</a></p>
+<p>The discussion on p. 2 cites nearby regions with distinguishable day and night for places without sunrise or sunset. This supports a principle of substitution but specifies neither the AzanAir search algorithm nor the 16° and 15° pair. <a class="cite" href="#en-ref-5">[5]</a></p>
+<p>In Moscow from 13 April to 12 May 2021, 133 of 180 results at the study point were within one minute of the DUM RF table. On 17 days AzanAir limited both twilight times. Fajr was then 3–4 minutes early and Isha 2–3 minutes early. <a class="cite" href="#en-ref-6">[6]</a></p>
+<p>The mosque’s daily page showed 06:39 for Fajr and 18:00 for Isha on 27 December 2026. At our Moscow point AzanAir gave 06:53 and 18:00. This daily page changes. The observation does not identify a national angle. <a class="cite" href="#en-ref-7">[7]</a></p>
+    <h3><span>05</span> Calculation and results</h3>
+    <p>The nominal morning threshold is 16° below the horizon. The nominal evening threshold is 15° below the horizon. <a href="https://github.com/AzanAir/prayer-times/blob/v0.5.0/src/methods.ts">Profile definition ↗</a></p>
+    <p>We compared Moscow with Oslo to see how changing the location affects this profile. These are test coordinates, not recommendations for either city.</p>
+    <p>We evaluated 365 local dates per point, January 1 through December 31, 2027. We subtracted rounded UTC minutes before converting the intervals to ranges. Each row gives the minimum and maximum across the year.</p>
+    <ul><li>Moscow · 55.741469° N, 37.615561° E · Europe/Moscow · RU</li><li>Oslo · 59.912453° N, 10.768211° E · Europe/Oslo · NO</li></ul>
+    <p>Here Fajr denotes the morning prayer. The separate imsak reminder precedes it by ten minutes and is excluded from the table. </p>
+    <p><code>calculatePrayerEvents</code> · russia · standard · ramadanNight = false · <a href="../methods/index.html?lang=en#study">Shared protocol and solar geometry</a></p>
+    <details><summary>Reproduce the daily intervals in JavaScript</summary><pre><code>import { calculatePrayerEvents } from "@azanair/prayer-times";
+
+for (const point of [
+  {
+    "latitude": 55.741469,
+    "longitude": 37.615561,
+    "timezone": "Europe/Moscow",
+    "countryCode": "RU"
+  },
+  {
+    "latitude": 59.912453,
+    "longitude": 10.768211,
+    "timezone": "Europe/Oslo",
+    "countryCode": "NO"
+  }
+]) {
+  for (let d = 1; d &lt;= 365; d++) {
+    const date = new Date(Date.UTC(2027, 0, d)).toISOString().slice(0, 10);
+    const e = calculatePrayerEvents({
+      ...point, date,
+      method: "russia", madhab: "standard", ramadanNight: false
+    });
+    console.log(date, point.timezone,
+      e.sunrise.utcMinute - e.fajr.utcMinute,
+      e.isha.utcMinute - e.maghrib.utcMinute,
+      e.isha.dayOffset);
+  }
+}</code></pre></details>
+    <table><caption>Intervals in minutes and number of days with Isha after midnight</caption>
+    <thead><tr><th scope="col">City</th><th scope="col">Fajr to sunrise</th><th scope="col">Maghrib to Isha</th><th scope="col">Next day</th></tr></thead>
+    <tbody><tr><th scope="row">Moscow</th><td>103–145</td><td>96–134</td><td>0</td></tr><tr><th scope="row">Oslo</th><td>82–155</td><td>77–143</td><td>20</td></tr></tbody></table>
+    <p>The library marked Fajr or Isha as estimated on 114 days in Moscow and 138 days in Oslo.</p>
+    <a class="dataset" download href="../studies/russia.csv">Download the 730 daily calculations · CSV ↓</a>
+    <h3><span>06</span> Discussion and limitations</h3>
+    <p>In Kazan, a summer night can have both sunset and sunrise yet lack the twilight crossings needed for the Russia profile. By default, AzanAir limits the interval from sunset to Isha to a quarter of the night and the interval from Fajr to sunrise to 16/60 of the night. To compare summer timetables, check how the local calendar handles continuous twilight as well as which angles it specifies. In Moscow, the spring 2021 early dawn results and the late dawn in the winter 2026 example also warn against a uniform offset. <a class="cite" href="#en-ref-1">[1]</a> <a class="cite" href="#en-ref-4">[4]</a> <a class="cite" href="#en-ref-6">[6]</a> <a class="cite" href="#en-ref-2">[2]</a> <a class="cite" href="#en-ref-3">[3]</a> <a class="cite" href="#en-ref-5">[5]</a> <a class="cite" href="#en-ref-7">[7]</a></p>
+    <p>These two locations illustrate the model’s response to latitude and season. They cannot establish local religious practice or the accuracy of an observed dawn. The literature selection is a narrative review and may omit unpublished decisions or studies in other languages.</p>
+    <h3><span>07</span> References</h3>
+    <ol class="study-refs"><li id="en-ref-1"><small>Technical source</small> <bdi>AlAdhan</bdi>. <a href="https://api.aladhan.com/v1/methods"><bdi>Spiritual Administration of Muslims of Russia</bdi></a></li>
+<li id="en-ref-2"><small>Institution</small> <bdi>Совет улемов ДУМ РТ</bdi> (2021). <a href="https://dumrt.ru/netcat_files/561/749/Umma__04.pdf#page=2"><bdi>Время намаза в летние дни северных широт</bdi></a></li>
+<li id="en-ref-3"><small>Research</small> <bdi>Marlene Laruelle and Sophie Hohmann</bdi> (2020). <a href="https://doi.org/10.1080/10758216.2019.1616565"><bdi>Polar Islam: Muslim Communities in Russia’s Arctic Cities</bdi></a> · Problems of Post-Communism 67(4–5), 327–337 · DOI 10.1080/10758216.2019.1616565</li>
+<li id="en-ref-4"><small>Institution</small> <bdi>ДУМ РФ</bdi> (2011). <a href="https://new.dumrf.ru/articles/sermon/vremennye-granicy-molitv-osnovnoi-i-samyi-dostovernyi-xadis-po-dannoi-teme"><bdi>Временные границы молитв. Основной и самый достоверный хадис по данной теме</bdi></a></li>
+<li id="en-ref-5"><small>Institution</small> <bdi>Совет улемов ДУМ РФ и СМР</bdi> (2018). <a href="https://dumrf.ru/photos/files/sulem/fatwa-2-2018.pdf#page=2"><bdi>Богословское заключение № 2/18</bdi></a></li>
+<li id="en-ref-6"><small>Institution</small> <bdi>Духовное управление мусульман Российской Федерации</bdi> (2021). <a href="https://dumrf.ru/img/ramadan2021/ramadan2021time.pdf"><bdi>Расписание намазов в месяц Рамадан · Москва</bdi></a></li>
+<li id="en-ref-7"><small>Institution</small> <bdi>Московская соборная мечеть · ДУМ РФ</bdi> (2026). <a href="https://www.mihrab.ru/?id=2"><bdi>Расписание молитв · 27 декабря 2026</bdi></a></li></ol>
+    <p class="study-meta">Suggested citation · AzanAir. Russia. Technical study, v0.5.0. <a href="https://docs.azanair.com/methods/russia?lang=en#study">Article link</a></p>
+  </article>
+<article lang="tr" class="study-paper" aria-labelledby="tr-title">
+    <div class="study-meta">AzanAir · Teknik inceleme · v0.5.0 · Hakem değerlendirmesinden geçmedi</div>
+    <h2 id="tr-title">Rusya · Yöntemin kökeni ve kullanım alanı</h2>
+    <div class="origin">
+    <section><h3><span>01</span> Kuralı kim belirledi?</h3><p>AlAdhan, 14 numaralı yöntemi Rusya Müslümanları Dinî İdaresine atfediyor. İdarenin kendi açıklaması vakitlerin belirtilerini anlatıyor. 16° ve 15° açılarını kabul eden resmî bir kararı doğrulayamadık. <a class="cite" href="#tr-ref-1">[1]</a> <a class="cite" href="#tr-ref-4">[4]</a></p></section>
+    <section><h3><span>02</span> Bu değerler neden seçildi?</h3><p>İdareye göre fecr-i sadık, ışığın ufuk boyunca yayılmasıyla belirir. Yatsı ise akşam aydınlığı kaybolunca başlar. Yazı, yazılımın bu olaylar için neden 16° ve 15° kullandığını açıklamıyor. <a class="cite" href="#tr-ref-1">[1]</a> <a class="cite" href="#tr-ref-4">[4]</a> <a class="cite" href="#tr-ref-6">[6]</a></p></section>
+    <section><h3><span>03</span> Nerede uygulanabilir?</h3><p>Rusya içinde bile bölgesel uygulamalar değişiyor. Tataristan Ulema Meclisi, belirtilerin kaybolduğu yaz gecelerinde 45° kuzey enlemindeki bir bölgeyi esas alma kararını 2011’de aldığını bildiriyor. Başka ülkelerde benzer enlemlerde yerel yaz kuralını ayrıca kontrol edin. <a class="cite" href="#tr-ref-2">[2]</a> <a class="cite" href="#tr-ref-3">[3]</a> <a class="cite" href="#tr-ref-5">[5]</a> <a class="cite" href="#tr-ref-7">[7]</a></p></section>
+    </div>
+    <h3><span>04</span> Kaynaklar neyi doğruluyor?</h3>
+    <p>AlAdhan’ın 14 numaralı yöntemi, AzanAir’in Rusya profiliyle aynı açıları kullanır. Sabah için 16°, yatsı için 15° esas alınır. Bu API kaydı, yerel bir caminin yazın hangi kuralları uyguladığını tek başına göstermez. <a class="cite" href="#tr-ref-1">[1]</a></p>
+<p>Tataristan Ulema Meclisi, Kazan’da bazı yaz gecelerinde akşam alacakaranlığının sabahın ilk aydınlığıyla birleştiğini ve Güneş’in ufkun 12° altından daha aşağı inmediğini açıklıyor. Bu gecelerde Güneş, AzanAir’in kullandığı iki açıya da ulaşmaz. <a class="cite" href="#tr-ref-2">[2]</a></p>
+<p>Yazarlar, Rusya’nın Arktik bölgesindeki camilerin geçmişte Tümen, Krasnoyarsk veya Mekke gibi bir şehrin namaz takvimini izlediğini aktarıyor. Bu uygulama, AzanAir’in varsayılan ayarlarda vakitleri hesaplayamadığı günlerde ekvatora doğru otomatik olarak uygun bir enlem aramasından farklıdır. <a class="cite" href="#tr-ref-3">[3]</a></p>
+<p>Birinci ve beşinci bölümler fecri ve akşam aydınlığının sona ermesini anlatıyor. Yazı, kutup gecesinde gündüz ile gecenin ayırt edilebildiği yakın bir yerin takvimini kullanmayı da ele alıyor. <a class="cite" href="#tr-ref-4">[4]</a></p>
+<p>İkinci sayfada, doğuş veya batışın gerçekleşmediği yerler için gece ile gündüzün ayırt edilebildiği yakın bölgelere başvurma görüşü aktarılıyor. Bu ilke AzanAir’in arama algoritmasını ya da 16° ve 15° ikilisini tarif etmiyor. <a class="cite" href="#tr-ref-5">[5]</a></p>
+<p>Moskova’da 13 Nisan–12 Mayıs 2021 arasında deney noktasındaki 180 vaktin 133’ü DUM RF takviminden en fazla bir dakika saptı. AzanAir 17 gün hem sabah hem yatsı için gece payı sınırını kullandı. O günlerde sabah 3–4, yatsı 2–3 dakika erken çıktı. <a class="cite" href="#tr-ref-6">[6]</a></p>
+<p>Moskova Merkez Camii sayfası 27 Aralık 2026’da sabahı 06.39, yatsıyı 18.00 gösterdi. Moskova örneğimizde AzanAir 06.53 ve 18.00 verdi. Sayfa günlük değişiyor. Tek günlük karşılaştırma ulusal bir açı belirlemeye yetmez. <a class="cite" href="#tr-ref-7">[7]</a></p>
+    <h3><span>05</span> Hesaplama ve bulgular</h3>
+    <p>Sabah için temel eşik ufkun 16° altındadır. Yatsı için temel eşik ufkun 15° altındadır. <a href="https://github.com/AzanAir/prayer-times/blob/v0.5.0/src/methods.ts">Profil tanımı ↗</a></p>
+    <p>Moskova ve Oslo örneklerinde aynı yöntemin konuma göre nasıl değiştiğini inceledik. Bu noktaları hesaplamayı sınamak için seçtik. Deney iki şehir için de yöntem önerisi anlamına gelmiyor.</p>
+    <p>Her noktada 1 Ocak–31 Aralık 2027 arasındaki 365 yerel günü hesapladık. Yuvarlanmış UTC dakikalarının farklarını aldık. Her satırda yılın en kısa ve en uzun süreleri yer alıyor.</p>
+    <ul><li>Moskova · 55.741469° N, 37.615561° E · Europe/Moscow · RU</li><li>Oslo · 59.912453° N, 10.768211° E · Europe/Oslo · NO</li></ul>
+    <p>Burada sabah vaktini fajr alanından aldık. On dakika önceki imsak hatırlatmasını tabloya katmadık. </p>
+    <p><code>calculatePrayerEvents</code> · russia · standard · ramadanNight = false · <a href="../methods/index.html?lang=tr#study">Ortak deney düzeni ve Güneş geometrisi</a></p>
+    <details><summary>Günlük süreleri JavaScript ile yeniden hesapla</summary><pre><code>import { calculatePrayerEvents } from "@azanair/prayer-times";
+
+for (const point of [
+  {
+    "latitude": 55.741469,
+    "longitude": 37.615561,
+    "timezone": "Europe/Moscow",
+    "countryCode": "RU"
+  },
+  {
+    "latitude": 59.912453,
+    "longitude": 10.768211,
+    "timezone": "Europe/Oslo",
+    "countryCode": "NO"
+  }
+]) {
+  for (let d = 1; d &lt;= 365; d++) {
+    const date = new Date(Date.UTC(2027, 0, d)).toISOString().slice(0, 10);
+    const e = calculatePrayerEvents({
+      ...point, date,
+      method: "russia", madhab: "standard", ramadanNight: false
+    });
+    console.log(date, point.timezone,
+      e.sunrise.utcMinute - e.fajr.utcMinute,
+      e.isha.utcMinute - e.maghrib.utcMinute,
+      e.isha.dayOffset);
+  }
+}</code></pre></details>
+    <table><caption>Dakika cinsinden süreler ve yatsının ertesi güne geçtiği gün sayısı</caption>
+    <thead><tr><th scope="col">Şehir</th><th scope="col">Sabah – doğuş</th><th scope="col">Akşam – yatsı</th><th scope="col">Ertesi gün</th></tr></thead>
+    <tbody><tr><th scope="row">Moskova</th><td>103–145</td><td>96–134</td><td>0</td></tr><tr><th scope="row">Oslo</th><td>82–155</td><td>77–143</td><td>20</td></tr></tbody></table>
+    <p>Sabah veya yatsının tahmin olarak işaretlendiği gün sayısı Moskova için 114, Oslo için 138 oldu.</p>
+    <a class="dataset" download href="../studies/russia.csv">730 günlük hesaplamayı indir · CSV ↓</a>
+    <h3><span>06</span> Tartışma ve sınırlılıklar</h3>
+    <p>Kazan’da bazı yaz gecelerinde Güneş batıp yeniden doğsa da Rusya profilinde kullanılan açılara ulaşmaz. Varsayılan ayarlarda AzanAir, gün batımından yatsıya kadar geçen süreyi gecenin dörtte biriyle, sabah vaktinden gün doğumuna kadar geçen süreyi ise gecenin 16/60’ıyla sınırlar. Yaz vakitlerini karşılaştırırken yerel takvimin kullandığı açıların yanı sıra alacakaranlığın gece boyunca sürdüğü günlerde vakitleri nasıl belirlediğine de bakmak gerekir. Moskova’da 2021 baharında sabahın erken, 2026 kış örneğinde geç çıkması da tek bir dakika düzeltmesinin sakıncasını gösteriyor. <a class="cite" href="#tr-ref-1">[1]</a> <a class="cite" href="#tr-ref-4">[4]</a> <a class="cite" href="#tr-ref-6">[6]</a> <a class="cite" href="#tr-ref-2">[2]</a> <a class="cite" href="#tr-ref-3">[3]</a> <a class="cite" href="#tr-ref-5">[5]</a> <a class="cite" href="#tr-ref-7">[7]</a></p>
+    <p>Bu iki konum modelin enlem ve mevsime verdiği yanıtı gösterir. Yerel dinî uygulamayı ya da gözlenen fecrin doğruluğunu tek başına belirleyemez. Kaynakları anlatı derlemesi biçiminde seçtik. Yayımlanmamış kararlar ve başka dillerdeki çalışmalar eksik kalabilir.</p>
+    <h3><span>07</span> Kaynakça</h3>
+    <ol class="study-refs"><li id="tr-ref-1"><small>Teknik kaynak</small> <bdi>AlAdhan</bdi>. <a href="https://api.aladhan.com/v1/methods"><bdi>Spiritual Administration of Muslims of Russia</bdi></a></li>
+<li id="tr-ref-2"><small>Kurum</small> <bdi>Совет улемов ДУМ РТ</bdi> (2021). <a href="https://dumrt.ru/netcat_files/561/749/Umma__04.pdf#page=2"><bdi>Время намаза в летние дни северных широт</bdi></a></li>
+<li id="tr-ref-3"><small>Araştırma</small> <bdi>Marlene Laruelle and Sophie Hohmann</bdi> (2020). <a href="https://doi.org/10.1080/10758216.2019.1616565"><bdi>Polar Islam: Muslim Communities in Russia’s Arctic Cities</bdi></a> · Problems of Post-Communism 67(4–5), 327–337 · DOI 10.1080/10758216.2019.1616565</li>
+<li id="tr-ref-4"><small>Kurum</small> <bdi>ДУМ РФ</bdi> (2011). <a href="https://new.dumrf.ru/articles/sermon/vremennye-granicy-molitv-osnovnoi-i-samyi-dostovernyi-xadis-po-dannoi-teme"><bdi>Временные границы молитв. Основной и самый достоверный хадис по данной теме</bdi></a></li>
+<li id="tr-ref-5"><small>Kurum</small> <bdi>Совет улемов ДУМ РФ и СМР</bdi> (2018). <a href="https://dumrf.ru/photos/files/sulem/fatwa-2-2018.pdf#page=2"><bdi>Богословское заключение № 2/18</bdi></a></li>
+<li id="tr-ref-6"><small>Kurum</small> <bdi>Духовное управление мусульман Российской Федерации</bdi> (2021). <a href="https://dumrf.ru/img/ramadan2021/ramadan2021time.pdf"><bdi>Расписание намазов в месяц Рамадан · Москва</bdi></a></li>
+<li id="tr-ref-7"><small>Kurum</small> <bdi>Московская соборная мечеть · ДУМ РФ</bdi> (2026). <a href="https://www.mihrab.ru/?id=2"><bdi>Расписание молитв · 27 декабря 2026</bdi></a></li></ol>
+    <p class="study-meta">Önerilen atıf · AzanAir. Rusya. Teknik inceleme, v0.5.0. <a href="https://docs.azanair.com/methods/russia?lang=tr#study">Makale bağlantısı</a></p>
+  </article></div><!-- end study -->
   <footer>AzanAir &nbsp; / &nbsp; <a href="https://github.com/AzanAir/prayer-times">@azanair/prayer-times</a> &nbsp; · &nbsp; MIT</footer>
 </body>
 </html>

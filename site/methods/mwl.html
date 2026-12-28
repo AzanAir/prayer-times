@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>mwl prayer times · AzanAir</title>
   <!-- metadata -->
-  <meta name="description" content="mwl prayer times, Fajr and Isha settings and a worked example.">
+  <meta name="description" content="Muslim World League prayer times, research sources and the history and geographic scope of the calculation method.">
   <link rel="canonical" href="https://docs.azanair.com/methods/mwl">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="article">
   <meta property="og:title" content="Muslim World League · AzanAir">
-  <meta property="og:description" content="mwl prayer times, Fajr and Isha settings and a worked example.">
+  <meta property="og:description" content="Muslim World League prayer times, research sources and the history and geographic scope of the calculation method.">
   <meta property="og:url" content="https://docs.azanair.com/methods/mwl">
   <meta property="og:image" content="https://docs.azanair.com/share.png">
   <meta property="og:image:alt" content="AzanAir offline prayer times and location catalog">
@@ -27,6 +27,128 @@
 <body data-section="methods" data-root="../" data-method="mwl">
   <header></header>
   <main><noscript>Enable JavaScript to explore the guide. <a href="https://github.com/AzanAir/prayer-times">GitHub</a></noscript></main>
+  <!-- study --><div id="calendar"><section class="panel calendar-panel" lang="en"><h2>Comparison by prayer time</h2><p><strong>Local mosque or centre</strong> · London · Dec 1, 2026 – Dec 31, 2026 · 31 location-days</p><p>Institution or provider · <a href="https://www.themwl.org/en/minhaj-app">Muslim World League</a> &nbsp; Calendar · <a href="https://www.darussalamcentre.org/prayer-times">Darussalam Mosque</a></p><p>The mosque names MWL and 18°/17°. We used prayer starts, excluding congregation times. We used the UB2 5NS postcode centroid for the Southall address. Both the central London and Southall trials matched only 31 of 186 clocks. This monthly page changes.</p><p>Fajr is the start of the dawn prayer. The separate imsak field is ten minutes earlier and is excluded.</p><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Event</th><th scope="col">Compared</th><th scope="col">Exact</th><th scope="col">±1</th><th scope="col">±2</th><th scope="col">Earlier</th><th scope="col">Later</th><th scope="col">Mean |Δ|</th><th scope="col">Max |Δ|</th></tr></thead><tbody><tr><th scope="row">Fajr</th><td>31</td><td>0%</td><td>0%</td><td>0%</td><td>31</td><td>0</td><td>19.00</td><td>23</td></tr><tr><th scope="row">Sunrise</th><td>31</td><td>0%</td><td>0%</td><td>0%</td><td>0</td><td>31</td><td>3.94</td><td>4</td></tr><tr><th scope="row">Dhuhr</th><td>31</td><td>0%</td><td>0%</td><td>0%</td><td>31</td><td>0</td><td>4.03</td><td>5</td></tr><tr><th scope="row">Asr</th><td>31</td><td>64.52%</td><td>100%</td><td>100%</td><td>0</td><td>11</td><td>0.36</td><td>1</td></tr><tr><th scope="row">Maghrib</th><td>31</td><td>0%</td><td>0%</td><td>87.10%</td><td>31</td><td>0</td><td>2.13</td><td>3</td></tr><tr><th scope="row">Isha</th><td>31</td><td>0%</td><td>0%</td><td>0%</td><td>0</td><td>31</td><td>17.71</td><td>19</td></tr><tr><th scope="row">Total</th><td>186</td><td>10.75%</td><td>16.67%</td><td>31.18%</td><td>93</td><td>73</td><td>7.86</td><td>23</td></tr></tbody></table></div><p>Earlier and later count AzanAir readings relative to the reference. A dash means no comparable reading.</p><h3>Athens · 2024–26</h3><p>At both the printed coordinates and catalog point 2WFPN, all 6,576 times were within two minutes of the local IslamicFinder calendars using MWL 18°/17°. At the printed coordinates 948 of 1,096 Fajr times were within one minute. <a href="../research.html?lang=en#londonStudy">Sources and results</a></p><h3>Local trial inside the M25</h3><p>The London Unified Prayer Timetable uses Charing Cross, regional allowances and UK twilight observations. Its 2027 calendar matches East London Mosque on every date. For 2026–32 the separate local trial matched each event within one minute over 2,557 days, including 2026 calibration. The general MWL score above is unchanged.</p><p><code>calculateLondonTimetableTrial({date, madhab})</code> · <a href="https://londonsalahtimes.com/technical/">LUPT</a> · <a href="https://www.eastlondonmosque.org.uk/prayer-times-and-calendar-explained">ELM</a> · <a href="../research.html?lang=en#londonStudy">Yearly results</a></p><details><summary>Calculation coordinates and time zones</summary><ul><li>Southall UB2 5NS · 51.497428, -0.399292 · Europe/London</li></ul></details><h3>Regional check · 99% target</h3><p>Count each available clock once, including exact matches and differences of one minute either way. A complete day requires six matches out of six published clocks. A sample cannot certify an entire region.</p><p><a href="../research.html?lang=en#methods">Research · results by prayer and region →</a></p><p><a href="../research.html?lang=en#londonStudy">London calendar cross-check</a></p><p>Southall is a local example of a general convention. At the mosque postcode only Asr agreed throughout. The angle pair alone does not specify a mosque timetable.</p><p>±1 · 31/186 (16.67%). Required 185. All six within tolerance 0/31.</p><p>PyEphem 4.2.1 using the same angles, allowances and points, excluding estimates · 186/186 (±1). The timetable and the independent model differ by more than two minutes on at least 129 readings. Staying within one minute of both limits agreement to at most 57/186 under these assumptions.</p><p>Best possible with one fixed integer shift per prayer while retaining every previous ±1 match · 166/186. This uses the test data itself and cannot establish a local rule.</p><p><a href="https://aladhan.com/calculation-methods">AlAdhan 3</a> · 2027 · 2,026/2,190 (±1). One point, software comparison only.</p><p>On dates when Asr differed by more than a minute from AlAdhan, AzanAir agreed with the independent shadow calculation using AzanAir’s margins and rounding · 164/164 (±1).</p><p>Default regression checks · 8,490 × 5 + 578 × 365 (2027, |φ| ≥ 55°). Changed results 0. Unresolved 0.</p><p><a href="https://api.postcodes.io/postcodes/ub25ns">Map</a> · <a href="https://www.mwllo.org.uk/prayer-times-2/">MWL London</a> · <a href="../calendar/review/offsets.json">Fixed shifts</a> · <a href="../calendar/review/shadow.json">Shadow check</a> · <a href="https://rhodesmill.org/pyephem/">PyEphem</a> · <a href="../calendar/review/mwl.json">JSON</a> · <a href="../calendar/review/implementation.json">AlAdhan JSON</a> · <a href="../calendar/review/dawn-date.json">Dawn date test</a> · <a href="../calendar/review/stress.json">Regression JSON</a></p><p class="note">±1 and ±2 include exact matches. Mean and maximum absolute differences use minutes on the local clock. Each observation counts once.</p><p class="calendar-advice">If unsure, check the official timetable for your location or ask your local religious authority.</p><a href="../calendar/mwl.csv">Download counts (CSV)</a> · <a href="../accuracy.html?lang=en#calendars">All methods</a></section><section class="panel calendar-panel" lang="tr"><h2>Vakit bazında karşılaştırma</h2><p><strong>Yerel cami veya merkez</strong> · Londra · 1 Ara 2026 – 31 Ara 2026 · 31 konum-gün</p><p>Kurum veya sağlayıcı · <a href="https://www.themwl.org/en/minhaj-app">Muslim World League</a> &nbsp; Takvim · <a href="https://www.darussalamcentre.org/prayer-times">Darussalam Mosque</a></p><p>Cami MWL ve 18°/17° açılarını belirtiyor. Cemaat saatlerini dışarıda bırakıp vakit başlangıçlarını aldık. Caminin Southall adresindeki UB2 5NS posta kodu merkezini kullandık. Hem Londra merkezinde hem Southall’da 186 vakitten yalnızca 31’i eşleşti. Sayfa aylık değişiyor.</p><p>Sabah satırında namazın başlangıcı olan fajr değerini kullandık. On dakika önceki ayrı imsak değerini karşılaştırmaya katmadık.</p><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Vakit</th><th scope="col">Ölçüm</th><th scope="col">Birebir</th><th scope="col">±1</th><th scope="col">±2</th><th scope="col">Erken</th><th scope="col">Geç</th><th scope="col">Ort. |Δ|</th><th scope="col">En büyük |Δ|</th></tr></thead><tbody><tr><th scope="row">Sabah (Fajr)</th><td>31</td><td>0%</td><td>0%</td><td>0%</td><td>31</td><td>0</td><td>19,00</td><td>23</td></tr><tr><th scope="row">Güneş</th><td>31</td><td>0%</td><td>0%</td><td>0%</td><td>0</td><td>31</td><td>3,94</td><td>4</td></tr><tr><th scope="row">Öğle</th><td>31</td><td>0%</td><td>0%</td><td>0%</td><td>31</td><td>0</td><td>4,03</td><td>5</td></tr><tr><th scope="row">İkindi</th><td>31</td><td>64,52%</td><td>100%</td><td>100%</td><td>0</td><td>11</td><td>0,36</td><td>1</td></tr><tr><th scope="row">Akşam</th><td>31</td><td>0%</td><td>0%</td><td>87,10%</td><td>31</td><td>0</td><td>2,13</td><td>3</td></tr><tr><th scope="row">Yatsı</th><td>31</td><td>0%</td><td>0%</td><td>0%</td><td>0</td><td>31</td><td>17,71</td><td>19</td></tr><tr><th scope="row">Toplam</th><td>186</td><td>10,75%</td><td>16,67%</td><td>31,18%</td><td>93</td><td>73</td><td>7,86</td><td>23</td></tr></tbody></table></div><p>Erken ve geç sütunları AzanAir’in referanstan önce ve sonra verdiği vakitleri sayar. Çizgi, karşılaştırılabilir veri olmadığını gösterir.</p><h3>Atina · 2024–26</h3><p>MWL 18°/17° kullanan yerel IslamicFinder takvimleriyle karşılaştırmada hem takvim koordinatlarında hem katalogdaki 2WFPN noktasında 6.576 vaktin tamamı iki dakika içinde kaldı. Takvim koordinatlarında 1.096 sabahın 948’i bir dakika içinde kaldı. <a href="../research.html?lang=tr#londonStudy">Kaynaklar ve sonuçlar</a></p><h3>M25 içindeki Londra için yerel deneme</h3><p>Londra ortak takvimi Charing Cross noktasını, bölgesel dakika paylarını ve Birleşik Krallık’taki alacakaranlık gözlemlerini kullanır. 2027 tablosu her gün East London Mosque ile eşleşti. 2026–32 yerel denemesinde, modelin kurulduğu 2026 dahil 2.557 günün her birinde altı vakit bir dakika içinde kaldı. Yukarıdaki genel MWL puanı değişmedi.</p><p><code>calculateLondonTimetableTrial({date, madhab})</code> · <a href="https://londonsalahtimes.com/technical/">LUPT</a> · <a href="https://www.eastlondonmosque.org.uk/prayer-times-and-calendar-explained">ELM</a> · <a href="../research.html?lang=tr#londonStudy">Yıllık sonuçlar</a></p><details><summary>Hesaplama koordinatları ve saat dilimleri</summary><ul><li>Southall UB2 5NS · 51.497428, -0.399292 · Europe/London</li></ul></details><h3>Bölgesel kontrol · %99 hedefi</h3><p>Birebir tutan ve en fazla bir dakika erken veya geç olan her vakti bir kez sayıyoruz. Tam gün başarısı için yayımlanan altı vaktin altısı da sınırda kalmalı. Örneklem bütün bölgeyi doğrulamaz.</p><p><a href="../research.html?lang=tr#methods">Araştırma · vakit ve bölge sonuçları →</a></p><p><a href="../research.html?lang=tr#londonStudy">Londra takvimlerinin çapraz kontrolü</a></p><p>Southall genel bir yöntemin yerel örneği. Caminin posta kodunda yalnızca ikindi ay boyunca tuttu. Açı çifti tek başına caminin çizelgesini belirlemiyor.</p><p>±1 · 31/186 (16,67%). Gereken 185. Altı vakti de tutan günler 0/31.</p><p>Aynı açılar, paylar ve noktalarda takdirler hariç PyEphem 4.2.1 kontrolü · 186/186 (±1). En az 129 vakitte takvim ile bağımsız model arasında iki dakikadan fazla fark var. Bu varsayımlarla her ikisine de bir dakika içinde kalma koşulu, uyumu en fazla 57/186 ile sınırlıyor.</p><p>Daha önce ±1 içinde kalan her vakti koruyup her vakit türüne tek sabit tam dakika ekleyerek veya çıkararak ulaşılabilen en yüksek sayı · 166/186. Bu sonuç aynı veriye göre seçildiği için yerel bir kuralı doğrulamaz.</p><p><a href="https://aladhan.com/calculation-methods">AlAdhan 3</a> · 2027 · 2.026/2.190 (±1). Tek noktada yazılım karşılaştırması.</p><p>AlAdhan ile ikindide bir dakikadan fazla fark olan günlerde AzanAir’in pay ve yuvarlama kurallarıyla bağımsız gölge hesabına uyumu · 164/164 (±1).</p><p>Varsayılanların regresyon kontrolü · 8.490 × 5 + 578 × 365 (2027, |φ| ≥ 55°). Değişen sonuç 0. Sonuç alınamayan 0.</p><p><a href="https://api.postcodes.io/postcodes/ub25ns">Map</a> · <a href="https://www.mwllo.org.uk/prayer-times-2/">MWL London</a> · <a href="../calendar/review/offsets.json">Sabit düzeltmeler</a> · <a href="../calendar/review/shadow.json">Gölge kontrolü</a> · <a href="https://rhodesmill.org/pyephem/">PyEphem</a> · <a href="../calendar/review/mwl.json">JSON</a> · <a href="../calendar/review/implementation.json">AlAdhan JSON</a> · <a href="../calendar/review/dawn-date.json">Sabah tarihi deneyi</a> · <a href="../calendar/review/stress.json">Regresyon JSON</a></p><p class="note">±1 ve ±2 dakika birebir eşleşmeleri içerir. Ortalama ve en büyük mutlak fark yerel saate göre dakika cinsindendir. Her ölçüm bir kez sayılır.</p><p class="calendar-advice">Emin değilseniz bulunduğunuz yerin resmî namaz vakitlerini kontrol edin veya yerel dinî kuruma danışın.</p><a href="../calendar/mwl.csv">Sayıları indir (CSV)</a> · <a href="../accuracy.html?lang=tr#calendars">Tüm yöntemler</a></section></div><div id="study"><article lang="en" class="study-paper" aria-labelledby="en-title">
+    <div class="study-meta">AzanAir · Technical study · v0.5.0 · Not peer reviewed</div>
+    <h2 id="en-title">Muslim World League · Origins and use of the calculation method</h2>
+    <div class="origin">
+    <section><h3><span>01</span> Who set the rule?</h3><p>In Mecca in 1986, the Muslim World League’s Islamic Fiqh Council adopted the two angles in its sixth resolution of the ninth session, after consulting a panel of astronomers. <a class="cite" href="#en-ref-3">[3]</a></p></section>
+    <section><h3><span>02</span> Why these values?</h3><p>To reduce disagreements between calculations, the council associated 18° in the east with the first white light spreading across the horizon and 17° in the west with the disappearance of red twilight. <a class="cite" href="#en-ref-3">[3]</a></p></section>
+    <section><h3><span>03</span> Where does it apply?</h3><p>The resolution addressed high latitudes. The angles can be calculated elsewhere wherever the Sun reaches them. Where twilight persists, the council’s estimation rules and AzanAir’s default fractions can give different times. <a class="cite" href="#en-ref-2">[2]</a> <a class="cite" href="#en-ref-3">[3]</a></p></section>
+    </div>
+    <h3><span>04</span> What the sources establish</h3>
+    <p>Table 1 (p. 273) lists the Sun at 18° below the horizon for Fajr and 17° for Isha under the Muslim World League convention. These angles match AzanAir’s MWL profile. The table compares conventions and provides no local observations to validate either threshold. <a class="cite" href="#en-ref-1">[1]</a></p>
+<p>The center describes a 2009 committee decision involving the Muslim World League’s Islamic Fiqh Council for latitudes from 48.6° to 66.6°. When twilight signs disappear or produce a change of more than ten minutes from an adjacent day, the method uses a local annual average of the fraction of the night from sunset to Isha and eases transitions in five-minute steps. AzanAir derives its default night fractions from the angles alone. <a class="cite" href="#en-ref-2">[2]</a></p>
+<p>Section II of the resolution allows a two-minute margin, earlier for Fajr and sunrise and later for Dhuhr, Asr, Maghrib and Isha. AzanAir’s MWL profile uses the two twilight angles without those margins. <a class="cite" href="#en-ref-3">[3]</a></p>
+    <h3><span>05</span> Calculation and results</h3>
+    <p>The nominal morning threshold is 18° below the horizon. The nominal evening threshold is 17° below the horizon. <a href="https://github.com/AzanAir/prayer-times/blob/v0.5.0/src/methods.ts">Profile definition ↗</a></p>
+    <p>We compared London with Oslo to see how changing the location affects this profile. These are test coordinates, not recommendations for either city.</p>
+    <p>We evaluated 365 local dates per point, January 1 through December 31, 2027. We subtracted rounded UTC minutes before converting the intervals to ranges. Each row gives the minimum and maximum across the year.</p>
+    <ul><li>London · 51.521648° N, 0.1067255° W · Europe/London · GB</li><li>Oslo · 59.912453° N, 10.768211° E · Europe/Oslo · NO</li></ul>
+    <p>Here Fajr denotes the morning prayer. The separate imsak reminder precedes it by ten minutes and is excluded from the table. </p>
+    <p><code>calculatePrayerEvents</code> · mwl · standard · ramadanNight = false · <a href="../methods/index.html?lang=en#study">Shared protocol and solar geometry</a></p>
+    <details><summary>Reproduce the daily intervals in JavaScript</summary><pre><code>import { calculatePrayerEvents } from "@azanair/prayer-times";
+
+for (const point of [
+  {
+    "latitude": 51.521648,
+    "longitude": -0.1067255,
+    "timezone": "Europe/London",
+    "countryCode": "GB"
+  },
+  {
+    "latitude": 59.912453,
+    "longitude": 10.768211,
+    "timezone": "Europe/Oslo",
+    "countryCode": "NO"
+  }
+]) {
+  for (let d = 1; d &lt;= 365; d++) {
+    const date = new Date(Date.UTC(2027, 0, d)).toISOString().slice(0, 10);
+    const e = calculatePrayerEvents({
+      ...point, date,
+      method: "mwl", madhab: "standard", ramadanNight: false
+    });
+    console.log(date, point.timezone,
+      e.sunrise.utcMinute - e.fajr.utcMinute,
+      e.isha.utcMinute - e.maghrib.utcMinute,
+      e.isha.dayOffset);
+  }
+}</code></pre></details>
+    <table><caption>Intervals in minutes and number of days with Isha after midnight</caption>
+    <thead><tr><th scope="col">City</th><th scope="col">Fajr to sunrise</th><th scope="col">Maghrib to Isha</th><th scope="col">Next day</th></tr></thead>
+    <tbody><tr><th scope="row">London</th><td>110–159</td><td>104–149</td><td>0</td></tr><tr><th scope="row">Oslo</th><td>93–177</td><td>87–165</td><td>52</td></tr></tbody></table>
+    <p>The library marked Fajr or Isha as estimated on 92 days in London and 144 days in Oslo.</p>
+    <a class="dataset" download href="../studies/mwl.csv">Download the 730 daily calculations · CSV ↓</a>
+    <h3><span>06</span> Discussion and limitations</h3>
+    <p>On short nights, AzanAir by default limits the interval before sunrise for Fajr to 18/60 of the night and the interval after sunset for Isha to 17/60. For a five-hour night, those limits are 90 and 85 minutes respectively. A local timetable using the committee’s annual averages can therefore differ even when it uses the same twilight angles on longer nights. <a class="cite" href="#en-ref-3">[3]</a> <a class="cite" href="#en-ref-2">[2]</a></p>
+    <p>These two locations illustrate the model’s response to latitude and season. They cannot establish local religious practice or the accuracy of an observed dawn. The literature selection is a narrative review and may omit unpublished decisions or studies in other languages.</p>
+    <h3><span>07</span> References</h3>
+    <ol class="study-refs"><li id="en-ref-1"><small>Research</small> <bdi>Najmuddin Saifullah, Fahri Roja Sitepu, Ibrahim Hasan</bdi> (2026). <a href="https://jurnal.umsu.ac.id/index.php/alhisab/article/view/27442"><bdi>Fajr Prayer Times Review in Fiqh, Astronomy, and Modern Instruments</bdi></a> · Al-Hisab 2(4), 2025, 265–277 · DOI 10.33096/jah.v2i4.27442</li>
+<li id="en-ref-2"><small>Institution</small> <bdi>International Astronomical Center</bdi>. <a href="https://astronomycenter.net/latitude.html?l=ar"><bdi>حساب مواقيت الصلاة في مناطق خطوط العرض العليا</bdi></a></li>
+<li id="en-ref-3"><small>Institution</small> <bdi>المجمع الفقهي الإسلامي برابطة العالم الإسلامي</bdi> (1986). <a href="https://d1.islamhouse.com/data/ar/ih_books/single_010/ar_qrarat_elmogama3_alfiqhy.pdf#page=217"><bdi>قرارات المجمع الفقهي الإسلامي بمكة المكرمة – الدورة التاسعة، القرار السادس</bdi></a></li></ol>
+    <p class="study-meta">Suggested citation · AzanAir. Muslim World League. Technical study, v0.5.0. <a href="https://docs.azanair.com/methods/mwl?lang=en#study">Article link</a></p>
+  </article>
+<article lang="tr" class="study-paper" aria-labelledby="tr-title">
+    <div class="study-meta">AzanAir · Teknik inceleme · v0.5.0 · Hakem değerlendirmesinden geçmedi</div>
+    <h2 id="tr-title">Dünya İslam Birliği · Yöntemin kökeni ve kullanım alanı</h2>
+    <div class="origin">
+    <section><h3><span>01</span> Kuralı kim belirledi?</h3><p>Dünya İslam Birliği Fıkıh Konseyi, astronomlardan oluşan bir heyete danışarak iki açıyı 1986’da Mekke’de düzenlenen dokuzuncu oturumun altıncı kararıyla kabul etti. <a class="cite" href="#tr-ref-3">[3]</a></p></section>
+    <section><h3><span>02</span> Bu değerler neden seçildi?</h3><p>Konsey, hesap yöntemleri arasındaki uyuşmazlığı azaltmak için doğuda ufkun 18° altını ilk beyaz ışığın yatay biçimde yayılmasıyla, batıda 17° altını ise akşam kızıllığının kaybolmasıyla eşleştirdi. <a class="cite" href="#tr-ref-3">[3]</a></p></section>
+    <section><h3><span>03</span> Nerede uygulanabilir?</h3><p>Karar yüksek enlemler için alındı. Güneş’in bu açılara ulaştığı başka yerlerde de aynı hesap yapılabilir. Alacakaranlığın gece boyu sürdüğü yerlerde konseyin takdir kuralları ile AzanAir’ın varsayılan oranları farklı vakitler verebilir. <a class="cite" href="#tr-ref-2">[2]</a> <a class="cite" href="#tr-ref-3">[3]</a></p></section>
+    </div>
+    <h3><span>04</span> Kaynaklar neyi doğruluyor?</h3>
+    <p>Makalenin ilk tablosunda (s. 273) Dünya İslam Birliği için Güneş’in ufkun altında bulunduğu açılar fecr için 18°, yatsı için 17° olarak veriliyor. Bu değerler AzanAir’in MWL profiliyle örtüşüyor. Tablo farklı hesaplama yöntemlerini karşılaştırıyor ve bu eşikleri doğrulayacak yerel gözlem verisi sunmuyor. <a class="cite" href="#tr-ref-1">[1]</a></p>
+<p>Merkez, Dünya İslam Birliği Fıkıh Konseyinin de katıldığı komisyonun 2009 yılında 48,6° ile 66,6° arasındaki enlemler için aldığı kararı aktarıyor. Alacakaranlık belirtileri kaybolduğunda veya vakitler bir önceki ya da sonraki güne göre on dakikadan fazla değiştiğinde, gün batımından yatsıya kadar geçen sürenin gece uzunluğuna oranının yerel yıllık ortalaması kullanılıyor. Geçişler beşer dakikalık adımlarla yumuşatılıyor. AzanAir’de ise varsayılan oranları yalnızca açılar belirliyor. <a class="cite" href="#tr-ref-2">[2]</a></p>
+<p>Kararın ikinci maddesine göre ihtiyat payı uygulanırken fecr ve gün doğumu iki dakika erkene, öğle, ikindi, akşam ve yatsı iki dakika ileriye alınır. AzanAir’ın MWL profili iki alacakaranlık açısını bu payları eklemeden kullanıyor. <a class="cite" href="#tr-ref-3">[3]</a></p>
+    <h3><span>05</span> Hesaplama ve bulgular</h3>
+    <p>Sabah için temel eşik ufkun 18° altındadır. Yatsı için temel eşik ufkun 17° altındadır. <a href="https://github.com/AzanAir/prayer-times/blob/v0.5.0/src/methods.ts">Profil tanımı ↗</a></p>
+    <p>Londra ve Oslo örneklerinde aynı yöntemin konuma göre nasıl değiştiğini inceledik. Bu noktaları hesaplamayı sınamak için seçtik. Deney iki şehir için de yöntem önerisi anlamına gelmiyor.</p>
+    <p>Her noktada 1 Ocak–31 Aralık 2027 arasındaki 365 yerel günü hesapladık. Yuvarlanmış UTC dakikalarının farklarını aldık. Her satırda yılın en kısa ve en uzun süreleri yer alıyor.</p>
+    <ul><li>Londra · 51.521648° N, 0.1067255° W · Europe/London · GB</li><li>Oslo · 59.912453° N, 10.768211° E · Europe/Oslo · NO</li></ul>
+    <p>Burada sabah vaktini fajr alanından aldık. On dakika önceki imsak hatırlatmasını tabloya katmadık. </p>
+    <p><code>calculatePrayerEvents</code> · mwl · standard · ramadanNight = false · <a href="../methods/index.html?lang=tr#study">Ortak deney düzeni ve Güneş geometrisi</a></p>
+    <details><summary>Günlük süreleri JavaScript ile yeniden hesapla</summary><pre><code>import { calculatePrayerEvents } from "@azanair/prayer-times";
+
+for (const point of [
+  {
+    "latitude": 51.521648,
+    "longitude": -0.1067255,
+    "timezone": "Europe/London",
+    "countryCode": "GB"
+  },
+  {
+    "latitude": 59.912453,
+    "longitude": 10.768211,
+    "timezone": "Europe/Oslo",
+    "countryCode": "NO"
+  }
+]) {
+  for (let d = 1; d &lt;= 365; d++) {
+    const date = new Date(Date.UTC(2027, 0, d)).toISOString().slice(0, 10);
+    const e = calculatePrayerEvents({
+      ...point, date,
+      method: "mwl", madhab: "standard", ramadanNight: false
+    });
+    console.log(date, point.timezone,
+      e.sunrise.utcMinute - e.fajr.utcMinute,
+      e.isha.utcMinute - e.maghrib.utcMinute,
+      e.isha.dayOffset);
+  }
+}</code></pre></details>
+    <table><caption>Dakika cinsinden süreler ve yatsının ertesi güne geçtiği gün sayısı</caption>
+    <thead><tr><th scope="col">Şehir</th><th scope="col">Sabah – doğuş</th><th scope="col">Akşam – yatsı</th><th scope="col">Ertesi gün</th></tr></thead>
+    <tbody><tr><th scope="row">Londra</th><td>110–159</td><td>104–149</td><td>0</td></tr><tr><th scope="row">Oslo</th><td>93–177</td><td>87–165</td><td>52</td></tr></tbody></table>
+    <p>Sabah veya yatsının tahmin olarak işaretlendiği gün sayısı Londra için 92, Oslo için 144 oldu.</p>
+    <a class="dataset" download href="../studies/mwl.csv">730 günlük hesaplamayı indir · CSV ↓</a>
+    <h3><span>06</span> Tartışma ve sınırlılıklar</h3>
+    <p>AzanAir varsayılan ayarlarda kısa gecelerde fecr ile gün doğumu arasındaki süreyi gecenin 18/60’ı, gün batımı ile yatsı arasındaki süreyi ise gecenin 17/60’ı ile sınırlar. Beş saatlik bir gecede bu sınırlar sırasıyla 90 ve 85 dakikadır. Komisyonun önerdiği yıllık ortalamaları kullanan yerel bir takvim, uzun gecelerde aynı açıları esas alsa bile kısa gecelerde farklı vakitler verebilir. <a class="cite" href="#tr-ref-3">[3]</a> <a class="cite" href="#tr-ref-2">[2]</a></p>
+    <p>Bu iki konum modelin enlem ve mevsime verdiği yanıtı gösterir. Yerel dinî uygulamayı ya da gözlenen fecrin doğruluğunu tek başına belirleyemez. Kaynakları anlatı derlemesi biçiminde seçtik. Yayımlanmamış kararlar ve başka dillerdeki çalışmalar eksik kalabilir.</p>
+    <h3><span>07</span> Kaynakça</h3>
+    <ol class="study-refs"><li id="tr-ref-1"><small>Araştırma</small> <bdi>Najmuddin Saifullah, Fahri Roja Sitepu, Ibrahim Hasan</bdi> (2026). <a href="https://jurnal.umsu.ac.id/index.php/alhisab/article/view/27442"><bdi>Fajr Prayer Times Review in Fiqh, Astronomy, and Modern Instruments</bdi></a> · Al-Hisab 2(4), 2025, 265–277 · DOI 10.33096/jah.v2i4.27442</li>
+<li id="tr-ref-2"><small>Kurum</small> <bdi>International Astronomical Center</bdi>. <a href="https://astronomycenter.net/latitude.html?l=ar"><bdi>حساب مواقيت الصلاة في مناطق خطوط العرض العليا</bdi></a></li>
+<li id="tr-ref-3"><small>Kurum</small> <bdi>المجمع الفقهي الإسلامي برابطة العالم الإسلامي</bdi> (1986). <a href="https://d1.islamhouse.com/data/ar/ih_books/single_010/ar_qrarat_elmogama3_alfiqhy.pdf#page=217"><bdi>قرارات المجمع الفقهي الإسلامي بمكة المكرمة – الدورة التاسعة، القرار السادس</bdi></a></li></ol>
+    <p class="study-meta">Önerilen atıf · AzanAir. Dünya İslam Birliği. Teknik inceleme, v0.5.0. <a href="https://docs.azanair.com/methods/mwl?lang=tr#study">Makale bağlantısı</a></p>
+  </article></div><!-- end study -->
   <footer>AzanAir &nbsp; / &nbsp; <a href="https://github.com/AzanAir/prayer-times">@azanair/prayer-times</a> &nbsp; · &nbsp; MIT</footer>
 </body>
 </html>

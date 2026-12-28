@@ -1,0 +1,8 @@
+method,source_type,preview,start,end,locations,location_days,event,compared,exact,within_1,within_2,early,late,mean_abs_minutes,max_abs_minutes
+tehran,relay,false,2026-12-22,2027-01-20,3,90,Fajr,90,86,90,90,0,4,0.044,1
+tehran,relay,false,2026-12-22,2027-01-20,3,90,Sunrise,90,88,90,90,0,2,0.022,1
+tehran,relay,false,2026-12-22,2027-01-20,3,90,Dhuhr,90,90,90,90,0,0,0.000,0
+tehran,relay,false,2026-12-22,2027-01-20,3,90,Asr,0,0,0,0,0,0,,
+tehran,relay,false,2026-12-22,2027-01-20,3,90,Maghrib,90,88,90,90,1,1,0.022,1
+tehran,relay,false,2026-12-22,2027-01-20,3,90,Isha,0,0,0,0,0,0,,
+tehran,relay,false,2026-12-22,2027-01-20,3,90,Total,360,352,360,360,1,7,0.022,1

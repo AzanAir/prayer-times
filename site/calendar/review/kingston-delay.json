@@ -1,0 +1,57 @@
+{
+  "source": "3a5212bdcb6ef4b61ce2dc1cac1fdac11b588f52f8c09532f1e7100678f3a9ab",
+  "events": [
+    {
+      "within": 365,
+      "exact": 205,
+      "loss": 0,
+      "exactLoss": 0
+    },
+    {
+      "within": 365,
+      "exact": 268,
+      "loss": 0,
+      "exactLoss": 0
+    },
+    {
+      "within": 365,
+      "exact": 115,
+      "loss": 0,
+      "exactLoss": 0
+    },
+    {
+      "within": 365,
+      "exact": 120,
+      "loss": 0,
+      "exactLoss": 0
+    },
+    {
+      "within": 365,
+      "exact": 107,
+      "loss": 0,
+      "exactLoss": 0
+    },
+    {
+      "within": 363,
+      "exact": 132,
+      "loss": 0,
+      "exactLoss": 0
+    }
+  ],
+  "independent": {
+    "within": 365,
+    "exact": 202,
+    "loss": 0,
+    "exactLoss": 0
+  },
+  "delays": [
+    185,
+    114,
+    66
+  ],
+  "agreement": 360,
+  "over": 128,
+  "peak": 134.46,
+  "asymmetry": 0,
+  "digest": "dd89e8242c6459fd82e242ec5338f86ab4a1e8c1420f41fd8ab79011f7c32692"
+}

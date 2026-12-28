@@ -1,0 +1,8 @@
+method,source_type,preview,start,end,locations,location_days,event,compared,exact,within_1,within_2,early,late,mean_abs_minutes,max_abs_minutes
+singapore-upward,public,true,2025-01-01,2027-12-31,1,1095,Fajr,1095,808,1095,1095,211,76,0.262,1
+singapore-upward,public,true,2025-01-01,2027-12-31,1,1095,Sunrise,1095,817,1095,1095,218,60,0.254,1
+singapore-upward,public,true,2025-01-01,2027-12-31,1,1095,Dhuhr,1095,790,1095,1095,269,36,0.279,1
+singapore-upward,public,true,2025-01-01,2027-12-31,1,1095,Asr,1095,674,1091,1095,281,140,0.388,2
+singapore-upward,public,true,2025-01-01,2027-12-31,1,1095,Maghrib,1095,768,1071,1095,276,51,0.321,2
+singapore-upward,public,true,2025-01-01,2027-12-31,1,1095,Isha,1095,802,1095,1095,239,54,0.268,1
+singapore-upward,public,true,2025-01-01,2027-12-31,1,1095,Total,6570,4659,6542,6570,1494,417,0.295,2

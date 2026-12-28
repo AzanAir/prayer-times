@@ -1,0 +1,662 @@
+{
+  "algeria": {
+    "method": "algeria",
+    "catalog": {
+      "locations": 8490,
+      "days": 5,
+      "checked": 42450,
+      "estimated": 4068,
+      "changed": 90,
+      "failures": 0,
+      "lost": 0
+    },
+    "high": {
+      "locations": 578,
+      "days": 365,
+      "checked": 210970,
+      "estimated": 80570,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    },
+    "example": {
+      "locations": 1,
+      "days": 365,
+      "checked": 365,
+      "estimated": 0,
+      "changed": 365,
+      "failures": 0,
+      "lost": 0
+    }
+  },
+  "diyanet": {
+    "method": "diyanet",
+    "catalog": {
+      "locations": 8490,
+      "days": 5,
+      "checked": 42450,
+      "estimated": 42447,
+      "changed": 0,
+      "failures": 3,
+      "lost": 0
+    },
+    "high": {
+      "locations": 578,
+      "days": 365,
+      "checked": 210970,
+      "estimated": 210970,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    },
+    "example": {
+      "locations": 1,
+      "days": 365,
+      "checked": 365,
+      "estimated": 365,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    }
+  },
+  "dubai": {
+    "method": "dubai",
+    "catalog": {
+      "locations": 8490,
+      "days": 5,
+      "checked": 42450,
+      "estimated": 4082,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    },
+    "high": {
+      "locations": 578,
+      "days": 365,
+      "checked": 210970,
+      "estimated": 81250,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    },
+    "example": {
+      "locations": 1,
+      "days": 365,
+      "checked": 365,
+      "estimated": 0,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    }
+  },
+  "egypt": {
+    "method": "egypt",
+    "catalog": {
+      "locations": 8490,
+      "days": 5,
+      "checked": 42450,
+      "estimated": 4198,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    },
+    "high": {
+      "locations": 578,
+      "days": 365,
+      "checked": 210970,
+      "estimated": 82911,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    },
+    "example": {
+      "locations": 1,
+      "days": 365,
+      "checked": 365,
+      "estimated": 0,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    }
+  },
+  "france": {
+    "method": "france",
+    "catalog": {
+      "locations": 8490,
+      "days": 5,
+      "checked": 42450,
+      "estimated": 3389,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    },
+    "high": {
+      "locations": 578,
+      "days": 365,
+      "checked": 210970,
+      "estimated": 72150,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    },
+    "example": {
+      "locations": 1,
+      "days": 365,
+      "checked": 365,
+      "estimated": 41,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    }
+  },
+  "gulf": {
+    "method": "gulf",
+    "catalog": {
+      "locations": 8490,
+      "days": 5,
+      "checked": 42450,
+      "estimated": 4198,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    },
+    "high": {
+      "locations": 578,
+      "days": 365,
+      "checked": 210970,
+      "estimated": 82911,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    },
+    "example": {
+      "locations": 1,
+      "days": 365,
+      "checked": 365,
+      "estimated": 0,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    }
+  },
+  "isna": {
+    "method": "isna",
+    "catalog": {
+      "locations": 8490,
+      "days": 5,
+      "checked": 42450,
+      "estimated": 3758,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    },
+    "high": {
+      "locations": 578,
+      "days": 365,
+      "checked": 210970,
+      "estimated": 76480,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    },
+    "example": {
+      "locations": 1,
+      "days": 365,
+      "checked": 365,
+      "estimated": 0,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    }
+  },
+  "jakim": {
+    "method": "jakim",
+    "catalog": {
+      "locations": 8490,
+      "days": 5,
+      "checked": 42450,
+      "estimated": 4069,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    },
+    "high": {
+      "locations": 578,
+      "days": 365,
+      "checked": 210970,
+      "estimated": 80957,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    },
+    "example": {
+      "locations": 1,
+      "days": 365,
+      "checked": 365,
+      "estimated": 0,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    }
+  },
+  "jordan": {
+    "method": "jordan",
+    "catalog": {
+      "locations": 8490,
+      "days": 5,
+      "checked": 42450,
+      "estimated": 4069,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    },
+    "high": {
+      "locations": 578,
+      "days": 365,
+      "checked": 210970,
+      "estimated": 80957,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    },
+    "example": {
+      "locations": 1,
+      "days": 365,
+      "checked": 365,
+      "estimated": 0,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    }
+  },
+  "karachi": {
+    "method": "karachi",
+    "catalog": {
+      "locations": 8490,
+      "days": 5,
+      "checked": 42450,
+      "estimated": 4067,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    },
+    "high": {
+      "locations": 578,
+      "days": 365,
+      "checked": 210970,
+      "estimated": 80904,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    },
+    "example": {
+      "locations": 1,
+      "days": 365,
+      "checked": 365,
+      "estimated": 0,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    }
+  },
+  "kemenag": {
+    "method": "kemenag",
+    "catalog": {
+      "locations": 8490,
+      "days": 5,
+      "checked": 42450,
+      "estimated": 4255,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    },
+    "high": {
+      "locations": 578,
+      "days": 365,
+      "checked": 210970,
+      "estimated": 83740,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    },
+    "example": {
+      "locations": 1,
+      "days": 365,
+      "checked": 365,
+      "estimated": 0,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    }
+  },
+  "kuwait": {
+    "method": "kuwait",
+    "catalog": {
+      "locations": 8490,
+      "days": 5,
+      "checked": 42450,
+      "estimated": 4068,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    },
+    "high": {
+      "locations": 578,
+      "days": 365,
+      "checked": 210970,
+      "estimated": 80591,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    },
+    "example": {
+      "locations": 1,
+      "days": 365,
+      "checked": 365,
+      "estimated": 0,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    }
+  },
+  "moonsighting": {
+    "method": "moonsighting",
+    "catalog": {
+      "locations": 8490,
+      "days": 5,
+      "checked": 42450,
+      "estimated": 36696,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    },
+    "high": {
+      "locations": 578,
+      "days": 365,
+      "checked": 210970,
+      "estimated": 210970,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    },
+    "example": {
+      "locations": 1,
+      "days": 365,
+      "checked": 365,
+      "estimated": 365,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    }
+  },
+  "morocco": {
+    "method": "morocco",
+    "catalog": {
+      "locations": 8490,
+      "days": 5,
+      "checked": 42450,
+      "estimated": 4155,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    },
+    "high": {
+      "locations": 578,
+      "days": 365,
+      "checked": 210970,
+      "estimated": 82128,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    },
+    "example": {
+      "locations": 1,
+      "days": 365,
+      "checked": 365,
+      "estimated": 0,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    }
+  },
+  "mwl": {
+    "method": "mwl",
+    "catalog": {
+      "locations": 8490,
+      "days": 5,
+      "checked": 42450,
+      "estimated": 4068,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    },
+    "high": {
+      "locations": 578,
+      "days": 365,
+      "checked": 210970,
+      "estimated": 80570,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    },
+    "example": {
+      "locations": 1,
+      "days": 365,
+      "checked": 365,
+      "estimated": 92,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    }
+  },
+  "portugal": {
+    "method": "portugal",
+    "catalog": {
+      "locations": 8490,
+      "days": 5,
+      "checked": 42450,
+      "estimated": 4068,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    },
+    "high": {
+      "locations": 578,
+      "days": 365,
+      "checked": 210970,
+      "estimated": 80584,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    },
+    "example": {
+      "locations": 1,
+      "days": 365,
+      "checked": 365,
+      "estimated": 0,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    }
+  },
+  "qatar": {
+    "method": "qatar",
+    "catalog": {
+      "locations": 8490,
+      "days": 5,
+      "checked": 42450,
+      "estimated": 4068,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    },
+    "high": {
+      "locations": 578,
+      "days": 365,
+      "checked": 210970,
+      "estimated": 80570,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    },
+    "example": {
+      "locations": 1,
+      "days": 365,
+      "checked": 365,
+      "estimated": 0,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    }
+  },
+  "russia": {
+    "method": "russia",
+    "catalog": {
+      "locations": 8490,
+      "days": 5,
+      "checked": 42450,
+      "estimated": 3845,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    },
+    "high": {
+      "locations": 578,
+      "days": 365,
+      "checked": 210970,
+      "estimated": 77551,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    },
+    "example": {
+      "locations": 1,
+      "days": 365,
+      "checked": 365,
+      "estimated": 114,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    }
+  },
+  "singapore": {
+    "method": "singapore",
+    "catalog": {
+      "locations": 8490,
+      "days": 5,
+      "checked": 42450,
+      "estimated": 4255,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    },
+    "high": {
+      "locations": 578,
+      "days": 365,
+      "checked": 210970,
+      "estimated": 83740,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    },
+    "example": {
+      "locations": 1,
+      "days": 365,
+      "checked": 365,
+      "estimated": 0,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    }
+  },
+  "tehran": {
+    "method": "tehran",
+    "catalog": {
+      "locations": 8490,
+      "days": 5,
+      "checked": 42450,
+      "estimated": 4032,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    },
+    "high": {
+      "locations": 578,
+      "days": 365,
+      "checked": 210970,
+      "estimated": 80087,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    },
+    "example": {
+      "locations": 1,
+      "days": 365,
+      "checked": 365,
+      "estimated": 0,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    }
+  },
+  "tunisia": {
+    "method": "tunisia",
+    "catalog": {
+      "locations": 8490,
+      "days": 5,
+      "checked": 42450,
+      "estimated": 4069,
+      "changed": 40,
+      "failures": 0,
+      "lost": 0
+    },
+    "high": {
+      "locations": 578,
+      "days": 365,
+      "checked": 210970,
+      "estimated": 80957,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    },
+    "example": {
+      "locations": 1,
+      "days": 365,
+      "checked": 365,
+      "estimated": 0,
+      "changed": 365,
+      "failures": 0,
+      "lost": 0
+    }
+  },
+  "umm-al-qura": {
+    "method": "umm-al-qura",
+    "catalog": {
+      "locations": 8490,
+      "days": 5,
+      "checked": 42450,
+      "estimated": 4111,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    },
+    "high": {
+      "locations": 578,
+      "days": 365,
+      "checked": 210970,
+      "estimated": 81322,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    },
+    "example": {
+      "locations": 1,
+      "days": 365,
+      "checked": 365,
+      "estimated": 0,
+      "changed": 0,
+      "failures": 0,
+      "lost": 0
+    }
+  }
+}

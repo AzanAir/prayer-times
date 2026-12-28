@@ -1,0 +1,69 @@
+{
+  "method": "tehran",
+  "sample": {
+    "days": 90,
+    "compared": 360,
+    "exact": 352,
+    "within": 360,
+    "complete": 0,
+    "completeWithin": 0,
+    "modelled": 360,
+    "geometryWithin": 360,
+    "unavailable": 0,
+    "estimated": 0,
+    "disjoint": 0,
+    "events": [
+      [
+        90,
+        90,
+        90,
+        90,
+        0,
+        0
+      ],
+      [
+        90,
+        90,
+        90,
+        90,
+        0,
+        0
+      ],
+      [
+        90,
+        90,
+        90,
+        90,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        90,
+        90,
+        90,
+        90,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "locations": 3,
+    "needed": 357,
+    "ceiling": 360
+  }
+}

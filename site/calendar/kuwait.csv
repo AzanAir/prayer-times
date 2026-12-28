@@ -1,0 +1,8 @@
+method,source_type,preview,start,end,locations,location_days,event,compared,exact,within_1,within_2,early,late,mean_abs_minutes,max_abs_minutes
+kuwait,public,false,2023-03-23,2023-04-21,1,30,Fajr,30,27,30,30,0,3,0.100,1
+kuwait,public,false,2023-03-23,2023-04-21,1,30,Sunrise,30,24,30,30,1,5,0.200,1
+kuwait,public,false,2023-03-23,2023-04-21,1,30,Dhuhr,30,25,30,30,0,5,0.167,1
+kuwait,public,false,2023-03-23,2023-04-21,1,30,Asr,30,28,30,30,0,2,0.067,1
+kuwait,public,false,2023-03-23,2023-04-21,1,30,Maghrib,30,21,30,30,0,9,0.300,1
+kuwait,public,false,2023-03-23,2023-04-21,1,30,Isha,30,19,30,30,0,11,0.367,1
+kuwait,public,false,2023-03-23,2023-04-21,1,30,Total,180,144,180,180,1,35,0.200,1

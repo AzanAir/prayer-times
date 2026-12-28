@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>qatar prayer times · AzanAir</title>
   <!-- metadata -->
-  <meta name="description" content="qatar prayer times, Fajr and Isha settings and a worked example.">
+  <meta name="description" content="Qatar prayer times, research sources and the history and geographic scope of the calculation method.">
   <link rel="canonical" href="https://docs.azanair.com/methods/qatar">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="article">
   <meta property="og:title" content="Qatar · AzanAir">
-  <meta property="og:description" content="qatar prayer times, Fajr and Isha settings and a worked example.">
+  <meta property="og:description" content="Qatar prayer times, research sources and the history and geographic scope of the calculation method.">
   <meta property="og:url" content="https://docs.azanair.com/methods/qatar">
   <meta property="og:image" content="https://docs.azanair.com/share.png">
   <meta property="og:image:alt" content="AzanAir offline prayer times and location catalog">
@@ -27,6 +27,136 @@
 <body data-section="methods" data-root="../" data-method="qatar">
   <header></header>
   <main><noscript>Enable JavaScript to explore the guide. <a href="https://github.com/AzanAir/prayer-times">GitHub</a></noscript></main>
+  <!-- study --><div id="calendar"><section class="panel calendar-panel" lang="en"><h2>Comparison by prayer time</h2><p><strong>Institutional calendar</strong> · Doha · Jun 26, 2025 – Oct 11, 2026 · 90 location-days</p><p>Institution or provider · <a href="https://www.qatarch.com/">دار التقويم القطري</a> &nbsp; Calendar · <a href="https://www.qatarch.com/public/uploads/orginal/emsakia/emsakya.pdf">Qatar Calendar House</a></p><p>Both schedules use a 90-minute interval. AzanAir places Maghrib 2–4 minutes earlier in three separate lunar months. The same difference carries through to Isha.</p><p>Fajr is the start of the dawn prayer. The separate imsak field is ten minutes earlier and is excluded.</p><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Event</th><th scope="col">Compared</th><th scope="col">Exact</th><th scope="col">±1</th><th scope="col">±2</th><th scope="col">Earlier</th><th scope="col">Later</th><th scope="col">Mean |Δ|</th><th scope="col">Max |Δ|</th></tr></thead><tbody><tr><th scope="row">Fajr</th><td>90</td><td>13.33%</td><td>93.33%</td><td>100%</td><td>0</td><td>78</td><td>0.93</td><td>2</td></tr><tr><th scope="row">Sunrise</th><td>90</td><td>81.11%</td><td>100%</td><td>100%</td><td>13</td><td>4</td><td>0.19</td><td>1</td></tr><tr><th scope="row">Dhuhr</th><td>90</td><td>0%</td><td>90.00%</td><td>100%</td><td>90</td><td>0</td><td>1.10</td><td>2</td></tr><tr><th scope="row">Asr</th><td>90</td><td>0%</td><td>91.11%</td><td>100%</td><td>90</td><td>0</td><td>1.09</td><td>2</td></tr><tr><th scope="row">Maghrib</th><td>90</td><td>0%</td><td>0%</td><td>48.89%</td><td>90</td><td>0</td><td>2.53</td><td>4</td></tr><tr><th scope="row">Isha</th><td>90</td><td>0%</td><td>0%</td><td>48.89%</td><td>90</td><td>0</td><td>2.53</td><td>4</td></tr><tr><th scope="row">Total</th><td>540</td><td>15.74%</td><td>62.41%</td><td>82.96%</td><td>373</td><td>82</td><td>1.40</td><td>4</td></tr></tbody></table></div><p>Earlier and later count AzanAir readings relative to the reference. A dash means no comparable reading.</p><details><summary>Calculation coordinates and time zones</summary><ul><li>الدوحة · Qatar (NPZJS) · 25.251557, 51.564826 · Asia/Qatar</li></ul></details><h3>Regional check · 99% target</h3><p>Count each available clock once, including exact matches and differences of one minute either way. A complete day requires six matches out of six published clocks. A sample cannot certify an entire region.</p><p><a href="../research.html?lang=en#methods">Research · results by prayer and region →</a></p><p>The Doha trial shifts Fajr −1, Dhuhr and Asr +1, Maghrib and Isha +3 minutes. All 540 development readings and 882 readings across five additional months matched within one minute at NPZJS. The separate sunset rounding experiment also matched at two other points. This is an empirical option.</p><p>±1 · 337/540 (62.41%). Required 535. All six within tolerance 0/90.</p><p>PyEphem 4.2.1 using the same angles, allowances and points, excluding estimates · 540/540 (±1). The timetable and the independent model differ by more than two minutes on at least 92 readings. Staying within one minute of both limits agreement to at most 448/540 under these assumptions.</p><p>Best possible with one fixed integer shift per prayer while retaining every previous ±1 match · 540/540. This uses the test data itself and cannot establish a local rule.</p><p><a href="https://aladhan.com/calculation-methods">AlAdhan 10</a> · 2027 · 2,188/2,190 (±1). One point, software comparison only.</p><p>On dates when Asr differed by more than a minute from AlAdhan, AzanAir agreed with the independent shadow calculation using AzanAir’s margins and rounding · 2/2 (±1).</p><p>Default regression checks · 8,490 × 5 + 578 × 365 (2027, |φ| ≥ 55°). Changed results 0. Unresolved 0.</p><p><a href="https://mail.qatarch.com/public/uploads/orginal/documents/11%29%20DHUL%20QAADA%20NEW%20BG%20AR%201447%20OK_compressed.pdf">Dhul-Qa’da 1447</a> · <a href="../calendar/review/doha.json">Doha JSON</a> · <a href="https://mail.qatarch.com/public/uploads/orginal/documents/6%29%20Jumada%20II%201448.pdf">Jumada II 1448</a> · <a href="https://mail.qatarch.com/public/uploads/orginal/documents/12%29%20DHUL%20HIJJA%20NEW%20BG%20AR%201447%20OK_compressed.pdf">Dhul Hijja 1447</a> · <a href="https://mail.qatarch.com/public/uploads/orginal/documents/1%29%20Al%20moharram%201448_organized.pdf">Muharram 1448</a> · <a href="https://mail.qatarch.com/public/uploads/orginal/documents/2%29%20Safar%201448.pdf">Safar 1448</a> · <a href="../calendar/review/doha-windows.json">Doha · 237</a> · <a href="../calendar/review/offsets.json">Fixed shifts</a> · <a href="../calendar/review/shadow.json">Shadow check</a> · <a href="https://rhodesmill.org/pyephem/">PyEphem</a> · <a href="../calendar/review/qatar.json">JSON</a> · <a href="../calendar/review/implementation.json">AlAdhan JSON</a> · <a href="../calendar/review/trials.json">Trials</a> · <a href="../calendar/review/stress.json">Regression JSON</a></p><p class="note">±1 and ±2 include exact matches. Mean and maximum absolute differences use minutes on the local clock. Each observation counts once.</p><p class="calendar-advice">If unsure, check the official timetable for your location or ask your local religious authority.</p><a href="../calendar/qatar.csv">Download counts (CSV)</a> · <a href="../accuracy.html?lang=en#calendars">All methods</a></section><section class="panel calendar-panel" lang="tr"><h2>Vakit bazında karşılaştırma</h2><p><strong>Kurum takvimi</strong> · Doha · 26 Haz 2025 – 11 Eki 2026 · 90 konum-gün</p><p>Kurum veya sağlayıcı · <a href="https://www.qatarch.com/">دار التقويم القطري</a> &nbsp; Takvim · <a href="https://www.qatarch.com/public/uploads/orginal/emsakia/emsakya.pdf">Qatar Calendar House</a></p><p>İki çizelgede de akşam ile yatsı arası 90 dakika. AzanAir üç farklı hicri ayda akşamı 2–4 dakika erken verdi. Aynı fark yatsıya da yansıdı.</p><p>Sabah satırında namazın başlangıcı olan fajr değerini kullandık. On dakika önceki ayrı imsak değerini karşılaştırmaya katmadık.</p><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Vakit</th><th scope="col">Ölçüm</th><th scope="col">Birebir</th><th scope="col">±1</th><th scope="col">±2</th><th scope="col">Erken</th><th scope="col">Geç</th><th scope="col">Ort. |Δ|</th><th scope="col">En büyük |Δ|</th></tr></thead><tbody><tr><th scope="row">Sabah (Fajr)</th><td>90</td><td>13,33%</td><td>93,33%</td><td>100%</td><td>0</td><td>78</td><td>0,93</td><td>2</td></tr><tr><th scope="row">Güneş</th><td>90</td><td>81,11%</td><td>100%</td><td>100%</td><td>13</td><td>4</td><td>0,19</td><td>1</td></tr><tr><th scope="row">Öğle</th><td>90</td><td>0%</td><td>90,00%</td><td>100%</td><td>90</td><td>0</td><td>1,10</td><td>2</td></tr><tr><th scope="row">İkindi</th><td>90</td><td>0%</td><td>91,11%</td><td>100%</td><td>90</td><td>0</td><td>1,09</td><td>2</td></tr><tr><th scope="row">Akşam</th><td>90</td><td>0%</td><td>0%</td><td>48,89%</td><td>90</td><td>0</td><td>2,53</td><td>4</td></tr><tr><th scope="row">Yatsı</th><td>90</td><td>0%</td><td>0%</td><td>48,89%</td><td>90</td><td>0</td><td>2,53</td><td>4</td></tr><tr><th scope="row">Toplam</th><td>540</td><td>15,74%</td><td>62,41%</td><td>82,96%</td><td>373</td><td>82</td><td>1,40</td><td>4</td></tr></tbody></table></div><p>Erken ve geç sütunları AzanAir’in referanstan önce ve sonra verdiği vakitleri sayar. Çizgi, karşılaştırılabilir veri olmadığını gösterir.</p><details><summary>Hesaplama koordinatları ve saat dilimleri</summary><ul><li>الدوحة · Qatar (NPZJS) · 25.251557, 51.564826 · Asia/Qatar</li></ul></details><h3>Bölgesel kontrol · %99 hedefi</h3><p>Birebir tutan ve en fazla bir dakika erken veya geç olan her vakti bir kez sayıyoruz. Tam gün başarısı için yayımlanan altı vaktin altısı da sınırda kalmalı. Örneklem bütün bölgeyi doğrulamaz.</p><p><a href="../research.html?lang=tr#methods">Araştırma · vakit ve bölge sonuçları →</a></p><p>Doha denemesinde sabah −1, öğle ve ikindi +1, akşam ve yatsı +3 dakika değişti. NPZJS noktasında ilk 540 ölçüm ve ek beş ayda 882 ölçüm bir dakika içinde kaldı. Ayrı gün batımı yuvarlama denemesi diğer iki noktada da tuttu. Bu seçenek gözleme dayanıyor.</p><p>±1 · 337/540 (62,41%). Gereken 535. Altı vakti de tutan günler 0/90.</p><p>Aynı açılar, paylar ve noktalarda takdirler hariç PyEphem 4.2.1 kontrolü · 540/540 (±1). En az 92 vakitte takvim ile bağımsız model arasında iki dakikadan fazla fark var. Bu varsayımlarla her ikisine de bir dakika içinde kalma koşulu, uyumu en fazla 448/540 ile sınırlıyor.</p><p>Daha önce ±1 içinde kalan her vakti koruyup her vakit türüne tek sabit tam dakika ekleyerek veya çıkararak ulaşılabilen en yüksek sayı · 540/540. Bu sonuç aynı veriye göre seçildiği için yerel bir kuralı doğrulamaz.</p><p><a href="https://aladhan.com/calculation-methods">AlAdhan 10</a> · 2027 · 2.188/2.190 (±1). Tek noktada yazılım karşılaştırması.</p><p>AlAdhan ile ikindide bir dakikadan fazla fark olan günlerde AzanAir’in pay ve yuvarlama kurallarıyla bağımsız gölge hesabına uyumu · 2/2 (±1).</p><p>Varsayılanların regresyon kontrolü · 8.490 × 5 + 578 × 365 (2027, |φ| ≥ 55°). Değişen sonuç 0. Sonuç alınamayan 0.</p><p><a href="https://mail.qatarch.com/public/uploads/orginal/documents/11%29%20DHUL%20QAADA%20NEW%20BG%20AR%201447%20OK_compressed.pdf">Dhul-Qa’da 1447</a> · <a href="../calendar/review/doha.json">Doha JSON</a> · <a href="https://mail.qatarch.com/public/uploads/orginal/documents/6%29%20Jumada%20II%201448.pdf">Jumada II 1448</a> · <a href="https://mail.qatarch.com/public/uploads/orginal/documents/12%29%20DHUL%20HIJJA%20NEW%20BG%20AR%201447%20OK_compressed.pdf">Dhul Hijja 1447</a> · <a href="https://mail.qatarch.com/public/uploads/orginal/documents/1%29%20Al%20moharram%201448_organized.pdf">Muharram 1448</a> · <a href="https://mail.qatarch.com/public/uploads/orginal/documents/2%29%20Safar%201448.pdf">Safar 1448</a> · <a href="../calendar/review/doha-windows.json">Doha · 237</a> · <a href="../calendar/review/offsets.json">Sabit düzeltmeler</a> · <a href="../calendar/review/shadow.json">Gölge kontrolü</a> · <a href="https://rhodesmill.org/pyephem/">PyEphem</a> · <a href="../calendar/review/qatar.json">JSON</a> · <a href="../calendar/review/implementation.json">AlAdhan JSON</a> · <a href="../calendar/review/trials.json">Denemeler</a> · <a href="../calendar/review/stress.json">Regresyon JSON</a></p><p class="note">±1 ve ±2 dakika birebir eşleşmeleri içerir. Ortalama ve en büyük mutlak fark yerel saate göre dakika cinsindendir. Her ölçüm bir kez sayılır.</p><p class="calendar-advice">Emin değilseniz bulunduğunuz yerin resmî namaz vakitlerini kontrol edin veya yerel dinî kuruma danışın.</p><a href="../calendar/qatar.csv">Sayıları indir (CSV)</a> · <a href="../accuracy.html?lang=tr#calendars">Tüm yöntemler</a></section></div><div id="study"><article lang="en" class="study-paper" aria-labelledby="en-title">
+    <div class="study-meta">AzanAir · Technical study · v0.5.0 · Not peer reviewed</div>
+    <h2 id="en-title">Qatar · Origins and use of the calculation method</h2>
+    <div class="origin">
+    <section><h3><span>01</span> Who set the rule?</h3><p>Ibrahim bin Abdullah Al Ansari, judge of Al Khor, prepared Qatar’s first independent calendar. His son Abdullah continued it. The institutional history does not attribute today’s 18° and 90 minutes to either man. <a class="cite" href="#en-ref-4">[4]</a></p></section>
+    <section><h3><span>02</span> Why these values?</h3><p>The calendar was created to give the community reliable astronomical times for worship and daily affairs. Doha’s Ramadan table confirms the 90-minute interval. Adhan JS supplies the 18° setting. Neither explains the choice of those numbers. <a class="cite" href="#en-ref-1">[1]</a> <a class="cite" href="#en-ref-3">[3]</a> <a class="cite" href="#en-ref-4">[4]</a></p></section>
+    <section><h3><span>03</span> Where does it apply?</h3><p>The calendar recommends Doha times along the east coast from Al Khor to Al Wakrah to keep schedules consistent. Outside that area, verify the local sunset and Isha practice before applying the same interval. <a class="cite" href="#en-ref-2">[2]</a> <a class="cite" href="#en-ref-5">[5]</a></p></section>
+    </div>
+    <h3><span>04</span> What the sources establish</h3>
+    <p>All 30 rows in the Doha timetable for Ramadan 1447 place Isha 90 minutes after Maghrib. AzanAir’s Qatar preset keeps that interval during Ramadan, counting from calculated sunset. <a class="cite" href="#en-ref-1">[1]</a></p>
+<p>The calendar’s opening note recommends Doha times for east coast towns from Al Khor to Al Wakrah. AzanAir calculates times for each location’s coordinates, so nearby towns can show small differences even when they share a published timetable. <a class="cite" href="#en-ref-2">[2]</a></p>
+<p>Adhan JS documents an 18° Fajr angle and a 90-minute Isha interval for Qatar, matching AzanAir’s parameters. The documentation describes a software convention and gives no local dawn observations. <a class="cite" href="#en-ref-3">[3]</a></p>
+<p>The institution dates the first handwritten calendar to 1951, its first printed edition to 1957 and its official adoption by the state to 1966. <a class="cite" href="#en-ref-4">[4]</a></p>
+<p>The calendar’s note designates Doha as a time reference along the eastern coast from Al Khor to Al Wakrah. Applying that timetable is a regional choice distinct from calculating at each town’s coordinates. <a class="cite" href="#en-ref-5">[5]</a></p>
+    <h3><span>05</span> Calculation and results</h3>
+    <p>The nominal morning threshold is 18° below the horizon. Isha follows sunset by 90 minutes in this experiment. <a href="https://github.com/AzanAir/prayer-times/blob/v0.5.0/src/methods.ts">Profile definition ↗</a></p>
+    <p>We compared Doha with Oslo to see how changing the location affects this profile. These are test coordinates, not recommendations for either city.</p>
+    <p>We evaluated 365 local dates per point, January 1 through December 31, 2027. We subtracted rounded UTC minutes before converting the intervals to ranges. Each row gives the minimum and maximum across the year.</p>
+    <ul><li>Doha · 25.251557° N, 51.564826° E · Asia/Qatar · QA</li><li>Oslo · 59.912453° N, 10.768211° E · Europe/Oslo · NO</li></ul>
+    <p>Here Fajr denotes the morning prayer. The separate imsak reminder precedes it by ten minutes and is excluded from the table. </p>
+    <p><code>calculatePrayerEvents</code> · qatar · standard · ramadanNight = false · <a href="../methods/index.html?lang=en#study">Shared protocol and solar geometry</a></p>
+    <details><summary>Reproduce the daily intervals in JavaScript</summary><pre><code>import { calculatePrayerEvents } from "@azanair/prayer-times";
+
+for (const point of [
+  {
+    "latitude": 25.251557,
+    "longitude": 51.564826,
+    "timezone": "Asia/Qatar",
+    "countryCode": "QA"
+  },
+  {
+    "latitude": 59.912453,
+    "longitude": 10.768211,
+    "timezone": "Europe/Oslo",
+    "countryCode": "NO"
+  }
+]) {
+  for (let d = 1; d &lt;= 365; d++) {
+    const date = new Date(Date.UTC(2027, 0, d)).toISOString().slice(0, 10);
+    const e = calculatePrayerEvents({
+      ...point, date,
+      method: "qatar", madhab: "standard", ramadanNight: false
+    });
+    console.log(date, point.timezone,
+      e.sunrise.utcMinute - e.fajr.utcMinute,
+      e.isha.utcMinute - e.maghrib.utcMinute,
+      e.isha.dayOffset);
+  }
+}</code></pre></details>
+    <table><caption>Intervals in minutes and number of days with Isha after midnight</caption>
+    <thead><tr><th scope="col">City</th><th scope="col">Fajr to sunrise</th><th scope="col">Maghrib to Isha</th><th scope="col">Next day</th></tr></thead>
+    <tbody><tr><th scope="row">Doha</th><td>75–90</td><td>90</td><td>0</td></tr><tr><th scope="row">Oslo</th><td>93–177</td><td>90</td><td>37</td></tr></tbody></table>
+    <p>The library marked Fajr or Isha as estimated on 0 days in Doha and 144 days in Oslo.</p>
+    <a class="dataset" download href="../studies/qatar.csv">Download the 730 daily calculations · CSV ↓</a>
+    <h3><span>06</span> Discussion and limitations</h3>
+    <p>In AzanAir, selecting a Ramadan night extends the Umm al-Qura interval to 120 minutes while Qatar stays at 90 minutes. The Doha timetable supports the shorter interval for Ramadan 1447. To compare clock times, first check whether local Maghrib coincides with calculated sunset, since any difference carries through to Isha. The timetable alone cannot establish the exact Fajr angle. <a class="cite" href="#en-ref-4">[4]</a> <a class="cite" href="#en-ref-1">[1]</a> <a class="cite" href="#en-ref-3">[3]</a> <a class="cite" href="#en-ref-2">[2]</a> <a class="cite" href="#en-ref-5">[5]</a></p>
+    <p>These two locations illustrate the model’s response to latitude and season. They cannot establish local religious practice or the accuracy of an observed dawn. The literature selection is a narrative review and may omit unpublished decisions or studies in other languages.</p>
+    <h3><span>07</span> References</h3>
+    <ol class="study-refs"><li id="en-ref-1"><small>Institution</small> <bdi>دار التقويم القطري</bdi> (2026). <a href="https://www.qatarch.com/public/uploads/orginal/emsakia/emsakya.pdf"><bdi>أوقات الصلاة لمدينة الدوحة ـ شهر رمضان 1447هـ</bdi></a></li>
+<li id="en-ref-2"><small>Institution</small> <bdi>دار التقويم القطري</bdi> (2026). <a href="https://qatarch.com/public/uploads/orginal/documents/4%29%20Rabia%20II%201448.pdf"><bdi>ربيع الآخر 1448 هـ</bdi></a></li>
+<li id="en-ref-3"><small>Technical source</small> <bdi>Batoul Apps</bdi>. <a href="https://github.com/batoulapps/adhan-js/blob/develop/METHODS.md"><bdi>Adhan JS – METHODS.md</bdi></a></li>
+<li id="en-ref-4"><small>Institution</small> <bdi>دار التقويم القطري</bdi>. <a href="https://www.qatarch.com/brief-altakwem"><bdi>عن دار التقويم القطري</bdi></a></li>
+<li id="en-ref-5"><small>Institution</small> <bdi>دار التقويم القطري</bdi> (2025). <a href="https://www.qatarch.com/public/uploads/orginal/documents/1%29%20ALMOHARAM%20NEW%20BG%20AR%201447%20OK.pdf#page=3"><bdi>المحرم 1447 · ملحوظة مهمة</bdi></a></li></ol>
+    <p class="study-meta">Suggested citation · AzanAir. Qatar. Technical study, v0.5.0. <a href="https://docs.azanair.com/methods/qatar?lang=en#study">Article link</a></p>
+  </article>
+<article lang="tr" class="study-paper" aria-labelledby="tr-title">
+    <div class="study-meta">AzanAir · Teknik inceleme · v0.5.0 · Hakem değerlendirmesinden geçmedi</div>
+    <h2 id="tr-title">Katar · Yöntemin kökeni ve kullanım alanı</h2>
+    <div class="origin">
+    <section><h3><span>01</span> Kuralı kim belirledi?</h3><p>El Hor kadısı İbrahim bin Abdullah el-Ensari, Katar’ın ilk bağımsız takvimini hazırladı. Oğlu Abdullah çalışmayı sürdürdü. Kurumun tarihçesi bugünkü 18° ve 90 dakika değerlerini kimin seçtiğini belirtmiyor. <a class="cite" href="#tr-ref-4">[4]</a></p></section>
+    <section><h3><span>02</span> Bu değerler neden seçildi?</h3><p>Takvim, ibadet ve günlük işler için güvenilir astronomik hesaplara duyulan ihtiyaçtan doğdu. Doha imsakiyesi 90 dakikalık aralığı doğruluyor. 18° açısı Adhan JS belgesinde geçiyor. İki kaynak da sayıların seçilme gerekçesini açıklamıyor. <a class="cite" href="#tr-ref-1">[1]</a> <a class="cite" href="#tr-ref-3">[3]</a> <a class="cite" href="#tr-ref-4">[4]</a></p></section>
+    <section><h3><span>03</span> Nerede uygulanabilir?</h3><p>Takvim, vakitlerde birlik sağlamak için El Hor ile El Vekre arasındaki doğu kıyısında Doha saatlerini öneriyor. Bu bölgenin dışında aynı aralığı uygulamadan önce yerel gün batımını ve yatsı uygulamasını kontrol edin. <a class="cite" href="#tr-ref-2">[2]</a> <a class="cite" href="#tr-ref-5">[5]</a></p></section>
+    </div>
+    <h3><span>04</span> Kaynaklar neyi doğruluyor?</h3>
+    <p>Doha için yayımlanan 1447 Ramazan imsakiyesinde 30 günün tamamında yatsı vakti akşamdan 90 dakika sonra başlıyor. AzanAir’in Katar yöntemi ramazanda da bu süreyi koruyor ve başlangıç olarak hesaplanan gün batımını alıyor. <a class="cite" href="#tr-ref-1">[1]</a></p>
+<p>Takvimin girişindeki not, doğu kıyısında El Hor’dan El Vekre’ye kadar uzanan bölge için Doha vakitlerini öneriyor. AzanAir her yerin kendi koordinatlarını kullandığından aynı takvimi izleyen komşu şehirlerin hesaplanan vakitleri arasında küçük farklar görülebilir. <a class="cite" href="#tr-ref-2">[2]</a></p>
+<p>Adhan JS belgelerinde Katar için belirtilen 18° sabah vakti açısı ve 90 dakikalık yatsı aralığı AzanAir’in değerleriyle örtüşüyor. Belge yazılımın hesaplama tercihlerini açıklıyor ve Katar’da yapılmış fecr gözlemleri içermiyor. <a class="cite" href="#tr-ref-3">[3]</a></p>
+<p>Kurumun tarihçesine göre elle hazırlanan ilk takvim 1951’de, ilk basılı takvim 1957’de çıktı. Devlet bu takvimi 1966’da resmen kabul etti. <a class="cite" href="#tr-ref-4">[4]</a></p>
+<p>Takvim notunda El Hor’dan El Vekre’ye kadar doğu kıyısı için Doha saatleri referans gösteriliyor. Bu bölgesel uygulama ile her şehrin kendi koordinatında hesap yapmak farklı sonuç verebilir. <a class="cite" href="#tr-ref-5">[5]</a></p>
+    <h3><span>05</span> Hesaplama ve bulgular</h3>
+    <p>Sabah için temel eşik ufkun 18° altındadır. Bu deneyde yatsı gün batımından 90 dakika sonra başlar. <a href="https://github.com/AzanAir/prayer-times/blob/v0.5.0/src/methods.ts">Profil tanımı ↗</a></p>
+    <p>Doha ve Oslo örneklerinde aynı yöntemin konuma göre nasıl değiştiğini inceledik. Bu noktaları hesaplamayı sınamak için seçtik. Deney iki şehir için de yöntem önerisi anlamına gelmiyor.</p>
+    <p>Her noktada 1 Ocak–31 Aralık 2027 arasındaki 365 yerel günü hesapladık. Yuvarlanmış UTC dakikalarının farklarını aldık. Her satırda yılın en kısa ve en uzun süreleri yer alıyor.</p>
+    <ul><li>Doha · 25.251557° N, 51.564826° E · Asia/Qatar · QA</li><li>Oslo · 59.912453° N, 10.768211° E · Europe/Oslo · NO</li></ul>
+    <p>Burada sabah vaktini fajr alanından aldık. On dakika önceki imsak hatırlatmasını tabloya katmadık. </p>
+    <p><code>calculatePrayerEvents</code> · qatar · standard · ramadanNight = false · <a href="../methods/index.html?lang=tr#study">Ortak deney düzeni ve Güneş geometrisi</a></p>
+    <details><summary>Günlük süreleri JavaScript ile yeniden hesapla</summary><pre><code>import { calculatePrayerEvents } from "@azanair/prayer-times";
+
+for (const point of [
+  {
+    "latitude": 25.251557,
+    "longitude": 51.564826,
+    "timezone": "Asia/Qatar",
+    "countryCode": "QA"
+  },
+  {
+    "latitude": 59.912453,
+    "longitude": 10.768211,
+    "timezone": "Europe/Oslo",
+    "countryCode": "NO"
+  }
+]) {
+  for (let d = 1; d &lt;= 365; d++) {
+    const date = new Date(Date.UTC(2027, 0, d)).toISOString().slice(0, 10);
+    const e = calculatePrayerEvents({
+      ...point, date,
+      method: "qatar", madhab: "standard", ramadanNight: false
+    });
+    console.log(date, point.timezone,
+      e.sunrise.utcMinute - e.fajr.utcMinute,
+      e.isha.utcMinute - e.maghrib.utcMinute,
+      e.isha.dayOffset);
+  }
+}</code></pre></details>
+    <table><caption>Dakika cinsinden süreler ve yatsının ertesi güne geçtiği gün sayısı</caption>
+    <thead><tr><th scope="col">Şehir</th><th scope="col">Sabah – doğuş</th><th scope="col">Akşam – yatsı</th><th scope="col">Ertesi gün</th></tr></thead>
+    <tbody><tr><th scope="row">Doha</th><td>75–90</td><td>90</td><td>0</td></tr><tr><th scope="row">Oslo</th><td>93–177</td><td>90</td><td>37</td></tr></tbody></table>
+    <p>Sabah veya yatsının tahmin olarak işaretlendiği gün sayısı Doha için 0, Oslo için 144 oldu.</p>
+    <a class="dataset" download href="../studies/qatar.csv">730 günlük hesaplamayı indir · CSV ↓</a>
+    <h3><span>06</span> Tartışma ve sınırlılıklar</h3>
+    <p>AzanAir’de ramazan gecesi seçildiğinde Ümmü’l-Kurâ yönteminde yatsı aralığı 120 dakikaya çıkar, Katar yönteminde ise 90 dakika kalır. Doha’nın 1447 Ramazan imsakiyesi 90 dakikalık aralığı destekliyor. Saatleri karşılaştırırken önce yerel takvimdeki akşam vaktiyle hesaplanan gün batımına bakmak gerekir çünkü aradaki fark yatsıya da yansır. Sabah için kullanılan açıyı yalnızca bu tablodan kesin olarak belirlemek mümkün değildir. <a class="cite" href="#tr-ref-4">[4]</a> <a class="cite" href="#tr-ref-1">[1]</a> <a class="cite" href="#tr-ref-3">[3]</a> <a class="cite" href="#tr-ref-2">[2]</a> <a class="cite" href="#tr-ref-5">[5]</a></p>
+    <p>Bu iki konum modelin enlem ve mevsime verdiği yanıtı gösterir. Yerel dinî uygulamayı ya da gözlenen fecrin doğruluğunu tek başına belirleyemez. Kaynakları anlatı derlemesi biçiminde seçtik. Yayımlanmamış kararlar ve başka dillerdeki çalışmalar eksik kalabilir.</p>
+    <h3><span>07</span> Kaynakça</h3>
+    <ol class="study-refs"><li id="tr-ref-1"><small>Kurum</small> <bdi>دار التقويم القطري</bdi> (2026). <a href="https://www.qatarch.com/public/uploads/orginal/emsakia/emsakya.pdf"><bdi>أوقات الصلاة لمدينة الدوحة ـ شهر رمضان 1447هـ</bdi></a></li>
+<li id="tr-ref-2"><small>Kurum</small> <bdi>دار التقويم القطري</bdi> (2026). <a href="https://qatarch.com/public/uploads/orginal/documents/4%29%20Rabia%20II%201448.pdf"><bdi>ربيع الآخر 1448 هـ</bdi></a></li>
+<li id="tr-ref-3"><small>Teknik kaynak</small> <bdi>Batoul Apps</bdi>. <a href="https://github.com/batoulapps/adhan-js/blob/develop/METHODS.md"><bdi>Adhan JS – METHODS.md</bdi></a></li>
+<li id="tr-ref-4"><small>Kurum</small> <bdi>دار التقويم القطري</bdi>. <a href="https://www.qatarch.com/brief-altakwem"><bdi>عن دار التقويم القطري</bdi></a></li>
+<li id="tr-ref-5"><small>Kurum</small> <bdi>دار التقويم القطري</bdi> (2025). <a href="https://www.qatarch.com/public/uploads/orginal/documents/1%29%20ALMOHARAM%20NEW%20BG%20AR%201447%20OK.pdf#page=3"><bdi>المحرم 1447 · ملحوظة مهمة</bdi></a></li></ol>
+    <p class="study-meta">Önerilen atıf · AzanAir. Katar. Teknik inceleme, v0.5.0. <a href="https://docs.azanair.com/methods/qatar?lang=tr#study">Makale bağlantısı</a></p>
+  </article></div><!-- end study -->
   <footer>AzanAir &nbsp; / &nbsp; <a href="https://github.com/AzanAir/prayer-times">@azanair/prayer-times</a> &nbsp; · &nbsp; MIT</footer>
 </body>
 </html>

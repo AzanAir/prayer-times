@@ -1,0 +1,66 @@
+{
+  "events": {
+    "fajr": {
+      "misses": 935,
+      "estimated": 933,
+      "interval_agrees": 638,
+      "no_local_crossing": 770,
+      "local": 2,
+      "within_1": 2,
+      "max_abs": 0,
+      "provider_outside_1": 2,
+      "disjoint": 2,
+      "exact_geometry": 2
+    },
+    "sunrise": {
+      "misses": 365,
+      "local": 337,
+      "within_1": 337,
+      "max_abs": 1,
+      "provider_outside_1": 316,
+      "disjoint": 118,
+      "exact_geometry": 279,
+      "estimated": 28,
+      "no_local_crossing": 8
+    },
+    "dhuhr": {},
+    "asr": {
+      "misses": 940,
+      "estimated": 917,
+      "no_local_crossing": 823,
+      "local": 23,
+      "within_1": 23,
+      "max_abs": 1,
+      "provider_outside_1": 19,
+      "disjoint": 0,
+      "exact_geometry": 19
+    },
+    "maghrib": {
+      "misses": 401,
+      "local": 376,
+      "within_1": 376,
+      "max_abs": 1,
+      "provider_outside_1": 354,
+      "disjoint": 117,
+      "exact_geometry": 314,
+      "estimated": 25,
+      "no_local_crossing": 8
+    },
+    "isha": {
+      "misses": 294,
+      "estimated": 291,
+      "no_local_crossing": 108,
+      "interval_agrees": 113,
+      "local": 3,
+      "within_1": 3,
+      "max_abs": 0,
+      "provider_outside_1": 3,
+      "disjoint": 3,
+      "exact_geometry": 3
+    }
+  },
+  "published": 40193,
+  "order": 209,
+  "geometry": 240,
+  "upper": 39744
+}

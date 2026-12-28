@@ -1,11 +1,19 @@
 # Validation
 
+## Regional target
+
+Each comparable clock counts once. The threshold is the ceiling of 0.99 times the observation count. Exact minutes, ±1 minute and complete six-clock days are distinct measures. For the Diyanet automatic selection in Türkiye and Germany, 107,064 of 107,310 clocks were within one minute. The 750-location sample is reported separately. Local calendars, software comparisons and astronomical controls have separate denominators.
+
 [API](api.md) · [Türkçe](validation.tr.md) · [Research reports](https://github.com/AzanAir/prayer-times/tree/main/research)
 
 Run `npm test` to compile the package and test the public exports. The test
 suite covers all 21 methods and both shadow rules, the PR 243 London regression,
 fixed intervals, bad input, date-line handling, fractional offsets and daylight
 saving transitions. The CI matrix varies the host time zone.
+
+## Published timetables
+
+[Calendar comparisons](https://docs.azanair.com/accuracy?lang=en) covers 21 standard methods and the experimental Diyanet profile. Select a method to inspect individual prayers, sample dates, publisher and counts. Missing observations are excluded. The samples differ in size and source, so percentages cannot rank methods.
 
 ## Offline migration sample
 

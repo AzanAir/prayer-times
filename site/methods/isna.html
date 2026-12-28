@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>isna prayer times · AzanAir</title>
   <!-- metadata -->
-  <meta name="description" content="isna prayer times, Fajr and Isha settings and a worked example.">
+  <meta name="description" content="Islamic Society of North America prayer times, research sources and the history and geographic scope of the calculation method.">
   <link rel="canonical" href="https://docs.azanair.com/methods/isna">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="article">
   <meta property="og:title" content="Islamic Society of North America · AzanAir">
-  <meta property="og:description" content="isna prayer times, Fajr and Isha settings and a worked example.">
+  <meta property="og:description" content="Islamic Society of North America prayer times, research sources and the history and geographic scope of the calculation method.">
   <meta property="og:url" content="https://docs.azanair.com/methods/isna">
   <meta property="og:image" content="https://docs.azanair.com/share.png">
   <meta property="og:image:alt" content="AzanAir offline prayer times and location catalog">
@@ -27,6 +27,144 @@
 <body data-section="methods" data-root="../" data-method="isna">
   <header></header>
   <main><noscript>Enable JavaScript to explore the guide. <a href="https://github.com/AzanAir/prayer-times">GitHub</a></noscript></main>
+  <!-- study --><div id="calendar"><section class="panel calendar-panel" lang="en"><h2>Comparison by prayer time</h2><p><strong>Local mosque or centre</strong> · Kingston, Ontario · Jan 1, 2026 – Dec 31, 2026 · 365 location-days</p><p>Institution or provider · <a href="https://isna.net/">ISNA</a> &nbsp; Calendar · <a href="https://kingstonmuslims.ca/prayer-timings/">Islamic Centre of Kingston</a></p><p>The centre explicitly uses ISNA 15°/15° and standard Asr. We excluded the ICK congregation columns and used the mapped mosque building. The city point matched 1,716 of 2,190 clocks over 12 months.</p><p>Fajr is the start of the dawn prayer. The separate imsak field is ten minutes earlier and is excluded.</p><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Event</th><th scope="col">Compared</th><th scope="col">Exact</th><th scope="col">±1</th><th scope="col">±2</th><th scope="col">Earlier</th><th scope="col">Later</th><th scope="col">Mean |Δ|</th><th scope="col">Max |Δ|</th></tr></thead><tbody><tr><th scope="row">Fajr</th><td>365</td><td>30.14%</td><td>62.19%</td><td>96.44%</td><td>199</td><td>56</td><td>1.11</td><td>3</td></tr><tr><th scope="row">Sunrise</th><td>365</td><td>73.42%</td><td>100%</td><td>100%</td><td>0</td><td>97</td><td>0.27</td><td>1</td></tr><tr><th scope="row">Dhuhr</th><td>365</td><td>31.51%</td><td>100%</td><td>100%</td><td>250</td><td>0</td><td>0.69</td><td>1</td></tr><tr><th scope="row">Asr</th><td>365</td><td>32.88%</td><td>100%</td><td>100%</td><td>245</td><td>0</td><td>0.67</td><td>1</td></tr><tr><th scope="row">Maghrib</th><td>365</td><td>29.32%</td><td>100%</td><td>100%</td><td>258</td><td>0</td><td>0.71</td><td>1</td></tr><tr><th scope="row">Isha</th><td>365</td><td>36.16%</td><td>99.45%</td><td>100%</td><td>233</td><td>0</td><td>0.64</td><td>2</td></tr><tr><th scope="row">Total</th><td>2,190</td><td>38.90%</td><td>93.61%</td><td>99.41%</td><td>1,185</td><td>153</td><td>0.68</td><td>3</td></tr></tbody></table></div><p>Earlier and later count AzanAir readings relative to the reference. A dash means no comparable reading.</p><details><summary>Calculation coordinates and time zones</summary><ul><li>Islamic Centre of Kingston · 44.28452, -76.54206 · America/Toronto</li></ul></details><h3>Regional check · 99% target</h3><p>Count each available clock once, including exact matches and differences of one minute either way. A complete day requires six matches out of six published clocks. A sample cannot certify an entire region.</p><p><a href="../research.html?lang=en#methods">Research · results by prayer and region →</a></p><p><a href="../research.html?lang=en#kingstonStudy">Kingston · Fajr and the printed timetable</a></p><p><a href="../research.html?lang=en#austinStudy">Austin · two coordinates</a></p><p><a href="../research.html?lang=en#kingPaper">Kingston · 32 months and conflicting calendars</a></p><p><a href="../research.html?lang=en#validation">Regional controls and losses</a></p><p>In the full year, Fajr matched on 227 days and Isha on 363. PyEphem confirmed all 365 local dawn crossings within a minute. Substituting the next UTC day’s dawn lost 30 earlier matches. At Ocean County all 1,095 dawns matched in 2025–27. Symmetry lost 24 in 2026.</p><p>±1 · 2,050/2,190 (93.61%). Required 2,169. All six within tolerance 225/365.</p><p>PyEphem 4.2.1 using the same angles, allowances and points, excluding estimates · 2,190/2,190 (±1). </p><p>Best possible with one fixed integer shift per prayer while retaining every previous ±1 match · 2,052/2,190. This uses the test data itself and cannot establish a local rule.</p><p><a href="https://aladhan.com/calculation-methods">AlAdhan 2</a> · 2027 · 2,177/2,190 (±1). One point, software comparison only.</p><p>On dates when Asr differed by more than a minute from AlAdhan, AzanAir agreed with the independent shadow calculation using AzanAir’s margins and rounding · 13/13 (±1).</p><p>Default regression checks · 8,490 × 5 + 578 × 365 (2027, |φ| ≥ 55°). Changed results 0. Unresolved 0.</p><p><a href="https://mapcarta.com/W656853729">Map</a> · <a href="https://icocnj.org/prayer-times/calendar?month=1&amp;year=2027">Ocean County</a> · <a href="../calendar/review/offsets.json">Fixed shifts</a> · <a href="../calendar/review/shadow.json">Shadow check</a> · <a href="https://rhodesmill.org/pyephem/">PyEphem</a> · <a href="../calendar/review/isna.json">JSON</a> · <a href="../calendar/review/implementation.json">AlAdhan JSON</a> · <a href="../calendar/review/dawn-date.json">Dawn date test</a> · <a href="../calendar/review/stress.json">Regression JSON</a></p><p class="note">±1 and ±2 include exact matches. Mean and maximum absolute differences use minutes on the local clock. Each observation counts once.</p><p class="calendar-advice">If unsure, check the official timetable for your location or ask your local religious authority.</p><a href="../calendar/isna.csv">Download counts (CSV)</a> · <a href="../accuracy.html?lang=en#calendars">All methods</a></section><section class="panel calendar-panel" lang="tr"><h2>Vakit bazında karşılaştırma</h2><p><strong>Yerel cami veya merkez</strong> · Kingston, Ontario · 1 Oca 2026 – 31 Ara 2026 · 365 konum-gün</p><p>Kurum veya sağlayıcı · <a href="https://isna.net/">ISNA</a> &nbsp; Takvim · <a href="https://kingstonmuslims.ca/prayer-timings/">Islamic Centre of Kingston</a></p><p>Merkez ISNA 15°/15° ve standart ikindi kullandığını belirtiyor. ICK cemaat sütunlarını dışarıda bıraktık. Caminin haritadaki konumunu kullandık. Şehir noktasında 12 ayda 2.190 vaktin 1.716’sı eşleşti.</p><p>Sabah satırında namazın başlangıcı olan fajr değerini kullandık. On dakika önceki ayrı imsak değerini karşılaştırmaya katmadık.</p><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Vakit</th><th scope="col">Ölçüm</th><th scope="col">Birebir</th><th scope="col">±1</th><th scope="col">±2</th><th scope="col">Erken</th><th scope="col">Geç</th><th scope="col">Ort. |Δ|</th><th scope="col">En büyük |Δ|</th></tr></thead><tbody><tr><th scope="row">Sabah (Fajr)</th><td>365</td><td>30,14%</td><td>62,19%</td><td>96,44%</td><td>199</td><td>56</td><td>1,11</td><td>3</td></tr><tr><th scope="row">Güneş</th><td>365</td><td>73,42%</td><td>100%</td><td>100%</td><td>0</td><td>97</td><td>0,27</td><td>1</td></tr><tr><th scope="row">Öğle</th><td>365</td><td>31,51%</td><td>100%</td><td>100%</td><td>250</td><td>0</td><td>0,69</td><td>1</td></tr><tr><th scope="row">İkindi</th><td>365</td><td>32,88%</td><td>100%</td><td>100%</td><td>245</td><td>0</td><td>0,67</td><td>1</td></tr><tr><th scope="row">Akşam</th><td>365</td><td>29,32%</td><td>100%</td><td>100%</td><td>258</td><td>0</td><td>0,71</td><td>1</td></tr><tr><th scope="row">Yatsı</th><td>365</td><td>36,16%</td><td>99,45%</td><td>100%</td><td>233</td><td>0</td><td>0,64</td><td>2</td></tr><tr><th scope="row">Toplam</th><td>2.190</td><td>38,90%</td><td>93,61%</td><td>99,41%</td><td>1.185</td><td>153</td><td>0,68</td><td>3</td></tr></tbody></table></div><p>Erken ve geç sütunları AzanAir’in referanstan önce ve sonra verdiği vakitleri sayar. Çizgi, karşılaştırılabilir veri olmadığını gösterir.</p><details><summary>Hesaplama koordinatları ve saat dilimleri</summary><ul><li>Islamic Centre of Kingston · 44.28452, -76.54206 · America/Toronto</li></ul></details><h3>Bölgesel kontrol · %99 hedefi</h3><p>Birebir tutan ve en fazla bir dakika erken veya geç olan her vakti bir kez sayıyoruz. Tam gün başarısı için yayımlanan altı vaktin altısı da sınırda kalmalı. Örneklem bütün bölgeyi doğrulamaz.</p><p><a href="../research.html?lang=tr#methods">Araştırma · vakit ve bölge sonuçları →</a></p><p><a href="../research.html?lang=tr#kingstonStudy">Kingston · sabah ve basılı takvim</a></p><p><a href="../research.html?lang=tr#austinStudy">Austin · iki koordinat</a></p><p><a href="../research.html?lang=tr#kingPaper">Kingston · 32 ay ve çelişen takvimler</a></p><p><a href="../research.html?lang=tr#validation">Bölgesel kontroller ve kayıplar</a></p><p>Yıl boyunca sabah 227, yatsı 363 günde tuttu. PyEphem 365 yerel sabah geçişini bir dakika içinde doğruladı. Ertesi UTC gününün sabahını kullanmak 30 eşleşmeyi bozdu. Ocean County’de 2025–27 döneminde 1.095 sabahın tamamı tuttu. Simetri denemesi 2026’da 24 eşleşmeyi kaybettirdi.</p><p>±1 · 2.050/2.190 (93,61%). Gereken 2.169. Altı vakti de tutan günler 225/365.</p><p>Aynı açılar, paylar ve noktalarda takdirler hariç PyEphem 4.2.1 kontrolü · 2.190/2.190 (±1). </p><p>Daha önce ±1 içinde kalan her vakti koruyup her vakit türüne tek sabit tam dakika ekleyerek veya çıkararak ulaşılabilen en yüksek sayı · 2.052/2.190. Bu sonuç aynı veriye göre seçildiği için yerel bir kuralı doğrulamaz.</p><p><a href="https://aladhan.com/calculation-methods">AlAdhan 2</a> · 2027 · 2.177/2.190 (±1). Tek noktada yazılım karşılaştırması.</p><p>AlAdhan ile ikindide bir dakikadan fazla fark olan günlerde AzanAir’in pay ve yuvarlama kurallarıyla bağımsız gölge hesabına uyumu · 13/13 (±1).</p><p>Varsayılanların regresyon kontrolü · 8.490 × 5 + 578 × 365 (2027, |φ| ≥ 55°). Değişen sonuç 0. Sonuç alınamayan 0.</p><p><a href="https://mapcarta.com/W656853729">Map</a> · <a href="https://icocnj.org/prayer-times/calendar?month=1&amp;year=2027">Ocean County</a> · <a href="../calendar/review/offsets.json">Sabit düzeltmeler</a> · <a href="../calendar/review/shadow.json">Gölge kontrolü</a> · <a href="https://rhodesmill.org/pyephem/">PyEphem</a> · <a href="../calendar/review/isna.json">JSON</a> · <a href="../calendar/review/implementation.json">AlAdhan JSON</a> · <a href="../calendar/review/dawn-date.json">Sabah tarihi deneyi</a> · <a href="../calendar/review/stress.json">Regresyon JSON</a></p><p class="note">±1 ve ±2 dakika birebir eşleşmeleri içerir. Ortalama ve en büyük mutlak fark yerel saate göre dakika cinsindendir. Her ölçüm bir kez sayılır.</p><p class="calendar-advice">Emin değilseniz bulunduğunuz yerin resmî namaz vakitlerini kontrol edin veya yerel dinî kuruma danışın.</p><a href="../calendar/isna.csv">Sayıları indir (CSV)</a> · <a href="../accuracy.html?lang=tr#calendars">Tüm yöntemler</a></section></div><div id="study"><article lang="en" class="study-paper" aria-labelledby="en-title">
+    <div class="study-meta">AzanAir · Technical study · v0.5.0 · Not peer reviewed</div>
+    <h2 id="en-title">Islamic Society of North America · Origins and use of the calculation method</h2>
+    <div class="origin">
+    <section><h3><span>01</span> Who set the rule?</h3><p>ISNA’s astronomy consultant documented its 15° pair in 2001. The Fiqh Council of North America later recommended that pair for the US. Neither account identifies the original vote. <a class="cite" href="#en-ref-1">[1]</a> <a class="cite" href="#en-ref-4">[4]</a></p></section>
+    <section><h3><span>02</span> Why these values?</h3><p>Shaukat saw 15° as a precaution for dawn given observations at 13.5° to 14°. The council wanted a practical approximation for people unable to watch the sky daily. Umar later explained 15° as midway between 12° and 18°. <a class="cite" href="#en-ref-1">[1]</a> <a class="cite" href="#en-ref-2">[2]</a> <a class="cite" href="#en-ref-4">[4]</a></p></section>
+    <section><h3><span>03</span> Where does it apply?</h3><p>The council recommends 13° in Canada. Elsewhere, local observations may give different results as latitude, elevation and season change. Kingston explicitly uses 15° in Canada. Its earlier software attribution does not establish how the current year is computed. <a class="cite" href="#en-ref-1">[1]</a> <a class="cite" href="#en-ref-5">[5]</a> <a class="cite" href="#en-ref-6">[6]</a></p></section>
+    </div>
+    <h3><span>04</span> What the sources establish</h3>
+    <p>The council recommends the same angle for both prayers throughout the year, 15° in the United States and 13° in Canada. AzanAir’s ISNA profile matches the US recommendation and retains 15° in Canada. <a class="cite" href="#en-ref-1">[1]</a></p>
+<p>Umar reports that observations compiled by Moonsighting.com in the US and Canada ranged from 14.8° to 17.5° for Fajr and 11.2° to 17.6° for Isha. AzanAir’s 15° falls within both ranges, but the pooled observations cannot establish the best angle for a particular city and season. <a class="cite" href="#en-ref-2">[2]</a></p>
+<p>In a letter reproduced by the center, Zulfiqar Ali Shah describes the council’s 2011 approach based on latitude and season. The letter also offers a fixed option of 17.5° for Fajr and 15° for Isha, which differs from AzanAir’s ISNA profile only at dawn. <a class="cite" href="#en-ref-3">[3]</a></p>
+<p>Writing as an astronomy consultant to ISNA, Shaukat lists 15° for both prayers under ISNA and 18° for both under Karachi. He describes the 15° dawn angle as allowing a margin against observations at 13.5° to 14°. <a class="cite" href="#en-ref-4">[4]</a></p>
+<p>The older local page identifies PrayTimer 2.0, 15° on both sides of the day and one shadow length at Asr. It does not identify the tool used for 2026. <a class="cite" href="#en-ref-5">[5]</a></p>
+<p>Kingston identifies the 15° ISNA convention for both twilight events. Its downloadable monthly files supply the comparison clocks. The clocks alone cannot identify the rounding rule. <a class="cite" href="#en-ref-6">[6]</a></p>
+<p>In Minneapolis the centre publishes its own adhan schedule. For dates beyond that schedule it uses ISNA with 15° for Fajr and Isha. The centre’s published adhan can therefore differ from the calculator even at the same coordinates. <a class="cite" href="#en-ref-7">[7]</a></p>
+    <h3><span>05</span> Calculation and results</h3>
+    <p>The nominal morning threshold is 15° below the horizon. The nominal evening threshold is 15° below the horizon. <a href="https://github.com/AzanAir/prayer-times/blob/v0.5.0/src/methods.ts">Profile definition ↗</a></p>
+    <p>We compared Chicago with Oslo to see how changing the location affects this profile. These are test coordinates, not recommendations for either city.</p>
+    <p>We evaluated 365 local dates per point, January 1 through December 31, 2027. We subtracted rounded UTC minutes before converting the intervals to ranges. Each row gives the minimum and maximum across the year.</p>
+    <ul><li>Chicago · 41.87897° N, 87.66063° W · America/Chicago · US</li><li>Oslo · 59.912453° N, 10.768211° E · Europe/Oslo · NO</li></ul>
+    <p>Here Fajr denotes the morning prayer. The separate imsak reminder precedes it by ten minutes and is excluded from the table. </p>
+    <p><code>calculatePrayerEvents</code> · isna · standard · ramadanNight = false · <a href="../methods/index.html?lang=en#study">Shared protocol and solar geometry</a></p>
+    <details><summary>Reproduce the daily intervals in JavaScript</summary><pre><code>import { calculatePrayerEvents } from "@azanair/prayer-times";
+
+for (const point of [
+  {
+    "latitude": 41.87897,
+    "longitude": -87.66063,
+    "timezone": "America/Chicago",
+    "countryCode": "US"
+  },
+  {
+    "latitude": 59.912453,
+    "longitude": 10.768211,
+    "timezone": "Europe/Oslo",
+    "countryCode": "NO"
+  }
+]) {
+  for (let d = 1; d &lt;= 365; d++) {
+    const date = new Date(Date.UTC(2027, 0, d)).toISOString().slice(0, 10);
+    const e = calculatePrayerEvents({
+      ...point, date,
+      method: "isna", madhab: "standard", ramadanNight: false
+    });
+    console.log(date, point.timezone,
+      e.sunrise.utcMinute - e.fajr.utcMinute,
+      e.isha.utcMinute - e.maghrib.utcMinute,
+      e.isha.dayOffset);
+  }
+}</code></pre></details>
+    <table><caption>Intervals in minutes and number of days with Isha after midnight</caption>
+    <thead><tr><th scope="col">City</th><th scope="col">Fajr to sunrise</th><th scope="col">Maghrib to Isha</th><th scope="col">Next day</th></tr></thead>
+    <tbody><tr><th scope="row">Chicago</th><td>76–104</td><td>76–104</td><td>0</td></tr><tr><th scope="row">Oslo</th><td>77–143</td><td>77–143</td><td>20</td></tr></tbody></table>
+    <p>The library marked Fajr or Isha as estimated on 0 days in Chicago and 137 days in Oslo.</p>
+    <a class="dataset" download href="../studies/isna.csv">Download the 730 daily calculations · CSV ↓</a>
+    <h3><span>06</span> Discussion and limitations</h3>
+    <p>AzanAir’s ISNA profile uses 15° for both prayers. In Canada, a direct comparison of solar angles puts Fajr earlier and Isha later at 15° than at the council’s recommended 13°. The difference depends on latitude and season. At high latitudes, the app may limit the times using a fraction of the night. <a class="cite" href="#en-ref-1">[1]</a> <a class="cite" href="#en-ref-4">[4]</a> <a class="cite" href="#en-ref-2">[2]</a> <a class="cite" href="#en-ref-5">[5]</a> <a class="cite" href="#en-ref-6">[6]</a></p>
+    <p>These two locations illustrate the model’s response to latitude and season. They cannot establish local religious practice or the accuracy of an observed dawn. The literature selection is a narrative review and may omit unpublished decisions or studies in other languages.</p>
+    <h3><span>07</span> References</h3>
+    <ol class="study-refs"><li id="en-ref-1"><small>Institution</small> <bdi>Fiqh Council of North America</bdi> (2021). <a href="https://fiqhcouncil.org/the-suggested-calculation-method-for-fajr-and-isha/"><bdi>How should the times of Fajr and Isha be calculated?</bdi></a></li>
+<li id="en-ref-2"><small>Technical source</small> <bdi>Mustafa Umar</bdi> (2024). <a href="https://fiqhcouncil.org/fifteen-or-eighteen-degrees-calculating-prayer-fasting-times-in-islam/"><bdi>Fifteen or Eighteen Degrees: Calculating Prayer &amp; Fasting Times in Islam</bdi></a></li>
+<li id="en-ref-3"><small>Institution</small> <bdi>International Astronomical Center</bdi> (2012). <a href="https://astronomycenter.net/articles/2012/07/30/81?l=en"><bdi>ISNA Adopts New Angles for Fajer and Isha</bdi></a></li>
+<li id="en-ref-4"><small>Technical source</small> <bdi>Khalid Shaukat</bdi> (2001). <a href="https://cme.asu.edu/sites/g/files/litvpz1056/files/2025-07/May_June%202001%20.pdf#page=26"><bdi>Perfecting Prayer Times</bdi></a></li>
+<li id="en-ref-5"><small>Institution</small> <bdi>Islamic Society of Kingston</bdi>. <a href="https://kingstonmuslims.ca/prayertimes/prayer.htm"><bdi>Prayer times and locations in Kingston</bdi></a></li>
+<li id="en-ref-6"><small>Institution</small> <bdi>Islamic Society of Kingston</bdi>. <a href="https://kingstonmuslims.ca/prayer-timings/"><bdi>Prayer Timings · Kingston, Ontario</bdi></a></li>
+<li id="en-ref-7"><small>Institution</small> <bdi>Dar Omar Al-Farooq</bdi>. <a href="https://daromaralfarooq.org/prayer-times/"><bdi>Daily prayers at the masjid</bdi></a></li></ol>
+    <p class="study-meta">Suggested citation · AzanAir. Islamic Society of North America. Technical study, v0.5.0. <a href="https://docs.azanair.com/methods/isna?lang=en#study">Article link</a></p>
+  </article>
+<article lang="tr" class="study-paper" aria-labelledby="tr-title">
+    <div class="study-meta">AzanAir · Teknik inceleme · v0.5.0 · Hakem değerlendirmesinden geçmedi</div>
+    <h2 id="tr-title">Kuzey Amerika İslam Topluluğu · Yöntemin kökeni ve kullanım alanı</h2>
+    <div class="origin">
+    <section><h3><span>01</span> Kuralı kim belirledi?</h3><p>ISNA’nın astronomi danışmanı, kurumun her iki vakitte de 15° kullandığını 2001’de yazdı. Kuzey Amerika Fıkıh Konseyi daha sonra ABD için bu açıları önerdi. İlk kararı kimin aldığı bu metinlerde belirtilmiyor. <a class="cite" href="#tr-ref-1">[1]</a> <a class="cite" href="#tr-ref-4">[4]</a></p></section>
+    <section><h3><span>02</span> Bu değerler neden seçildi?</h3><p>Shaukat, 13,5° ile 14° arasındaki gözlemler karşısında sabah için 15°’yi ihtiyatlı buldu. Konsey her gün gökyüzünü gözleyemeyenler için uygulanabilir bir ölçü aradı. Umar daha sonra 15°’nin 12° ile 18°’nin tam ortası olduğunu belirtti. <a class="cite" href="#tr-ref-1">[1]</a> <a class="cite" href="#tr-ref-2">[2]</a> <a class="cite" href="#tr-ref-4">[4]</a></p></section>
+    <section><h3><span>03</span> Nerede uygulanabilir?</h3><p>Konsey Kanada için 13° öneriyor. Başka yerlerde enlem, rakım ve mevsime göre yerel gözlemler farklı sonuçlar verebilir. Kanada’daki Kingston açıkça 15° kullanıyor. Eski yazılım bilgisi güncel yılın nasıl hesaplandığını kanıtlamıyor. <a class="cite" href="#tr-ref-1">[1]</a> <a class="cite" href="#tr-ref-5">[5]</a> <a class="cite" href="#tr-ref-6">[6]</a></p></section>
+    </div>
+    <h3><span>04</span> Kaynaklar neyi doğruluyor?</h3>
+    <p>Konsey yıl boyunca hem sabah hem de yatsı için ABD’de 15°, Kanada’da 13° öneriyor. AzanAir’in ISNA profili ABD önerisiyle örtüşüyor ve Kanada’da da 15° kullanıyor. <a class="cite" href="#tr-ref-1">[1]</a></p>
+<p>Umar’ın aktardığına göre Moonsighting.com’un ABD ve Kanada’da derlediği gözlemlerde açılar sabah vakti için 14,8° ile 17,5°, yatsı için 11,2° ile 17,6° arasında değişiyor. AzanAir’in kullandığı 15° her iki aralığa da giriyor. Bu toplu verilerden belirli bir şehir ve mevsim için en uygun açıyı seçmek mümkün değil. <a class="cite" href="#tr-ref-2">[2]</a></p>
+<p>Merkezin yayımladığı mektupta Zulfiqar Ali Shah, konseyin 2011’de benimsediği, enlem ve mevsime göre değişen hesabı anlatıyor. Mektupta sabit açı kullanmak isteyenlere sabah vakti için 17,5°, yatsı için 15° öneriliyor. Bu seçenek AzanAir’in ISNA profilinden yalnızca sabah vakti açısında ayrılıyor. <a class="cite" href="#tr-ref-3">[3]</a></p>
+<p>ISNA’nın astronomi danışmanı Shaukat, sabah ve yatsı için ISNA’da 15°, Karaçi’de 18° kullanıldığını yazıyor. Sabah için 15° seçiminin 13,5° ile 14° arasındaki gözlemlere göre ihtiyat payı bıraktığını belirtiyor. <a class="cite" href="#tr-ref-4">[4]</a></p>
+<p>Eski yerel sayfa PrayTimer 2.0 adını, sabah ve yatsı için 15° açıyı ve ikindi için bir gölge boyunu veriyor. 2026’da kullanılan aracı doğrulamıyor. <a class="cite" href="#tr-ref-5">[5]</a></p>
+<p>Kingston iki tan vakti için de ISNA’nın 15° ölçütünü belirtiyor. Karşılaştırma saatlerini aylık dosyalardan aldık. Saatler tek başına yuvarlama kuralını belirlemeye yetmiyor. <a class="cite" href="#tr-ref-6">[6]</a></p>
+<p>Minneapolis’te merkez kendi ezan çizelgesini yayımlıyor. Çizelgenin kapsamadığı tarihlerde imsak ve yatsı için 15° kullanan ISNA hesabına geçiyor. Bu nedenle aynı koordinatlarda bile yayımlanan ezan saati ile hesap sonucu farklı olabilir. <a class="cite" href="#tr-ref-7">[7]</a></p>
+    <h3><span>05</span> Hesaplama ve bulgular</h3>
+    <p>Sabah için temel eşik ufkun 15° altındadır. Yatsı için temel eşik ufkun 15° altındadır. <a href="https://github.com/AzanAir/prayer-times/blob/v0.5.0/src/methods.ts">Profil tanımı ↗</a></p>
+    <p>Chicago ve Oslo örneklerinde aynı yöntemin konuma göre nasıl değiştiğini inceledik. Bu noktaları hesaplamayı sınamak için seçtik. Deney iki şehir için de yöntem önerisi anlamına gelmiyor.</p>
+    <p>Her noktada 1 Ocak–31 Aralık 2027 arasındaki 365 yerel günü hesapladık. Yuvarlanmış UTC dakikalarının farklarını aldık. Her satırda yılın en kısa ve en uzun süreleri yer alıyor.</p>
+    <ul><li>Chicago · 41.87897° N, 87.66063° W · America/Chicago · US</li><li>Oslo · 59.912453° N, 10.768211° E · Europe/Oslo · NO</li></ul>
+    <p>Burada sabah vaktini fajr alanından aldık. On dakika önceki imsak hatırlatmasını tabloya katmadık. </p>
+    <p><code>calculatePrayerEvents</code> · isna · standard · ramadanNight = false · <a href="../methods/index.html?lang=tr#study">Ortak deney düzeni ve Güneş geometrisi</a></p>
+    <details><summary>Günlük süreleri JavaScript ile yeniden hesapla</summary><pre><code>import { calculatePrayerEvents } from "@azanair/prayer-times";
+
+for (const point of [
+  {
+    "latitude": 41.87897,
+    "longitude": -87.66063,
+    "timezone": "America/Chicago",
+    "countryCode": "US"
+  },
+  {
+    "latitude": 59.912453,
+    "longitude": 10.768211,
+    "timezone": "Europe/Oslo",
+    "countryCode": "NO"
+  }
+]) {
+  for (let d = 1; d &lt;= 365; d++) {
+    const date = new Date(Date.UTC(2027, 0, d)).toISOString().slice(0, 10);
+    const e = calculatePrayerEvents({
+      ...point, date,
+      method: "isna", madhab: "standard", ramadanNight: false
+    });
+    console.log(date, point.timezone,
+      e.sunrise.utcMinute - e.fajr.utcMinute,
+      e.isha.utcMinute - e.maghrib.utcMinute,
+      e.isha.dayOffset);
+  }
+}</code></pre></details>
+    <table><caption>Dakika cinsinden süreler ve yatsının ertesi güne geçtiği gün sayısı</caption>
+    <thead><tr><th scope="col">Şehir</th><th scope="col">Sabah – doğuş</th><th scope="col">Akşam – yatsı</th><th scope="col">Ertesi gün</th></tr></thead>
+    <tbody><tr><th scope="row">Chicago</th><td>76–104</td><td>76–104</td><td>0</td></tr><tr><th scope="row">Oslo</th><td>77–143</td><td>77–143</td><td>20</td></tr></tbody></table>
+    <p>Sabah veya yatsının tahmin olarak işaretlendiği gün sayısı Chicago için 0, Oslo için 137 oldu.</p>
+    <a class="dataset" download href="../studies/isna.csv">730 günlük hesaplamayı indir · CSV ↓</a>
+    <h3><span>06</span> Tartışma ve sınırlılıklar</h3>
+    <p>AzanAir’in ISNA profili her iki vakit için 15° kullanır. Kanada’da yalnızca Güneş’in konumuna göre hesaplandığında 15° ölçütü, konseyin önerdiği 13° ölçütüne göre sabah vaktini daha erken, yatsıyı daha geç verir. Fark enleme ve mevsime göre değişir. Yüksek enlemlerde uygulama, gece süresinin bir bölümünü esas alarak bu vakitlere sınır koyabilir. <a class="cite" href="#tr-ref-1">[1]</a> <a class="cite" href="#tr-ref-4">[4]</a> <a class="cite" href="#tr-ref-2">[2]</a> <a class="cite" href="#tr-ref-5">[5]</a> <a class="cite" href="#tr-ref-6">[6]</a></p>
+    <p>Bu iki konum modelin enlem ve mevsime verdiği yanıtı gösterir. Yerel dinî uygulamayı ya da gözlenen fecrin doğruluğunu tek başına belirleyemez. Kaynakları anlatı derlemesi biçiminde seçtik. Yayımlanmamış kararlar ve başka dillerdeki çalışmalar eksik kalabilir.</p>
+    <h3><span>07</span> Kaynakça</h3>
+    <ol class="study-refs"><li id="tr-ref-1"><small>Kurum</small> <bdi>Fiqh Council of North America</bdi> (2021). <a href="https://fiqhcouncil.org/the-suggested-calculation-method-for-fajr-and-isha/"><bdi>How should the times of Fajr and Isha be calculated?</bdi></a></li>
+<li id="tr-ref-2"><small>Teknik kaynak</small> <bdi>Mustafa Umar</bdi> (2024). <a href="https://fiqhcouncil.org/fifteen-or-eighteen-degrees-calculating-prayer-fasting-times-in-islam/"><bdi>Fifteen or Eighteen Degrees: Calculating Prayer &amp; Fasting Times in Islam</bdi></a></li>
+<li id="tr-ref-3"><small>Kurum</small> <bdi>International Astronomical Center</bdi> (2012). <a href="https://astronomycenter.net/articles/2012/07/30/81?l=en"><bdi>ISNA Adopts New Angles for Fajer and Isha</bdi></a></li>
+<li id="tr-ref-4"><small>Teknik kaynak</small> <bdi>Khalid Shaukat</bdi> (2001). <a href="https://cme.asu.edu/sites/g/files/litvpz1056/files/2025-07/May_June%202001%20.pdf#page=26"><bdi>Perfecting Prayer Times</bdi></a></li>
+<li id="tr-ref-5"><small>Kurum</small> <bdi>Islamic Society of Kingston</bdi>. <a href="https://kingstonmuslims.ca/prayertimes/prayer.htm"><bdi>Prayer times and locations in Kingston</bdi></a></li>
+<li id="tr-ref-6"><small>Kurum</small> <bdi>Islamic Society of Kingston</bdi>. <a href="https://kingstonmuslims.ca/prayer-timings/"><bdi>Prayer Timings · Kingston, Ontario</bdi></a></li>
+<li id="tr-ref-7"><small>Kurum</small> <bdi>Dar Omar Al-Farooq</bdi>. <a href="https://daromaralfarooq.org/prayer-times/"><bdi>Daily prayers at the masjid</bdi></a></li></ol>
+    <p class="study-meta">Önerilen atıf · AzanAir. Kuzey Amerika İslam Topluluğu. Teknik inceleme, v0.5.0. <a href="https://docs.azanair.com/methods/isna?lang=tr#study">Makale bağlantısı</a></p>
+  </article></div><!-- end study -->
   <footer>AzanAir &nbsp; / &nbsp; <a href="https://github.com/AzanAir/prayer-times">@azanair/prayer-times</a> &nbsp; · &nbsp; MIT</footer>
 </body>
 </html>

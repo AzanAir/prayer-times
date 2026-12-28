@@ -1,0 +1,15 @@
+method,source_type,preview,start,end,locations,location_days,event,compared,exact,within_1,within_2,early,late,mean_abs_minutes,max_abs_minutes
+moonsighting,provider,false,2026-01-01,2026-12-31,1,365,Fajr,365,353,363,363,6,6,0.356,60
+moonsighting,provider,false,2026-01-01,2026-12-31,1,365,Sunrise,365,357,363,363,4,4,0.345,60
+moonsighting,provider,false,2026-01-01,2026-12-31,1,365,Dhuhr,365,0,0,0,364,1,5.279,65
+moonsighting,provider,false,2026-01-01,2026-12-31,1,365,Asr,365,314,363,363,24,27,0.460,60
+moonsighting,provider,false,2026-01-01,2026-12-31,1,365,Maghrib,365,0,0,1,364,1,3.312,63
+moonsighting,provider,false,2026-01-01,2026-12-31,1,365,Isha,365,0,0,0,1,364,13.375,79
+moonsighting,provider,false,2026-01-01,2026-12-31,1,365,Total,2190,1024,1089,1090,763,403,3.855,79
+moonsighting-2,provider,true,2026-01-01,2026-12-31,1,365,Fajr,365,353,363,363,6,6,0.356,60
+moonsighting-2,provider,true,2026-01-01,2026-12-31,1,365,Sunrise,365,357,363,363,4,4,0.345,60
+moonsighting-2,provider,true,2026-01-01,2026-12-31,1,365,Dhuhr,365,355,363,363,1,9,0.351,60
+moonsighting-2,provider,true,2026-01-01,2026-12-31,1,365,Asr,365,314,363,363,24,27,0.460,60
+moonsighting-2,provider,true,2026-01-01,2026-12-31,1,365,Maghrib,365,361,363,363,2,2,0.334,60
+moonsighting-2,provider,true,2026-01-01,2026-12-31,1,365,Isha,365,353,363,363,3,9,0.356,60
+moonsighting-2,provider,true,2026-01-01,2026-12-31,1,365,Total,2190,2093,2178,2178,40,57,0.367,60

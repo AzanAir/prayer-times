@@ -1,0 +1,69 @@
+{
+  "method": "karachi",
+  "sample": {
+    "days": 365,
+    "compared": 1825,
+    "exact": 1177,
+    "within": 1825,
+    "complete": 0,
+    "completeWithin": 0,
+    "modelled": 1825,
+    "geometryWithin": 1825,
+    "unavailable": 0,
+    "estimated": 0,
+    "disjoint": 0,
+    "events": [
+      [
+        365,
+        365,
+        365,
+        365,
+        0,
+        0
+      ],
+      [
+        365,
+        365,
+        365,
+        365,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        365,
+        365,
+        365,
+        365,
+        0,
+        0
+      ],
+      [
+        365,
+        365,
+        365,
+        365,
+        0,
+        0
+      ],
+      [
+        365,
+        365,
+        365,
+        365,
+        0,
+        0
+      ]
+    ],
+    "locations": 1,
+    "needed": 1807,
+    "ceiling": 1825
+  }
+}

@@ -194,7 +194,7 @@ test("the API guide and search list only the two package releases",()=>{
 });
 
 test("package guides pin npm versions and keep offline downloads in both languages",()=>{
-  for(const [name,version] of [["prayer-times","0.4.0"],["location-catalog","1.4.1"]]){
+  for(const [name,version] of [["prayer-times","0.5.0"],["location-catalog","1.4.1"]]){
     for(const tr of [false,true]){
       const main={};
       runInNewContext(read("libraries.js"),{
@@ -235,7 +235,7 @@ test("Darh Obası is a separate Asia footnote in both languages and clock views"
   }
 });
 
-test("the catalog review reconciles 1.4.1 with the published atlas", () => {
+test("the catalog review reconciles 1.4.2 with the candidate atlas", () => {
   const rows = runInNewContext(read("catalog-data.js")+"\ncatalogReview");
   const {points} = runInNewContext(read("atlas.js")+"\natlas");
   const baseline = new Map(points.map(p => [p[0],p]));
@@ -245,7 +245,7 @@ test("the catalog review reconciles 1.4.1 with the published atlas", () => {
   assert.equal(rows.find(r=>r.id==="5RGVA").latin,"Aqshi");
   assert.equal(rows.filter(r=>r.days).length,4);
   assert.equal(rows.filter(r=>r.zone!==r.was).length,11);
-  assert.equal(rows.filter(r=>r.prev).length,138);
+  assert.equal(rows.filter(r=>r.prev).length,149);
   assert.equal(rows.filter(r=>r.distance>10).length,8);
   assert.equal(rows.filter(r=>r.initialKm>10).length,67);
   assert.equal(rows.filter(r=>r.initialKm && r.prev).length,60);
@@ -290,9 +290,15 @@ test("release history stays accessible for both libraries",()=>{
     const log=readFileSync(new URL("../CHANGELOG.md",import.meta.url),"utf8");
     for(const [,v] of log.matchAll(/^## (\d\S*)/gm))assert.ok(main.innerHTML.includes(">v"+v+"<"));
     assert.ok(main.innerHTML.includes(">v1.4.1<"));
-    assert.ok(main.innerHTML.includes("prayer-times/releases/tag/v0.4.0"));
+    assert.ok(main.innerHTML.includes("prayer-times/releases/tag/v0.5.0"));
     assert.ok(main.innerHTML.includes("location-catalog/releases/tag/v1.4.1"));
-    assert.ok(main.innerHTML.includes("npmjs.com/package/@azanair/prayer-times/v/0.4.0"));
+    assert.ok(main.innerHTML.includes("npmjs.com/package/@azanair/prayer-times/v/0.5.0"));
     assert.ok(main.innerHTML.includes("npmjs.com/package/@azanair/location-catalog/v/1.4.1"));
   }
+});
+
+test("bibliography titles are inline and chart swatches are scoped",()=>{
+  assert.match(read("guide.html"),/<cite>Astronomical Algorithms<\/cite>/);
+  assert.match(read("style.css"),/#legend i\s*\{/);
+  assert.doesNotMatch(read("style.css"),/^i\s*\{/m);
 });

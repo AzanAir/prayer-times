@@ -1,0 +1,211 @@
+{
+  "method": "diyanet",
+  "sample": {
+    "days": 17885,
+    "compared": 107310,
+    "exact": 100596,
+    "within": 107064,
+    "complete": 17885,
+    "completeWithin": 17758,
+    "modelled": 78840,
+    "geometryWithin": 75633,
+    "unavailable": 0,
+    "estimated": 28470,
+    "disjoint": 0,
+    "events": [
+      [
+        17885,
+        17758,
+        3650,
+        3650,
+        0,
+        0
+      ],
+      [
+        17885,
+        17885,
+        17885,
+        17885,
+        0,
+        0
+      ],
+      [
+        17885,
+        17885,
+        17885,
+        17885,
+        0,
+        0
+      ],
+      [
+        17885,
+        17885,
+        17885,
+        17624,
+        0,
+        0
+      ],
+      [
+        17885,
+        17885,
+        17885,
+        15179,
+        0,
+        0
+      ],
+      [
+        17885,
+        17766,
+        3650,
+        3410,
+        0,
+        0
+      ]
+    ],
+    "locations": 49,
+    "needed": 106237,
+    "ceiling": 107310
+  },
+  "DE": {
+    "days": 14235,
+    "compared": 85410,
+    "exact": 80013,
+    "within": 85164,
+    "complete": 14235,
+    "completeWithin": 14108,
+    "modelled": 56940,
+    "geometryWithin": 54021,
+    "unavailable": 0,
+    "estimated": 28470,
+    "disjoint": 0,
+    "events": [
+      [
+        14235,
+        14108,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        14235,
+        14235,
+        14235,
+        14235,
+        0,
+        0
+      ],
+      [
+        14235,
+        14235,
+        14235,
+        14235,
+        0,
+        0
+      ],
+      [
+        14235,
+        14235,
+        14235,
+        13974,
+        0,
+        0
+      ],
+      [
+        14235,
+        14235,
+        14235,
+        11577,
+        0,
+        0
+      ],
+      [
+        14235,
+        14116,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "locations": 39,
+    "needed": 84556,
+    "ceiling": 85410
+  },
+  "TR": {
+    "days": 3650,
+    "compared": 21900,
+    "exact": 20583,
+    "within": 21900,
+    "complete": 3650,
+    "completeWithin": 3650,
+    "modelled": 21900,
+    "geometryWithin": 21612,
+    "unavailable": 0,
+    "estimated": 0,
+    "disjoint": 0,
+    "events": [
+      [
+        3650,
+        3650,
+        3650,
+        3650,
+        0,
+        0
+      ],
+      [
+        3650,
+        3650,
+        3650,
+        3650,
+        0,
+        0
+      ],
+      [
+        3650,
+        3650,
+        3650,
+        3650,
+        0,
+        0
+      ],
+      [
+        3650,
+        3650,
+        3650,
+        3650,
+        0,
+        0
+      ],
+      [
+        3650,
+        3650,
+        3650,
+        3602,
+        0,
+        0
+      ],
+      [
+        3650,
+        3650,
+        3650,
+        3410,
+        0,
+        0
+      ]
+    ],
+    "locations": 10,
+    "needed": 21681,
+    "ceiling": 21900
+  },
+  "clockPatternDays": {
+    "America/Havana": 293,
+    "America/Winnipeg": 127,
+    "Asia/Hovd": 2806,
+    "Asia/Ulaanbaatar": 730,
+    "Australia/Brisbane": 183,
+    "Australia/Darwin": 549,
+    "Australia/Perth": 183,
+    "Europe/Moscow": 730
+  }
+}

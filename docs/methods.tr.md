@@ -15,25 +15,27 @@ Açılar Güneş’in ufkun kaç derece altında olduğunu gösterir. Yatsı sü
 | gulf | 19,5° | 90 dk | |
 | kuwait | 18° | 17,5° | |
 | qatar | 18° | 90 dk | |
-| singapore | 20° | 18° | |
+| singapore | 20° | 18° | İsteğe bağlı yukarı yuvarlama ve öğle +1 dk |
 | france | 12° | 12° | |
 | russia | 16° | 15° | |
 | moonsighting | 18° | 18° | Mevsimsel alacakaranlık sınırları |
-| dubai | 18,2° | 18,2° | Öğle ve Akşam +3 dk |
-| jakim | 20° | 18° | |
-| tunisia | 18° | 18° | |
-| algeria | 18° | 17° | |
-| kemenag | 20° | 18° | |
-| morocco | 19° | 17° | Öğle ve Akşam +5 dk |
+| dubai | 18,2° | 18,2° | Öğle ve Akşam +3 dk · Doğuş −3 dk |
+| jakim | 18° | 18° | Öğle +1 dk, Kelantan yatsı 17° |
+| tunisia | 18° | 18° | Africa/Tunis saat diliminde ülke TN ise veya belirtilmemişse öğleye 7, akşama 2 dk eklenir |
+| algeria | 18° | 17° | Başka ülke belirtilmedikçe Africa/Algiers için akşam +3 dk |
+| kemenag | 20° | 18° | Namazlar +2 dk, doğuş −2 dk |
+| morocco | 19° | 17° | Öğle ve Akşam +5 dk · Doğuş −2 dk |
 | portugal | 18° | 80 dk | Öğle +5 dk, Akşam +3 dk, Yatsı akşamdan 77 dk sonra |
 | jordan | 18° | 18° | Akşam +5 dk |
+
+JAKIM ve Kemenag önce saniyenin kesirli kısmını atar, sonra namaz vakitlerini yukarı, doğuşu aşağı yuvarlar. Kalan saniye sıfırsa dakika değişmez. [Malezya sabah kontrolleri](regional-controls.md#malaysian-dawn-rounding). JAKIM için `jakimRegion: "kelantan"` yalnızca yatsı açısını değiştirir. Konumdan eyalet çıkarılmaz. Hesap verilen koordinata aittir, bölge takvimleri farklı olabilir.
 
 ## Güneş konumundan yerel saate
 
 1. Hesap, gözlemci yüksekliğini sıfır alır. Güneşin doğuşu ve batışı için −50 yay dakikası kullanılır.
 2. Güneş en yüksek noktadayken oluşan gölgeye standart ikindi için cismin bir boyu, Hanefî hesabında iki boyu eklenir.
 3. Açıya bağlı alacakaranlıkta gece payı açı / 60 ile sınırlanır. Moonsighting kendi mevsimsel kurallarını uygular.
-4. Yöntemin düzeltmeleri eklenir ve vakitler en yakın dakikaya yuvarlanır. İmsak hatırlatması sabah vaktinden 10 dakika öncedir. Her vaktin UTC farkı ayrı hesaplanır.
+4. Yöntemin düzeltmeleri eklenir ve vakitler JAKIM ile Kemenag dışında en yakın dakikaya yuvarlanır. İmsak hatırlatması sabah vaktinden 10 dakika öncedir. Her vaktin UTC farkı ayrı hesaplanır.
 
 ## Ramazan
 
@@ -51,6 +53,88 @@ Bildirimlerde `utcMinute`, `dayOffset` ve `estimated` değerlerini kontrol edin.
 
 ## Deneysel Diyanet modeli
 
+
+[İlkbahar tahmini](regional-controls.md#spring-forecast) için `calculateDiyanetSpringTrial` hedef tarihten hemen önceki yedi yerel takvim gününü alır. Yaz ve sonbahar denemeleri modelde imsak geçişi bulunmayan ilk yedi günü kullanır.
+
+[Yedi günlük alacakaranlık denemesi](regional-controls.md#seven-day-twilight-trial) için `calculateDiyanetWeekTrial` aynı yerin yayımlanmış yedi günlük verisini kullanır. Yalnız 2027’de kuzeyde modelin 18° imsak geçişi bulamadığı dönemle sınırlıdır. Genel sonuçlara uygulanmaz.
+
 [Ülke koduna göre kullanım](diyanet.tr.md) · [Kurallar ve kaynaklar](rules.tr.md) · [Mevsimsel hesap ayrıntıları](seasonal-model.tr.md)
 
 Resmî vakit gerektiğinde Diyanet’in yayımladığı takvimi kullanın.
+
+## Moonsighting Committee
+
+[Moonsighting SSS](https://www.moonsighting.com/faq_pt.html) 1.2 bölümünde aynı boylamda 0,1° adımlarla gün batımını arıyor. AzanAir varsayılan olarak 0,5° adımlarla geçerli günlük çizelgeyi arıyor. Varsayılan profil, 3.1 ve 5.1 bölümlerinde önerilen öğle için beş ve akşam için üç dakikalık payları eklemiyor. [Yöntem karşılaştırması](https://docs.azanair.com/methods/moonsighting?lang=tr)
+
+[Komitenin 0 ve 1 numaralı seçenekleri](https://www.moonsighting.com/pray.php)
+için `method: "moonsighting", madhab: "hanafi"` ile birlikte genel şafakta
+`moonsightingProfile: "method-0"`, beyaz şafakta `"method-1"` seçin.
+İkisi de öğleye beş ve akşama üç dakika ekler. Gece yarısını geçen yatsının
+gün farkını koruyun. İki seçeneği 2027 için Berlin, Cape Town ve Tokyo’da
+sınadık. Kutup bölgelerinde doğrulanmadı.
+
+Enlemi yuvarlamadan kullanın. 55° kuzeyde gecenin yedide biri kuralı başlar. Newcastle yakınında aynı boylamda 54,989692°’den 55°’ye geçince [komite takviminde](https://www.moonsighting.com/pray.php) 2026–28 boyunca sabah en fazla 67, yatsı 25 dakika değişti. Doğuş ve batıştaki astronomik fark en fazla beş saniyeydi.
+
+2 numaralı önizlemeyi seçmek için `method: "moonsighting", moonsightingProfile: "method-2"`
+kullanın. Standart ikindi ve kırmızı şafak (Ahmer) esas alınır. Öğleye beş,
+akşama üç dakika eklenir. Seçenek verilmezse genel şafak ve eski vakitler
+korunur. Bu seçenek Hanefi ikindiyle veya başka bir yöntemle kullanılamaz.
+Kutup ve mevsim kuralları AzanAir’a özgüdür. Önbellek anahtarına seçeneği
+ekleyin. [Kaynaklar ve karşılaştırmalar](https://docs.azanair.com/methods/moonsighting?lang=tr#calendar).
+
+Kutup gecesinde 2 numaralı seçeneğin varsayılan enlem araması sırasında,
+gerçek konumda iki −18° geçişi de hesaplanabiliyorsa ve tahmini güneş doğuşu
+ile akşam bu ikisinin arasında kalıyorsa sabah ve yatsı yerel geçişleri kullanır.
+Bu vakitler için açıklamada `polarSubstitution: false` görülür. Güneş doğuşu
+ve akşam yine tahminidir. [118 günlük inceleme](https://docs.azanair.com/methods/moonsighting?lang=tr#polar-tr).
+
+Aynı önizleme yalnızca ikindiye takdir uygulayarak geçerli bir gün elde
+edebiliyorsa yerel doğuş ve batışı korur. Gece yarısı güneşinde yerel gölge
+hesabı öğleden sonra ve akşamdan önce sonuç veriyorsa onu kullanır.
+
+## Singapur önizlemesi
+
+Singapur’da sabit takvim karşılaştırma noktası için [calculateSingaporeTimetableTrial({date})](regional-controls.md#singapore-calendar-trial) 2024–27 oruç günlerini MUIS takviminden seçer. 2025 ikindisinde ayrı bir tahmini sınar.
+
+`method: "singapore"` normalde en yakın dakikayı kullanır. `singaporeProfile: "upward"` eklenirse doğuş dahil her vakit saniye kalması koşuluyla bir üst dakikaya çıkar. Öğleye ayrıca bir dakika eklenir. Başka bir yöntemde bu seçenek reddedilir. [MUIS takvimleri](https://www.muis.gov.sg/resources/islamic-calendar/) ile 2025–2027 karşılaştırmasında 6.570 vaktin 6.542’si bir dakika içinde kaldı. Bu ayar Adhan JS’deki tercihi sınar. MUIS’in hesap kuralı olarak doğrulanmadı.
+
+## Seçimlik bölgesel denemeler
+
+- Singapur’da yalnız yerel Ramazan oruç günleri için `singaporeProfile: "upward-iftar"` seçilir. Yukarı yuvarlamaya ek olarak akşam bir dakika gecikir. Diğer günler `"upward"` kullanılır. Oruç günü ile Ramazan gecesi aynı tarih aralığı değildir.
+- `regionalProfile: "doha"` yalnız standart ikindili `qatar` için sabah −1, öğle ve ikindi +1, akşam ve yatsı +3 dakika uygular. İmsak sabahın on dakika önündedir. Yatsı akşamdan 90 dakika sonradır.
+- Tunus yöntemi Africa/Tunis saat diliminde ülke TN ise veya belirtilmemişse öğleye yedi, akşama iki dakika ekler. `regionalProfile: "tunisia-solar"` iki payı kaldırır. `tunis` seçeneği Africa/Tunis saat diliminde standart ikindiyle iki payı da bir kez uygular. [Enstitü karşılaştırması](regional-controls.md#tunisia).
+- Cezayir yönteminde `Africa/Algiers` ile ülke belirtilmemişse veya `DZ` ise akşama üç dakika eklenir. Diğer saat dilimlerinde ve özel saat farkı işlevlerinde gün batımı korunur. `regionalProfile: "algeria-3"` üç dakika ekler, `"algeria-sunset"` eklemez. Pay yalnızca bir kez uygulanır. [İki takvimle karşılaştırma](regional-controls.md#algeria).
+- [Enstitü noktaları denemesi](regional-controls.md#tunisia-site-trial) için 2025–26 döneminde `calculateTunisiaTimetableTrial({date, site})` ile `gafsa`, `kairouan` veya `bizerte` seçin. Deneme enstitünün sabit koordinatlarını kullanır.
+- `regionalProfile: "tunisia-2"` yalnız akşama iki dakika ekler, öğleyi meridyen geçişinde bırakır.
+- `calculateJakim2027Trial({date, area})` WLY01, WLY02, MLK01, SWK08, KTN01, KTN02, JHR02, SBH07, TRG01, PLS01, PNG01, JHR03, JHR04, KDH01, NGS03, PHG02, PRK02, PRK05, PRK06, SBH01, SBH04, SWK02, SWK04, SWK06 veya dokuz [Selangor ilçesinden](regional-controls.md#selangor-and-federal-areas-in-2027) birini seçin. Eski SGR01 kodu tek bir ilçeyi tanımlamaz. İsteğe bağlı `eSolatZone`, seçilen ilçeyi Selangor’un 2027 koduyla doğrular. Klang için `area: "klang", eSolatZone: "SGR08"` kullanın. Eski SGR03 kodu artık Petaling’i verir. SWK kodları e-Solat takvimlerini gösterir. [2027 Sarawak eyalet numaraları](regional-controls.md#sarawak-in-2027) farklıdır.
+- `calculateJakim2027CatalogTrial({date, location})` 2027’de [doğrulanmış 29 katalog kaydı](regional-controls.md#selangor-and-federal-areas-in-2027) için `{area, events}` döndürür. Özgün kaydı kullanın. Klang’da 20 Ekim ve 18 Kasım sabahı basılı takvimden iki dakika geç çıkıyor.
+- `calculateJakimCatalogTrial({date, location})` 2026 için doğrulanmış 29 Malezya katalog kaydında `{zone, events}` döndürür. Özgün kaydı kullanın. Ülke, koordinat veya saat dilimi değişirse işlem reddedilir. KDH02 ve KDH05 kapsam dışıdır.
+- `calculateLondonTimetableTrial({date, madhab})` 2026–32 için [M25 içindeki Londra takvimini](regional-controls.md#london-inside-the-m25) tahmin eder. İkindi için `standard` (varsayılan) veya `hanafi` seçilebilir. Europe/London saat dilimini ve gözlemsel sürelerden türetilen modeli kullanır. Genel MWL hesabı değişmedi.
+- `calculateJakimHistoricalZone({date, zone})` WLY01 ve WLY02 için 2020–26, KTN01–02 için 2022–26, SGR01–03 için 2023–26 dönemini destekler. Yalnız 2026’da SGR03 içindeki Bukit Jugra zirvesi için `site: "bukit-jugra-summit"` eklenirse güneş bir dakika erken, akşam bir dakika geç hesaplanır. Yirmi ek kod yalnız 2026 için geçerlidir (MLK01, SWK08, JHR02, SBH07, PLS01, TRG01, PNG01, JHR03, JHR04, KDH01, NGS03, PHG02, PRK02, PRK05, PRK06, SBH01, SBH04, SWK02, SWK04, SWK06). WLY01 ve SGR01 için Tanjung Rhu köyünü, SGR02 ve SGR03 için bir batı ve iki doğu noktasını kullanır. Diğer yıl ve bölgeler hata verir. [Kontroller](regional-controls.md).
+- `calculateJakimZoneEvents({date, points, jakimRegion})` içindeki points dizisinde her nokta latitude ve longitude içerir. Malezya yerel saati ve standart ikindi kullanılır. Doğuş için en erken, diğer vakitler için en geç değer seçilir. Kelantan için isteğe bağlı `jakimRegion: "kelantan"` kullanılır. Bölge noktaları otomatik belirlenmez.
+
+- `diyanetDawnTransition: "pre-midnight"` yalnızca deneysel world profili ve seasonal takdiri ile kullanılır. Tahmini sabah vakti gece yarısından önceyse önceki günün tarihini koruyun. O gece gerçek −18° geçişi bulunmayabilir.
+- `calculateMoroccoTimetableTrial({date, latitude, longitude, observations})` aynı noktada art arda yedi günlük GMT gözleminden sonraki doğuş ve akşamı tahmin eder. Yuvarlanmamış yerel tahmine 60 saniye veya daha yakın olan varsayılan vakitleri korur. [Fas deneyi](regional-controls.md#morocco).
+- `fitMoroccoHorizon({latitude, longitude, observations})` yedi günlük yerel takvimden doğu ve batı ufkunu tahmin eder. Her satırda `date`, `sunriseGMT` ve `maghribGMT` alanlarını kullanın. Saatleri GMT olarak, tarihleri art arda girin. [Deneme](regional-controls.md#morocco).
+- `moroccoHorizon: {east, west}` yerel takvime ait doğu ve batı ufuk alçalmalarını derece olarak alır. Konumdan otomatik değer seçilmez. [Bölgesel kontroller](regional-controls.md).
+- `calculateAmmanTimetableTrial({date})` Amman/Zerka için iki noktalı bir denemedir. [Kapsam ve sınamalar](regional-controls.md).
+
+### Lizbon takvimi denemesi
+
+[Moskova denemesi](regional-controls.md#moscow-calendar-trial) için `calculateMoscowTimetableTrial({date})` kullanılır. 2020 ve 2021 Ramazan örnekleri ile Ocak 2025–Aralık 2026 dönemiyle sınırlıdır. Yıla özgü sınırlar Rusya yöntemini değiştirmez.
+
+[Kingston 2024–26 denemesinde](regional-controls.md#kingston-calendar-trial) `calculateKingstonTimetableTrial({date})` sabah vaktini ve ön uyarıyı birlikte en fazla bir dakika kaydırabilir. Bu geriye dönük seçenek yalnız bu cami için geçerlidir. `guard: "dual"` verildiğinde seçilen dakika hem JPL DE421 hem PyEphem ile hesaplanan 15° geçişine en çok 60 saniye uzaktadır. Seçenek verilmezse önceki deneme korunur.
+
+[2026–27 Lizbon denemesinde](regional-controls.md#lisbon-dawn-trial) `calculateLisbonTimetableTrial({date})` yalnız sabah ve ona bağlı imsak vaktini tahmin eder. Portekiz varsayılanı değişmedi.
+
+### Moonsighting önceki gece denemesi
+
+Standart ikindi için `moonsightingProfile: "method-2-previous-night"` seçilebilir. 55° kuzey ve üstünde, önceki günün yerel gün batımıyla bugünkü doğuşu tam dakikaya yuvarlayıp aradaki gecenin yedide birini kullanır. Sabahın mevsimsel sınırı korunur. Takdir konumunda veya önceki gün batımı yoksa yöntem 2 korunur. Seçimi önbellek anahtarına ekleyin. Günler arasında `calculateCheckedOvernightEvents` kullanın. 2025–28 taramasındaki 696 çakışmanın 68’inde bu kontrol hâlâ hata verdi. Çözülemeyen geceyi zamanlamayın.
+
+### Moonsighting yerel ikindi denemesi
+
+Standart ikindiyle `moonsightingProfile: "method-2-local-asr"` seçeneği 55° kuzeyden itibaren ayrı bir deneme sunar. Gerçek yerel gölge hesabı ile öğle deklinasyonunu sabit tutan hesabı karşılaştırır. Yuvarlanmış vakitler tam iki dakika farklıysa ortadaki dakika yalnızca hareketli Güneş hesabına 60 saniye içinde kaldığında, öğle ile akşam arasındaysa ve UTC farkı değişmiyorsa kullanılır. Değişen vakitler `estimated: true` işareti taşır. Takdir edilen ikindi ve önceki gece hesabı değişmez.
+
+### Ocean County ikindi denemesi
+
+[Ocean County takvim denemesi](regional-controls.md#ocean-county-asr) için `calculateOceanCountyTimetableTrial({date})` yalnızca Toms River’daki camide 2025–27 tarihlerini kapsar. Sadece ikindi en fazla bir dakika değişebilir. Değişen sonuç tahmin olarak işaretlenir. Diğer konumlarda normal ISNA hesabı geçerlidir.

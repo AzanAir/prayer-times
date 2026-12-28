@@ -18,3 +18,12 @@ export function calendarPoint(points, {id, url}) {
   return {city:"Кировск (Leningrad Oblast) · Russia", countryCode:"RU",
     timezone:"Europe/Moscow", latitude:59.88002, longitude:30.99549};
 }
+
+// Timetable-specific comparison sites. Never use these as catalog edits or as
+// replacements for a location ID. Keep the unadjusted sample for comparison.
+export const publisherSites = {
+  mwl: {id:"Southall UB2 5NS",latitude:51.497428,longitude:-0.399292,timezone:"Europe/London",
+    source:"https://api.postcodes.io/postcodes/ub25ns"},
+  isna: {id:"Islamic Centre of Kingston",latitude:44.28452,longitude:-76.54206,timezone:"America/Toronto",
+    source:"https://mapcarta.com/W656853729"},
+};

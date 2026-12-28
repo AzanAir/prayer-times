@@ -275,3 +275,176 @@ diagnostic use a temporary catalog copy with the 11 selected points
 from reference-replay replaced by their unrounded winter estimates.
 For the Namir diagnostic shift the six archived clocks back one hour
 modulo 24 hours before replaying. Never use these inputs for scheduling.
+
+## 2027 independent boundary replay
+
+The [IGMG account, item 5](https://camiahaber.com/2022/12/08/igmg-din-istisare-kurulundan-ortak-takvim-aciklamasi/) describes using the last dawn. It does not specify these equations. We examined 225 archive positions at or north of 48.5° N. We used the coordinates attached to each comparison, including the separately reviewed Leningrad-region point for the Kirovsk timetable. No catalog point was moved.
+
+At 223 positions a period without an 18° dawn occurred. [Skyfield with DE421](https://rhodesmill.org/skyfield/planets.html) found each nightly minimum around local solar midnight by quadratic refinement, then solved the morning solar-centre crossing on either side of the gap. PyEphem separately minimized altitude by ternary search on the four nights bracketing each gap. Both calculations used zero elevation and no atmospheric refraction. All 892 signs agreed. The maximum absolute crossing difference across 446 mornings was 1.491 seconds rounded up. Both use the same positions and angle. This checks the solar boundary, not the authority’s choice of reference night.
+
+We held the seasonal algorithm fixed, including interpolation, horizons and the 18/16 scaling. Where a boundary changed, we replaced the newly missing dawn with an absent value and used the newly adjacent morning crossing. The control uses apparent declination at 00:00 UTC and the original transit. Its dates changed at five sites. The physical calculation changed dates at 51 sites, including 33 spring boundaries and 22 returns with four sites in both groups. The trials leave all civil clocks untouched.
+
+| Model | Fajr gained | Fajr lost | Isha gained | Isha lost |
+| --- | ---: | ---: | ---: | ---: |
+| Fixed UTC declination from JPL | 12 | 312 | 38 | 302 |
+| Local crossing, JPL | 228 | 3,932 | 217 | 3,797 |
+| Local crossing, PyEphem | 228 | 3,932 | 217 | 3,797 |
+
+Höshööt (5QKY5) gained 210 with zero losses. Ölgii (2DG4F) lost 219. Asia gained 210 and lost 1,606, with no change in Oceania. Globally, both physical calculations gave identical changes in the per-site counts. These results rule out a general switch on compatibility grounds. Choosing only the cities with gains after seeing their timetables would not be an independent test.
+
+### Reproduce
+
+Use the local DE421 file from skyfield-data 7.0.0, Skyfield 1.55, PyEphem 4.2.1, and the original 750-site comparison. The [JSON report](../site/calendar/review/last-dawn-jpl.json) records zero-based inclusive missing intervals, four signed angular distances above −18° in arcseconds, and PyEphem minus JPL in seconds for the adjacent crossings. The scripts do not contact Diyanet.
+
+```sh
+npm run build
+python3 research/last-dawn-jpl.py "$DATA/de421.bsp" "$ARCHIVE/diyanet.jsonl" > "$CONTROL/edges-jpl.json"
+python3 research/last-dawn-ephem.py "$CONTROL/edges-jpl.json" "$ARCHIVE/diyanet.jsonl" > "$CONTROL/edges-ephem.json"
+node research/last-dawn-jpl.mjs "$ARCHIVE/diyanet.jsonl" "$CONTROL/edges-jpl.json" "$CONTROL/edges-ephem.json"
+npm run build:site
+```
+
+## Coordinate precision and the seasonal boundary
+
+[Clock and interval counts](../site/calendar/review/coordinate-precision.csv) · [Solar checks](../site/calendar/review/precision-edges.json)
+
+In the Presidency's [Güncel Dinî Meseleler V proceedings](https://www2.diyanet.gov.tr/dinisleriyuksekkurulu/Documents/G%C3%9CNCEL%20D%C4%B0N%C4%B0%20MESELELER%20V.pdf), look up Adem Yılmaz's intervention for Fazilet Takvimi on the reference point for İstanbul. He describes his own choice in degrees and minutes. This is not a Diyanet specification for coordinate precision. We tested four alternative resolutions without deriving any coordinates from the clocks.
+
+We rounded both coordinates to the nearest multiple, with ties away from zero. We kept each time zone, date, method and calendar fixed. The 750 sites and 273,587 days match the [updated annual sample](calendar-audit.md#annual-diyanet-exports-checked-on-28-december-2026). Each row compares 1,641,522 readings. The two interval metrics are separate and do not enter these totals.
+
+| Step | Clocks moved | Exact matches lost | ±1 gained / lost | ±3 gained / lost |
+|---|---:|---:|---:|---:|
+| 1 arcsecond | 495 | 238 | 3 / 1 | 1 / 0 |
+| 0.1 arcminute | 3,968 | 2,017 | 13 / 347 | 16 / 345 |
+| 0.01 degree | 24,611 | 14,323 | 151 / 1,094 | 65 / 812 |
+| 1 arcminute | 36,563 | 21,633 | 71 / 1,497 | 67 / 699 |
+
+For Namir, rounding to one arcminute recovered 108 morning and 75 evening intervals within three minutes. The hour discrepancy remained on every date. At Klyuchi none of the four resolutions recovered a clock or either interval at three minutes. A seasonal boundary can amplify a small coordinate change. At Namir the model's last dawn changed from June 8 to June 9. At Bugt the return moved a day earlier. In contrast, the physical missing-dawn dates agreed between each original point and its rounded counterpart at all five Asian sites. Skyfield DE421 checked the local solar minimum on every night. PyEphem independently checked the signs of the four margins around the two boundaries. The results provide no basis to move a catalog point. Day indices in the JSON start at zero on January 1.
+
+Run with the private reference file generated by annual-clock-refresh.py and the existing solar dependencies. Running the site build after the comparison refreshes its embedded counts.
+
+```sh
+node research/coordinate-precision.mjs "$PRIVATE/reference.json"
+node research/precision-edges.mjs > "$PRIVATE/points.jsonl"
+python3 research/last-dawn-jpl.py "$DATA/de421.bsp" "$PRIVATE/points.jsonl" > "$PRIVATE/edges.json"
+python3 research/last-dawn-ephem.py "$PRIVATE/edges.json" "$PRIVATE/points.jsonl" > "$PRIVATE/ephem.json"
+node research/precision-check.mjs "$PRIVATE/points.jsonl" "$PRIVATE/edges.json" "$PRIVATE/ephem.json"
+npm run build:site
+```
+
+## First missing spring dawn · 2025–2028
+
+[Independent solar evidence](../site/calendar/review/first-missing-solar.json) · [2027 calendar comparison and sensitivity tests](../site/calendar/review/first-missing.json)
+
+The [IGMG account, points 3–6](https://camiahaber.com/2022/12/08/igmg-din-istisare-kurulundan-ortak-takvim-aciklamasi/) describes the last observable dawn as the basis for the missing period. It does not specify a numerical solver. The seasonal estimate fixes declination at 00:00 UTC. We checked the first date when that model has no spring morning crossing at −18° and the next date at the original comparison coordinates. This is a one-sided test. It does not detect cases where the model continues to give a dawn after crossings cease.
+
+Skyfield with DE421 and PyEphem 4.2.1 independently minimized the altitude of the airless solar centre. Both gave the same sign relative to −18° for all 1,784 minima. There was no crossing on any of the 892 following mornings. The local solar diagnostic in the library withholds a time within one arcminute of the threshold. On the 32 reported crossings, the largest unrounded absolute difference from DE421 was 29.609 seconds. No definite absence contradicted a crossing. Withheld crossings are a subset of uncertain nights.
+
+| Year | First missing dates | Physical crossings | Times returned | Uncertain | Withheld crossings |
+|---|---:|---:|---:|---:|---:|
+| 2025 | 223 | 24 | 10 | 34 | 14 |
+| 2026 | 223 | 20 | 5 | 40 | 15 |
+| 2027 | 223 | 27 | 12 | 32 | 15 |
+| 2028 | 223 | 17 | 5 | 33 | 12 |
+
+Only 2027 has a calendar comparison here. We replayed all 273,587 city-days at 750 sites using the refreshed annual sample. In a temporary build we inserted only the 12 reported crossings before computing the reference fraction. We left the autumn boundary and the time zones untouched. Daytime events retained identical UTC minutes.
+
+| Event | ±1 gained | ±1 lost | ±3 gained | ±3 lost |
+|---|---:|---:|---:|---:|
+| Fajr | 111 | 1,278 | 12 | 1,162 |
+| Isha | 99 | 1,233 | 0 | 1,105 |
+
+All gains in the printed clocks were in Höshööt. In Namir, June 9 replaces June 8 as the reference and recovers 108 morning and 75 evening durations at three minutes. The hour discrepancy remains. In Klyuchi, the May 24 minimum was 522.73 arcseconds above the threshold, so this change cannot address its discrepancy.
+
+We also stratified the test by the fixed model's angular shortfall (1, 10, 60 arcseconds or unrestricted) and whether its −16° evening crossing exists all year. The post hoc one-arcsecond filter with year-round evening crossings picked only Höshööt and Namir in 2027 and no site in any of the other three years. It cannot demonstrate generalization. Without the angular filter, the five sites with year-round evening crossings lost 214 previously matching clocks at one minute. We retained the original calendar rule.
+
+After building the package, use the same private input as the coordinate test. The solar script only needs local files.
+
+```sh
+node research/first-missing.mjs "$PRIVATE/reference.json" "$PRIVATE/checks.json"
+python3 research/first-missing-solar.py "$DATA/de421.bsp" "$PRIVATE/checks.json"
+npm run build:site
+node --test test/first-missing.test.mjs
+```
+
+## Klyuchi and the reference fraction
+
+[Seven geographic probes](../site/calendar/review/klyuchi.json) · [Solar minima and crossings](../site/calendar/review/klyuchi-solar.json) · [Reference fraction replay](../site/calendar/review/dawn-fraction.json)
+
+The absence of a dawn crossing on May 24 rules out extending the reference to that date. It does **not** establish the date or time used in the published schedule. We tested the two questions separately.
+
+### Map centres
+
+[GeoNames 1522573](https://www.geonames.org/1522573/klyuchi.html) matches 9QUML. [Yandex](https://yandex.kz/maps/ru/geo/klyuchi_auyly/53167660/) places the centre 495 m away and [1KZ](https://1kz.pro/kazakhstan/naselennye-punkty/akmolinskaya-oblast/shortandinskiy-rayon/klyuchi-shortandinskiy-rayon) gives a point 344 m away. All three produce 240/365 Fajr and 248/365 Isha matches at three minutes. The other four events each match 365 times. Switching from the catalog to the two alternatives loses 28 and 17 exact matches respectively.
+
+The archived Diyanet city detail for 14887 gives 231° and 4,315 km. We checked a grid with 0.0005° spacing within 4 km of the catalog point. We used the [same two Earth models](#independent-signals-from-the-city-detail-service) as before. We retained only values that give both published integers by rounding **and** by truncation. For each model we selected the closest qualifying grid point on each side of the seasonal model's May 23 latitude threshold (about 51.50483° N), without fitting to prayer clocks. These are hypothetical probes. The grid counts are not probabilities.
+
+| Earth model | South candidates | North candidates | South model date | North model date |
+|---|---:|---:|---|---|
+| Sphere | 892 | 1,086 | May 23 | May 22 |
+| WGS84 | 473 | 1,166 | May 23 | May 22 |
+
+The two northern examples match all 2,190 clocks within one minute but move 64 and 153 exact matches out of exact agreement. The two southern examples miss 243 and 244 at three minutes. Integer Qibla metadata cannot select a unique reference. Independently, DE421 and PyEphem found an airless −18° crossing at **every** point on May 23 and none on May 24. They agreed to within 0.1 s on the seven crossing times. The 00:00 UTC declination approximation can therefore change the model date even though the physical date remains unchanged.
+
+### Keep the original point and transition dates
+
+In the 750-location refreshed annual sample, 190 of 223 sites with a missing period shared the same first missing day in the model and DE421. We changed only the reference used to compute the fraction of the night at those 190 sites. We left the other 560 untouched, including 33 with different spring boundaries. We compared the original denominator of 273,587 city-days per event. The previous-day control uses that day's full fraction. The two physical controls replace only the reference dawn, retaining the model's sunrise and sunset.
+
+| Reference | Scope | Fajr ±1 gained / lost | Isha ±1 gained / lost | Fajr ±3 gained / lost | Isha ±3 gained / lost |
+|---|---|---:|---:|---:|---:|
+| DE421 | Klyuchi | 2 / 0 | 2 / 0 | 11 / 0 | 44 / 0 |
+| DE421 | Asia | 55 / 912 | 75 / 466 | 51 / 0 | 53 / 0 |
+| DE421 | World | 180 / 2,496 | 220 / 1,720 | 192 / 98 | 221 / 15 |
+| PyEphem | World | 180 / 2,496 | 220 / 1,719 | 192 / 98 | 221 / 15 |
+| Previous day | Klyuchi | 127 / 0 | 119 / 0 | 125 / 0 | 117 / 0 |
+| Previous day | World | 798 / 25,068 | 663 / 24,119 | 706 / 21,204 | 612 / 16,621 |
+
+Moving the fraction back to May 22 reproduces Klyuchi at one minute. This does not identify a rule used by Diyanet. In Asia, using physical crossings adds 104 matches at three minutes but loses 1,378 previously matching readings at one minute. No option changes the production calculation.
+
+Use the archived detail response and the independent solar inputs from the [boundary replay](#2027-independent-boundary-replay).
+
+```sh
+node research/klyuchi.mjs "$PRIVATE/reference.json" "$PRIVATE/detail-14887.json"
+python3 research/klyuchi-solar.py "$DATA/de421.bsp"
+node research/dawn-fraction.mjs "$PRIVATE/reference.json" "$CONTROL/edges-jpl.json" "$CONTROL/edges-ephem.json"
+npm run build:site
+node --test test/klyuchi.test.mjs
+```
+
+## Forecasting after a week of observed twilight
+
+[Results, source links and normalised digests](../site/calendar/review/twilight-week.json) · [Calculation](../docs/regional-controls.md#seven-day-twilight-trial)
+
+Four new 2027 Excel exports from [Klyuchi](https://namazvakitleri.diyanet.gov.tr/en-US/14887/prayer-time-for-klyuchi), [Bugt](https://namazvakitleri.diyanet.gov.tr/en-US/12434/prayer-time-for-bugt), [Aihui](https://namazvakitleri.diyanet.gov.tr/en-US/12422/aihui-heihe-prayer-times) and [Höshööt](https://namazvakitleri.diyanet.gov.tr/en-US/15485/prayer-time-for-hoshoot-olgiy) matched all 8,760 archived minutes. We also verified the previously refreshed [Namir](https://namazvakitleri.diyanet.gov.tr/en-US/15488/prayer-time-for-namir) export. These are source rechecks of the five Asian locations with duration errors above three minutes. The records do not add independent days.
+
+Use the 17-export reference JSON from the annual clock comparison. The four additional workbooks are named by catalog ID in the same private directory. No raw timetable is embedded in the library.
+
+```sh
+python3 research/asia-twilight-refresh.py "$ARCHIVE/clock-refresh-2027" "$PRIVATE/reference.json" > "$PRIVATE/asia-sources.json"
+node research/twilight-week.mjs "$PRIVATE/reference.json" "$PRIVATE/asia-sources.json"
+```
+
+For each of 223 sites in the northern missing-dawn sample we used the first seven days of that model period and evaluated only subsequent days through its final date. We excluded 163 unavailable records. The interval-only trial improved Fajr by 457 and Isha by 427 within one minute but lost seven previously matching Isha times in Ramenskoye. After seeing these losses we required agreement with the signed local clock error and limited corrections to the smaller supported magnitude. These results are retrospective. The alternative starting weeks overlap and cannot be summed.
+
+| First input week | Sites | Tested days | Fajr gains ±1 | Isha gains ±1 | Fajr gains ±3 | Isha gains ±3 |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 | 223 | 16,123 | 457 | 451 | 376 | 344 |
+| 2 | 220 | 14,570 | 380 | 388 | 332 | 307 |
+| 3 | 213 | 13,052 | 338 | 331 | 286 | 265 |
+| 4 | 198 | 11,609 | 273 | 285 | 249 | 229 |
+
+No earlier exact or ±1, ±2 or ±3 matches were lost in these four bounded replays. In the first replay nine locations changed. Klyuchi gained all 52 subsequent Fajr and Isha readings within one minute. At Namir the common clock discrepancy remains and neither event matched within three minutes on the 19 subsequent dates. No Oceania site qualified. The results are conditional on having prior observations and do not replace the 750-location annual comparison.
+
+## Forecast after the modelled return
+
+Use the private 750-site JSON from annual-clock-refresh.py as REFS. Build the package first. Run `node research/return-global.mjs REFS`. The independent interpolation in return-week.mjs uses the same solar engine, a different loop and no printed target time. The return trial compares the rounded final-day anchor to the unadjusted 18° and 16° clocks, applying the existing 20-minute transition separately. Only the first summer week is used in the main replay. Later weeks overlap. The seven observations precede the anchor. All dates from the first returning dawn through December are scored. Forty-four sites at or above 60° are unchanged controls. The 179 eligible sites include the Leningrad comparison point for district 16010. Nine schedules changed. This is retrospective evidence for 2027 only.
+
+For the separate display-clock study, run `python3 research/combined-noon.py REFS > ANCHORS` with PyEphem 4.2.1 and IANA 2026f, then `node research/combined-noon.mjs REFS ANCHORS`. The annual baseline must reproduce every threshold in the 17-export refresh. Exclude 1 January in all 272 locations and the first seven modelled missing mornings at 40 sites. Estimate the display offset from 1 January transit plus five minutes. Apply the Sydney summer dates only where the Australian January offset was +60. Subtract the inferred offset from observed clocks before the week trial, restore it solely for scoring printed hours. The last two stages use the summer trial and autumn interpolation. No stage is a civil time recommendation. [NSW lists the Northern Territory among jurisdictions without daylight saving](https://www.nsw.gov.au/about-nsw/daylight-saving). Do not apply a Sydney clock to Mandorah in the app.
+
+## Local calendars outside the 2027 study
+
+The [2026 comparison](../site/calendar/review/ditib-relay.json) includes [Frankfurt-Höchst](https://mawaqit.net/de/calendar/e682ae70-6cf7-47dc-95d3-a85f9cae13ce.pdf), [Herten](https://mawaqit.net/fr/calendar/ae3cdcbc-47aa-40f9-b4d5-d9a1023f4498.pdf), [Torcy](https://mawaqit.net/en/calendar/c1787162-b740-4d9b-878b-f644293f16dd.pdf) and [Weil am Rhein](https://www.tigweil.de/yearly-prayer-times?year=2026). Only the last page explicitly credits Diyanet. It supplied 104 days and its latitude never triggered the missing-dawn model. The MAWAQIT documents identify DİTİB mosques. Their clock settings and reference coordinates remain unverified. Use catalog points QSL95, UNQDL, 5XNFW and 372QN respectively. QSL95 is central Frankfurt, not the mosque or Höchst im Odenwald.
+
+Save these editions as hoechst.pdf, herten.pdf, dit3.pdf and weil2026.html in a private folder. Check the SHA-256 values before comparing editions. The same link can supply a different calendar year. Use PyMuPDF and PyEphem 4.2.1 to run `python3 research/ditib-relay.py FOLDER > PRIVATE.json`, then `node research/ditib-relay.mjs PRIVATE.json`. Each February table repeats the last six clocks under an extra March 1 label. The parser verifies the duplication and takes March 1 from the March page. Friday service annotations are outside the six columns. Herten shows Fajr 30 minutes before sunrise on all 365 dates. Its meaning is uncertain. Torcy’s March page differs by exactly an hour for 181 of 186 clocks and by 59 minutes for five. Independently computed transit plus five minutes differs from printed noon by about an hour in March alone. We retained the entire page.
+
+The research replay uses the same median and sign checks as the 2027 week trial. In Torcy the first seven days without modelled dawn were 13–19 June. The 30 June anchor shifted by −3 and +2 minutes. From 1 July through 31 December, 138 Fajr and 141 Isha matches became 184 each at one minute. No exact matches were lost. At three minutes both were already 184/184. Frankfurt and Herten had no adjustment. Only one active case in another year cannot establish annual transferability. No 2026 API or automatic correction follows from this comparison.

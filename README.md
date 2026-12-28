@@ -18,7 +18,9 @@ npm install @azanair/prayer-times
 
 Use Node.js 22.12 or later. This ESM package includes TypeScript declarations and has no runtime dependencies.
 
-**Upgrading to 0.4.0** — The experimental `seasonal-horizon` option has been removed. To use the daily model, set `diyanetProfile: "world"` and `polar: "seasonal"` explicitly. Review the new times before scheduling alerts. Existing seasonal results are unchanged. [Polar estimates and limits](docs/diyanet.md)
+**Upgrading to 0.5.0** — Recalculate cached schedules for Algeria, Tunisia, Dubai, Morocco, JAKIM and Kemenag. Check alerts and local timetables before relying on the changes. See the [changelog](CHANGELOG.md) and [research by method](https://docs.azanair.com/research?lang=en) for the differences and experimental options.
+
+**Upgrading from before 0.4.0** — The experimental `seasonal-horizon` option has been removed. To use the daily model, set `diyanetProfile: "world"` and `polar: "seasonal"` explicitly. Review the new times before scheduling alerts. Existing seasonal results are unchanged. [Polar estimates and limits](docs/diyanet.md)
 
 ## One day in London
 
@@ -64,6 +66,7 @@ console.log(day.asr); // "18:31"
 
 - [API, Ramadan, polar regions and errors](docs/api.md)
 - [Diyanet usage](docs/diyanet.md) and [rule sources](docs/rules.md)
+- [Regional validation](docs/validation.md) and [Research dashboard](https://docs.azanair.com/research?lang=en)
 - [All 21 methods](docs/methods.md) and [location catalog inputs](docs/catalog.md)
 - [Calendar comparison](https://docs.azanair.com/accuracy?lang=en) and [research guide](https://github.com/AzanAir/prayer-times/tree/main/research)
 

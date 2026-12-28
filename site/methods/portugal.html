@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>portugal prayer times · AzanAir</title>
   <!-- metadata -->
-  <meta name="description" content="portugal prayer times, Fajr and Isha settings and a worked example.">
+  <meta name="description" content="Portugal prayer times, research sources and the history and geographic scope of the calculation method.">
   <link rel="canonical" href="https://docs.azanair.com/methods/portugal">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="article">
   <meta property="og:title" content="Portugal · AzanAir">
-  <meta property="og:description" content="portugal prayer times, Fajr and Isha settings and a worked example.">
+  <meta property="og:description" content="Portugal prayer times, research sources and the history and geographic scope of the calculation method.">
   <meta property="og:url" content="https://docs.azanair.com/methods/portugal">
   <meta property="og:image" content="https://docs.azanair.com/share.png">
   <meta property="og:image:alt" content="AzanAir offline prayer times and location catalog">
@@ -27,6 +27,124 @@
 <body data-section="methods" data-root="../" data-method="portugal">
   <header></header>
   <main><noscript>Enable JavaScript to explore the guide. <a href="https://github.com/AzanAir/prayer-times">GitHub</a></noscript></main>
+  <!-- study --><div id="calendar"><section class="panel calendar-panel" lang="en"><h2>Comparison by prayer time</h2><p><strong>Local mosque or centre</strong> · Lisbon · Jan 1, 2027 – Dec 31, 2027 · 365 location-days</p><p>Institution or provider · <a href="https://www.comunidadeislamica.pt/">Comunidade Islâmica de Lisboa</a> &nbsp; Calendar · <a href="https://irp.cdn-website.com/cce0f1db/files/uploaded/lisboa_2027.pdf">Comunidade Islâmica de Lisboa</a></p><p>We used Zuhr rather than Zawal and the final fixed-interval Isha column (01:20 from sunset). The separate 12° alternative is excluded.</p><p>Fajr is the start of the dawn prayer. The separate imsak field is ten minutes earlier and is excluded.</p><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Event</th><th scope="col">Compared</th><th scope="col">Exact</th><th scope="col">±1</th><th scope="col">±2</th><th scope="col">Earlier</th><th scope="col">Later</th><th scope="col">Mean |Δ|</th><th scope="col">Max |Δ|</th></tr></thead><tbody><tr><th scope="row">Fajr</th><td>365</td><td>30.14%</td><td>86.03%</td><td>100%</td><td>186</td><td>69</td><td>0.84</td><td>2</td></tr><tr><th scope="row">Sunrise</th><td>365</td><td>43.29%</td><td>99.45%</td><td>100%</td><td>2</td><td>205</td><td>0.57</td><td>2</td></tr><tr><th scope="row">Dhuhr</th><td>365</td><td>56.71%</td><td>100%</td><td>100%</td><td>158</td><td>0</td><td>0.43</td><td>1</td></tr><tr><th scope="row">Asr</th><td>365</td><td>57.53%</td><td>100%</td><td>100%</td><td>155</td><td>0</td><td>0.43</td><td>1</td></tr><tr><th scope="row">Maghrib</th><td>365</td><td>53.15%</td><td>100%</td><td>100%</td><td>169</td><td>2</td><td>0.47</td><td>1</td></tr><tr><th scope="row">Isha</th><td>365</td><td>53.15%</td><td>100%</td><td>100%</td><td>169</td><td>2</td><td>0.47</td><td>1</td></tr><tr><th scope="row">Total</th><td>2,190</td><td>49.00%</td><td>97.58%</td><td>100%</td><td>839</td><td>278</td><td>0.53</td><td>2</td></tr></tbody></table></div><p>Earlier and later count AzanAir readings relative to the reference. A dash means no comparable reading.</p><details><summary>Calculation coordinates and time zones</summary><ul><li>Lisboa · Portugal (S36C8) · 38.72509, -9.1498 · Europe/Lisbon</li></ul></details><h3>Regional check · 99% target</h3><p>Count each available clock once, including exact matches and differences of one minute either way. A complete day requires six matches out of six published clocks. A sample cannot certify an entire region.</p><p><a href="../research.html?lang=en#methods">Research · results by prayer and region →</a></p><p><a href="../research.html?lang=en#lisbonStudy">Lisbon · dawn controls</a></p><p><a href="../research.html?lang=en#validation">Regional controls and losses</a></p><p>51 Fajr and two sunrise readings missed by two minutes. Delaying Fajr and advancing sunrise by one minute gained 53 matches but lost 71. The separate Lisbon trial matched 364/365 dawns in both 2026 and 2027.</p><p>±1 · 2,137/2,190 (97.58%). Required 2,169. All six within tolerance 312/365.</p><p>PyEphem 4.2.1 using the same angles, allowances and points, excluding estimates · 2,190/2,190 (±1). </p><p>Best possible with one fixed integer shift per prayer while retaining every previous ±1 match · 2,137/2,190. This uses the test data itself and cannot establish a local rule.</p><p><a href="https://aladhan.com/calculation-methods">AlAdhan 22</a> · 2027 · 2,170/2,190 (±1). One point, software comparison only.</p><p>On dates when Asr differed by more than a minute from AlAdhan, AzanAir agreed with the independent shadow calculation using AzanAir’s margins and rounding · 20/20 (±1).</p><p>Default regression checks · 8,490 × 5 + 578 × 365 (2027, |φ| ≥ 55°). Changed results 0. Unresolved 0.</p><p><a href="../calendar/review/offsets.json">Fixed shifts</a> · <a href="../calendar/review/shadow.json">Shadow check</a> · <a href="https://rhodesmill.org/pyephem/">PyEphem</a> · <a href="../calendar/review/portugal.json">JSON</a> · <a href="../calendar/review/implementation.json">AlAdhan JSON</a> · <a href="../calendar/review/dawn-date.json">Dawn date test</a> · <a href="../calendar/review/trials.json">Trials</a> · <a href="../calendar/review/stress.json">Regression JSON</a></p><p class="note">±1 and ±2 include exact matches. Mean and maximum absolute differences use minutes on the local clock. Each observation counts once.</p><p class="calendar-advice">If unsure, check the official timetable for your location or ask your local religious authority.</p><a href="../calendar/portugal.csv">Download counts (CSV)</a> · <a href="../accuracy.html?lang=en#calendars">All methods</a></section><section class="panel calendar-panel" lang="tr"><h2>Vakit bazında karşılaştırma</h2><p><strong>Yerel cami veya merkez</strong> · Lizbon · 1 Oca 2027 – 31 Ara 2027 · 365 konum-gün</p><p>Kurum veya sağlayıcı · <a href="https://www.comunidadeislamica.pt/">Comunidade Islâmica de Lisboa</a> &nbsp; Takvim · <a href="https://irp.cdn-website.com/cce0f1db/files/uploaded/lisboa_2027.pdf">Comunidade Islâmica de Lisboa</a></p><p>Öğle için Zuhr sütununu, yatsı için gün batımından 80 dakika sonrasını gösteren son sütunu seçtik. Zeval ve alternatif 12° sütunlarını kullanmadık.</p><p>Sabah satırında namazın başlangıcı olan fajr değerini kullandık. On dakika önceki ayrı imsak değerini karşılaştırmaya katmadık.</p><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Vakit</th><th scope="col">Ölçüm</th><th scope="col">Birebir</th><th scope="col">±1</th><th scope="col">±2</th><th scope="col">Erken</th><th scope="col">Geç</th><th scope="col">Ort. |Δ|</th><th scope="col">En büyük |Δ|</th></tr></thead><tbody><tr><th scope="row">Sabah (Fajr)</th><td>365</td><td>30,14%</td><td>86,03%</td><td>100%</td><td>186</td><td>69</td><td>0,84</td><td>2</td></tr><tr><th scope="row">Güneş</th><td>365</td><td>43,29%</td><td>99,45%</td><td>100%</td><td>2</td><td>205</td><td>0,57</td><td>2</td></tr><tr><th scope="row">Öğle</th><td>365</td><td>56,71%</td><td>100%</td><td>100%</td><td>158</td><td>0</td><td>0,43</td><td>1</td></tr><tr><th scope="row">İkindi</th><td>365</td><td>57,53%</td><td>100%</td><td>100%</td><td>155</td><td>0</td><td>0,43</td><td>1</td></tr><tr><th scope="row">Akşam</th><td>365</td><td>53,15%</td><td>100%</td><td>100%</td><td>169</td><td>2</td><td>0,47</td><td>1</td></tr><tr><th scope="row">Yatsı</th><td>365</td><td>53,15%</td><td>100%</td><td>100%</td><td>169</td><td>2</td><td>0,47</td><td>1</td></tr><tr><th scope="row">Toplam</th><td>2.190</td><td>49,00%</td><td>97,58%</td><td>100%</td><td>839</td><td>278</td><td>0,53</td><td>2</td></tr></tbody></table></div><p>Erken ve geç sütunları AzanAir’in referanstan önce ve sonra verdiği vakitleri sayar. Çizgi, karşılaştırılabilir veri olmadığını gösterir.</p><details><summary>Hesaplama koordinatları ve saat dilimleri</summary><ul><li>Lisboa · Portugal (S36C8) · 38.72509, -9.1498 · Europe/Lisbon</li></ul></details><h3>Bölgesel kontrol · %99 hedefi</h3><p>Birebir tutan ve en fazla bir dakika erken veya geç olan her vakti bir kez sayıyoruz. Tam gün başarısı için yayımlanan altı vaktin altısı da sınırda kalmalı. Örneklem bütün bölgeyi doğrulamaz.</p><p><a href="../research.html?lang=tr#methods">Araştırma · vakit ve bölge sonuçları →</a></p><p><a href="../research.html?lang=tr#lisbonStudy">Lizbon · sabah kontrolleri</a></p><p><a href="../research.html?lang=tr#validation">Bölgesel kontroller ve kayıplar</a></p><p>51 sabah ve iki doğuş iki dakika saptı. Sabahı bir dakika geciktirip doğuşu bir dakika erkene almak 53 eşleşme kazandırdı ve 71 eşleşmeyi bozdu. Ayrı Lizbon denemesinde 2026 ve 2027 yıllarının her birinde 364/365 sabah tuttu.</p><p>±1 · 2.137/2.190 (97,58%). Gereken 2.169. Altı vakti de tutan günler 312/365.</p><p>Aynı açılar, paylar ve noktalarda takdirler hariç PyEphem 4.2.1 kontrolü · 2.190/2.190 (±1). </p><p>Daha önce ±1 içinde kalan her vakti koruyup her vakit türüne tek sabit tam dakika ekleyerek veya çıkararak ulaşılabilen en yüksek sayı · 2.137/2.190. Bu sonuç aynı veriye göre seçildiği için yerel bir kuralı doğrulamaz.</p><p><a href="https://aladhan.com/calculation-methods">AlAdhan 22</a> · 2027 · 2.170/2.190 (±1). Tek noktada yazılım karşılaştırması.</p><p>AlAdhan ile ikindide bir dakikadan fazla fark olan günlerde AzanAir’in pay ve yuvarlama kurallarıyla bağımsız gölge hesabına uyumu · 20/20 (±1).</p><p>Varsayılanların regresyon kontrolü · 8.490 × 5 + 578 × 365 (2027, |φ| ≥ 55°). Değişen sonuç 0. Sonuç alınamayan 0.</p><p><a href="../calendar/review/offsets.json">Sabit düzeltmeler</a> · <a href="../calendar/review/shadow.json">Gölge kontrolü</a> · <a href="https://rhodesmill.org/pyephem/">PyEphem</a> · <a href="../calendar/review/portugal.json">JSON</a> · <a href="../calendar/review/implementation.json">AlAdhan JSON</a> · <a href="../calendar/review/dawn-date.json">Sabah tarihi deneyi</a> · <a href="../calendar/review/trials.json">Denemeler</a> · <a href="../calendar/review/stress.json">Regresyon JSON</a></p><p class="note">±1 ve ±2 dakika birebir eşleşmeleri içerir. Ortalama ve en büyük mutlak fark yerel saate göre dakika cinsindendir. Her ölçüm bir kez sayılır.</p><p class="calendar-advice">Emin değilseniz bulunduğunuz yerin resmî namaz vakitlerini kontrol edin veya yerel dinî kuruma danışın.</p><a href="../calendar/portugal.csv">Sayıları indir (CSV)</a> · <a href="../accuracy.html?lang=tr#calendars">Tüm yöntemler</a></section></div><div id="study"><article lang="en" class="study-paper" aria-labelledby="en-title">
+    <div class="study-meta">AzanAir · Technical study · v0.5.0 · Not peer reviewed</div>
+    <h2 id="en-title">Portugal · Origins and use of the calculation method</h2>
+    <div class="origin">
+    <section><h3><span>01</span> Who set the rule?</h3><p>The Islamic Community of Lisbon publishes both Isha options. AlAdhan assigns the Lisbon name to method 22. The timetable does not identify who selected its 18° Fajr setting or the three-minute Maghrib adjustment used in software. <a class="cite" href="#en-ref-1">[1]</a> <a class="cite" href="#en-ref-2">[2]</a></p></section>
+    <section><h3><span>02</span> Why these values?</h3><p>AzanAir’s 80 minutes equal three minutes to Maghrib plus 77 to Isha. Lisbon also lists 12° plus three minutes. The calendar cautions against prayer within three minutes of either side of solar noon, but gives no reason for exactly five minutes at Dhuhr or 80 at Isha. <a class="cite" href="#en-ref-1">[1]</a> <a class="cite" href="#en-ref-2">[2]</a></p></section>
+    <section><h3><span>03</span> Where does it apply?</h3><p>The sunset note covers Lisbon and its surroundings. Elsewhere in Portugal or abroad, check which Isha column the local mosque uses. The interval between the two changes with the season. <a class="cite" href="#en-ref-1">[1]</a></p></section>
+    </div>
+    <h3><span>04</span> What the sources establish</h3>
+    <p>Lisbon lists two Isha times. On 1 January, Maghrib is at 17:29 and the two Isha entries are 18:32 and 18:46. The second is 77 minutes after Maghrib, as in AzanAir. Lisbon’s footnote 2 says Maghrib is based on rounded sunset times for the area. It does not specify a three-minute delay. <a class="cite" href="#en-ref-1">[1]</a></p>
+<p>Method 22 lists 18° for Fajr, 3 minutes for Maghrib and 77 minutes for Isha. The entry leaves the starting point for the 77 minutes implicit. AzanAir counts from Maghrib, three minutes after sunset. <a class="cite" href="#en-ref-2">[2]</a></p>
+    <h3><span>05</span> Calculation and results</h3>
+    <p>The nominal morning threshold is 18° below the horizon. Isha follows sunset by 80 minutes in this experiment. <a href="https://github.com/AzanAir/prayer-times/blob/v0.5.0/src/methods.ts">Profile definition ↗</a></p>
+    <p>We compared Lisbon with Oslo to see how changing the location affects this profile. These are test coordinates, not recommendations for either city.</p>
+    <p>We evaluated 365 local dates per point, January 1 through December 31, 2027. We subtracted rounded UTC minutes before converting the intervals to ranges. Each row gives the minimum and maximum across the year.</p>
+    <ul><li>Lisbon · 38.72509° N, 9.1498° W · Europe/Lisbon · PT</li><li>Oslo · 59.912453° N, 10.768211° E · Europe/Oslo · NO</li></ul>
+    <p>Here Fajr denotes the morning prayer. The separate imsak reminder precedes it by ten minutes and is excluded from the table. </p>
+    <p><code>calculatePrayerEvents</code> · portugal · standard · ramadanNight = false · <a href="../methods/index.html?lang=en#study">Shared protocol and solar geometry</a></p>
+    <details><summary>Reproduce the daily intervals in JavaScript</summary><pre><code>import { calculatePrayerEvents } from "@azanair/prayer-times";
+
+for (const point of [
+  {
+    "latitude": 38.72509,
+    "longitude": -9.1498,
+    "timezone": "Europe/Lisbon",
+    "countryCode": "PT"
+  },
+  {
+    "latitude": 59.912453,
+    "longitude": 10.768211,
+    "timezone": "Europe/Oslo",
+    "countryCode": "NO"
+  }
+]) {
+  for (let d = 1; d &lt;= 365; d++) {
+    const date = new Date(Date.UTC(2027, 0, d)).toISOString().slice(0, 10);
+    const e = calculatePrayerEvents({
+      ...point, date,
+      method: "portugal", madhab: "standard", ramadanNight: false
+    });
+    console.log(date, point.timezone,
+      e.sunrise.utcMinute - e.fajr.utcMinute,
+      e.isha.utcMinute - e.maghrib.utcMinute,
+      e.isha.dayOffset);
+  }
+}</code></pre></details>
+    <table><caption>Intervals in minutes and number of days with Isha after midnight</caption>
+    <thead><tr><th scope="col">City</th><th scope="col">Fajr to sunrise</th><th scope="col">Maghrib to Isha</th><th scope="col">Next day</th></tr></thead>
+    <tbody><tr><th scope="row">Lisbon</th><td>88–119</td><td>77</td><td>0</td></tr><tr><th scope="row">Oslo</th><td>93–177</td><td>77</td><td>20</td></tr></tbody></table>
+    <p>The library marked Fajr or Isha as estimated on 0 days in Lisbon and 144 days in Oslo.</p>
+    <a class="dataset" download href="../studies/portugal.csv">Download the 730 daily calculations · CSV ↓</a>
+    <h3><span>06</span> Discussion and limitations</h3>
+    <p>AzanAir’s Portugal profile places Isha 80 minutes after sunset. In Lisbon’s 2027 timetable, the column marked 01:20 gives an Isha time 14 minutes later than the 12° plus three minutes column on 1 January, but only five minutes later on 21 June. The difference between the two columns varies with the season, so a single correction cannot reconcile them year-round. <a class="cite" href="#en-ref-1">[1]</a> <a class="cite" href="#en-ref-2">[2]</a></p>
+    <p>These two locations illustrate the model’s response to latitude and season. They cannot establish local religious practice or the accuracy of an observed dawn. The literature selection is a narrative review and may omit unpublished decisions or studies in other languages.</p>
+    <h3><span>07</span> References</h3>
+    <ol class="study-refs"><li id="en-ref-1"><small>Institution</small> <bdi>Comunidade Islâmica de Lisboa</bdi> (2027). <a href="https://irp.cdn-website.com/cce0f1db/files/uploaded/lisboa_2027.pdf"><bdi>LISBOA — Início da hora das Orações | Prayer beginning times</bdi></a></li>
+<li id="en-ref-2"><small>Technical source</small> <bdi>AlAdhan</bdi>. <a href="https://api.aladhan.com/v1/methods"><bdi>Comunidade Islamica de Lisboa</bdi></a></li></ol>
+    <p class="study-meta">Suggested citation · AzanAir. Portugal. Technical study, v0.5.0. <a href="https://docs.azanair.com/methods/portugal?lang=en#study">Article link</a></p>
+  </article>
+<article lang="tr" class="study-paper" aria-labelledby="tr-title">
+    <div class="study-meta">AzanAir · Teknik inceleme · v0.5.0 · Hakem değerlendirmesinden geçmedi</div>
+    <h2 id="tr-title">Portekiz · Yöntemin kökeni ve kullanım alanı</h2>
+    <div class="origin">
+    <section><h3><span>01</span> Kuralı kim belirledi?</h3><p>Lizbon İslam Cemaati iki yatsı seçeneğini de yayımlıyor. AlAdhan, 22 numaralı yöntemi bu cemaatin adıyla sunuyor. Takvimde, yazılımdaki 18° fecr açısını ve üç dakikalık akşam ekini kimin seçtiği belirtilmiyor. <a class="cite" href="#tr-ref-1">[1]</a> <a class="cite" href="#tr-ref-2">[2]</a></p></section>
+    <section><h3><span>02</span> Bu değerler neden seçildi?</h3><p>AzanAir’da gün batımından akşama üç, akşamdan yatsıya 77 dakika eklenince toplam 80 dakika oluyor. Lizbon takvimi ayrıca 12° hesabına üç dakika ekleyen bir seçenek sunuyor. Takvim, zevalden önceki ve sonraki üçer dakikada namaz kılınmamasını belirtiyor. Öğle için neden tam beş, yatsı için neden 80 dakika seçildiğini açıklamıyor. <a class="cite" href="#tr-ref-1">[1]</a> <a class="cite" href="#tr-ref-2">[2]</a></p></section>
+    <section><h3><span>03</span> Nerede uygulanabilir?</h3><p>Gün batımıyla ilgili dipnot Lizbon ve çevresini kapsıyor. Portekiz’in başka bir şehrinde veya başka bir ülkede yerel caminin hangi yatsı sütununu izlediğini kontrol edin. İki sütun arasındaki fark mevsime göre değişiyor. <a class="cite" href="#tr-ref-1">[1]</a></p></section>
+    </div>
+    <h3><span>04</span> Kaynaklar neyi doğruluyor?</h3>
+    <p>Lizbon takviminde iki yatsı vakti yer alıyor. 1 Ocak’ta akşam vakti 17:29, yatsı vakitleri ise 18:32 ve 18:46. İkinci vakit, AzanAir’de olduğu gibi akşamdan 77 dakika sonra. Takvimin ikinci dipnotuna göre akşam vakti, Lizbon ve çevresi için yuvarlanmış gün batımı saatine dayanıyor. Dipnotta üç dakikalık bir gecikme belirtilmiyor. <a class="cite" href="#tr-ref-1">[1]</a></p>
+<p>22 numaralı yöntemde sabah vakti için 18°, akşam için 3 dakika ve yatsı için 77 dakika belirtiliyor. Kayıtta 77 dakikanın başlangıcı açıkça belirtilmiyor. AzanAir bu süreyi gün batımından üç dakika sonraki akşam vaktinden başlatıyor. <a class="cite" href="#tr-ref-2">[2]</a></p>
+    <h3><span>05</span> Hesaplama ve bulgular</h3>
+    <p>Sabah için temel eşik ufkun 18° altındadır. Bu deneyde yatsı gün batımından 80 dakika sonra başlar. <a href="https://github.com/AzanAir/prayer-times/blob/v0.5.0/src/methods.ts">Profil tanımı ↗</a></p>
+    <p>Lizbon ve Oslo örneklerinde aynı yöntemin konuma göre nasıl değiştiğini inceledik. Bu noktaları hesaplamayı sınamak için seçtik. Deney iki şehir için de yöntem önerisi anlamına gelmiyor.</p>
+    <p>Her noktada 1 Ocak–31 Aralık 2027 arasındaki 365 yerel günü hesapladık. Yuvarlanmış UTC dakikalarının farklarını aldık. Her satırda yılın en kısa ve en uzun süreleri yer alıyor.</p>
+    <ul><li>Lizbon · 38.72509° N, 9.1498° W · Europe/Lisbon · PT</li><li>Oslo · 59.912453° N, 10.768211° E · Europe/Oslo · NO</li></ul>
+    <p>Burada sabah vaktini fajr alanından aldık. On dakika önceki imsak hatırlatmasını tabloya katmadık. </p>
+    <p><code>calculatePrayerEvents</code> · portugal · standard · ramadanNight = false · <a href="../methods/index.html?lang=tr#study">Ortak deney düzeni ve Güneş geometrisi</a></p>
+    <details><summary>Günlük süreleri JavaScript ile yeniden hesapla</summary><pre><code>import { calculatePrayerEvents } from "@azanair/prayer-times";
+
+for (const point of [
+  {
+    "latitude": 38.72509,
+    "longitude": -9.1498,
+    "timezone": "Europe/Lisbon",
+    "countryCode": "PT"
+  },
+  {
+    "latitude": 59.912453,
+    "longitude": 10.768211,
+    "timezone": "Europe/Oslo",
+    "countryCode": "NO"
+  }
+]) {
+  for (let d = 1; d &lt;= 365; d++) {
+    const date = new Date(Date.UTC(2027, 0, d)).toISOString().slice(0, 10);
+    const e = calculatePrayerEvents({
+      ...point, date,
+      method: "portugal", madhab: "standard", ramadanNight: false
+    });
+    console.log(date, point.timezone,
+      e.sunrise.utcMinute - e.fajr.utcMinute,
+      e.isha.utcMinute - e.maghrib.utcMinute,
+      e.isha.dayOffset);
+  }
+}</code></pre></details>
+    <table><caption>Dakika cinsinden süreler ve yatsının ertesi güne geçtiği gün sayısı</caption>
+    <thead><tr><th scope="col">Şehir</th><th scope="col">Sabah – doğuş</th><th scope="col">Akşam – yatsı</th><th scope="col">Ertesi gün</th></tr></thead>
+    <tbody><tr><th scope="row">Lizbon</th><td>88–119</td><td>77</td><td>0</td></tr><tr><th scope="row">Oslo</th><td>93–177</td><td>77</td><td>20</td></tr></tbody></table>
+    <p>Sabah veya yatsının tahmin olarak işaretlendiği gün sayısı Lizbon için 0, Oslo için 144 oldu.</p>
+    <a class="dataset" download href="../studies/portugal.csv">730 günlük hesaplamayı indir · CSV ↓</a>
+    <h3><span>06</span> Tartışma ve sınırlılıklar</h3>
+    <p>AzanAir’in Portekiz profilinde yatsı vakti gün batımından 80 dakika sonradır. Lizbon’un 2027 takviminde 01:20 başlıklı sütundaki yatsı vakti, 12° hesabına üç dakika eklenen sütuna göre 1 Ocak’ta 14 dakika, 21 Haziran’da ise yalnızca beş dakika daha geçtir. İki sütun arasındaki fark mevsime göre değiştiği için sabit bir düzeltmeyle yıl boyunca aynı sonuç alınamaz. <a class="cite" href="#tr-ref-1">[1]</a> <a class="cite" href="#tr-ref-2">[2]</a></p>
+    <p>Bu iki konum modelin enlem ve mevsime verdiği yanıtı gösterir. Yerel dinî uygulamayı ya da gözlenen fecrin doğruluğunu tek başına belirleyemez. Kaynakları anlatı derlemesi biçiminde seçtik. Yayımlanmamış kararlar ve başka dillerdeki çalışmalar eksik kalabilir.</p>
+    <h3><span>07</span> Kaynakça</h3>
+    <ol class="study-refs"><li id="tr-ref-1"><small>Kurum</small> <bdi>Comunidade Islâmica de Lisboa</bdi> (2027). <a href="https://irp.cdn-website.com/cce0f1db/files/uploaded/lisboa_2027.pdf"><bdi>LISBOA — Início da hora das Orações | Prayer beginning times</bdi></a></li>
+<li id="tr-ref-2"><small>Teknik kaynak</small> <bdi>AlAdhan</bdi>. <a href="https://api.aladhan.com/v1/methods"><bdi>Comunidade Islamica de Lisboa</bdi></a></li></ol>
+    <p class="study-meta">Önerilen atıf · AzanAir. Portekiz. Teknik inceleme, v0.5.0. <a href="https://docs.azanair.com/methods/portugal?lang=tr#study">Makale bağlantısı</a></p>
+  </article></div><!-- end study -->
   <footer>AzanAir &nbsp; / &nbsp; <a href="https://github.com/AzanAir/prayer-times">@azanair/prayer-times</a> &nbsp; · &nbsp; MIT</footer>
 </body>
 </html>

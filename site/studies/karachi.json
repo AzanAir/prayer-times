@@ -1,0 +1,79 @@
+{
+  "sources": [
+    {
+      "title": "عشاء اور فجر کا وقت",
+      "by": "جامعہ علوم اسلامیہ علامہ محمد یوسف بنوری ٹاؤن",
+      "year": "2025",
+      "url": "https://www.banuri.edu.pk/readquestion/144707100380/25-12-2025",
+      "kind": "institution",
+      "en": "Asked whether to use 15° or 18° when preparing timetables, the Banuri Town scholars recommend 18° below the horizon for both Fajr and Isha. AzanAir follows that recommendation for the two angles. The ruling gives no minute-by-minute comparison with a published timetable.",
+      "tr": "Takvim hazırlarken 15° mi yoksa 18° mi kullanılacağı sorusuna Banuri Town âlimleri, hem sabah hem yatsı için Güneş’in ufkun 18° altında olduğu anın esas alınmasını öneriyor. AzanAir bu iki açı konusunda aynı tercihi yapıyor. Fetvada yayımlanmış bir takvimle dakika bazında karşılaştırma yer almıyor."
+    },
+    {
+      "title": "Calculation Methods",
+      "by": "PrayTimes",
+      "year": "",
+      "url": "https://praytimes.org/docs/methods",
+      "kind": "technical",
+      "en": "PrayTimes lists 18° for both Karachi angles and 18° for Fajr with 17° for Isha under the Muslim World League convention. AzanAir uses the same pairs. The table documents software settings, leaving local twilight visibility untested.",
+      "tr": "PrayTimes tablosunda Karaçi için sabah ve yatsı açıları 18°, Dünya İslam Birliği için ise sırasıyla 18° ve 17°. AzanAir da aynı açıları kullanıyor. Tablo yazılım ayarlarını gösteriyor ve alacakaranlığın yerel koşullarda ne zaman görülebildiğine ilişkin gözlem sunmuyor."
+    },
+    {
+      "title": "The Implication of Sky Quality Meter Technology in Observing the Dawn To Determine Subh Prayer Time",
+      "by": "Maskufa Maskufa, D.R. Munazat, Adi Damanhuri, Ahmad Bisyri Abd. Shomad",
+      "year": "2020",
+      "url": "https://eudl.eu/doi/10.4108/eai.2-10-2018.2295598",
+      "kind": "paper",
+      "en": "Using a sky brightness meter, the authors reported true dawn with the Sun 15° to 18° below the horizon. AzanAir’s Karachi setting lies at the deepest end of this range. The study compared dawn with Indonesia’s 20° convention and did not test Isha in Karachi.",
+      "tr": "Araştırmacılar gökyüzü parlaklığını ölçerek fecr-i sadığı Güneş ufkun 15° ila 18° altındayken saptadı. AzanAir’ın Karaçi profili bu aralıktaki en büyük açıyı kullanıyor. Çalışma, sabah gözlemlerini Endonezya’daki 20° ölçütüyle karşılaştırıyor ve Karaçi’deki yatsı vaktini incelemiyor.",
+      "doi": "10.4108/eai.2-10-2018.2295598"
+    },
+    {
+      "title": "Perfecting Prayer Times",
+      "by": "Khalid Shaukat",
+      "year": "2001",
+      "url": "https://cme.asu.edu/sites/g/files/litvpz1056/files/2025-07/May_June%202001%20.pdf#page=26",
+      "kind": "technical",
+      "en": "Writing as an astronomy consultant to ISNA, Shaukat lists 15° for both prayers under ISNA and 18° for both under Karachi. He describes the 15° dawn angle as allowing a margin against observations at 13.5° to 14°.",
+      "tr": "ISNA’nın astronomi danışmanı Shaukat, sabah ve yatsı için ISNA’da 15°, Karaçi’de 18° kullanıldığını yazıyor. Sabah için 15° seçiminin 13,5° ile 14° arasındaki gözlemlere göre ihtiyat payı bıraktığını belirtiyor."
+    },
+    {
+      "by": "جامعہ علوم اسلامیہ علامہ محمد یوسف بنوری ٹاؤن",
+      "title": "فتویٰ 144107200320 · فجر اور عشاء",
+      "year": "2020",
+      "url": "https://www.banuri.edu.pk/readquestion/144107200320/04-03-2020",
+      "en": "Asked whether to use 15° or 18° tables for Fajr and Isha, the institution explicitly chose 18° for both. The answer documents a preference in 2020 without dating its origin.",
+      "tr": "Kuruma sabah ve yatsı için 15° ve 18° takvimlerinden hangisine uyulacağı sorulmuş. Kurum iki vakit için de 18°’yi tercih etmiş. Yanıt 2020’deki tercihi gösteriyor, ilk kararın tarihini vermiyor.",
+      "kind": "institution"
+    }
+  ],
+  "en": "AzanAir’s Karachi and Muslim World League profiles both use 18° for Fajr. When Isha is calculated directly from the solar angle, Karachi places it later because the Sun must descend one degree farther, from 17° to 18° below the horizon. The difference in minutes varies with latitude and season.",
+  "tr": "AzanAir’in Karaçi ve Dünya İslam Birliği profilleri sabah vakti için 18° kullanır. Yatsı doğrudan Güneş’in konumuna göre hesaplandığında Karaçi profili daha geç bir saat verir. Güneş’in ufkun altında 17° yerine 18°’ye kadar inmesi gerekir. Aradaki dakika farkı enleme ve mevsime göre değişir.",
+  "origin": {
+    "authority": {
+      "en": "PrayTimes attributes the method to the University of Islamic Sciences in Karachi. Shaukat recorded the 18° pair in 2001. The Banuri Town ruling confirms the practice, but these sources do not identify who first chose it.",
+      "tr": "PrayTimes yöntemi Karaçi İslam İlimleri Üniversitesine atfediyor. Shaukat iki vakitte de 18° kullanıldığını 2001’de kayda geçirdi. Banuri Town fetvası uygulamayı doğruluyor. İlk kararı kimin aldığı bu kaynaklarda belirtilmiyor.",
+      "refs": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    "rationale": {
+      "en": "In choosing 18° over 15° for both prayers, the scholars cite observations by Muhammad Yusuf Banuri, Muhammad Shafi and others, along with astronomical writings including al-Biruni’s. The ruling provides no measurement series.",
+      "tr": "Âlimler iki vakitte de 15° yerine 18°’yi tercih ederken Muhammed Yusuf Benûrî, Muhammed Şefî ve diğer âlimlerin gözlemlerine ve Bîrûnî gibi astronomların eserlerine dayanıyor. Fetvada ölçüm verileri yer almıyor.",
+      "refs": [
+        1
+      ]
+    },
+    "scope": {
+      "en": "PrayTimes lists Pakistan, Afghanistan, Bangladesh and India as places of use. This describes where the convention circulates. It does not establish that twilight appears at 18° in every season elsewhere.",
+      "tr": "PrayTimes bu yöntemin Pakistan, Afganistan, Bangladeş ve Hindistan’da kullanıldığını belirtiyor. Bu liste yöntemin nerelerde yaygın olduğunu gösteriyor. Başka yerlerde alacakaranlığın her mevsim 18°’de görüleceği sonucunu vermiyor.",
+      "refs": [
+        1,
+        2
+      ]
+    }
+  }
+}

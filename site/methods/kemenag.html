@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>kemenag prayer times · AzanAir</title>
   <!-- metadata -->
-  <meta name="description" content="kemenag prayer times, Fajr and Isha settings and a worked example.">
+  <meta name="description" content="Kemenag Indonesia prayer times, research sources and the history and geographic scope of the calculation method.">
   <link rel="canonical" href="https://docs.azanair.com/methods/kemenag">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="article">
   <meta property="og:title" content="Kemenag Indonesia · AzanAir">
-  <meta property="og:description" content="kemenag prayer times, Fajr and Isha settings and a worked example.">
+  <meta property="og:description" content="Kemenag Indonesia prayer times, research sources and the history and geographic scope of the calculation method.">
   <meta property="og:url" content="https://docs.azanair.com/methods/kemenag">
   <meta property="og:image" content="https://docs.azanair.com/share.png">
   <meta property="og:image:alt" content="AzanAir offline prayer times and location catalog">
@@ -27,6 +27,144 @@
 <body data-section="methods" data-root="../" data-method="kemenag">
   <header></header>
   <main><noscript>Enable JavaScript to explore the guide. <a href="https://github.com/AzanAir/prayer-times">GitHub</a></noscript></main>
+  <!-- study --><div id="calendar"><section class="panel calendar-panel" lang="en"><h2>Comparison by prayer time</h2><p><strong>Third-party table or software</strong> · Jakarta · Jan 1, 2026 – Dec 31, 2026 · 365 location-days</p><p>Institution or provider · <a href="https://bimasislam.kemenag.go.id/">Kemenag · Bimas Islam</a> &nbsp; Official calendar · <a href="https://simbi.kemenag.go.id/jadwal-sholat">Kemenag · Jadwal Sholat</a></p><p>Test data archive · <a href="https://github.com/batoulapps/adhan-testdata/blob/9d68d1ae5b7f57a2648fb631801146b8a60c40c7/Times/Jakarta-Indonesia.json">Batoul Apps · Jakarta-Indonesia.json</a></p><p>Select DKI Jakarta, Kota Jakarta and 2026 on the ministry site. We tested a saved copy of the ministry’s monthly responses at 6.1751° S, 106.8272° E. We also used these dates to evaluate the margins. Only Dhuhr on 21 March differed by two minutes.</p><p><a href="https://dki.kemenag.go.id/storage/files/Jadwal%20Imsakiyah%202026%20%281%29.pdf#page=1">DKI Jakarta official Ramadan calendar</a> · <a href="https://dki.kemenag.go.id/berita/pemerintah-tetapkan-1-ramadan-1447-h-jatuh-pada-19-februari-2026-0pIkk">Start date</a></p><p>All 180 times from 19 February to 20 March 2026 match the archive exactly. The other 335 days rely on the archive alone. We count each day once.</p><p>Fajr is the start of the dawn prayer. The separate imsak field is ten minutes earlier and is excluded.</p><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Event</th><th scope="col">Compared</th><th scope="col">Exact</th><th scope="col">±1</th><th scope="col">±2</th><th scope="col">Earlier</th><th scope="col">Later</th><th scope="col">Mean |Δ|</th><th scope="col">Max |Δ|</th></tr></thead><tbody><tr><th scope="row">Fajr</th><td>365</td><td>97.81%</td><td>100%</td><td>100%</td><td>0</td><td>8</td><td>0.02</td><td>1</td></tr><tr><th scope="row">Sunrise</th><td>365</td><td>25.48%</td><td>100%</td><td>100%</td><td>0</td><td>272</td><td>0.75</td><td>1</td></tr><tr><th scope="row">Dhuhr</th><td>365</td><td>1.37%</td><td>99.73%</td><td>100%</td><td>360</td><td>0</td><td>0.99</td><td>2</td></tr><tr><th scope="row">Asr</th><td>365</td><td>86.03%</td><td>100%</td><td>100%</td><td>17</td><td>34</td><td>0.14</td><td>1</td></tr><tr><th scope="row">Maghrib</th><td>365</td><td>30.41%</td><td>100%</td><td>100%</td><td>254</td><td>0</td><td>0.70</td><td>1</td></tr><tr><th scope="row">Isha</th><td>365</td><td>97.81%</td><td>100%</td><td>100%</td><td>1</td><td>7</td><td>0.02</td><td>1</td></tr><tr><th scope="row">Total</th><td>2,190</td><td>56.48%</td><td>99.95%</td><td>100%</td><td>632</td><td>321</td><td>0.44</td><td>2</td></tr></tbody></table></div><p>Earlier and later count AzanAir readings relative to the reference. A dash means no comparable reading.</p><details><summary>Calculation coordinates and time zones</summary><ul><li>Jakarta · -6.1751, 106.8272 · Asia/Jakarta</li></ul></details><h3>Regional check · 99% target</h3><p>Count each available clock once, including exact matches and differences of one minute either way. A complete day requires six matches out of six published clocks. A sample cannot certify an entire region.</p><p><a href="../research.html?lang=en#methods">Research · results by prayer and region →</a></p><p>The only miss was Jakarta Dhuhr on 21 March 2026, two minutes early. We retained the general rule.</p><p>±1 · 2,189/2,190 (99.95%). Required 2,169. All six within tolerance 364/365.</p><p>PyEphem 4.2.1 using the same angles, allowances and points, excluding estimates · 2,190/2,190 (±1). </p><p><a href="https://aladhan.com/calculation-methods">AlAdhan 20</a> · 2027 · 50/2,190 (±1). One point, software comparison only.</p><p>On dates when Asr differed by more than a minute from AlAdhan, AzanAir agreed with the independent shadow calculation using AzanAir’s margins and rounding · 315/315 (±1).</p><p>Default regression checks · 8,490 × 5 + 578 × 365 (2027, |φ| ≥ 55°). Changed results 0. Unresolved 0.</p><p><a href="../calendar/review/shadow.json">Shadow check</a> · <a href="https://rhodesmill.org/pyephem/">PyEphem</a> · <a href="../calendar/review/kemenag.json">JSON</a> · <a href="../calendar/review/implementation.json">AlAdhan JSON</a> · <a href="../calendar/review/stress.json">Regression JSON</a></p><p class="note">±1 and ±2 include exact matches. Mean and maximum absolute differences use minutes on the local clock. Each observation counts once.</p><p class="calendar-advice">If unsure, check the official timetable for your location or ask your local religious authority.</p><a href="../calendar/kemenag.csv">Download counts (CSV)</a> · <a href="../accuracy.html?lang=en#calendars">All methods</a></section><section class="panel calendar-panel" lang="tr"><h2>Vakit bazında karşılaştırma</h2><p><strong>Aktarılan takvim veya yazılım</strong> · Cakarta · 1 Oca 2026 – 31 Ara 2026 · 365 konum-gün</p><p>Kurum veya sağlayıcı · <a href="https://bimasislam.kemenag.go.id/">Kemenag · Bimas Islam</a> &nbsp; Resmî takvim · <a href="https://simbi.kemenag.go.id/jadwal-sholat">Kemenag · Jadwal Sholat</a></p><p>Test verisi arşivi · <a href="https://github.com/batoulapps/adhan-testdata/blob/9d68d1ae5b7f57a2648fb631801146b8a60c40c7/Times/Jakarta-Indonesia.json">Batoul Apps · Jakarta-Indonesia.json</a></p><p>Bakanlığın sitesinde DKI Jakarta, Kota Jakarta ve 2026’yı seçin. Bakanlığın aylık yanıtlarından aktarılan saatleri 6,1751° güney, 106,8272° doğu noktasında sınadık. İhtiyat paylarını da aynı tarihlerle değerlendirdik. Yalnızca 21 Mart’ta öğle iki dakika farklı çıktı.</p><p><a href="https://dki.kemenag.go.id/storage/files/Jadwal%20Imsakiyah%202026%20%281%29.pdf#page=1">Cakarta resmî Ramazan takvimi</a> · <a href="https://dki.kemenag.go.id/berita/pemerintah-tetapkan-1-ramadan-1447-h-jatuh-pada-19-februari-2026-0pIkk">Başlangıç tarihi</a></p><p>19 Şubat–20 Mart 2026 arasındaki 180 vaktin tamamı arşivle birebir aynı. Kalan 335 gün için yalnızca arşivi kullandık. Her günü bir kez saydık.</p><p>Sabah satırında namazın başlangıcı olan fajr değerini kullandık. On dakika önceki ayrı imsak değerini karşılaştırmaya katmadık.</p><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Vakit</th><th scope="col">Ölçüm</th><th scope="col">Birebir</th><th scope="col">±1</th><th scope="col">±2</th><th scope="col">Erken</th><th scope="col">Geç</th><th scope="col">Ort. |Δ|</th><th scope="col">En büyük |Δ|</th></tr></thead><tbody><tr><th scope="row">Sabah (Fajr)</th><td>365</td><td>97,81%</td><td>100%</td><td>100%</td><td>0</td><td>8</td><td>0,02</td><td>1</td></tr><tr><th scope="row">Güneş</th><td>365</td><td>25,48%</td><td>100%</td><td>100%</td><td>0</td><td>272</td><td>0,75</td><td>1</td></tr><tr><th scope="row">Öğle</th><td>365</td><td>1,37%</td><td>99,73%</td><td>100%</td><td>360</td><td>0</td><td>0,99</td><td>2</td></tr><tr><th scope="row">İkindi</th><td>365</td><td>86,03%</td><td>100%</td><td>100%</td><td>17</td><td>34</td><td>0,14</td><td>1</td></tr><tr><th scope="row">Akşam</th><td>365</td><td>30,41%</td><td>100%</td><td>100%</td><td>254</td><td>0</td><td>0,70</td><td>1</td></tr><tr><th scope="row">Yatsı</th><td>365</td><td>97,81%</td><td>100%</td><td>100%</td><td>1</td><td>7</td><td>0,02</td><td>1</td></tr><tr><th scope="row">Toplam</th><td>2.190</td><td>56,48%</td><td>99,95%</td><td>100%</td><td>632</td><td>321</td><td>0,44</td><td>2</td></tr></tbody></table></div><p>Erken ve geç sütunları AzanAir’in referanstan önce ve sonra verdiği vakitleri sayar. Çizgi, karşılaştırılabilir veri olmadığını gösterir.</p><details><summary>Hesaplama koordinatları ve saat dilimleri</summary><ul><li>Jakarta · -6.1751, 106.8272 · Asia/Jakarta</li></ul></details><h3>Bölgesel kontrol · %99 hedefi</h3><p>Birebir tutan ve en fazla bir dakika erken veya geç olan her vakti bir kez sayıyoruz. Tam gün başarısı için yayımlanan altı vaktin altısı da sınırda kalmalı. Örneklem bütün bölgeyi doğrulamaz.</p><p><a href="../research.html?lang=tr#methods">Araştırma · vakit ve bölge sonuçları →</a></p><p>Tek fark 21 Mart 2026 Cakarta öğle vaktinde iki dakika erken sonuçtu. Genel kuralı koruduk.</p><p>±1 · 2.189/2.190 (99,95%). Gereken 2.169. Altı vakti de tutan günler 364/365.</p><p>Aynı açılar, paylar ve noktalarda takdirler hariç PyEphem 4.2.1 kontrolü · 2.190/2.190 (±1). </p><p><a href="https://aladhan.com/calculation-methods">AlAdhan 20</a> · 2027 · 50/2.190 (±1). Tek noktada yazılım karşılaştırması.</p><p>AlAdhan ile ikindide bir dakikadan fazla fark olan günlerde AzanAir’in pay ve yuvarlama kurallarıyla bağımsız gölge hesabına uyumu · 315/315 (±1).</p><p>Varsayılanların regresyon kontrolü · 8.490 × 5 + 578 × 365 (2027, |φ| ≥ 55°). Değişen sonuç 0. Sonuç alınamayan 0.</p><p><a href="../calendar/review/shadow.json">Gölge kontrolü</a> · <a href="https://rhodesmill.org/pyephem/">PyEphem</a> · <a href="../calendar/review/kemenag.json">JSON</a> · <a href="../calendar/review/implementation.json">AlAdhan JSON</a> · <a href="../calendar/review/stress.json">Regresyon JSON</a></p><p class="note">±1 ve ±2 dakika birebir eşleşmeleri içerir. Ortalama ve en büyük mutlak fark yerel saate göre dakika cinsindendir. Her ölçüm bir kez sayılır.</p><p class="calendar-advice">Emin değilseniz bulunduğunuz yerin resmî namaz vakitlerini kontrol edin veya yerel dinî kuruma danışın.</p><a href="../calendar/kemenag.csv">Sayıları indir (CSV)</a> · <a href="../accuracy.html?lang=tr#calendars">Tüm yöntemler</a></section></div><div id="study"><article lang="en" class="study-paper" aria-labelledby="en-title">
+    <div class="study-meta">AzanAir · Technical study · v0.5.0 · Not peer reviewed</div>
+    <h2 id="en-title">Kemenag Indonesia · Origins and use of the calculation method</h2>
+    <div class="origin">
+    <section><h3><span>01</span> Who set the rule?</h3><p>Indonesia’s Ministry of Religious Affairs says its astronomy team agreed on 20° for Fajr in the national timetable. Ardliansyah documents 18° for Isha. The original decision on the evening angle remains unclear. <a class="cite" href="#en-ref-1">[1]</a> <a class="cite" href="#en-ref-2">[2]</a> <a class="cite" href="#en-ref-4">[4]</a></p></section>
+    <section><h3><span>02</span> Why these values?</h3><p>The ministry looked for a band of light spreading across the eastern horizon and growing brighter. Its observers repeatedly saw this sign at 19° to 20° below the horizon. For Isha, the astrolabe method uses the western twilight line at 18°. <a class="cite" href="#en-ref-2">[2]</a> <a class="cite" href="#en-ref-4">[4]</a> <a class="cite" href="#en-ref-7">[7]</a></p></section>
+    <section><h3><span>03</span> Where does it apply?</h3><p>The ministry sought a common timetable for Indonesia. Even within the country, the Medan study reported dawn at 11° to 14°. Applying the Indonesian criterion abroad calls for checking local observations. <a class="cite" href="#en-ref-3">[3]</a> <a class="cite" href="#en-ref-4">[4]</a> <a class="cite" href="#en-ref-6">[6]</a></p></section>
+    </div>
+    <h3><span>04</span> What the sources establish</h3>
+    <p>The ministry cited dawn observations in Labuan Bajo and Banyuwangi when explaining why it used 20° below the horizon for Fajr. AzanAir uses that morning angle. The statement addresses Fajr alone. <a class="cite" href="#en-ref-1">[1]</a></p>
+<p>On page 15, Ardliansyah uses the astrolabe’s 18° twilight line for Isha. For Fajr he describes the 20° convention common in Indonesia and subtracts eight minutes from the instrument’s morning reading at 18°. <a class="cite" href="#en-ref-2">[2]</a></p>
+<p>Using sky brightness measurements from Medan in 2017–2023, the authors identified true dawn when the Sun was 11° to 14° below the horizon. That is later than AzanAir’s 20° crossing, and the study covers one city. <a class="cite" href="#en-ref-3">[3]</a></p>
+<p>The ministry reports repeated sightings of horizontal dawn light at solar depressions of 19° to 20° at several sites. It also acknowledges that other researchers report different angles. <a class="cite" href="#en-ref-4">[4]</a></p>
+<p>Swift revision 057c9d1 uses a 1° evening depression and distinct minute adjustments. AzanAir uses the 50′ sunset and applies the handbook’s two-minute prayer margin. <a class="cite" href="#en-ref-5">[5]</a></p>
+<p>We compared all six times for 365 days in 2026 at 6.1751° S, 106.8272° E. Of 2,190 values, 2,189 were within one minute of the transcribed Kemenag timetable. Dhuhr on 21 March was two minutes early. <a class="cite" href="#en-ref-6">[6]</a></p>
+<p>Section C.5 rounds prayer times up and adds two minutes. Sunrise is rounded down and moved two minutes earlier. AzanAir adopts these margins. The handbook also models horizon dip, while the profile keeps fixed 20° and 18° angles at zero observer height. <a class="cite" href="#en-ref-7">[7]</a></p>
+    <h3><span>05</span> Calculation and results</h3>
+    <p>The nominal morning threshold is 20° below the horizon. The nominal evening threshold is 18° below the horizon. <a href="https://github.com/AzanAir/prayer-times/blob/v0.5.0/src/methods.ts">Profile definition ↗</a></p>
+    <p>We compared Jakarta with Oslo to see how changing the location affects this profile. These are test coordinates, not recommendations for either city.</p>
+    <p>We evaluated 365 local dates per point, January 1 through December 31, 2027. We subtracted rounded UTC minutes before converting the intervals to ranges. Each row gives the minimum and maximum across the year.</p>
+    <ul><li>Jakarta · 6.182283° S, 106.839426° E · Asia/Jakarta · ID</li><li>Oslo · 59.912453° N, 10.768211° E · Europe/Oslo · NO</li></ul>
+    <p>Here Fajr denotes the morning prayer. The separate imsak reminder precedes it by ten minutes and is excluded from the table. </p>
+    <p><code>calculatePrayerEvents</code> · kemenag · standard · ramadanNight = false · <a href="../methods/index.html?lang=en#study">Shared protocol and solar geometry</a></p>
+    <details><summary>Reproduce the daily intervals in JavaScript</summary><pre><code>import { calculatePrayerEvents } from "@azanair/prayer-times";
+
+for (const point of [
+  {
+    "latitude": -6.182283,
+    "longitude": 106.839426,
+    "timezone": "Asia/Jakarta",
+    "countryCode": "ID"
+  },
+  {
+    "latitude": 59.912453,
+    "longitude": 10.768211,
+    "timezone": "Europe/Oslo",
+    "countryCode": "NO"
+  }
+]) {
+  for (let d = 1; d &lt;= 365; d++) {
+    const date = new Date(Date.UTC(2027, 0, d)).toISOString().slice(0, 10);
+    const e = calculatePrayerEvents({
+      ...point, date,
+      method: "kemenag", madhab: "standard", ramadanNight: false
+    });
+    console.log(date, point.timezone,
+      e.sunrise.utcMinute - e.fajr.utcMinute,
+      e.isha.utcMinute - e.maghrib.utcMinute,
+      e.isha.dayOffset);
+  }
+}</code></pre></details>
+    <table><caption>Intervals in minutes and number of days with Isha after midnight</caption>
+    <thead><tr><th scope="col">City</th><th scope="col">Fajr to sunrise</th><th scope="col">Maghrib to Isha</th><th scope="col">Next day</th></tr></thead>
+    <tbody><tr><th scope="row">Jakarta</th><td>72–81</td><td>69–77</td><td>0</td></tr><tr><th scope="row">Oslo</th><td>98–198</td><td>93–178</td><td>72</td></tr></tbody></table>
+    <p>The library marked Fajr or Isha as estimated on 0 days in Jakarta and 149 days in Oslo.</p>
+    <a class="dataset" download href="../studies/kemenag.csv">Download the 730 daily calculations · CSV ↓</a>
+    <h3><span>06</span> Discussion and limitations</h3>
+    <p>AzanAir calculates Fajr at 20° and Isha at 18° below the horizon. It uses the morning angle directly, so the eight-minute correction in the astrolabe example would count the difference twice. The Medan measurements concern dawn alone. The separate imsak field remains an AzanAir reminder ten minutes before the adjusted Fajr. One city cannot establish nationwide agreement. <a class="cite" href="#en-ref-1">[1]</a> <a class="cite" href="#en-ref-2">[2]</a> <a class="cite" href="#en-ref-4">[4]</a> <a class="cite" href="#en-ref-7">[7]</a> <a class="cite" href="#en-ref-3">[3]</a> <a class="cite" href="#en-ref-6">[6]</a></p>
+    <p>These two locations illustrate the model’s response to latitude and season. They cannot establish local religious practice or the accuracy of an observed dawn. The literature selection is a narrative review and may omit unpublished decisions or studies in other languages.</p>
+    <h3><span>07</span> References</h3>
+    <ol class="study-refs"><li id="en-ref-1"><small>Institution</small> <bdi>Kementerian Agama Republik Indonesia</bdi> (2020). <a href="https://sulteng.kemenag.go.id/berita/66jl/kriteria-waktu-subuh-20-derajat-benar-secara-fikih-dan-sains"><bdi>Kriteria Waktu Subuh -20 Derajat Benar Secara Fikih dan Sains</bdi></a></li>
+<li id="en-ref-2"><small>Research</small> <bdi>Moelki Fahmi Ardliansyah</bdi> (2015). <a href="https://jurnalbimasislam.kemenag.go.id/index.php/jbi/article/download/166/114#page=15"><bdi>Kajian Perangkat Hisab Rukyat Nusantara (Rubu’ Mujayyab dan Astrolabe dalam Hisab Awal Waktu Salat)</bdi></a></li>
+<li id="en-ref-3"><small>Research</small> <bdi>Marataon Ritonga, Arwin Juli Rakhmadi, Hariyadi Putraga, Muhammad Hidayat, Abu Yazid Raisal</bdi> (2025). <a href="https://jurnal.umsu.ac.id/index.php/insis/article/view/23372"><bdi>Identifying the Shadiq Dawn Appearance Using the Sky Quality Meter in Medan City from 2017-2023</bdi></a></li>
+<li id="en-ref-4"><small>Institution</small> <bdi>Ditjen Bimas Islam · Kementerian Agama Republik Indonesia</bdi> (2025). <a href="https://bimasislam.kemenag.go.id/artikel/kemenag-jelaskan-fakta-ilmiah-dan-fikih-di-balik-penetapan-waktu-subuh-indonesia"><bdi>Kemenag Jelaskan Fakta Ilmiah dan Fikih di Balik Penetapan Waktu Subuh Indonesia</bdi></a></li>
+<li id="en-ref-5"><small>Technical source</small> <bdi>Batoul Apps</bdi> (2026). <a href="https://github.com/batoulapps/Adhan/blob/3636315555304e133e0c7d110974f2a4156284a3/References/Decisions.md"><bdi>Southeast Asian calculation methods · Swift 057c9d1</bdi></a></li>
+<li id="en-ref-6"><small>Technical source</small> <bdi>Batoul Apps</bdi> (2026). <a href="https://github.com/batoulapps/Adhan/blob/3636315555304e133e0c7d110974f2a4156284a3/References/Indonesia/README.md"><bdi>Jakarta · 2026</bdi></a></li>
+<li id="en-ref-7"><small>Institution</small> <bdi>Kementerian Agama Republik Indonesia</bdi> (2013). <a href="https://simbi.kemenag.go.id/eliterasi/storage/perpustakaan/slims/repository/03f85417caf65e123a2d5f552fdd0102.pdf#page=92"><bdi>Buku Saku Hisab Rukyat · pp. 82–84</bdi></a></li></ol>
+    <p class="study-meta">Suggested citation · AzanAir. Kemenag Indonesia. Technical study, v0.5.0. <a href="https://docs.azanair.com/methods/kemenag?lang=en#study">Article link</a></p>
+  </article>
+<article lang="tr" class="study-paper" aria-labelledby="tr-title">
+    <div class="study-meta">AzanAir · Teknik inceleme · v0.5.0 · Hakem değerlendirmesinden geçmedi</div>
+    <h2 id="tr-title">Endonezya · Yöntemin kökeni ve kullanım alanı</h2>
+    <div class="origin">
+    <section><h3><span>01</span> Kuralı kim belirledi?</h3><p>Endonezya Din İşleri Bakanlığı, astronomi ekibinin ülke takviminde sabah için 20° üzerinde uzlaştığını bildiriyor. Ardliansyah yatsı için 18° kullanıldığını gösteriyor. Yatsı açısını ilk kimin belirlediği belirsiz. <a class="cite" href="#tr-ref-1">[1]</a> <a class="cite" href="#tr-ref-2">[2]</a> <a class="cite" href="#tr-ref-4">[4]</a></p></section>
+    <section><h3><span>02</span> Bu değerler neden seçildi?</h3><p>Bakanlık doğu ufkunda yatay olarak yayılan ve giderek parlaklaşan aydınlığı esas aldı. Gözlemcileri bu belirtiyi Güneş ufkun 19° ila 20° altındayken birçok kez gördü. Usturlapla yatsı hesabında ise batıdaki 18° alacakaranlık çizgisi kullanılıyor. <a class="cite" href="#tr-ref-2">[2]</a> <a class="cite" href="#tr-ref-4">[4]</a> <a class="cite" href="#tr-ref-7">[7]</a></p></section>
+    <section><h3><span>03</span> Nerede uygulanabilir?</h3><p>Bakanlık Endonezya için ortak bir takvim oluşturmayı amaçladı. Ülke içinde bile Medan araştırması tanın 11° ila 14° arasında belirdiğini bildiriyor. Bu ölçütü başka bir ülkede kullanırken yerel gözlemlerle karşılaştırmak gerekir. <a class="cite" href="#tr-ref-3">[3]</a> <a class="cite" href="#tr-ref-4">[4]</a> <a class="cite" href="#tr-ref-6">[6]</a></p></section>
+    </div>
+    <h3><span>04</span> Kaynaklar neyi doğruluyor?</h3>
+    <p>Endonezya Din İşleri Bakanlığı, sabah namazı için Güneş’in ufkun 20° altında olduğu anı esas almasını Labuan Bajo ve Banyuwangi’deki fecir gözlemlerine dayandırıyor. AzanAir de sabah vakti için aynı açıyı kullanıyor. Açıklama yalnızca sabah namazını ele alıyor. <a class="cite" href="#tr-ref-1">[1]</a></p>
+<p>Ardliansyah, 15. sayfada yatsı için usturlabın 18° alacakaranlık çizgisini kullanıyor. Sabah vakti için Endonezya’da yaygın olan 20° ölçütünü açıklıyor ve aletin 18° çizgisinde okunan sabah saatinden sekiz dakika çıkarıyor. <a class="cite" href="#tr-ref-2">[2]</a></p>
+<p>Araştırmacılar, Medan’da 2017–2023 yıllarında ölçülen gökyüzü parlaklığına göre fecr-i sadıkın Güneş ufkun 11° ila 14° altındayken belirdiğini bildiriyor. Bu, AzanAir’in esas aldığı 20° eşiğinden daha geç bir ana karşılık geliyor. Çalışma tek bir şehri kapsıyor. <a class="cite" href="#tr-ref-3">[3]</a></p>
+<p>Bakanlık, birkaç noktada Güneş ufkun 19° ila 20° altındayken yatay tan aydınlığının tekrar tekrar görüldüğünü belirtiyor. Başka araştırmacıların farklı açılar bildirdiğini de aktarıyor. <a class="cite" href="#tr-ref-4">[4]</a></p>
+<p>Swift’in 057c9d1 sürümü akşam için 1° ve vakte göre değişen dakika düzeltmeleri kullanıyor. AzanAir gün batımında 50′ değerini ve kılavuzdaki iki dakikalık ihtiyatı uyguluyor. <a class="cite" href="#tr-ref-5">[5]</a></p>
+<p>2026’da 6,1751° güney, 106,8272° doğu noktasında 365 gün boyunca altı vakti karşılaştırdık. 2.190 vaktin 2.189’u aktarılan Kemenag takviminden en fazla bir dakika saptı. 21 Mart’ta öğle iki dakika erken çıktı. <a class="cite" href="#tr-ref-6">[6]</a></p>
+<p>C.5 bölümünde namaz vakitleri yukarı yuvarlanıp iki dakika ekleniyor. Doğuş aşağı yuvarlanıp iki dakika geri alınıyor. AzanAir bu ihtiyat kuralını uyguluyor. Kitap ufuk alçalmasını da hesaba katıyor. Profil ise gözlemci yüksekliğini sıfır alıp 20° ve 18° açılarını koruyor. <a class="cite" href="#tr-ref-7">[7]</a></p>
+    <h3><span>05</span> Hesaplama ve bulgular</h3>
+    <p>Sabah için temel eşik ufkun 20° altındadır. Yatsı için temel eşik ufkun 18° altındadır. <a href="https://github.com/AzanAir/prayer-times/blob/v0.5.0/src/methods.ts">Profil tanımı ↗</a></p>
+    <p>Cakarta ve Oslo örneklerinde aynı yöntemin konuma göre nasıl değiştiğini inceledik. Bu noktaları hesaplamayı sınamak için seçtik. Deney iki şehir için de yöntem önerisi anlamına gelmiyor.</p>
+    <p>Her noktada 1 Ocak–31 Aralık 2027 arasındaki 365 yerel günü hesapladık. Yuvarlanmış UTC dakikalarının farklarını aldık. Her satırda yılın en kısa ve en uzun süreleri yer alıyor.</p>
+    <ul><li>Cakarta · 6.182283° S, 106.839426° E · Asia/Jakarta · ID</li><li>Oslo · 59.912453° N, 10.768211° E · Europe/Oslo · NO</li></ul>
+    <p>Burada sabah vaktini fajr alanından aldık. On dakika önceki imsak hatırlatmasını tabloya katmadık. </p>
+    <p><code>calculatePrayerEvents</code> · kemenag · standard · ramadanNight = false · <a href="../methods/index.html?lang=tr#study">Ortak deney düzeni ve Güneş geometrisi</a></p>
+    <details><summary>Günlük süreleri JavaScript ile yeniden hesapla</summary><pre><code>import { calculatePrayerEvents } from "@azanair/prayer-times";
+
+for (const point of [
+  {
+    "latitude": -6.182283,
+    "longitude": 106.839426,
+    "timezone": "Asia/Jakarta",
+    "countryCode": "ID"
+  },
+  {
+    "latitude": 59.912453,
+    "longitude": 10.768211,
+    "timezone": "Europe/Oslo",
+    "countryCode": "NO"
+  }
+]) {
+  for (let d = 1; d &lt;= 365; d++) {
+    const date = new Date(Date.UTC(2027, 0, d)).toISOString().slice(0, 10);
+    const e = calculatePrayerEvents({
+      ...point, date,
+      method: "kemenag", madhab: "standard", ramadanNight: false
+    });
+    console.log(date, point.timezone,
+      e.sunrise.utcMinute - e.fajr.utcMinute,
+      e.isha.utcMinute - e.maghrib.utcMinute,
+      e.isha.dayOffset);
+  }
+}</code></pre></details>
+    <table><caption>Dakika cinsinden süreler ve yatsının ertesi güne geçtiği gün sayısı</caption>
+    <thead><tr><th scope="col">Şehir</th><th scope="col">Sabah – doğuş</th><th scope="col">Akşam – yatsı</th><th scope="col">Ertesi gün</th></tr></thead>
+    <tbody><tr><th scope="row">Cakarta</th><td>72–81</td><td>69–77</td><td>0</td></tr><tr><th scope="row">Oslo</th><td>98–198</td><td>93–178</td><td>72</td></tr></tbody></table>
+    <p>Sabah veya yatsının tahmin olarak işaretlendiği gün sayısı Cakarta için 0, Oslo için 149 oldu.</p>
+    <a class="dataset" download href="../studies/kemenag.csv">730 günlük hesaplamayı indir · CSV ↓</a>
+    <h3><span>06</span> Tartışma ve sınırlılıklar</h3>
+    <p>AzanAir sabah vaktini Güneş ufkun 20° altındayken, yatsıyı 18° altındayken hesaplar. Sabah hesabında doğrudan 20° kullanıldığı için usturlap örneğindeki sekiz dakikayı bir kez daha çıkarmak aynı farkı iki kez hesaba katmak olur. Medan’daki ölçümler yalnızca tan vaktini kapsıyor. Ayrı imsak alanı, düzeltilmiş sabah vaktinden on dakika önceki AzanAir hatırlatmasıdır. Tek şehirden ülke geneli için uyum sonucu çıkarılamaz. <a class="cite" href="#tr-ref-1">[1]</a> <a class="cite" href="#tr-ref-2">[2]</a> <a class="cite" href="#tr-ref-4">[4]</a> <a class="cite" href="#tr-ref-7">[7]</a> <a class="cite" href="#tr-ref-3">[3]</a> <a class="cite" href="#tr-ref-6">[6]</a></p>
+    <p>Bu iki konum modelin enlem ve mevsime verdiği yanıtı gösterir. Yerel dinî uygulamayı ya da gözlenen fecrin doğruluğunu tek başına belirleyemez. Kaynakları anlatı derlemesi biçiminde seçtik. Yayımlanmamış kararlar ve başka dillerdeki çalışmalar eksik kalabilir.</p>
+    <h3><span>07</span> Kaynakça</h3>
+    <ol class="study-refs"><li id="tr-ref-1"><small>Kurum</small> <bdi>Kementerian Agama Republik Indonesia</bdi> (2020). <a href="https://sulteng.kemenag.go.id/berita/66jl/kriteria-waktu-subuh-20-derajat-benar-secara-fikih-dan-sains"><bdi>Kriteria Waktu Subuh -20 Derajat Benar Secara Fikih dan Sains</bdi></a></li>
+<li id="tr-ref-2"><small>Araştırma</small> <bdi>Moelki Fahmi Ardliansyah</bdi> (2015). <a href="https://jurnalbimasislam.kemenag.go.id/index.php/jbi/article/download/166/114#page=15"><bdi>Kajian Perangkat Hisab Rukyat Nusantara (Rubu’ Mujayyab dan Astrolabe dalam Hisab Awal Waktu Salat)</bdi></a></li>
+<li id="tr-ref-3"><small>Araştırma</small> <bdi>Marataon Ritonga, Arwin Juli Rakhmadi, Hariyadi Putraga, Muhammad Hidayat, Abu Yazid Raisal</bdi> (2025). <a href="https://jurnal.umsu.ac.id/index.php/insis/article/view/23372"><bdi>Identifying the Shadiq Dawn Appearance Using the Sky Quality Meter in Medan City from 2017-2023</bdi></a></li>
+<li id="tr-ref-4"><small>Kurum</small> <bdi>Ditjen Bimas Islam · Kementerian Agama Republik Indonesia</bdi> (2025). <a href="https://bimasislam.kemenag.go.id/artikel/kemenag-jelaskan-fakta-ilmiah-dan-fikih-di-balik-penetapan-waktu-subuh-indonesia"><bdi>Kemenag Jelaskan Fakta Ilmiah dan Fikih di Balik Penetapan Waktu Subuh Indonesia</bdi></a></li>
+<li id="tr-ref-5"><small>Teknik kaynak</small> <bdi>Batoul Apps</bdi> (2026). <a href="https://github.com/batoulapps/Adhan/blob/3636315555304e133e0c7d110974f2a4156284a3/References/Decisions.md"><bdi>Southeast Asian calculation methods · Swift 057c9d1</bdi></a></li>
+<li id="tr-ref-6"><small>Teknik kaynak</small> <bdi>Batoul Apps</bdi> (2026). <a href="https://github.com/batoulapps/Adhan/blob/3636315555304e133e0c7d110974f2a4156284a3/References/Indonesia/README.md"><bdi>Jakarta · 2026</bdi></a></li>
+<li id="tr-ref-7"><small>Kurum</small> <bdi>Kementerian Agama Republik Indonesia</bdi> (2013). <a href="https://simbi.kemenag.go.id/eliterasi/storage/perpustakaan/slims/repository/03f85417caf65e123a2d5f552fdd0102.pdf#page=92"><bdi>Buku Saku Hisab Rukyat · pp. 82–84</bdi></a></li></ol>
+    <p class="study-meta">Önerilen atıf · AzanAir. Endonezya. Teknik inceleme, v0.5.0. <a href="https://docs.azanair.com/methods/kemenag?lang=tr#study">Makale bağlantısı</a></p>
+  </article></div><!-- end study -->
   <footer>AzanAir &nbsp; / &nbsp; <a href="https://github.com/AzanAir/prayer-times">@azanair/prayer-times</a> &nbsp; · &nbsp; MIT</footer>
 </body>
 </html>

@@ -1,0 +1,173 @@
+{
+  "full": {
+    "days": 18993,
+    "direct": 14315,
+    "absent": 4670,
+    "uncertain": 15,
+    "withheld": 7,
+    "spurious": 0,
+    "missed": 0,
+    "matched": [
+      14308,
+      14308,
+      14308
+    ],
+    "gain": [
+      2284,
+      2095,
+      2048
+    ],
+    "loss": [
+      0,
+      0,
+      0
+    ],
+    "maxSeconds": 45
+  },
+  "changed": {
+    "days": 836,
+    "direct": 800,
+    "absent": 32,
+    "uncertain": 8,
+    "withheld": 4,
+    "spurious": 0,
+    "missed": 0,
+    "matched": [
+      796,
+      796,
+      796
+    ],
+    "gain": [
+      176,
+      32,
+      12
+    ],
+    "loss": [
+      0,
+      0,
+      0
+    ],
+    "maxSeconds": 45
+  },
+  "byYear": {
+    "2025": {
+      "days": 224,
+      "direct": 214,
+      "absent": 9,
+      "uncertain": 1,
+      "withheld": 0,
+      "spurious": 0,
+      "missed": 0,
+      "matched": [
+        214,
+        214,
+        214
+      ],
+      "gain": [
+        52,
+        7,
+        4
+      ],
+      "loss": [
+        0,
+        0,
+        0
+      ],
+      "maxSeconds": 32
+    },
+    "2026": {
+      "days": 231,
+      "direct": 222,
+      "absent": 8,
+      "uncertain": 4,
+      "withheld": 3,
+      "spurious": 0,
+      "missed": 0,
+      "matched": [
+        219,
+        219,
+        219
+      ],
+      "gain": [
+        44,
+        7,
+        3
+      ],
+      "loss": [
+        0,
+        0,
+        0
+      ],
+      "maxSeconds": 34
+    },
+    "2027": {
+      "days": 160,
+      "direct": 152,
+      "absent": 8,
+      "uncertain": 1,
+      "withheld": 1,
+      "spurious": 0,
+      "missed": 0,
+      "matched": [
+        151,
+        151,
+        151
+      ],
+      "gain": [
+        32,
+        6,
+        2
+      ],
+      "loss": [
+        0,
+        0,
+        0
+      ],
+      "maxSeconds": 32
+    },
+    "2028": {
+      "days": 221,
+      "direct": 212,
+      "absent": 7,
+      "uncertain": 2,
+      "withheld": 0,
+      "spurious": 0,
+      "missed": 0,
+      "matched": [
+        212,
+        212,
+        212
+      ],
+      "gain": [
+        48,
+        12,
+        3
+      ],
+      "loss": [
+        0,
+        0,
+        0
+      ],
+      "maxSeconds": 45
+    }
+  },
+  "calendar": {
+    "all": 365,
+    "estimate": [
+      365,
+      365,
+      365
+    ],
+    "available": 320,
+    "solar": [
+      277,
+      283,
+      285
+    ],
+    "lost": [
+      43,
+      37,
+      35
+    ]
+  }
+}

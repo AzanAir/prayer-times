@@ -1,0 +1,47 @@
+{
+  "years": {
+    "2025": {
+      "locations": 3060,
+      "days": 1116900,
+      "affected": 7,
+      "changed": 224,
+      "unresolved": 0,
+      "overlap": 0,
+      "minGap": 159
+    },
+    "2026": {
+      "locations": 3060,
+      "days": 1116900,
+      "affected": 7,
+      "changed": 231,
+      "unresolved": 0,
+      "overlap": 0,
+      "minGap": 156
+    },
+    "2027": {
+      "locations": 3060,
+      "days": 1116900,
+      "affected": 5,
+      "changed": 160,
+      "unresolved": 0,
+      "overlap": 0,
+      "minGap": 153
+    },
+    "2028": {
+      "locations": 3060,
+      "days": 1119960,
+      "affected": 7,
+      "changed": 221,
+      "unresolved": 0,
+      "overlap": 0,
+      "minGap": 167
+    }
+  },
+  "archive": {
+    "locations": 750,
+    "days": 273587,
+    "changed": 39,
+    "won": 38,
+    "lost": 0
+  }
+}

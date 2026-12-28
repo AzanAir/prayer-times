@@ -1,0 +1,122 @@
+[
+  {
+    "year": "2024",
+    "key": "dual",
+    "checked": 366,
+    "observed": 184,
+    "prior": [
+      43,
+      174
+    ],
+    "current": [
+      43,
+      174
+    ],
+    "max": 59.991,
+    "lost": 0,
+    "exactLost": 0,
+    "moved": 0,
+    "unseen": 1,
+    "ceiling": 174
+  },
+  {
+    "year": "2024",
+    "key": "evening",
+    "checked": 366,
+    "observed": 184,
+    "prior": [
+      43,
+      174
+    ],
+    "current": [
+      43,
+      174
+    ],
+    "max": 59.991,
+    "lost": 0,
+    "exactLost": 0,
+    "moved": 0,
+    "unseen": 9,
+    "ceiling": 174
+  },
+  {
+    "year": "2025",
+    "key": "dual",
+    "checked": 365,
+    "observed": 304,
+    "prior": [
+      93,
+      304
+    ],
+    "current": [
+      93,
+      304
+    ],
+    "max": 59.641,
+    "lost": 0,
+    "exactLost": 0,
+    "moved": 0,
+    "unseen": 0,
+    "ceiling": 304
+  },
+  {
+    "year": "2025",
+    "key": "evening",
+    "checked": 365,
+    "observed": 304,
+    "prior": [
+      93,
+      304
+    ],
+    "current": [
+      110,
+      304
+    ],
+    "max": 59.641,
+    "lost": 0,
+    "exactLost": 0,
+    "moved": 17,
+    "unseen": 0,
+    "ceiling": 304
+  },
+  {
+    "year": "2026",
+    "key": "dual",
+    "checked": 365,
+    "observed": 365,
+    "prior": [
+      124,
+      301
+    ],
+    "current": [
+      124,
+      303
+    ],
+    "max": 59.92,
+    "lost": 0,
+    "exactLost": 0,
+    "moved": 2,
+    "unseen": 0,
+    "ceiling": 303
+  },
+  {
+    "year": "2026",
+    "key": "evening",
+    "checked": 365,
+    "observed": 365,
+    "prior": [
+      124,
+      301
+    ],
+    "current": [
+      133,
+      303
+    ],
+    "max": 59.92,
+    "lost": 0,
+    "exactLost": 0,
+    "moved": 11,
+    "unseen": 0,
+    "ceiling": 303
+  }
+]

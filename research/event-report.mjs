@@ -1,0 +1,271 @@
+import {readFileSync,writeFileSync} from "node:fs";
+import {calendars} from "./calendar-sources.mjs";
+import {byCode} from "./continent-groups.mjs";
+import assert from "node:assert/strict";
+const site=new URL("../site/",import.meta.url);
+const read=name=>JSON.parse(readFileSync(new URL("calendar/"+name+".json",site)));
+const hist=h=>h.map(e=>[Object.values(e).reduce((a,b)=>a+b,0),e[0]??0,(e[-1]??0)+(e[0]??0)+(e[1]??0)]);
+const {groups,countries,trials}=read("review/coverage");
+const spring=read("review/first-missing");
+const probes=read("review/first-missing-solar");
+for(const [year,r] of Object.entries(spring.stats)){
+ const days=probes.filter(d=>d.date.startsWith(year));
+ assert.equal(days.length,r.checked);
+ r.direct=days.filter(d=>d.jpl[0]<0).length;
+ r.withheld=days.filter(d=>d.jpl[0]<0&&d.status==="uncertain").length;
+ assert.equal(r.direct,r.withheld+r.crossing);
+}
+const dawnYears=read("review/malaysia-dawn").rows;
+const dawnRounding=["historical","district","federal"].flatMap(area=>{
+ const rows=dawnYears.filter(r=>(r.year<2027?"historical":r.area==="WLY01"?"federal":"district")===area);
+ return ["base","ceiling","nearest","floor","old8"].map(mode=>{
+  const sum=field=>rows.reduce((n,r)=>n+r.tests[mode][field],0);
+  return {area,mode,n:rows.length*365,within:sum("within"),exact:sum("exact"),lost:sum("lost"),
+    early:sum("early"),overMinuteEarly:sum("overMinuteEarly")};
+ });
+});
+const daylight=read("review/daylight");
+const twilightSites=read("review/asia-oceania-solar");
+assert.deepEqual(twilightSites.map(r=>r.id).sort(),daylight.map(r=>r.id).sort());
+const twilightRows=["AS","OC"].flatMap(region=>{
+ const sites=twilightSites.filter(r=>r.region===region);
+ return [0,1].map(i=>{
+  const count=(mode,k)=>sites.reduce((sum,r)=>sum+r[mode][i][k],0);
+  const days=count("ordinary","days");
+  assert.equal(days+count("seasonal","days")+count("seasonal","missing"),groups[region].days);
+  for(const mode of ["midnight","transit","mean"])assert.equal(count(mode,"days"),days);
+  return {region,i:i?5:0,days,offset:count("ordinary","offset"),raw:count("ordinary","raw"),
+   adjusted:["ordinary","transit","midnight","mean"].map(mode=>count(mode,"matched")),
+   missing:count("seasonal","missing"),ceiling:groups[region].days-count("ordinary","conflict"),total:groups[region].days};
+ });
+});
+const eveningTrials=["AS","OC","SHJ5L","BUN4C","78T6L","SXHWY"].map(id=>{
+ const rows=daylight.filter(r=>r.region===id||r.id===id);
+ const days=rows.reduce((s,d)=>s+d.days,0);
+ const within=[0,2,1].map(i=>rows.reduce((s,d)=>s+d.eveningCount[i],0));
+ assert.equal(within[0],rows.reduce((s,d)=>s+d.counts[3].near,0));
+ return {id,days,within};
+});
+const daylightRows=["AS","OC"].flatMap(region=>{
+ const rows=daylight.filter(r=>r.region===region);
+ assert.equal(rows.length,groups[region].locations);
+ const days=rows.reduce((n,r)=>n+r.days,0);
+ assert.equal(days,groups[region].days);
+ const shift=rows.reduce((n,r)=>n+r.intervals.reduce((s,[a,b])=>s+b-a+1,0),0);
+ return [0,1,2,3].map(i=>{
+  const count=k=>rows.reduce((s,r)=>s+r.counts[i][k],0);
+  assert.equal(count("disjoint"),shift+count("residual"));
+  return {region,i:i+1,days,shift,near:count("near"),residual:count("residual")};
+ });
+});
+const pointChecks=read("review/table-points");
+assert.equal(new Set(pointChecks.map(x=>x.id)).size,groups.world.locations);
+const locationStudy=["AS","OC","world"].flatMap(region=>{
+ const subset=pointChecks.filter(x=>region==="world"||x.region===region);
+ assert.equal(subset.length,groups[region].locations);
+ const eligible=subset.filter(x=>x.point);
+ const days=eligible.reduce((n,x)=>n+x.days,0);
+ return ["base","point","clock","joint","transfer"].map(mode=>({
+  id:region+"-"+mode,region,mode,days,available:eligible.length,all:subset.length,
+  lost:eligible.reduce((n,x)=>n+x[mode].lost,0),
+  events:groups[region].events.map((_,i)=>[days,null,eligible.reduce((n,x)=>n+x[mode].within[i],0)])
+ }));
+});
+const selangor=read("review/selangor-history");
+const summitSource=selangor.find(d=>d.id==="zone3-26");
+const summit={id:"jugra26",days:summitSource.days,url:summitSource.url,...summitSource.summit};
+const consensus=read("review/clock-consensus").regions.map(d=>({...d,id:"peer"+d.id}));
+const regional=[...read("review/algeria-year"),...consensus,...read("review/malaysia-points").summary,...read("review/regional"),...selangor,summit,...read("review/morocco-horizons"),...read("review/moscow-spring"),...read("review/moscow-current"),...read("review/moscow-timetable"),...read("review/singapore-timetable"),...read("review/kingston-print"),...read("review/malaysia-years"),...read("review/lisbon"),read("review/previous-night")];
+// Pool each authority PDF once. The summit instruction is derived from zone 3.
+const annualCalendars=[...read("review/malaysia-years"),...selangor.map(d=>({
+ ...d,zone:"SGR0"+d.id[4],year:2000+Number(d.id.slice(-2))
+}))];
+assert.equal(new Set(annualCalendars.map(d=>d.url)).size,annualCalendars.length);
+const malaysiaSummary=["WLY01","WLY02","SGR01","SGR02","SGR03"].map(id=>{
+ const series=annualCalendars.filter(d=>d.zone===id).sort((a,b)=>a.year-b.year);
+ const first=series[0].year,last=series.at(-1).year;
+ const events=Array.from({length:6},()=>[0,0,0]);
+ let days=0;
+ for(const [i,d] of series.entries()){
+   assert.equal(d.year,first+i);
+   assert.equal(d.events.length,6);
+   days+=d.days;
+   d.events.forEach((v,k)=>{
+     assert.equal(v[0],d.days);
+     v.forEach((n,j)=>events[k][j]+=n);
+   });
+ }
+ return {id,days,events,first,last};
+});
+const us=read("review/isna-us");
+const cross=read("review/isna-crossings");
+const office=read("review/mwl-office");
+const catalogNames=new Map(JSON.parse(readFileSync(new URL("../../location-catalog/locations.json",import.meta.url))).map(p=>[p.id,p.city]));
+const noon=read("review/noon-control").filter(r=>r.intervals.some(i=>i[2])).map(r=>{
+ const intervals=r.intervals.filter(i=>i[2]);
+ const days=Object.entries(r.residuals).reduce((n,[v,count])=>n+(Math.abs(v)>=55?count:0),0);
+ assert.equal(days,intervals.reduce((n,[a,b])=>n+(Date.parse(b)-Date.parse(a))/86400000+1,0));
+ assert.ok(catalogNames.has(r.id));
+ return {id:r.id,name:catalogNames.get(r.id),zone:r.zone,days,intervals};
+});
+const geometry=read("review/clock-geometry");
+const nearby=read("review/nearby-clocks");
+const witnesses=nearby.pairs.filter(p=>p.witness);
+assert.ok(witnesses.every(p=>byCode[p.country]==="AS"&&p.days===365));
+assert.equal(new Set(witnesses.flatMap(p=>p.ids)).size,witnesses.length*2);
+const neighbours={eligible:nearby.eligible,total:nearby.pairs.length,
+ conflicts:nearby.pairs.filter(p=>p.days===365).length,witnesses};
+const clockBounds=["AS","OC"].map(region=>{
+ const rows=geometry.filter(r=>byCode[r.country]===region);
+ const shifted=rows.filter(r=>r.ahead+r.behind>0);
+ const days=rows.reduce((n,r)=>n+r.days,0);
+ const conflicts=shifted.reduce((n,r)=>n+r.ahead+r.behind,0);
+ const observed=groups[region].events[0][0];
+ assert.ok(groups[region].events.every(e=>e[0]===observed));
+ const westOnly=shifted.filter(r=>r.zone==="Asia/Hovd").reduce((n,r)=>n+r.ahead+r.behind,0);
+ return {region,sites:rows.length,days,affected:shifted.length,conflicts,observed,westOnly};
+});
+const zones=read("review/zones");
+const keys=["fajr","sunrise","dhuhr","asr","maghrib","isha"];
+const row=(id,data,events)=>({id,days:data.days,events});
+const tunis=read("review/tunisia-sites");
+export function eventReport(labels){
+ const methods=Object.entries(calendars).map(([id,[type,,,publisher,url,en,tr]])=>{
+  const d=read(id);
+  const names=(labels[id]??"Diyanet").split(" · ");
+  const events=id==="diyanet"?groups.auto.events:hist(d.hist);
+  const locations=id==="diyanet"?["Türkiye + Germany","Türkiye + Almanya"]:[en,tr];
+  return {...row(id,id==="diyanet"?groups.auto:d,events),type,publisher,url,locations,names:[names[0],names.at(-1)],start:d.start,end:d.end};
+ });
+ // A printed minute and a rounded independent event more than two
+ // minutes apart have disjoint ±1-minute intervals. Treat every other
+ // observation optimistically, including those without a geometric test.
+ const rawTunis=methods.find(d=>d.id==="tunisia");
+ assert.deepEqual(tunis.official.current,rawTunis.events);
+ assert.equal(tunis.days,rawTunis.days);
+ assert.equal(tunis.official.current[4][2],trials.tunisia.preview);
+ const conflicts=[];
+ for(const method of methods){
+  if(method.type==="contrast"||method.id==="moonsighting")continue;
+  const checks=read("review/"+method.id).sample.events;
+  for(const [i,[n,w,modelled,verified,disjoint]] of checks.entries()){
+    assert.equal(n,method.events[i][0]);
+    assert.equal(w,method.events[i][2]);
+    assert.ok(disjoint<=verified&&verified<=modelled&&modelled<=n&&w+disjoint<=n);
+    if(100*disjoint>n)conflicts.push({id:method.id,i,n,w,verified,disjoint});
+  }
+ }
+ const ontario=read("review/ontario");
+ const districts=read("review/selangor-year");
+ const selangorCodes=read("review/selangor-codes");
+ const jakim27=read("review/jakim-2027").filter(r=>r.zone!=="SGR01");
+ for(const {area,code,old,events,reuse} of selangorCodes){
+  const district=districts.find(r=>r.id===area);
+  assert.deepEqual(district.events,events.map(e=>[365,e[0],e[1]]));
+  jakim27.push({zone:code,area,old,trial:events,reuse,ids:area==="klang"?["D2ZTF"]:[]});
+ }
+ assert.equal(new Set(jakim27.map(r=>r.zone)).size,20);
+ const sarawak=read("review/sarawak-2027");
+ for(const {zone,trial,pairs,approved} of read("review/jakim-extension")){
+  assert.equal(approved,true);
+  jakim27.push({zone,area:zone,trial,ids:pairs.map(p=>p.id)});
+ }
+ for(const r of sarawak){
+  const area=jakim27.find(a=>a.zone===r.zone);
+  assert.deepEqual(area.ids,[r.id]);
+  area.stateZone=r.state;
+ }
+ assert.equal(new Set(jakim27.map(r=>r.zone)).size,33);
+ assert.equal(new Set(jakim27.flatMap(r=>r.ids)).size,29);
+ const all27=jakim27.flatMap(r=>r.trial);
+ assert.ok(all27.every(c=>c[1]>=362));
+ assert.deepEqual([0,1,2,3].map(i=>all27.reduce((n,r)=>n+r[i],0)),[62927,72265,72270,72270]);
+ const officialZones=read("review/jakim-direct");
+ assert.equal(officialZones.length,12);
+ const zoneRows=Object.entries(zones).map(([id,z])=>{
+   const official=officialZones.find(d=>d.zone===id);
+   assert.equal(official.year,2026);
+   assert.equal(official.events.length,6);
+   const base=read("review/places").find(d=>d.method==="jakim"&&d.name===id);
+   const events=z.profiles.historical.map((n,i)=>{
+     assert.equal(base.events[i][2]+z.gained[i],n);
+     assert.deepEqual(official.events[i],{same:365,exact:z.exact[i],within:n});
+     return [365,z.exact[i],n];
+   });
+   return {...row(id,{days:365},events),city:z.city,baseline:base.events};
+ });
+ const fasting=Object.values(read("review/iftar"));
+ const doha=read("review/doha");
+ const previews=[
+  row("doha",{days:90},doha.development.events),
+  row("dohaControl",{days:29},doha.holdout.events),
+  row("iftar",{days:1095},keys.map((_,i)=>[0,1,2].map(j=>fasting.slice(1).reduce((n,r)=>n+r.events[i][j],0)))),
+  row("iftarControl",{days:366},fasting[0].events),
+  row("singapore",read("singapore"),hist(read("singapore").upward)),
+  row("jakim",{days:4380},keys.map((_,i)=>[4380,zoneRows.reduce((s,z)=>s+z.events[i][1],0),zoneRows.reduce((s,z)=>s+z.events[i][2],0)])),
+
+  row("london",{days:365},hist(read("moonsighting").method2)),
+  row("sydney",{days:365},hist(read("review/moonsighting-clocks").sydney.verified.profile)),
+  row("polar",{days:7665},read("moonsighting-polar").annual.map(e=>[e.n,null,e.preview])),
+ ];
+ const american=[row(us.id,us,us.events)];
+ const londonOffice=[row("mwl-office",{days:31},office.events),row("southall-office",{days:31},office.southall)];
+ const ocean=[["nj25",cross.prior],["nj26",us.events],["nj27",cross.events]].flatMap(([id,events])=>[
+   row(id,us,events),...[45,55].map(s=>row(id+"-"+s,us,events.map((e,i)=>i===3?cross[id]["limit"+s].events:e)))
+ ]);
+ const sensitivity=[row("usAsr",us,keys.map((_,i)=>i===3?us.midnightAsr:i===0?us.mirror:[0,0,0]))];
+ const areas=["TR","EU","US","americas","NA","SA","AS","AF","OC","world"].map(id=>["TR","US"].includes(id)?countries[id]:groups[id]);
+ const malaysiaCatalog=read("review/malaysia-catalog").map(r=>({...r,id:r.zone,days:365}));
+ const kedahAsr=read("review/kedah-asr").map(r=>({...r,id:r.zone+"-"+r.year,days:r.trial[0],events:keys.map((_,i)=>i===3?r.trial:[0,0,0])}));
+ const kedah=read("review/kedah").map(r=>({...r,id:r.zone+"-"+r.year,events:r.trial}));
+ const kingColumns=read("review/kingston-columns");
+ kingColumns.rolling=read("review/kingston-rolling");
+ kingColumns.free=read("review/kingston-free");
+ const dawnRows=(rows,k)=>rows.map(r=>({...r,id:r.id??r.year,events:keys.map((_,i)=>i===0?r[k]:[0,0,0])}));
+ const kingWeeks=dawnRows(kingColumns.weeks,"transition"),kingAnnual=dawnRows(kingColumns.annual,"candidate");
+ const kingSheets=kingColumns.sheets;
+ kingColumns.points=read("review/kingston-location");
+ kingColumns.delay=read("review/kingston-delay");
+ const kingDelay=[{id:"Kingston-2026",days:365,events:kingColumns.delay.events.map(r=>[365,r.exact,r.within])}];
+ const records=["scope,id,event,within_1,observed,exact,needed_for_99,additional_needed,status,locations,catalog,location_days,missing_days"];
+ for(const [scope,rows] of Object.entries({kingDelay,kingWeeks,kingAnnual,kingSheets,malaysiaCatalog,kedah,kedahAsr,londonOffice,ocean,locationStudy,american,ontario,sensitivity,district:districts,malaysiaSummary,regional,regionalBaseline:regional.map(d=>({...d,events:d.baseline})),method:methods,preview:previews,zone:zoneRows,region:Object.values(groups),country:Object.values(countries)})){
+  for(const d of rows)d.events.forEach(([n,x,w],i)=>{
+   if((scope==="kingWeeks"||scope==="kingAnnual")&&i!==0)return;
+   if(scope==="kedahAsr"&&i!==3)return;
+   assert.ok(w<=n&&w>=0&&n<=d.days);
+   const target=Math.ceil(n*99/100);
+   const status=!n?"missing":["regional","kingDelay","kingWeeks","kingAnnual","kingSheets","malaysiaCatalog","kedah","kedahAsr","malaysiaSummary","sensitivity","district","locationStudy","ocean","londonOffice"].includes(scope)?"diagnostic":d.type==="contrast"?"contrast":w>=target?"met":"below";
+   records.push([scope,d.id??d.code,keys[i],w,n,x,n?target:"",n?Math.max(0,target-w):"",status,d.code?d.locations:"",d.catalog,d.days,d.missing].join(","));
+  });
+ }
+ const boundaries=["method,event,observed,within_1,verified,disjoint,upper_bound_count",
+  ...conflicts.map(c=>[c.id,keys[c.i],c.n,c.w,c.verified,c.disjoint,c.n-c.disjoint].join(","))];
+ writeFileSync(new URL("calendar/review/bounds.csv",site),boundaries.join("\n")+"\n");
+ const kingstonPrecision=read("review/kingston-precision").filter(r=>r.key==="dual");
+ const epochs=read("review/kingston-epochs")["2026"];
+ const kingstonEpochs=["moving-up","reflected-up","end-up","evening-up","midnight-up"].map(k=>epochs[k]);
+ const tolerance=read("review/tolerance");
+ for(const d of methods)assert.deepEqual(tolerance.methods[d.id].map(r=>r.slice(0,3)),d.events,d.id);
+ for(const d of areas)assert.deepEqual((tolerance.regions[d.code]??tolerance.country[d.code]).map(r=>r.slice(0,3)),d.events,d.code);
+ for(const d of Object.values(countries))assert.deepEqual(tolerance.country[d.code].map(r=>r.slice(0,3)),d.events,d.code);
+ const firstNoon=read("review/first-noon");
+ for(const [region,d] of Object.entries(firstNoon.summary)){
+  const prev=regional.find(r=>r.id===region+"Control");
+  assert.equal(prev.days,d.days);
+  for(const [kind,bins] of [["baseline",d.raw],["events",d.trial]]){
+   assert.deepEqual(prev[kind],bins[1].map((w,i)=>[d.days,bins[0][i],w]));
+  }
+ }
+ const verifiedClocks=read("review/verified-clocks");
+ const places=read("review/places");
+ for(const r of verifiedClocks.sites){
+  const d=places[r.index];
+  assert.equal(d.method,"diyanet");
+  assert.equal(d.name,r.city);
+  assert.deepEqual(r.raw,d.events.map((c,i)=>[...c,...d.windows[i]]));
+  d.clockId=r.id;
+ }
+ const data={austinMarch:read("review/austin-march"),altai:read("review/altai-reference"),myEdges:read("review/selangor-boundaries"),myCrossings:read("review/selangor-crossings"),africaPoints:read("review/africa-points"),africaSolar:read("review/africa-solar"),springIndependent:read("review/spring-independent"),springWeek:read("review/spring-week"),printedWeek:read("review/printed-week"),printedSolar:read("review/printed-week-solar"),verifiedClocks,ditibRelay:read("review/ditib-relay"),returnGlobal:read("review/return-global"),combinedNoon:read("review/combined-noon"),jakimReplay:read("review/jakim-region-replay"),austin:read("review/austin-isna"),twilightWeek:read("review/twilight-week"),tunisiaMixed:read("review/tunisia-mixed"),tunisiaYears:read("review/tunisia-years"),mwlAthens:read("review/mwl-athens"),londonUnified:read("review/london-unified").results,minneapolis:read("review/minneapolis"),klyuchi:read("review/klyuchi").points,fractions:read("review/dawn-fraction").trials.map(({mode,world,AS,sites})=>({mode,world,AS,local:sites["9QUML"]})),spring,perlis:read("review/perlis"),jakim27,clockJumps:read("review/clock-jumps"),annualClocks:read("review/annual-clock-refresh"),precision:read("review/coordinate-precision"),indexedClocks:read("review/indexed-clocks"),south:read("review/southern-twilight"),dawnInspection:read("review/dawn-inspection"),returningDawn:read("review/returning-dawn-jpl"),kelantanIntervals:read("review/kelantan-intervals"),my27:read("review/malaysia-catalog-2027"),moonAsr:read("review/moonsighting-asr"),moonClocks:read("review/moonsighting-clocks"),moonWorld:read("review/moonsighting-world"),moonBoundary:read("review/moonsighting-boundary"),ammanMonth:read("review/amman-month"),ammanWindows:read("review/amman-window"),moroccoSelective:read("review/morocco-selective"),moroccoCatalog:read("review/morocco-catalog"),moroccoGuard:["guard","extra"].map(k=>read("review/morocco-"+k).windowStats[0]),dohaWindows:read("review/doha-windows"),firstNoon,kelantan:read("review/kelantan-window"),kelantanYears:read("review/kelantan-years").map(({zone,year,days,events,other,periods})=>({zone,year,days,events,other,periods})),tolerance,twilightRows,kingColumns,malaysiaCatalog,kedah,kedahAsr,kingstonPrecision,kingstonEpochs,tunis,singaporeNoon:read("review/singapore-noon"),malaysiaSummary,lastDawnTrials:read("review/last-dawn-jpl").trials.map(({mode,events,AS,OC})=>({mode,events,AS,OC})),eveningTrials,daylightRows,pingxiang:read("review/pingxiang"),dawnAngles:read("review/dawn-angles"),dawnRounding,londonOffice,ocean,locationStudy,neighbours,clockBounds,ontario,districts,conflicts,noon,american,sensitivity,regional,places,methods,previews,zoneRows,areas,countries:Object.values(countries).map(b=>({...b,region:byCode[b.code]}))};
+ writeFileSync(new URL("calendar/review/events.csv",site),records.join("\n")+"\n");
+ writeFileSync(new URL("research-data.js",site),"// Generated by research/event-report.mjs\nconst reportData = "+JSON.stringify(data)+";\n");
+}

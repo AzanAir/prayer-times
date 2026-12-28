@@ -1,7 +1,9 @@
+import { twilightCrossing } from "./dawn-crossing.js";
 // Independent experimental model. The authority-backed Diyanet method is separate.
 // Rule evidence: [solar angles](../docs/rules.md#solar) and [margins](../docs/rules.md#margins).
 // Diyanet proceedings, Aşıkkaya, pp. 222–223 (historical account):
 // https://www2.diyanet.gov.tr/dinisleriyuksekkurulu/Documents/G%C3%9CNCEL%20D%C4%B0N%C4%B0%20MESELELER%20V.pdf#page=112
+import type { OffsetResolver } from "./timezone.js";
 import A from "./vendor/adhan/Astronomical.js";
 
 export type DiyanetProfile = "solar-16" | "solar-17" | "seasonal-16";
@@ -47,16 +49,21 @@ function solar(day: number, lat: number, lon: number, ishaAngle: number) {
   };
 }
 
+// The calendar trial uses the same boundary as seasonalYear, not a physical crossing test.
+export function missingModelDawn(day: number, lat: number, lon: number) {
+  return !Number.isFinite(solar(day, lat, lon, 16).times[0]);
+}
+
 // Northern seasonal model, calibrated against the 2027 study. All values
 // remain fractional UTC minutes until the final event conversion.
-function seasonalYear(year: number, lat: number, lon: number, forceSeasonal: boolean, policy?: "seasonal") {
+function seasonalYear(year: number, lat: number, lon: number, forceSeasonal: boolean, policy?: "seasonal", dawnClock?: OffsetResolver) {
   const start = Date.UTC(year, 0, 1) / dayMs;
   const days = Date.UTC(year + 1, 0, 1) / dayMs - start;
   const raw = Array.from({ length: days }, (_, i) => solar(start + i, lat, lon, 16));
   const rows = raw.map(({ times }) => times.slice());
   const missingHorizon = rows.some(t => !Number.isFinite(t[1]) || !Number.isFinite(t[4]));
   const polar = missingHorizon && policy !== undefined && lat > 0;
-  const result = { start, lat, lon, rows, forceSeasonal, missingHorizon, polar, policy };
+  const result = { start, lat, lon, rows, forceSeasonal, missingHorizon, polar, policy, dawnClock };
   if (missingHorizon && !polar) return result;
   if (polar) {
     // At polar night a shadow formula past the zenith limit can wrap to
@@ -139,6 +146,18 @@ function seasonalYear(year: number, lat: number, lon: number, forceSeasonal: boo
     for (const sign of [-1, 1]) {
       const edge = sign < 0 ? first : last;
       const anchor = rows[edge][slot];
+      // Calendar trial only. If the first modelled dawn falls on the previous
+      // civil evening, leave the following mornings astronomical. The last
+      // estimated morning gets the full 20 minutes. Never move Isha.
+      // See docs/regional-controls.md for scope and independent evidence.
+      if (slot === 0 && sign > 0 && dawnClock && !shallow && !missingHorizon && raw[last + 1]) {
+        const midnight = (start + last + 1) * 1440;
+        const dawn = midnight + Math.round(raw[last + 1].times[0]);
+        if (dawn + dawnClock(dawn) < midnight) {
+          rows[last][0] = anchor + 20;
+          continue;
+        }
+      }
       let end = edge;
       while (raw[end] && !(direction * (raw[end].times[slot] - anchor) >= 20))
         end += sign;
@@ -161,6 +180,7 @@ export function experimentalMinutes(
   turkey: boolean,
   profile?: DiyanetProfile,
   policy?: "seasonal",
+  dawnClock?: OffsetResolver,
 ) {
   let times: number[];
   let polar = false;
@@ -174,13 +194,14 @@ export function experimentalMinutes(
     if (
       !cached ||
       (cached.missingHorizon && cached.policy !== policy) ||
+      cached.dawnClock !== dawnClock ||
       cached.forceSeasonal !== forceSeasonal ||
       cached.lat !== lat ||
       cached.lon !== lon ||
       day < cached.start ||
       day >= cached.start + cached.rows.length
     ) {
-      cached = seasonalYear(new Date(day * dayMs).getUTCFullYear(), lat, lon, forceSeasonal, policy);
+      cached = seasonalYear(new Date(day * dayMs).getUTCFullYear(), lat, lon, forceSeasonal, policy, dawnClock);
     }
     polar = cached.polar;
     times = cached.rows[day - cached.start];
@@ -192,5 +213,55 @@ export function experimentalMinutes(
     utc[3]++;
   if (!utc.every((v, k) => Number.isInteger(v) && (!k || v > utc[k - 1])))
     throw new RangeError("local_prayer_unresolved");
+  return utc;
+}
+
+// Southern summer straddles the year boundary. Use adjacent solar days, not
+// calendar-year indices. This is a trial for complete local horizons only.
+// The one-third transfer, 18/17 scaling and 15 min/day ramp are evaluated
+// separately in research/southern-twilight.mjs. No city corrections.
+export function southernTwilight(day: number, lat: number, lon: number) {
+  const local = (d: number) => solar(d, lat, lon, 17).times;
+  const times = local(day);
+  function unresolved(): never { throw new RangeError("local_prayer_unresolved"); }
+  if (!times.slice(1, 5).every(Number.isFinite) || Number.isFinite(times[0])) unresolved();
+  // For a missing row, evaluate both twilights at the instant of crossing.
+  // For Isha the lower culmination follows local noon.
+  for (const slot of [0, 5] as const) {
+    const { crossing } = twilightCrossing(day, lat, lon, slot ? "isha" : "fajr");
+    times[slot] = crossing === null ? NaN : crossing - day * 1440;
+  }
+  function edge(slot: 0 | 5, direction: -1 | 1) {
+    for (let distance = 1; distance <= 183; distance++) {
+      const d = day + distance * direction;
+      const row = local(d);
+      if (!Number.isFinite(row[0])) {
+        const { crossing } = twilightCrossing(d, lat, lon, slot ? "isha" : "fajr");
+        row[slot] = crossing === null ? NaN : crossing - d * 1440;
+      }
+      if (Number.isFinite(row[slot])) return { row, distance };
+    }
+    return unresolved();
+  }
+  const last = edge(0, -1);
+  const referenceNight = 1440 + last.row[1] - last.row[4];
+  const night = 1440 + times[1] - times[4];
+  if (!(night > 0 && referenceNight > 0)) unresolved();
+  const fraction = (1440 + last.row[0] - last.row[4]) / referenceNight;
+  if (!(fraction > 0 && fraction < 1)) unresolved();
+  const third = night * fraction / 3;
+  for (const slot of [0, 5] as const) {
+    if (Number.isFinite(times[slot])) continue;
+    const before = slot === 0 ? last : edge(slot, -1);
+    const after = edge(slot, 1);
+    // Compare times relative to local noon so the equation of time is retained.
+    const limit = ({ row, distance }: typeof last) =>
+      times[2] + row[slot] - row[2] + (slot === 0 ? 1 : -1) * 15 * distance;
+    times[slot] = slot === 0
+      ? Math.min(times[1] - third * 18 / 17, limit(before), limit(after))
+      : Math.max(times[4] + third, limit(before), limit(after));
+  }
+  const utc = times.map(t => day * 1440 + Math.round(t));
+  if (!utc.every((v, k) => Number.isInteger(v) && (!k || v > utc[k - 1]))) unresolved();
   return utc;
 }

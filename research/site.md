@@ -32,7 +32,7 @@ Neither the map nor study snapshots are included in the prayer-times npm package
 
 ## Calendar agreement and coverage
 
-[AzanAir vs. Diyanet — Prayer Time Comparison by Continent](../site/accuracy.html) shows the current comparison and earlier studies.
+[Calendar comparisons](../site/accuracy.html) covers 21 standard profiles and the experimental Diyanet profile. See the [replay guide](calendar-audit.md) for private inputs and signed differences. The [Diyanet section](../site/accuracy.html#world) retains the continental breakdown and earlier studies.
 
 * The current study uses 749 catalog points and the separate Leningrad
   Kirovsk reference. See [world coverage](world-coverage.md). In the
@@ -98,3 +98,52 @@ Set `DOCS_BASE` only to preview alternate metadata in a separate checkout.
   document missing days and location ambiguities. Keep raw calendars private.
 - Run npm run check, review the generated diff, then verify the deployed
   version.json commit and the changed pages after an authorized docs push.
+
+## Bilingual method studies
+
+Each standard profile and the experimental Diyanet page share the
+[article renderer](studies.mjs). Edit the matching JSON file under
+`site/studies`. The two language fields on each source describe what that
+source supports and where its evidence ends. Distinguish published times,
+religious decisions, scientific observations and program defaults. Keep the
+original title, responsible author, publication year when known and a direct
+URL. Record a DOI when verified. A software preset does not establish an
+institution's current practice.
+
+Run `npm run build:site` before `npm test`. The build embeds both versions
+of the paper and generates a daily CSV for each profile. Each profile pairs a regional example from
+`research/study-points.json` with Oslo. Shared astronomy references belong
+in the methods index. Cite each authority and its scope in the article. Epoch minutes are UTC and intervals use the
+rounded events. The range describes variation within a year, without an
+observational accuracy claim. The experimental estimator marks all events
+as estimates. The shared sample uses standard Asr and a fixed false Ramadan
+flag for ordinary profiles to isolate the base rule. Inspect citations,
+translation, CSV and implementation tag on each version change. Treat the
+bibliography as a narrative review and keep the peer-review status explicit.
+
+## Southeast Asian timetable replay
+
+After building, run `node research/sea-timetables.mjs DIRECTORY` with the
+original [locations.csv](https://github.com/batoulapps/Adhan/blob/3636315555304e133e0c7d110974f2a4156284a3/References/Malaysia/locations.csv),
+[published.csv](https://github.com/batoulapps/Adhan/blob/3636315555304e133e0c7d110974f2a4156284a3/References/Malaysia/published.csv)
+and [Jakarta-Indonesia.json](https://github.com/batoulapps/adhan-testdata/blob/9d68d1ae5b7f57a2648fb631801146b8a60c40c7/Times/Jakarta-Indonesia.json)
+in DIRECTORY. The script verifies each input and prints AzanAir minus the
+transcribed timetable in minutes. This 2026 comparison uses city points
+and is separate from the 2027 latitude experiment. No provider API is needed.
+
+For [Kemenag’s official calendar](https://simbi.kemenag.go.id/jadwal-sholat) choose DKI Jakarta, Kota Jakarta and 2026. The archived JSON identifies monthly POST requests to `https://bimasislam.kemenag.go.id/ajax/getShalatbln` as its source. That endpoint takes form parameters. The public calendar is the reader link. The [DKI Jakarta calendar](https://dki.kemenag.go.id/storage/files/Jadwal%20Imsakiyah%202026%20%281%29.pdf#page=1) and [start date](https://dki.kemenag.go.id/berita/pemerintah-tetapkan-1-ramadan-1447-h-jatuh-pada-19-februari-2026-0pIkk) establish an overlapping 30-day check for 19 February–20 March. The script compares a digest of those 180 official times against the archive, skipping Imsak and Duha. All matched. Keep the annual sample marked as transcribed because the other 335 days remain unchecked.
+
+Pass `--outliers` after DIRECTORY to print Jakarta dates beyond one minute.
+Run `node research/jakim-direct.mjs OFFICIAL_DIRECTORY INPUT_DIRECTORY` with the twelve 2026 e-Solat annual responses saved as ZONE-direct.json. The year endpoint rolls over. The audit rejects a different year and records a SHA-256 digest of normalized dates and six clocks per zone, excluding response timestamps. Do not fetch a later year as a replacement.
+
+Run `node research/zone-check.mjs INPUT_DIRECTORY` to check the historical zone API against all twelve 2026 schedules before rebuilding the site.
+
+The first set of Malaysian results uses default JAKIM at city points. The
+second uses each single candidate reference point, comparing default and
+Kelantan Isha in KTN01 and KTN02. No catalog point is changed. See the
+[Turkish audit](method-source-audit.tr.md) for before and after results.
+
+For the separate 2026–2028 calculation check, run
+`node research/sea-catalog.mjs BASELINE_DIRECTORY LOCATIONS_JSON` after building.
+Use the extracted 0.4.0 package as the baseline. This compares unrounded
+events with the same angles and checks margins independently of the timetable data.

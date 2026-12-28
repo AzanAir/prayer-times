@@ -32,6 +32,7 @@ export default class PrayerTimes {
   estimatedFajr = false;
   estimatedIsha = false;
   substituted = false;
+  substitutedAsrOnly = false;
   fajr = new Date(NaN);
   sunrise = new Date(NaN);
   dhuhr = new Date(NaN);
@@ -44,6 +45,7 @@ export default class PrayerTimes {
     public coordinates: Coordinates,
     public date: Date,
     public calculationParameters: CalculationParameters,
+    retainLocalHorizon = false,
   ) {
     // Latitude must be within ±90° and longitude must be a finite number.
     // Longitude isn't range checked since values outside ±180° wrap around
@@ -82,8 +84,18 @@ export default class PrayerTimes {
         calculationParameters,
       );
       if (resolved) {
-        this.substituted = true;
-        result = resolved;
+        // Retry the local day with only the unavailable afternoon substituted.
+        // Both the raw and rounded schedules must still pass every order check.
+        const local = retainLocalHorizon && resolved.isValid
+          ? computePrayerTimesForDay(coordinates, date, calculationParameters, resolved.asr)
+          : null;
+        if (local?.isValid) {
+          this.substitutedAsrOnly = true;
+          result = local;
+        } else {
+          this.substituted = true;
+          result = resolved;
+        }
       }
     }
 

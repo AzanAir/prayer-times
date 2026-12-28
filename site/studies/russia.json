@@ -1,0 +1,99 @@
+{
+  "sources": [
+    {
+      "title": "Spiritual Administration of Muslims of Russia",
+      "by": "AlAdhan",
+      "year": "",
+      "url": "https://api.aladhan.com/v1/methods",
+      "kind": "technical",
+      "en": "AlAdhan lists method 14 with the same angles as AzanAir’s Russia profile, 16° for Fajr and 15° for Isha. The API entry alone cannot establish which rules a local mosque uses in summer.",
+      "tr": "AlAdhan’ın 14 numaralı yöntemi, AzanAir’in Rusya profiliyle aynı açıları kullanır. Sabah için 16°, yatsı için 15° esas alınır. Bu API kaydı, yerel bir caminin yazın hangi kuralları uyguladığını tek başına göstermez."
+    },
+    {
+      "title": "Время намаза в летние дни северных широт",
+      "by": "Совет улемов ДУМ РТ",
+      "year": "2021",
+      "url": "https://dumrt.ru/netcat_files/561/749/Umma__04.pdf#page=2",
+      "kind": "institution",
+      "en": "The Tatarstan council describes summer nights in Kazan when evening twilight merges into dawn and the Sun stays within 12° of the horizon overnight. On those nights neither of AzanAir’s two angles is reached.",
+      "tr": "Tataristan Ulema Meclisi, Kazan’da bazı yaz gecelerinde akşam alacakaranlığının sabahın ilk aydınlığıyla birleştiğini ve Güneş’in ufkun 12° altından daha aşağı inmediğini açıklıyor. Bu gecelerde Güneş, AzanAir’in kullandığı iki açıya da ulaşmaz."
+    },
+    {
+      "title": "Polar Islam: Muslim Communities in Russia’s Arctic Cities",
+      "by": "Marlene Laruelle and Sophie Hohmann",
+      "year": "2020",
+      "url": "https://doi.org/10.1080/10758216.2019.1616565",
+      "kind": "paper",
+      "en": "The authors describe how mosques in the Russian Arctic historically followed the prayer schedule of a reference city such as Tyumen, Krasnoyarsk or Mecca. Choosing a city this way differs from AzanAir’s default search toward the equator when a day cannot be resolved.",
+      "tr": "Yazarlar, Rusya’nın Arktik bölgesindeki camilerin geçmişte Tümen, Krasnoyarsk veya Mekke gibi bir şehrin namaz takvimini izlediğini aktarıyor. Bu uygulama, AzanAir’in varsayılan ayarlarda vakitleri hesaplayamadığı günlerde ekvatora doğru otomatik olarak uygun bir enlem aramasından farklıdır.",
+      "journal": "Problems of Post-Communism 67(4–5), 327–337"
+    },
+    {
+      "title": "Временные границы молитв. Основной и самый достоверный хадис по данной теме",
+      "by": "ДУМ РФ",
+      "year": "2011",
+      "url": "https://new.dumrf.ru/articles/sermon/vremennye-granicy-molitv-osnovnoi-i-samyi-dostovernyi-xadis-po-dannoi-teme",
+      "kind": "institution",
+      "en": "Sections 1 and 5 describe dawn and the end of evening twilight. The article also discusses using a nearby place with distinct day and night during polar night.",
+      "tr": "Birinci ve beşinci bölümler fecri ve akşam aydınlığının sona ermesini anlatıyor. Yazı, kutup gecesinde gündüz ile gecenin ayırt edilebildiği yakın bir yerin takvimini kullanmayı da ele alıyor."
+    },
+    {
+      "by": "Совет улемов ДУМ РФ и СМР",
+      "title": "Богословское заключение № 2/18",
+      "year": "2018",
+      "url": "https://dumrf.ru/photos/files/sulem/fatwa-2-2018.pdf#page=2",
+      "en": "The discussion on p. 2 cites nearby regions with distinguishable day and night for places without sunrise or sunset. This supports a principle of substitution but specifies neither the AzanAir search algorithm nor the 16° and 15° pair.",
+      "tr": "İkinci sayfada, doğuş veya batışın gerçekleşmediği yerler için gece ile gündüzün ayırt edilebildiği yakın bölgelere başvurma görüşü aktarılıyor. Bu ilke AzanAir’in arama algoritmasını ya da 16° ve 15° ikilisini tarif etmiyor.",
+      "kind": "institution"
+    },
+    {
+      "by": "Духовное управление мусульман Российской Федерации",
+      "title": "Расписание намазов в месяц Рамадан · Москва",
+      "year": "2021",
+      "url": "https://dumrf.ru/img/ramadan2021/ramadan2021time.pdf",
+      "en": "In Moscow from 13 April to 12 May 2021, 133 of 180 results at the study point were within one minute of the DUM RF table. On 17 days AzanAir limited both twilight times. Fajr was then 3–4 minutes early and Isha 2–3 minutes early.",
+      "tr": "Moskova’da 13 Nisan–12 Mayıs 2021 arasında deney noktasındaki 180 vaktin 133’ü DUM RF takviminden en fazla bir dakika saptı. AzanAir 17 gün hem sabah hem yatsı için gece payı sınırını kullandı. O günlerde sabah 3–4, yatsı 2–3 dakika erken çıktı.",
+      "kind": "institution"
+    },
+    {
+      "by": "Московская соборная мечеть · ДУМ РФ",
+      "title": "Расписание молитв · 27 декабря 2026",
+      "year": "2026",
+      "url": "https://www.mihrab.ru/?id=2",
+      "en": "The mosque’s daily page showed 06:39 for Fajr and 18:00 for Isha on 27 December 2026. At our Moscow point AzanAir gave 06:53 and 18:00. This daily page changes. The observation does not identify a national angle.",
+      "tr": "Moskova Merkez Camii sayfası 27 Aralık 2026’da sabahı 06.39, yatsıyı 18.00 gösterdi. Moskova örneğimizde AzanAir 06.53 ve 18.00 verdi. Sayfa günlük değişiyor. Tek günlük karşılaştırma ulusal bir açı belirlemeye yetmez.",
+      "kind": "institution"
+    }
+  ],
+  "en": "In Kazan, a summer night can have both sunset and sunrise yet lack the twilight crossings needed for the Russia profile. By default, AzanAir limits the interval from sunset to Isha to a quarter of the night and the interval from Fajr to sunrise to 16/60 of the night. To compare summer timetables, check how the local calendar handles continuous twilight as well as which angles it specifies. In Moscow, the spring 2021 early dawn results and the late dawn in the winter 2026 example also warn against a uniform offset.",
+  "tr": "Kazan’da bazı yaz gecelerinde Güneş batıp yeniden doğsa da Rusya profilinde kullanılan açılara ulaşmaz. Varsayılan ayarlarda AzanAir, gün batımından yatsıya kadar geçen süreyi gecenin dörtte biriyle, sabah vaktinden gün doğumuna kadar geçen süreyi ise gecenin 16/60’ıyla sınırlar. Yaz vakitlerini karşılaştırırken yerel takvimin kullandığı açıların yanı sıra alacakaranlığın gece boyunca sürdüğü günlerde vakitleri nasıl belirlediğine de bakmak gerekir. Moskova’da 2021 baharında sabahın erken, 2026 kış örneğinde geç çıkması da tek bir dakika düzeltmesinin sakıncasını gösteriyor.",
+  "origin": {
+    "authority": {
+      "en": "AlAdhan attributes method 14 to the Spiritual Administration of Muslims of Russia. The administration’s own guidance describes prayer signs. We could not verify a formal decision adopting 16° and 15°.",
+      "tr": "AlAdhan, 14 numaralı yöntemi Rusya Müslümanları Dinî İdaresine atfediyor. İdarenin kendi açıklaması vakitlerin belirtilerini anlatıyor. 16° ve 15° açılarını kabul eden resmî bir kararı doğrulayamadık.",
+      "refs": [
+        1,
+        4
+      ]
+    },
+    "rationale": {
+      "en": "The administration describes true dawn as light spreading across the horizon and Isha as beginning when the evening glow fades. Its article does not explain why software represents these events at 16° and 15°.",
+      "tr": "İdareye göre fecr-i sadık, ışığın ufuk boyunca yayılmasıyla belirir. Yatsı ise akşam aydınlığı kaybolunca başlar. Yazı, yazılımın bu olaylar için neden 16° ve 15° kullandığını açıklamıyor.",
+      "refs": [
+        1,
+        4,
+        6
+      ]
+    },
+    "scope": {
+      "en": "Regional practice varies even within Russia. For summer nights without the usual signs, Tatarstan’s council reported a 2011 decision to use a comparison region at 45° N. At similar latitudes elsewhere, check the local summer rule separately.",
+      "tr": "Rusya içinde bile bölgesel uygulamalar değişiyor. Tataristan Ulema Meclisi, belirtilerin kaybolduğu yaz gecelerinde 45° kuzey enlemindeki bir bölgeyi esas alma kararını 2011’de aldığını bildiriyor. Başka ülkelerde benzer enlemlerde yerel yaz kuralını ayrıca kontrol edin.",
+      "refs": [
+        2,
+        3,
+        5,
+        7
+      ]
+    }
+  }
+}

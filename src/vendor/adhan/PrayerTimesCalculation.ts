@@ -49,6 +49,7 @@ export function computePrayerTimesForDay(
   coordinates: Coordinates,
   date: Date,
   calculationParameters: CalculationParameters,
+  substituteAsr?: Date,
 ): PrayerTimesResult {
   const { sunrise: sunriseElevation, sunset: sunsetElevation } =
     calculationParameters.horizonElevations();
@@ -83,7 +84,7 @@ export function computePrayerTimesForDay(
     date.getUTCMonth(),
     date.getUTCDate(),
   );
-  const asrTime = new TimeComponents(
+  const asrTime = substituteAsr ?? new TimeComponents(
     solarTime.afternoon(shadowLength(calculationParameters.madhab)),
   ).utcDate(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate());
 
@@ -227,39 +228,45 @@ export function computePrayerTimesForDay(
     return { isValid: false };
   }
 
+  const directional = calculationParameters.directionalRounding;
+  const upward = directional || calculationParameters.upwardRounding;
+  const rounding = upward && calculationParameters.rounding !== 'none'
+    ? 'up' : calculationParameters.rounding;
+  const sunriseMinute = (date: Date) => new Date(Math.floor(date.getTime() / 60000) * 60000);
+  const adjustedSunrise = dateByAddingMinutes(sunriseTime, sunriseAdjustment);
   const result: ValidPrayerTimesResult = {
     isValid: true, estimatedFajr, estimatedIsha,
     fajr: roundedMinute(
       dateByAddingMinutes(fajrTime, fajrAdjustment),
-      calculationParameters.rounding,
+      rounding,
     ),
-    sunrise: roundedMinute(
-      dateByAddingMinutes(sunriseTime, sunriseAdjustment),
-      calculationParameters.rounding,
-    ),
+    sunrise: directional && rounding !== 'none'
+      ? sunriseMinute(adjustedSunrise) : roundedMinute(adjustedSunrise, rounding),
     dhuhr: roundedMinute(
       dateByAddingMinutes(dhuhrTime, dhuhrAdjustment),
-      calculationParameters.rounding,
+      rounding,
     ),
     asr: roundedMinute(
       dateByAddingMinutes(asrTime, asrAdjustment),
-      calculationParameters.rounding,
+      rounding,
     ),
-    sunset: roundedMinute(sunsetTime, calculationParameters.rounding),
+    sunset: roundedMinute(sunsetTime, rounding),
     maghrib: roundedMinute(
       dateByAddingMinutes(maghribTime, maghribAdjustment),
-      calculationParameters.rounding,
+      rounding,
     ),
     isha: roundedMinute(
       dateByAddingMinutes(ishaTime, ishaAdjustment),
-      calculationParameters.rounding,
+      rounding,
     ),
   };
 
   // AzanAir: reject a rounded tie before accepting a polar candidate.
   // Explanation replay uses unrounded times but must select the same candidate.
   const minute = calculationParameters.rounding === 'none'
-    ? (date: Date) => roundedMinute(date).getTime()
+    ? (date: Date, index: number) => directional && index === 1
+      ? sunriseMinute(date).getTime()
+      : roundedMinute(date, upward ? 'up' : 'nearest').getTime()
     : (date: Date) => date.getTime();
   const ordered = [result.fajr, result.sunrise, result.dhuhr, result.asr,
     result.maghrib, result.isha].map(minute);

@@ -1,0 +1,2462 @@
+{
+  "bounds": {
+    "limits": [
+      {
+        "seconds": 60,
+        "within": 693,
+        "loss": 0,
+        "exactLoss": 8,
+        "over": 0
+      },
+      {
+        "seconds": 90,
+        "within": 741,
+        "loss": 0,
+        "exactLoss": 11,
+        "over": 167
+      },
+      {
+        "seconds": 120,
+        "within": 749,
+        "loss": 0,
+        "exactLoss": 11,
+        "over": 241
+      }
+    ],
+    "days": 749,
+    "outside": 241,
+    "impossible": 56,
+    "forcedOutside": 56,
+    "example": {
+      "date": "2026-07-27",
+      "crossing": 487.884514,
+      "raw": 488,
+      "transition": 490,
+      "printed": 490
+    }
+  },
+  "weeks": [
+    {
+      "id": "2022-01",
+      "over": 0,
+      "peak": 41.119,
+      "strict": 0,
+      "repeat": [],
+      "transition": [
+        24,
+        14,
+        24
+      ],
+      "transitionLoss": 0,
+      "transitionExactLoss": 2,
+      "hold": false,
+      "extra": false,
+      "split": [
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          7
+        ]
+      ],
+      "votes": [
+        7,
+        0
+      ],
+      "errors": [
+        6,
+        14
+      ],
+      "lag": 0,
+      "days": 24,
+      "raw": [
+        24,
+        16,
+        24
+      ],
+      "same": [
+        24,
+        14,
+        24
+      ],
+      "pred": [
+        24,
+        14,
+        24
+      ],
+      "both": [
+        24,
+        14,
+        24
+      ],
+      "bothLoss": 0,
+      "bothExactLoss": 2,
+      "loss": 0,
+      "exactLoss": 2
+    },
+    {
+      "id": "2022-02",
+      "over": 0,
+      "peak": 49.088,
+      "strict": 0,
+      "repeat": [],
+      "transition": [
+        21,
+        9,
+        21
+      ],
+      "transitionLoss": 0,
+      "transitionExactLoss": 0,
+      "hold": false,
+      "extra": false,
+      "split": [
+        [
+          6,
+          3
+        ],
+        [
+          14,
+          12
+        ]
+      ],
+      "votes": [
+        7,
+        0
+      ],
+      "errors": [
+        9,
+        26
+      ],
+      "lag": 0,
+      "days": 21,
+      "raw": [
+        21,
+        3,
+        21
+      ],
+      "same": [
+        21,
+        9,
+        21
+      ],
+      "pred": [
+        21,
+        9,
+        21
+      ],
+      "both": [
+        21,
+        9,
+        21
+      ],
+      "bothLoss": 0,
+      "bothExactLoss": 0,
+      "loss": 0,
+      "exactLoss": 0
+    },
+    {
+      "id": "2022-04",
+      "over": 21,
+      "peak": 90.726,
+      "strict": 1,
+      "repeat": [],
+      "transition": [
+        23,
+        15,
+        23
+      ],
+      "transitionLoss": 0,
+      "transitionExactLoss": 2,
+      "hold": false,
+      "extra": false,
+      "split": [
+        [
+          9,
+          6
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "votes": [
+        1,
+        5
+      ],
+      "errors": [
+        15,
+        7
+      ],
+      "lag": 1,
+      "days": 23,
+      "raw": [
+        23,
+        2,
+        23
+      ],
+      "same": [
+        23,
+        0,
+        8
+      ],
+      "pred": [
+        23,
+        15,
+        23
+      ],
+      "both": [
+        23,
+        15,
+        23
+      ],
+      "bothLoss": 0,
+      "bothExactLoss": 2,
+      "loss": 0,
+      "exactLoss": 2
+    },
+    {
+      "id": "2022-05",
+      "over": 4,
+      "peak": 71.177,
+      "strict": 0,
+      "repeat": [],
+      "transition": [
+        24,
+        23,
+        24
+      ],
+      "transitionLoss": 0,
+      "transitionExactLoss": 0,
+      "hold": false,
+      "extra": false,
+      "split": [
+        [
+          3,
+          2
+        ],
+        [
+          13,
+          10
+        ]
+      ],
+      "votes": [
+        7,
+        0
+      ],
+      "errors": [
+        5,
+        23
+      ],
+      "lag": 0,
+      "days": 24,
+      "raw": [
+        24,
+        10,
+        24
+      ],
+      "same": [
+        24,
+        23,
+        24
+      ],
+      "pred": [
+        24,
+        23,
+        24
+      ],
+      "both": [
+        24,
+        23,
+        24
+      ],
+      "bothLoss": 0,
+      "bothExactLoss": 0,
+      "loss": 0,
+      "exactLoss": 0
+    },
+    {
+      "id": "2024-01",
+      "over": 0,
+      "peak": 35.964,
+      "strict": 0,
+      "repeat": [],
+      "transition": [
+        24,
+        15,
+        24
+      ],
+      "transitionLoss": 0,
+      "transitionExactLoss": 2,
+      "hold": false,
+      "extra": false,
+      "split": [
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          13
+        ]
+      ],
+      "votes": [
+        6,
+        0
+      ],
+      "errors": [
+        14,
+        20
+      ],
+      "lag": 0,
+      "days": 24,
+      "raw": [
+        24,
+        17,
+        24
+      ],
+      "same": [
+        24,
+        15,
+        24
+      ],
+      "pred": [
+        24,
+        15,
+        24
+      ],
+      "both": [
+        24,
+        15,
+        24
+      ],
+      "bothLoss": 0,
+      "bothExactLoss": 2,
+      "loss": 0,
+      "exactLoss": 2
+    },
+    {
+      "id": "2024-03",
+      "over": 0,
+      "peak": 59.617,
+      "strict": 0,
+      "repeat": [],
+      "transition": [
+        24,
+        6,
+        24
+      ],
+      "transitionLoss": 0,
+      "transitionExactLoss": 0,
+      "hold": false,
+      "extra": true,
+      "split": [
+        [
+          5,
+          2
+        ],
+        [
+          17,
+          11
+        ]
+      ],
+      "votes": [
+        7,
+        0
+      ],
+      "errors": [
+        7,
+        28
+      ],
+      "lag": 0,
+      "days": 24,
+      "raw": [
+        24,
+        0,
+        24
+      ],
+      "same": [
+        24,
+        6,
+        24
+      ],
+      "pred": [
+        24,
+        6,
+        24
+      ],
+      "both": [
+        24,
+        6,
+        24
+      ],
+      "bothLoss": 0,
+      "bothExactLoss": 0,
+      "loss": 0,
+      "exactLoss": 0
+    },
+    {
+      "id": "2024-04",
+      "over": 0,
+      "peak": 59.338,
+      "strict": 0,
+      "repeat": [],
+      "transition": [
+        23,
+        9,
+        23
+      ],
+      "transitionLoss": 0,
+      "transitionExactLoss": 0,
+      "hold": false,
+      "extra": false,
+      "split": [
+        [
+          5,
+          2
+        ],
+        [
+          17,
+          10
+        ]
+      ],
+      "votes": [
+        7,
+        0
+      ],
+      "errors": [
+        7,
+        27
+      ],
+      "lag": 0,
+      "days": 23,
+      "raw": [
+        23,
+        0,
+        17
+      ],
+      "same": [
+        23,
+        9,
+        23
+      ],
+      "pred": [
+        23,
+        9,
+        23
+      ],
+      "both": [
+        23,
+        9,
+        23
+      ],
+      "bothLoss": 0,
+      "bothExactLoss": 0,
+      "loss": 0,
+      "exactLoss": 0
+    },
+    {
+      "id": "2024-07",
+      "over": 23,
+      "peak": 128.944,
+      "strict": 0,
+      "repeat": [],
+      "transition": [
+        24,
+        15,
+        24
+      ],
+      "transitionLoss": 0,
+      "transitionExactLoss": 0,
+      "hold": true,
+      "extra": false,
+      "split": [
+        [
+          3,
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "votes": [
+        1,
+        1
+      ],
+      "errors": [
+        3,
+        3
+      ],
+      "lag": 0,
+      "days": 24,
+      "raw": [
+        24,
+        0,
+        1
+      ],
+      "same": [
+        24,
+        15,
+        24
+      ],
+      "pred": [
+        24,
+        15,
+        24
+      ],
+      "both": [
+        24,
+        15,
+        24
+      ],
+      "bothLoss": 0,
+      "bothExactLoss": 0,
+      "loss": 0,
+      "exactLoss": 0
+    },
+    {
+      "id": "2024-10",
+      "over": 18,
+      "peak": 102.554,
+      "strict": 0,
+      "repeat": [],
+      "transition": [
+        24,
+        24,
+        24
+      ],
+      "transitionLoss": 0,
+      "transitionExactLoss": 0,
+      "hold": false,
+      "extra": true,
+      "split": [
+        [
+          6,
+          2
+        ],
+        [
+          3,
+          11
+        ]
+      ],
+      "votes": [
+        5,
+        2
+      ],
+      "errors": [
+        8,
+        14
+      ],
+      "lag": 0,
+      "days": 24,
+      "raw": [
+        24,
+        0,
+        19
+      ],
+      "same": [
+        24,
+        24,
+        24
+      ],
+      "pred": [
+        24,
+        24,
+        24
+      ],
+      "both": [
+        24,
+        24,
+        24
+      ],
+      "bothLoss": 0,
+      "bothExactLoss": 0,
+      "loss": 0,
+      "exactLoss": 0
+    },
+    {
+      "id": "2024-11",
+      "over": 16,
+      "peak": 85.719,
+      "strict": 0,
+      "repeat": [],
+      "transition": [
+        23,
+        22,
+        23
+      ],
+      "transitionLoss": 0,
+      "transitionExactLoss": 1,
+      "hold": true,
+      "extra": false,
+      "split": [
+        [
+          7,
+          3
+        ],
+        [
+          2,
+          6
+        ]
+      ],
+      "votes": [
+        0,
+        1
+      ],
+      "errors": [
+        10,
+        8
+      ],
+      "lag": 1,
+      "days": 23,
+      "raw": [
+        23,
+        1,
+        23
+      ],
+      "same": [
+        23,
+        22,
+        23
+      ],
+      "pred": [
+        23,
+        0,
+        22
+      ],
+      "both": [
+        23,
+        22,
+        23
+      ],
+      "bothLoss": 0,
+      "bothExactLoss": 1,
+      "loss": 1,
+      "exactLoss": 1
+    },
+    {
+      "id": "2025-01",
+      "over": 0,
+      "peak": 34.823,
+      "strict": 0,
+      "repeat": [],
+      "transition": [
+        24,
+        23,
+        24
+      ],
+      "transitionLoss": 0,
+      "transitionExactLoss": 1,
+      "hold": false,
+      "extra": true,
+      "split": [
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          14
+        ]
+      ],
+      "votes": [
+        7,
+        0
+      ],
+      "errors": [
+        13,
+        21
+      ],
+      "lag": 0,
+      "days": 24,
+      "raw": [
+        24,
+        22,
+        24
+      ],
+      "same": [
+        24,
+        23,
+        24
+      ],
+      "pred": [
+        24,
+        23,
+        24
+      ],
+      "both": [
+        24,
+        23,
+        24
+      ],
+      "bothLoss": 0,
+      "bothExactLoss": 1,
+      "loss": 0,
+      "exactLoss": 1
+    },
+    {
+      "id": "2025-02",
+      "over": 0,
+      "peak": 44.417,
+      "strict": 0,
+      "repeat": [],
+      "transition": [
+        21,
+        17,
+        21
+      ],
+      "transitionLoss": 0,
+      "transitionExactLoss": 0,
+      "hold": false,
+      "extra": true,
+      "split": [
+        [
+          3,
+          5
+        ],
+        [
+          12,
+          15
+        ]
+      ],
+      "votes": [
+        7,
+        0
+      ],
+      "errors": [
+        8,
+        27
+      ],
+      "lag": 0,
+      "days": 21,
+      "raw": [
+        21,
+        10,
+        21
+      ],
+      "same": [
+        21,
+        17,
+        21
+      ],
+      "pred": [
+        21,
+        17,
+        21
+      ],
+      "both": [
+        21,
+        17,
+        21
+      ],
+      "bothLoss": 0,
+      "bothExactLoss": 0,
+      "loss": 0,
+      "exactLoss": 0
+    },
+    {
+      "id": "2025-03",
+      "over": 23,
+      "peak": 113.883,
+      "strict": 0,
+      "repeat": [
+        "2025-03-09"
+      ],
+      "transition": [
+        24,
+        23,
+        24
+      ],
+      "transitionLoss": 0,
+      "transitionExactLoss": 0,
+      "hold": false,
+      "extra": false,
+      "split": [
+        [
+          3,
+          4
+        ],
+        [
+          15,
+          14
+        ]
+      ],
+      "votes": [
+        7,
+        0
+      ],
+      "errors": [
+        7,
+        29
+      ],
+      "lag": 0,
+      "days": 24,
+      "raw": [
+        24,
+        1,
+        20
+      ],
+      "same": [
+        24,
+        1,
+        3
+      ],
+      "pred": [
+        24,
+        1,
+        3
+      ],
+      "both": [
+        24,
+        1,
+        3
+      ],
+      "bothLoss": 17,
+      "bothExactLoss": 0,
+      "loss": 17,
+      "exactLoss": 0
+    },
+    {
+      "id": "2025-04",
+      "over": 15,
+      "peak": 106.827,
+      "strict": 1,
+      "repeat": [],
+      "transition": [
+        23,
+        23,
+        23
+      ],
+      "transitionLoss": 0,
+      "transitionExactLoss": 0,
+      "hold": false,
+      "extra": false,
+      "split": [
+        [
+          9,
+          5
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "votes": [
+        1,
+        6
+      ],
+      "errors": [
+        14,
+        7
+      ],
+      "lag": 1,
+      "days": 23,
+      "raw": [
+        23,
+        0,
+        17
+      ],
+      "same": [
+        23,
+        0,
+        0
+      ],
+      "pred": [
+        23,
+        23,
+        23
+      ],
+      "both": [
+        23,
+        23,
+        23
+      ],
+      "bothLoss": 0,
+      "bothExactLoss": 0,
+      "loss": 0,
+      "exactLoss": 0
+    },
+    {
+      "id": "2025-05",
+      "over": 6,
+      "peak": 79.331,
+      "strict": 1,
+      "repeat": [],
+      "transition": [
+        24,
+        14,
+        24
+      ],
+      "transitionLoss": 0,
+      "transitionExactLoss": 0,
+      "hold": true,
+      "extra": false,
+      "split": [
+        [
+          9,
+          5
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "votes": [
+        0,
+        5
+      ],
+      "errors": [
+        14,
+        5
+      ],
+      "lag": 1,
+      "days": 24,
+      "raw": [
+        24,
+        0,
+        21
+      ],
+      "same": [
+        24,
+        0,
+        3
+      ],
+      "pred": [
+        24,
+        14,
+        24
+      ],
+      "both": [
+        24,
+        14,
+        24
+      ],
+      "bothLoss": 0,
+      "bothExactLoss": 0,
+      "loss": 0,
+      "exactLoss": 0
+    },
+    {
+      "id": "2025-06",
+      "over": 3,
+      "peak": 76.498,
+      "strict": 0,
+      "repeat": [],
+      "transition": [
+        23,
+        13,
+        23
+      ],
+      "transitionLoss": 0,
+      "transitionExactLoss": 0,
+      "hold": false,
+      "extra": false,
+      "split": [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "votes": [
+        4,
+        2
+      ],
+      "errors": [
+        3,
+        5
+      ],
+      "lag": 0,
+      "days": 23,
+      "raw": [
+        23,
+        2,
+        23
+      ],
+      "same": [
+        23,
+        13,
+        23
+      ],
+      "pred": [
+        23,
+        13,
+        23
+      ],
+      "both": [
+        23,
+        13,
+        23
+      ],
+      "bothLoss": 0,
+      "bothExactLoss": 0,
+      "loss": 0,
+      "exactLoss": 0
+    },
+    {
+      "id": "2025-07",
+      "over": 0,
+      "peak": 30.364,
+      "strict": 1,
+      "repeat": [],
+      "transition": [
+        24,
+        7,
+        24
+      ],
+      "transitionLoss": 0,
+      "transitionExactLoss": 0,
+      "hold": true,
+      "extra": false,
+      "split": [
+        [
+          4,
+          5
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "votes": [
+        0,
+        6
+      ],
+      "errors": [
+        9,
+        3
+      ],
+      "lag": 1,
+      "days": 24,
+      "raw": [
+        24,
+        4,
+        24
+      ],
+      "same": [
+        24,
+        6,
+        24
+      ],
+      "pred": [
+        24,
+        7,
+        24
+      ],
+      "both": [
+        24,
+        7,
+        24
+      ],
+      "bothLoss": 0,
+      "bothExactLoss": 0,
+      "loss": 0,
+      "exactLoss": 0
+    },
+    {
+      "id": "2025-10",
+      "over": 0,
+      "peak": 37.592,
+      "strict": 1,
+      "repeat": [],
+      "transition": [
+        24,
+        16,
+        24
+      ],
+      "transitionLoss": 0,
+      "transitionExactLoss": 0,
+      "hold": true,
+      "extra": false,
+      "split": [
+        [
+          11,
+          19
+        ],
+        [
+          2,
+          6
+        ]
+      ],
+      "votes": [
+        0,
+        7
+      ],
+      "errors": [
+        30,
+        8
+      ],
+      "lag": 1,
+      "days": 24,
+      "raw": [
+        24,
+        13,
+        24
+      ],
+      "same": [
+        24,
+        4,
+        24
+      ],
+      "pred": [
+        24,
+        16,
+        24
+      ],
+      "both": [
+        24,
+        16,
+        24
+      ],
+      "bothLoss": 0,
+      "bothExactLoss": 0,
+      "loss": 0,
+      "exactLoss": 0
+    },
+    {
+      "id": "2025-11",
+      "over": 13,
+      "peak": 91.125,
+      "strict": 0,
+      "repeat": [],
+      "transition": [
+        23,
+        14,
+        23
+      ],
+      "transitionLoss": 0,
+      "transitionExactLoss": 0,
+      "hold": false,
+      "extra": true,
+      "split": [
+        [
+          4,
+          6
+        ],
+        [
+          6,
+          3
+        ]
+      ],
+      "votes": [
+        2,
+        1
+      ],
+      "errors": [
+        10,
+        9
+      ],
+      "lag": 1,
+      "days": 23,
+      "raw": [
+        23,
+        0,
+        15
+      ],
+      "same": [
+        23,
+        14,
+        23
+      ],
+      "pred": [
+        23,
+        0,
+        11
+      ],
+      "both": [
+        23,
+        14,
+        23
+      ],
+      "bothLoss": 0,
+      "bothExactLoss": 0,
+      "loss": 4,
+      "exactLoss": 0
+    },
+    {
+      "id": "2025-12",
+      "over": 1,
+      "peak": 65.297,
+      "strict": 0,
+      "repeat": [],
+      "transition": [
+        24,
+        18,
+        24
+      ],
+      "transitionLoss": 0,
+      "transitionExactLoss": 0,
+      "hold": false,
+      "extra": true,
+      "split": [
+        [
+          0,
+          7
+        ],
+        [
+          7,
+          5
+        ]
+      ],
+      "votes": [
+        5,
+        0
+      ],
+      "errors": [
+        7,
+        12
+      ],
+      "lag": 0,
+      "days": 24,
+      "raw": [
+        24,
+        5,
+        24
+      ],
+      "same": [
+        24,
+        18,
+        24
+      ],
+      "pred": [
+        24,
+        18,
+        24
+      ],
+      "both": [
+        24,
+        18,
+        24
+      ],
+      "bothLoss": 0,
+      "bothExactLoss": 0,
+      "loss": 0,
+      "exactLoss": 0
+    },
+    {
+      "id": "2026-01",
+      "over": 0,
+      "peak": 42.308,
+      "strict": 0,
+      "repeat": [],
+      "transition": [
+        24,
+        24,
+        24
+      ],
+      "transitionLoss": 0,
+      "transitionExactLoss": 0,
+      "hold": false,
+      "extra": false,
+      "split": [
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          14
+        ]
+      ],
+      "votes": [
+        7,
+        0
+      ],
+      "errors": [
+        10,
+        18
+      ],
+      "lag": 0,
+      "days": 24,
+      "raw": [
+        24,
+        22,
+        24
+      ],
+      "same": [
+        24,
+        24,
+        24
+      ],
+      "pred": [
+        24,
+        24,
+        24
+      ],
+      "both": [
+        24,
+        24,
+        24
+      ],
+      "bothLoss": 0,
+      "bothExactLoss": 0,
+      "loss": 0,
+      "exactLoss": 0
+    },
+    {
+      "id": "2026-02",
+      "over": 0,
+      "peak": 45.368,
+      "strict": 0,
+      "repeat": [],
+      "transition": [
+        21,
+        19,
+        21
+      ],
+      "transitionLoss": 0,
+      "transitionExactLoss": 0,
+      "hold": false,
+      "extra": false,
+      "split": [
+        [
+          3,
+          6
+        ],
+        [
+          11,
+          15
+        ]
+      ],
+      "votes": [
+        7,
+        0
+      ],
+      "errors": [
+        9,
+        26
+      ],
+      "lag": 0,
+      "days": 21,
+      "raw": [
+        21,
+        14,
+        21
+      ],
+      "same": [
+        21,
+        19,
+        21
+      ],
+      "pred": [
+        21,
+        19,
+        21
+      ],
+      "both": [
+        21,
+        19,
+        21
+      ],
+      "bothLoss": 0,
+      "bothExactLoss": 0,
+      "loss": 0,
+      "exactLoss": 0
+    },
+    {
+      "id": "2026-03",
+      "over": 0,
+      "peak": 59.487,
+      "strict": 0,
+      "repeat": [],
+      "transition": [
+        24,
+        21,
+        24
+      ],
+      "transitionLoss": 0,
+      "transitionExactLoss": 0,
+      "hold": false,
+      "extra": false,
+      "split": [
+        [
+          2,
+          5
+        ],
+        [
+          14,
+          14
+        ]
+      ],
+      "votes": [
+        7,
+        0
+      ],
+      "errors": [
+        7,
+        28
+      ],
+      "lag": 0,
+      "days": 24,
+      "raw": [
+        24,
+        14,
+        24
+      ],
+      "same": [
+        24,
+        21,
+        24
+      ],
+      "pred": [
+        24,
+        21,
+        24
+      ],
+      "both": [
+        24,
+        21,
+        24
+      ],
+      "bothLoss": 0,
+      "bothExactLoss": 0,
+      "loss": 0,
+      "exactLoss": 0
+    },
+    {
+      "id": "2026-04",
+      "over": 0,
+      "peak": 58.048,
+      "strict": 0,
+      "repeat": [],
+      "transition": [
+        23,
+        23,
+        23
+      ],
+      "transitionLoss": 0,
+      "transitionExactLoss": 0,
+      "hold": false,
+      "extra": false,
+      "split": [
+        [
+          1,
+          4
+        ],
+        [
+          14,
+          13
+        ]
+      ],
+      "votes": [
+        7,
+        0
+      ],
+      "errors": [
+        5,
+        27
+      ],
+      "lag": 0,
+      "days": 23,
+      "raw": [
+        23,
+        11,
+        23
+      ],
+      "same": [
+        23,
+        23,
+        23
+      ],
+      "pred": [
+        23,
+        23,
+        23
+      ],
+      "both": [
+        23,
+        23,
+        23
+      ],
+      "bothLoss": 0,
+      "bothExactLoss": 0,
+      "loss": 0,
+      "exactLoss": 0
+    },
+    {
+      "id": "2026-05",
+      "over": 1,
+      "peak": 65.689,
+      "strict": 0,
+      "repeat": [],
+      "transition": [
+        24,
+        21,
+        24
+      ],
+      "transitionLoss": 0,
+      "transitionExactLoss": 3,
+      "hold": false,
+      "extra": false,
+      "split": [
+        [
+          1,
+          5
+        ],
+        [
+          10,
+          13
+        ]
+      ],
+      "votes": [
+        7,
+        0
+      ],
+      "errors": [
+        6,
+        23
+      ],
+      "lag": 0,
+      "days": 24,
+      "raw": [
+        24,
+        13,
+        24
+      ],
+      "same": [
+        24,
+        21,
+        24
+      ],
+      "pred": [
+        24,
+        21,
+        24
+      ],
+      "both": [
+        24,
+        21,
+        24
+      ],
+      "bothLoss": 0,
+      "bothExactLoss": 3,
+      "loss": 0,
+      "exactLoss": 3
+    },
+    {
+      "id": "2026-06",
+      "over": 1,
+      "peak": 66.821,
+      "strict": 0,
+      "repeat": [],
+      "transition": [
+        23,
+        11,
+        23
+      ],
+      "transitionLoss": 0,
+      "transitionExactLoss": 0,
+      "hold": false,
+      "extra": false,
+      "split": [
+        [
+          0,
+          4
+        ],
+        [
+          3,
+          10
+        ]
+      ],
+      "votes": [
+        7,
+        0
+      ],
+      "errors": [
+        4,
+        13
+      ],
+      "lag": 0,
+      "days": 23,
+      "raw": [
+        23,
+        6,
+        20
+      ],
+      "same": [
+        23,
+        11,
+        23
+      ],
+      "pred": [
+        23,
+        11,
+        23
+      ],
+      "both": [
+        23,
+        11,
+        23
+      ],
+      "bothLoss": 0,
+      "bothExactLoss": 0,
+      "loss": 0,
+      "exactLoss": 0
+    },
+    {
+      "id": "2026-07",
+      "over": 23,
+      "peak": 126.929,
+      "strict": 0,
+      "repeat": [],
+      "transition": [
+        24,
+        11,
+        24
+      ],
+      "transitionLoss": 0,
+      "transitionExactLoss": 0,
+      "hold": false,
+      "extra": false,
+      "split": [
+        [
+          1,
+          4
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "votes": [
+        3,
+        3
+      ],
+      "errors": [
+        5,
+        5
+      ],
+      "lag": 0,
+      "days": 24,
+      "raw": [
+        24,
+        0,
+        0
+      ],
+      "same": [
+        24,
+        11,
+        24
+      ],
+      "pred": [
+        24,
+        11,
+        24
+      ],
+      "both": [
+        24,
+        11,
+        24
+      ],
+      "bothLoss": 0,
+      "bothExactLoss": 0,
+      "loss": 0,
+      "exactLoss": 0
+    },
+    {
+      "id": "2026-08",
+      "over": 24,
+      "peak": 126.527,
+      "strict": 0,
+      "repeat": [],
+      "transition": [
+        24,
+        11,
+        24
+      ],
+      "transitionLoss": 0,
+      "transitionExactLoss": 0,
+      "hold": false,
+      "extra": false,
+      "split": [
+        [
+          1,
+          4
+        ],
+        [
+          6,
+          5
+        ]
+      ],
+      "votes": [
+        4,
+        0
+      ],
+      "errors": [
+        5,
+        11
+      ],
+      "lag": 0,
+      "days": 24,
+      "raw": [
+        24,
+        0,
+        0
+      ],
+      "same": [
+        24,
+        11,
+        24
+      ],
+      "pred": [
+        24,
+        11,
+        24
+      ],
+      "both": [
+        24,
+        11,
+        24
+      ],
+      "bothLoss": 0,
+      "bothExactLoss": 0,
+      "loss": 0,
+      "exactLoss": 0
+    },
+    {
+      "id": "2026-09",
+      "over": 22,
+      "peak": 124.263,
+      "strict": 0,
+      "repeat": [],
+      "transition": [
+        23,
+        13,
+        23
+      ],
+      "transitionLoss": 0,
+      "transitionExactLoss": 0,
+      "hold": false,
+      "extra": false,
+      "split": [
+        [
+          1,
+          6
+        ],
+        [
+          7,
+          7
+        ]
+      ],
+      "votes": [
+        6,
+        0
+      ],
+      "errors": [
+        7,
+        14
+      ],
+      "lag": 0,
+      "days": 23,
+      "raw": [
+        23,
+        0,
+        0
+      ],
+      "same": [
+        23,
+        13,
+        23
+      ],
+      "pred": [
+        23,
+        13,
+        23
+      ],
+      "both": [
+        23,
+        13,
+        23
+      ],
+      "bothLoss": 0,
+      "bothExactLoss": 0,
+      "loss": 0,
+      "exactLoss": 0
+    },
+    {
+      "id": "2026-10",
+      "over": 19,
+      "peak": 102.33,
+      "strict": 0,
+      "repeat": [],
+      "transition": [
+        24,
+        12,
+        24
+      ],
+      "transitionLoss": 0,
+      "transitionExactLoss": 0,
+      "hold": false,
+      "extra": false,
+      "split": [
+        [
+          1,
+          5
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "votes": [
+        6,
+        0
+      ],
+      "errors": [
+        6,
+        15
+      ],
+      "lag": 0,
+      "days": 24,
+      "raw": [
+        24,
+        0,
+        6
+      ],
+      "same": [
+        24,
+        12,
+        24
+      ],
+      "pred": [
+        24,
+        12,
+        24
+      ],
+      "both": [
+        24,
+        12,
+        24
+      ],
+      "bothLoss": 0,
+      "bothExactLoss": 0,
+      "loss": 0,
+      "exactLoss": 0
+    },
+    {
+      "id": "2026-11",
+      "over": 7,
+      "peak": 87.355,
+      "strict": 0,
+      "repeat": [],
+      "transition": [
+        23,
+        8,
+        23
+      ],
+      "transitionLoss": 0,
+      "transitionExactLoss": 0,
+      "hold": false,
+      "extra": false,
+      "split": [
+        [
+          2,
+          5
+        ],
+        [
+          7,
+          4
+        ]
+      ],
+      "votes": [
+        2,
+        0
+      ],
+      "errors": [
+        7,
+        11
+      ],
+      "lag": 0,
+      "days": 23,
+      "raw": [
+        23,
+        0,
+        8
+      ],
+      "same": [
+        23,
+        8,
+        23
+      ],
+      "pred": [
+        23,
+        8,
+        23
+      ],
+      "both": [
+        23,
+        8,
+        23
+      ],
+      "bothLoss": 0,
+      "bothExactLoss": 0,
+      "loss": 0,
+      "exactLoss": 0
+    },
+    {
+      "id": "2026-12",
+      "over": 1,
+      "peak": 67.168,
+      "strict": 0,
+      "repeat": [],
+      "transition": [
+        24,
+        15,
+        24
+      ],
+      "transitionLoss": 0,
+      "transitionExactLoss": 0,
+      "hold": false,
+      "extra": false,
+      "split": [
+        [
+          1,
+          6
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "votes": [
+        5,
+        1
+      ],
+      "errors": [
+        7,
+        10
+      ],
+      "lag": 0,
+      "days": 24,
+      "raw": [
+        24,
+        5,
+        24
+      ],
+      "same": [
+        24,
+        15,
+        24
+      ],
+      "pred": [
+        24,
+        15,
+        24
+      ],
+      "both": [
+        24,
+        15,
+        24
+      ],
+      "bothLoss": 0,
+      "bothExactLoss": 0,
+      "loss": 0,
+      "exactLoss": 0
+    }
+  ],
+  "annual": [
+    {
+      "year": "2022",
+      "checked": 365,
+      "days": 120,
+      "raw": [
+        120,
+        41,
+        120
+      ],
+      "previous": [
+        120,
+        45,
+        112
+      ],
+      "candidate": [
+        120,
+        45,
+        112
+      ],
+      "loss": 8,
+      "exactLoss": 2,
+      "changed": 0,
+      "over": 0,
+      "peak": 108.638,
+      "misses": [
+        [
+          "2022-04-15",
+          -2
+        ],
+        [
+          "2022-04-16",
+          -2
+        ],
+        [
+          "2022-04-17",
+          -2
+        ],
+        [
+          "2022-04-18",
+          -2
+        ],
+        [
+          "2022-04-19",
+          -2
+        ],
+        [
+          "2022-04-28",
+          -2
+        ],
+        [
+          "2022-04-29",
+          -2
+        ],
+        [
+          "2022-04-30",
+          -2
+        ]
+      ]
+    },
+    {
+      "year": "2024",
+      "checked": 366,
+      "days": 184,
+      "raw": [
+        184,
+        25,
+        137
+      ],
+      "previous": [
+        184,
+        54,
+        184
+      ],
+      "candidate": [
+        184,
+        76,
+        184
+      ],
+      "loss": 0,
+      "exactLoss": 0,
+      "changed": 22,
+      "over": 43,
+      "peak": 109.423,
+      "misses": []
+    },
+    {
+      "year": "2025",
+      "checked": 365,
+      "days": 304,
+      "raw": [
+        304,
+        76,
+        277
+      ],
+      "previous": [
+        304,
+        126,
+        304
+      ],
+      "candidate": [
+        304,
+        135,
+        304
+      ],
+      "loss": 0,
+      "exactLoss": 0,
+      "changed": 9,
+      "over": 37,
+      "peak": 83.343,
+      "misses": []
+    },
+    {
+      "year": "2026",
+      "checked": 365,
+      "days": 365,
+      "raw": [
+        365,
+        110,
+        227
+      ],
+      "previous": [
+        365,
+        125,
+        362
+      ],
+      "candidate": [
+        365,
+        154,
+        365
+      ],
+      "loss": 0,
+      "exactLoss": 0,
+      "changed": 32,
+      "over": 87,
+      "peak": 112.512,
+      "misses": []
+    }
+  ],
+  "sheets": [
+    {
+      "id": "01",
+      "days": 31,
+      "events": [
+        [
+          31,
+          23,
+          31
+        ],
+        [
+          31,
+          5,
+          31
+        ],
+        [
+          31,
+          22,
+          29
+        ],
+        [
+          31,
+          15,
+          31
+        ],
+        [
+          31,
+          21,
+          31
+        ],
+        [
+          31,
+          22,
+          31
+        ]
+      ],
+      "prior": [
+        [
+          31,
+          10,
+          30
+        ],
+        [
+          31,
+          0,
+          19
+        ],
+        [
+          31,
+          13,
+          27
+        ],
+        [
+          31,
+          0,
+          13
+        ],
+        [
+          31,
+          0,
+          14
+        ],
+        [
+          31,
+          0,
+          21
+        ]
+      ],
+      "exceptions": [
+        [
+          "2022-01-29",
+          "dhuhr",
+          -2
+        ],
+        [
+          "2022-01-30",
+          "dhuhr",
+          -2
+        ]
+      ]
+    },
+    {
+      "id": "05",
+      "days": 31,
+      "events": [
+        [
+          31,
+          10,
+          31
+        ],
+        [
+          31,
+          20,
+          31
+        ],
+        [
+          31,
+          27,
+          31
+        ],
+        [
+          31,
+          24,
+          31
+        ],
+        [
+          31,
+          27,
+          31
+        ],
+        [
+          31,
+          27,
+          31
+        ]
+      ],
+      "prior": [
+        [
+          31,
+          0,
+          4
+        ],
+        [
+          31,
+          0,
+          18
+        ],
+        [
+          31,
+          26,
+          31
+        ],
+        [
+          31,
+          12,
+          31
+        ],
+        [
+          31,
+          0,
+          25
+        ],
+        [
+          31,
+          0,
+          8
+        ]
+      ],
+      "exceptions": []
+    },
+    {
+      "id": "02",
+      "days": 28,
+      "events": [
+        [
+          28,
+          6,
+          28
+        ],
+        [
+          28,
+          4,
+          28
+        ],
+        [
+          28,
+          17,
+          28
+        ],
+        [
+          28,
+          18,
+          28
+        ],
+        [
+          28,
+          18,
+          28
+        ],
+        [
+          28,
+          11,
+          28
+        ]
+      ],
+      "prior": [
+        [
+          28,
+          0,
+          3
+        ],
+        [
+          28,
+          0,
+          0
+        ],
+        [
+          28,
+          18,
+          28
+        ],
+        [
+          28,
+          0,
+          16
+        ],
+        [
+          28,
+          0,
+          8
+        ],
+        [
+          28,
+          0,
+          3
+        ]
+      ],
+      "exceptions": []
+    },
+    {
+      "id": "ramadan",
+      "days": 32,
+      "events": [
+        [
+          32,
+          2,
+          32
+        ],
+        [
+          32,
+          2,
+          28
+        ],
+        [
+          32,
+          13,
+          32
+        ],
+        [
+          32,
+          27,
+          32
+        ],
+        [
+          32,
+          1,
+          32
+        ],
+        [
+          32,
+          0,
+          27
+        ]
+      ],
+      "prior": [
+        [
+          32,
+          0,
+          30
+        ],
+        [
+          32,
+          13,
+          32
+        ],
+        [
+          32,
+          20,
+          32
+        ],
+        [
+          32,
+          22,
+          32
+        ],
+        [
+          32,
+          24,
+          32
+        ],
+        [
+          32,
+          18,
+          32
+        ]
+      ],
+      "exceptions": [
+        [
+          "2022-04-02",
+          "sunrise",
+          -2
+        ],
+        [
+          "2022-04-07",
+          "sunrise",
+          -2
+        ],
+        [
+          "2022-04-11",
+          "sunrise",
+          -2
+        ],
+        [
+          "2022-04-15",
+          "sunrise",
+          -2
+        ],
+        [
+          "2022-04-18",
+          "isha",
+          2
+        ],
+        [
+          "2022-04-23",
+          "isha",
+          2
+        ],
+        [
+          "2022-04-26",
+          "isha",
+          2
+        ],
+        [
+          "2022-04-29",
+          "isha",
+          2
+        ],
+        [
+          "2022-05-02",
+          "isha",
+          2
+        ]
+      ]
+    }
+  ],
+  "clash": [
+    {
+      "date": "2022-05-01",
+      "delta": [
+        2,
+        1,
+        0,
+        0,
+        -1,
+        -1
+      ],
+      "equalsPrevious": false
+    },
+    {
+      "date": "2022-05-02",
+      "delta": [
+        2,
+        2,
+        1,
+        -1,
+        -2,
+        -2
+      ],
+      "equalsPrevious": true
+    }
+  ]
+}

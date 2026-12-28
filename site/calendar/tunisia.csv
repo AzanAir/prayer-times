@@ -1,0 +1,8 @@
+method,source_type,preview,start,end,locations,location_days,event,compared,exact,within_1,within_2,early,late,mean_abs_minutes,max_abs_minutes
+tunisia,public,false,2026-01-19,2026-12-21,8,68,Fajr,40,18,35,36,0,22,0.800,4
+tunisia,public,false,2026-01-19,2026-12-21,8,68,Sunrise,40,18,36,37,0,22,0.725,3
+tunisia,public,false,2026-01-19,2026-12-21,8,68,Dhuhr,40,35,40,40,2,3,0.125,1
+tunisia,public,false,2026-01-19,2026-12-21,8,68,Asr,40,23,40,40,7,10,0.425,1
+tunisia,public,false,2026-01-19,2026-12-21,8,68,Maghrib,68,32,63,64,36,0,0.691,4
+tunisia,public,false,2026-01-19,2026-12-21,8,68,Isha,40,18,36,37,22,0,0.750,4
+tunisia,public,false,2026-01-19,2026-12-21,8,68,Total,268,144,250,254,67,57,0.597,4

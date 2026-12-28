@@ -1,0 +1,8 @@
+method,source_type,preview,start,end,locations,location_days,event,compared,exact,within_1,within_2,early,late,mean_abs_minutes,max_abs_minutes
+portugal,local,false,2027-01-01,2027-12-31,1,365,Fajr,365,110,314,365,186,69,0.838,2
+portugal,local,false,2027-01-01,2027-12-31,1,365,Sunrise,365,158,363,365,2,205,0.573,2
+portugal,local,false,2027-01-01,2027-12-31,1,365,Dhuhr,365,207,365,365,158,0,0.433,1
+portugal,local,false,2027-01-01,2027-12-31,1,365,Asr,365,210,365,365,155,0,0.425,1
+portugal,local,false,2027-01-01,2027-12-31,1,365,Maghrib,365,194,365,365,169,2,0.468,1
+portugal,local,false,2027-01-01,2027-12-31,1,365,Isha,365,194,365,365,169,2,0.468,1
+portugal,local,false,2027-01-01,2027-12-31,1,365,Total,2190,1073,2137,2190,839,278,0.534,2

@@ -28,8 +28,20 @@ try {
   for (const file of files.filter(path => path.startsWith("dist/") && path.endsWith(".d.ts")))
     assert.ok(!readFileSync(join(temp,"node_modules",pkg.name,file), "utf8").includes("seasonal-horizon"), file);
   writeFileSync(join(temp,"check.mjs"), `import assert from "node:assert/strict";
-import { calculatePrayerEvents, calculateDiyanetEstimate, methods } from "@azanair/prayer-times";
+import { calculatePrayerEvents, calculateDiyanetEstimate, calculateKingstonTimetableTrial, estimateKingstonPrintedFajr, calculateJakimCatalogTrial, fitMoroccoHorizon, calculateMoroccoTimetableTrial, calculateMoroccoCatalogTrial, calculateLondonTimetableTrial, calculateTunisiaTimetableTrial, calculateDiyanetWeekTrial, methods } from "@azanair/prayer-times";
 assert.equal(methods.length,21);
+assert.equal(typeof calculateDiyanetWeekTrial,"function");
+assert.equal(calculateTunisiaTimetableTrial({date:"2026-06-21",site:"gafsa"}).fajr.time,"03:23");
+assert.equal(calculateLondonTimetableTrial({date:"2027-01-01"}).dhuhr.time,"12:09");
+const qa = calculatePrayerEvents({date:"2026-02-25",latitude:25.251557,longitude:51.564826,timezone:"Asia/Qatar",method:"qatar",regionalProfile:"doha-evening"});
+assert.deepEqual([qa.maghrib.time,qa.isha.time],["17:36","19:06"]);
+assert.deepEqual(estimateKingstonPrintedFajr({date:"2026-07-27"}),{solarFajr:"04:08",printedEstimate:"04:10",delayMinutes:2});
+assert.ok(calculateMoroccoCatalogTrial({date:"2026-10-08",location:{id:"9QC9C",countryCode:"MA",latitude:33.590627,longitude:-7.603352,timezone:"Africa/Casablanca"}}).sunrise);
+assert.equal(typeof fitMoroccoHorizon,"function");
+assert.equal(typeof calculateMoroccoTimetableTrial,"function");
+assert.equal(calculateJakimCatalogTrial({date:"2026-01-01",location:{id:"5U7J7",countryCode:"MY",latitude:3.160318,longitude:101.691466,timezone:"Asia/Kuala_Lumpur"}}).zone,"WLY01");
+assert.equal(calculateKingstonTimetableTrial({date:"2026-09-18"}).fajr.time,"05:28");
+assert.equal(calculateKingstonTimetableTrial({date:"2026-09-18",guard:"dual"}).fajr.time,"05:29");
 const events = calculatePrayerEvents({date:"2027-03-15",latitude:51.5,longitude:-0.12,timezone:"Europe/London",method:"mwl"});
 assert.ok(events.fajr.utcMinute < events.sunrise.utcMinute);
 const polar = { date:"2027-06-21", latitude:78.2186, longitude:15.64007,

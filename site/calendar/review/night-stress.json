@@ -1,0 +1,78 @@
+[
+  {
+    "year": 2025,
+    "locations": 578,
+    "total": 210970,
+    "changed": 58642,
+    "largest": 130,
+    "oldOverlap": 173,
+    "overlap": 157,
+    "newOverlap": 0,
+    "checked": 155,
+    "rejected": {
+      "local_prayer_night_collision": 17,
+      "local_prayer_unresolved": 1
+    },
+    "minimumChangedGap": -63,
+    "previous": 142,
+    "loss": 0,
+    "recovered": 13
+  },
+  {
+    "year": 2026,
+    "locations": 578,
+    "total": 210970,
+    "changed": 58519,
+    "largest": 130,
+    "oldOverlap": 175,
+    "overlap": 156,
+    "newOverlap": 0,
+    "checked": 158,
+    "rejected": {
+      "local_prayer_night_collision": 16,
+      "local_prayer_unresolved": 1
+    },
+    "minimumChangedGap": -65,
+    "previous": 142,
+    "loss": 0,
+    "recovered": 16
+  },
+  {
+    "year": 2027,
+    "locations": 578,
+    "total": 210970,
+    "changed": 58773,
+    "largest": 131,
+    "oldOverlap": 177,
+    "overlap": 159,
+    "newOverlap": 0,
+    "checked": 160,
+    "rejected": {
+      "local_prayer_night_collision": 16,
+      "local_prayer_unresolved": 1
+    },
+    "minimumChangedGap": -66,
+    "previous": 144,
+    "loss": 0,
+    "recovered": 16
+  },
+  {
+    "year": 2028,
+    "locations": 578,
+    "total": 211548,
+    "changed": 58627,
+    "largest": 129,
+    "oldOverlap": 171,
+    "overlap": 159,
+    "newOverlap": 0,
+    "checked": 155,
+    "rejected": {
+      "local_prayer_night_collision": 14,
+      "local_prayer_unresolved": 2
+    },
+    "minimumChangedGap": -68,
+    "previous": 146,
+    "loss": 0,
+    "recovered": 9
+  }
+]

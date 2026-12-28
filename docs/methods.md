@@ -16,18 +16,20 @@ at sunset. Delays in the last column are added to the named event.
 | gulf | 19.5° | 90 min | |
 | kuwait | 18° | 17.5° | |
 | qatar | 18° | 90 min | |
-| singapore | 20° | 18° | |
+| singapore | 20° | 18° | Optional upward rounding and Dhuhr +1 min |
 | france | 12° | 12° | |
 | russia | 16° | 15° | |
 | moonsighting | 18° | 18° | Seasonal twilight bounds |
-| dubai | 18.2° | 18.2° | Dhuhr and Maghrib +3 min |
-| jakim | 20° | 18° | |
-| tunisia | 18° | 18° | |
-| algeria | 18° | 17° | |
-| kemenag | 20° | 18° | |
-| morocco | 19° | 17° | Dhuhr and Maghrib +5 min |
+| dubai | 18.2° | 18.2° | Dhuhr and Maghrib +3 min · Sunrise −3 min |
+| jakim | 18° | 18° | Dhuhr +1 min, Kelantan Isha 17° |
+| tunisia | 18° | 18° | Africa/Tunis with TN or no country adds 7 min to Dhuhr and 2 to Maghrib |
+| algeria | 18° | 17° | Maghrib +3 min in Africa/Algiers unless another country is supplied |
+| kemenag | 20° | 18° | Prayers +2 min, sunrise −2 min |
+| morocco | 19° | 17° | Dhuhr and Maghrib +5 min · Sunrise −2 min |
 | portugal | 18° | 80 min | Dhuhr +5 min, Maghrib +3 min, Isha 77 min after Maghrib |
 | jordan | 18° | 18° | Maghrib +5 min |
+
+JAKIM and Kemenag take whole seconds before rounding prayers up and sunrise down. A time with zero whole seconds stays on its minute. See the [Malaysian dawn checks](regional-controls.md#malaysian-dawn-rounding). For JAKIM, `jakimRegion: "kelantan"` changes only the Isha angle. The library never infers a state from the point. Calculations use your coordinates and may differ from zone timetables.
 
 These are AzanAir profile conventions. Published local schedules may add
 seasonal or administrative adjustments. The caller supplies Ramadan evening boundaries.
@@ -44,7 +46,7 @@ Authority-supplied calendars such as Diyanet are outside the package.
    Moonsighting uses the upstream seasonal rules. The default AqrabBalad
    fallback searches toward the equator when the original day is unresolved.
    A fallback time can therefore be an estimate at a different latitude.
-4. Apply the profile delays and round to the nearest minute. Subtract ten
+4. Apply the profile delays and round to the nearest minute except for JAKIM and Kemenag. Subtract ten
    minutes from Fajr for Imsak. Resolve the UTC offset at each event.
 
 The calculation tracks the local date of solar noon across the international
@@ -108,8 +110,88 @@ Call it on the next date to check the night starting this evening.
 
 ## Experimental Diyanet estimates
 
+[Spring forecasts](regional-controls.md#spring-forecast) use `calculateDiyanetSpringTrial` with the immediately preceding seven calendar dates. Summer and autumn use the first seven days without modelled dawn.
+
+[Seven-day twilight trial](regional-controls.md#seven-day-twilight-trial) uses caller-supplied observations for a separate historical estimate.
+
 Use the [country-aware guide](diyanet.md) for examples. The [seasonal model](seasonal-model.md) covers solar angles, transition limits, unsupported profiles and errors.
 
 ### Optional regional inputs
 
 See the [regional profile table](seasonal-model.md#optional-regional-inputs) for `solar-17`, `solar-16` and `seasonal-16`.
+
+## Moonsighting Committee
+
+The [Moonsighting FAQ](https://www.moonsighting.com/faq_pt.html) describes a 0.1° search for sunset at fixed longitude in §1.2. AzanAir defaults to a 0.5° search for a valid daily schedule. Its default profile applies neither the five-minute Dhuhr margin nor the three-minute Maghrib margin in §§3.1 and 5.1. See the [method comparison](https://docs.azanair.com/methods/moonsighting?lang=en).
+
+For provider [options 0 and 1](https://www.moonsighting.com/pray.php), use
+`method: "moonsighting", madhab: "hanafi"` and select `moonsightingProfile: "method-0"`
+for General twilight or `"method-1"` for white twilight. Both add five minutes
+at noon and three at sunset. Each needs an explicit Hanafi selection. Keep the
+Isha day offset when the printed clock passes midnight. The three 2027 cities
+tested for both options were Berlin, Cape Town and Tokyo. Polar use is unverified.
+
+Keep full latitude precision. At 55° N the one-seventh night rule starts. Near Newcastle, moving from 54.989692° to 55° at fixed longitude changed the [committee calendar](https://www.moonsighting.com/pray.php) by up to 67 minutes at Fajr and 25 minutes at Isha across 2026–28. The apparent horizon changed by at most five seconds. This is a rule boundary.
+
+Set `method: "moonsighting", moonsightingProfile: "method-2"` for the
+experimental option with standard Asr, red twilight (Ahmer), Dhuhr +5 minutes
+and Maghrib +3 minutes. Omit the option for the original General twilight
+profile with no such margins. The option rejects Hanafi Asr and other methods.
+Polar and seasonal fallback rules remain specific to AzanAir. Include this
+option in cache keys. [Sources and calendar comparisons](https://docs.azanair.com/methods/moonsighting?lang=en#calendar).
+
+With nearest-latitude resolution, method 2 uses the two local −18° crossings
+in polar night when they bracket the proxy sunrise and Maghrib. In the
+explanation, these twilight events have `polarSubstitution: false`. Sunrise
+and Maghrib remain estimates. [118-day review](https://docs.azanair.com/methods/moonsighting?lang=en#polar-en).
+
+The same preview retains the local horizon if substituting Asr alone
+produces a valid day. Under midnight sun it uses the local shadow time
+when it falls strictly between Dhuhr and Maghrib.
+
+## Singapore preview
+
+For the fixed Singapore calendar comparison point in 2024–27, [calculateSingaporeTimetableTrial({date})](regional-controls.md#singapore-calendar-trial) selects the published fasting dates automatically. It also tests a separate 2025 Asr convention.
+
+`method: "singapore"` uses nearest-minute rounding by default. Adding `singaporeProfile: "upward"` rounds each clock including sunrise up when seconds remain and adds one minute to Dhuhr. Other methods reject this option. Against the 2025–2027 [MUIS calendars](https://www.muis.gov.sg/resources/islamic-calendar/), 6,542 of 6,570 clocks were within one minute. This tests the Adhan JS convention. MUIS has not been established as the source of that rounding rule.
+
+## Optional regional trials
+
+- On confirmed local Ramadan fasting days only, set `singaporeProfile: "upward-iftar"`. This adds one minute to Maghrib on top of the upward profile. Use `"upward"` otherwise. Fasting dates differ from Ramadan evenings.
+- `regionalProfile: "doha"` applies only to `qatar` with standard Asr. Shift Fajr −1, Dhuhr and Asr +1, Maghrib and Isha +3 minutes. Imsak remains ten minutes before Fajr and Isha stays 90 minutes after Maghrib.
+- In Africa/Tunis with TN or no country the Tunisia method adds seven minutes to Dhuhr and two to Maghrib. Use `regionalProfile: "tunisia-solar"` to omit both. The explicit `tunis` option still applies them once with standard Asr in Africa/Tunis. See [the institute comparison](regional-controls.md#tunisia).
+- In the Algeria method, `Africa/Algiers` with omitted country or `DZ` adds three minutes to Maghrib. Other zones and custom offset functions keep sunset. Force either behavior with `regionalProfile: "algeria-3"` or `"algeria-sunset"`. The margin applies once. See [the two calendars](regional-controls.md#algeria).
+- For the separate [INM site study](regional-controls.md#tunisia-site-trial), use `calculateTunisiaTimetableTrial({date, site})` with `gafsa`, `kairouan` or `bizerte` in 2025–26. It uses fixed institute coordinates.
+- `regionalProfile: "tunisia-2"` adds only the evening margin and leaves noon at transit.
+- `calculateJakim2027Trial({date, area})` Choose WLY01, WLY02, MLK01, SWK08, KTN01, KTN02, JHR02, SBH07, TRG01, PLS01, PNG01, JHR03, JHR04, KDH01, NGS03, PHG02, PRK02, PRK05, PRK06, SBH01, SBH04, SWK02, SWK04, SWK06 or one of the nine [Selangor districts](regional-controls.md#selangor-and-federal-areas-in-2027) explicitly. The former SGR01 cannot designate a single district. The optional `eSolatZone` checks the district against the 2027 Selangor export. For Klang use `area: "klang", eSolatZone: "SGR08"`. Its 2026 code SGR03 would select Petaling. SWK codes identify e-Solat exports. See the [2027 Sarawak state numbers](regional-controls.md#sarawak-in-2027).
+- `calculateJakim2027CatalogTrial({date, location})` returns `{area, events}` for [29 verified catalog entries](regional-controls.md#selangor-and-federal-areas-in-2027) in 2027. Use the original record. Klang dawn is two minutes later than printed on October 20 and November 18.
+- `calculateJakimCatalogTrial({date, location})` returns `{zone, events}` for 29 reviewed Malaysian catalog records in 2026. Pass the original record. The trial rejects changed coordinates, country or time zone and excludes KDH02 and KDH05.
+- `calculateLondonTimetableTrial({date, madhab})` estimates the [local M25 timetable](regional-controls.md#london-inside-the-m25) for 2026–32. Choose `standard` (default) or `hanafi`. Times use Europe/London and an empirical twilight model. The general MWL method is unchanged.
+- `calculateJakimHistoricalZone({date, zone})` supports WLY01 and WLY02 in 2020–26, KTN01–02 in 2022–26, and SGR01–03 in 2023–26. Only at the Bukit Jugra summit in SGR03 in 2026, add `site: "bukit-jugra-summit"` for sunrise one minute earlier and Maghrib one minute later. Twenty additional codes apply only to 2026 (MLK01, SWK08, JHR02, SBH07, PLS01, TRG01, PNG01, JHR03, JHR04, KDH01, NGS03, PHG02, PRK02, PRK05, PRK06, SBH01, SBH04, SWK02, SWK04, SWK06). WLY01 and SGR01 use a proxy for Tanjung Rhu. SGR02 and SGR03 use one western reference and two eastern map points. Other years and zones throw. See [the controls](regional-controls.md).
+- `calculateJakimZoneEvents({date, points, jakimRegion})` takes a nonempty array of latitude/longitude points. It uses Malaysian local time, standard Asr, earliest sunrise and latest starts. Optionally select `jakimRegion: "kelantan"`. Supply the reference points explicitly.
+
+- `diyanetDawnTransition: "pre-midnight"` requires the experimental world profile and seasonal estimates. Preserve the previous date on a modelled dawn before midnight. A physical −18° crossing may still be absent.
+- `calculateMoroccoTimetableTrial({date, latitude, longitude, observations})` estimates sunrise and Maghrib after seven consecutive GMT observations at the same point. It keeps default times within 60 seconds of each unrounded fit. See [Morocco](regional-controls.md#morocco).
+- `fitMoroccoHorizon({latitude, longitude, observations})` estimates local dips from seven consecutive GMT dates. Supply `date`, `sunriseGMT` and `maghribGMT` in chronological order. See [the trial](regional-controls.md#morocco).
+- `moroccoHorizon: {east, west}` supplies local timetable depressions in degrees. No values are inferred from the location. See [regional controls](regional-controls.md).
+- `calculateAmmanTimetableTrial({date})` studies Amman/Zarqa, not the entire Jordan profile. [Two-point validation](regional-controls.md).
+
+### Lisbon calendar experiment
+
+The optional [Moscow calendar trial](regional-controls.md#moscow-calendar-trial) uses `calculateMoscowTimetableTrial({date})` for two Ramadan samples in 2020–21 and January 2025 through December 2026. Its year-specific limits leave the Russia method unchanged.
+
+For the [Kingston 2024–26 trial](regional-controls.md#kingston-calendar-trial) use `calculateKingstonTimetableTrial({date})`. It can move Fajr and the preceding imsak reminder together by one minute. This retrospective option is specific to the mosque. With `guard: "dual"`, only whole minutes within 60 seconds of both the JPL DE421 and PyEphem 15° crossings are eligible. Omit the option for the original trial.
+
+Use `calculateLisbonTimetableTrial({date})` for [the 2026–27 Lisbon study](regional-controls.md#lisbon-dawn-trial). The Portugal method remains unchanged.
+
+### Previous-night Moonsighting trial
+
+Select `moonsightingProfile: "method-2-previous-night"` explicitly with standard Asr. From 55° N the trial uses one seventh of the night from the previous local sunset to the current sunrise, both rounded to minutes, subject to the morning seasonal limit. Proxy horizons and absent previous sunsets keep method 2. Include this value in cache keys. Use `calculateCheckedOvernightEvents` across dates. In 2025–28 it still rejected 68 of the 696 conflict dates examined. Never schedule an unresolved night.
+
+### Moonsighting local Asr trial
+
+With standard Asr, `moonsightingProfile: "method-2-local-asr"` enables a separate trial from 55° N. It compares a real local shadow with the hour angle at fixed noon declination. When the rounded results differ by exactly two minutes, the trial takes their midpoint only within 60 seconds of the moving-Sun result, strictly between Dhuhr and Maghrib and with the same UTC offset. Changed events carry `estimated: true`. The trial never moves a borrowed Asr. It does not include the previous-night adjustment.
+
+### Ocean County Asr trial
+
+For the [Ocean County timetable trial](regional-controls.md#ocean-county-asr), use `calculateOceanCountyTimetableTrial({date})` only at the Toms River mosque for 2025–27. Only Asr can move by one minute. Changed results are marked estimated. Continue using the ordinary ISNA method at other locations.

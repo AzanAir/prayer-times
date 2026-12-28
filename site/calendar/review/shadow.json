@@ -1,0 +1,92 @@
+{
+  "isna": {
+    "compared": 13,
+    "local": 13,
+    "other": 1
+  },
+  "mwl": {
+    "compared": 164,
+    "local": 164,
+    "other": 2
+  },
+  "egypt": {
+    "compared": 3,
+    "local": 3,
+    "other": 0
+  },
+  "tehran": {
+    "compared": 29,
+    "local": 29,
+    "other": 1
+  },
+  "gulf": {
+    "compared": 1,
+    "local": 1,
+    "other": 0
+  },
+  "kuwait": {
+    "compared": 7,
+    "local": 7,
+    "other": 1
+  },
+  "qatar": {
+    "compared": 2,
+    "local": 2,
+    "other": 0
+  },
+  "singapore": {
+    "compared": 2,
+    "local": 2,
+    "other": 0
+  },
+  "france": {
+    "compared": 141,
+    "local": 141,
+    "other": 1
+  },
+  "russia": {
+    "compared": 223,
+    "local": 223,
+    "other": 4
+  },
+  "dubai": {
+    "compared": 2,
+    "local": 2,
+    "other": 1
+  },
+  "jakim": {
+    "compared": 50,
+    "local": 50,
+    "other": 0
+  },
+  "tunisia": {
+    "compared": 32,
+    "local": 32,
+    "other": 0
+  },
+  "algeria": {
+    "compared": 21,
+    "local": 21,
+    "other": 0
+  },
+  "kemenag": {
+    "compared": 315,
+    "local": 315,
+    "other": 0
+  },
+  "morocco": {
+    "compared": 8,
+    "local": 8,
+    "other": 2
+  },
+  "portugal": {
+    "compared": 20,
+    "local": 20,
+    "other": 2
+  },
+  "jordan": {
+    "compared": 10,
+    "local": 10,
+    "other": 0
+  }
+}

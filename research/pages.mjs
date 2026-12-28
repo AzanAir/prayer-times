@@ -48,5 +48,6 @@ for (const method of methods)
     method + " prayer times",
     method,
   );
-page("accuracy.html","accuracy","Diyanet calendar comparison by continent","",["coverage","annual","supplement","world"]);
+page("research.html","research","Research · Prayer time comparisons","",["research-data"]);
+page("accuracy.html","accuracy","Calendar comparisons for 22 methods","",["coverage","annual","supplement","world"]);
 await import("./metadata.mjs");

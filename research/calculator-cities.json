@@ -102,5 +102,277 @@
     "longitude": 18.0382365,
     "timezone": "Europe/Stockholm",
     "countryCode": "SE"
+  },
+  {
+    "id": "7AA3E",
+    "city": "Tunis",
+    "latitude": 36.81897,
+    "longitude": 10.16579,
+    "timezone": "Africa/Tunis",
+    "countryCode": "TN"
+  },
+  {
+    "id": "36NKC",
+    "city": "Sandakan",
+    "latitude": 5.865902,
+    "longitude": 118.068549,
+    "timezone": "Asia/Kuching",
+    "countryCode": "MY"
+  },
+  {
+    "id": "5U7J7",
+    "city": "Kuala Lumpur",
+    "latitude": 3.160318,
+    "longitude": 101.691466,
+    "timezone": "Asia/Kuala_Lumpur",
+    "countryCode": "MY"
+  },
+  {
+    "id": "6R9LM",
+    "city": "Kota Kinabalu",
+    "latitude": 5.999236,
+    "longitude": 116.108811,
+    "timezone": "Asia/Kuching",
+    "countryCode": "MY"
+  },
+  {
+    "id": "724BC",
+    "city": "Mersing",
+    "latitude": 2.4312,
+    "longitude": 103.8405,
+    "timezone": "Asia/Kuala_Lumpur",
+    "countryCode": "MY"
+  },
+  {
+    "id": "7SK2Y",
+    "city": "Kuantan",
+    "latitude": 3.821272,
+    "longitude": 103.300726,
+    "timezone": "Asia/Kuala_Lumpur",
+    "countryCode": "MY"
+  },
+  {
+    "id": "7ZSHF",
+    "city": "Sibu",
+    "latitude": 2.301377,
+    "longitude": 111.85227,
+    "timezone": "Asia/Kuching",
+    "countryCode": "MY"
+  },
+  {
+    "id": "86Q2D",
+    "city": "Kluang",
+    "latitude": 2.026504,
+    "longitude": 103.321277,
+    "timezone": "Asia/Kuala_Lumpur",
+    "countryCode": "MY"
+  },
+  {
+    "id": "9NR94",
+    "city": "Melaka",
+    "latitude": 2.196,
+    "longitude": 102.2405,
+    "timezone": "Asia/Kuala_Lumpur",
+    "countryCode": "MY"
+  },
+  {
+    "id": "BWWLT",
+    "city": "George Town",
+    "latitude": 5.41123,
+    "longitude": 100.33543,
+    "timezone": "Asia/Kuala_Lumpur",
+    "countryCode": "MY"
+  },
+  {
+    "id": "D2ZTF",
+    "city": "Klang",
+    "latitude": 3.106163,
+    "longitude": 101.399359,
+    "timezone": "Asia/Kuala_Lumpur",
+    "countryCode": "MY"
+  },
+  {
+    "id": "D6UV8",
+    "city": "Ipoh",
+    "latitude": 4.614741,
+    "longitude": 101.097356,
+    "timezone": "Asia/Kuala_Lumpur",
+    "countryCode": "MY"
+  },
+  {
+    "id": "DARKA",
+    "city": "Seremban",
+    "latitude": 2.707079,
+    "longitude": 101.95169,
+    "timezone": "Asia/Kuala_Lumpur",
+    "countryCode": "MY"
+  },
+  {
+    "id": "FHZYG",
+    "city": "Penang",
+    "latitude": 5.407652,
+    "longitude": 100.308282,
+    "timezone": "Asia/Kuala_Lumpur",
+    "countryCode": "MY"
+  },
+  {
+    "id": "G6G6K",
+    "city": "Johor Bahru",
+    "latitude": 1.4655,
+    "longitude": 103.7578,
+    "timezone": "Asia/Kuala_Lumpur",
+    "countryCode": "MY"
+  },
+  {
+    "id": "JMXW3",
+    "city": "Batu Gajah",
+    "latitude": 4.474613,
+    "longitude": 101.045209,
+    "timezone": "Asia/Kuala_Lumpur",
+    "countryCode": "MY"
+  },
+  {
+    "id": "KR8QD",
+    "city": "Kangar",
+    "latitude": 6.437569,
+    "longitude": 100.197889,
+    "timezone": "Asia/Kuala_Lumpur",
+    "countryCode": "MY"
+  },
+  {
+    "id": "M4NPY",
+    "city": "Teluk Intan",
+    "latitude": 4.02024,
+    "longitude": 101.0307,
+    "timezone": "Asia/Kuala_Lumpur",
+    "countryCode": "MY"
+  },
+  {
+    "id": "MS27B",
+    "city": "Alor Setar",
+    "latitude": 6.12437,
+    "longitude": 100.368141,
+    "timezone": "Asia/Kuala_Lumpur",
+    "countryCode": "MY"
+  },
+  {
+    "id": "MX4PP",
+    "city": "Muar",
+    "latitude": 2.061092,
+    "longitude": 102.596266,
+    "timezone": "Asia/Kuala_Lumpur",
+    "countryCode": "MY"
+  },
+  {
+    "id": "NWQGD",
+    "city": "Segamat",
+    "latitude": 2.519529,
+    "longitude": 102.818522,
+    "timezone": "Asia/Kuala_Lumpur",
+    "countryCode": "MY"
+  },
+  {
+    "id": "PLL9H",
+    "city": "Kota Bharu",
+    "latitude": 6.04861,
+    "longitude": 102.273206,
+    "timezone": "Asia/Kuala_Lumpur",
+    "countryCode": "MY"
+  },
+  {
+    "id": "R64ZK",
+    "city": "Batu Pahat",
+    "latitude": 1.846733,
+    "longitude": 102.904506,
+    "timezone": "Asia/Kuala_Lumpur",
+    "countryCode": "MY"
+  },
+  {
+    "id": "SLKGC",
+    "city": "Labuan",
+    "latitude": 5.2831,
+    "longitude": 115.220575,
+    "timezone": "Asia/Kuching",
+    "countryCode": "MY"
+  },
+  {
+    "id": "TWZ4X",
+    "city": "Kuala Terengganu",
+    "latitude": 5.325386,
+    "longitude": 103.090928,
+    "timezone": "Asia/Kuala_Lumpur",
+    "countryCode": "MY"
+  },
+  {
+    "id": "VGY8A",
+    "city": "Kuching",
+    "latitude": 1.540847,
+    "longitude": 110.353696,
+    "timezone": "Asia/Kuching",
+    "countryCode": "MY"
+  },
+  {
+    "id": "XN98D",
+    "city": "Tawai",
+    "latitude": 1.21667,
+    "longitude": 111.5,
+    "timezone": "Asia/Kuching",
+    "countryCode": "MY"
+  },
+  {
+    "id": "XP4MA",
+    "city": "Tawau",
+    "latitude": 4.264246,
+    "longitude": 117.910041,
+    "timezone": "Asia/Kuching",
+    "countryCode": "MY"
+  },
+  {
+    "id": "Y25F9",
+    "city": "Miri",
+    "latitude": 4.464737,
+    "longitude": 114.026084,
+    "timezone": "Asia/Kuching",
+    "countryCode": "MY"
+  },
+  {
+    "id": "Z6EGA",
+    "city": "Taiping",
+    "latitude": 4.832926,
+    "longitude": 100.708101,
+    "timezone": "Asia/Kuala_Lumpur",
+    "countryCode": "MY"
+  },
+  {
+    "id": "7JHLD",
+    "city": "Aihui",
+    "latitude": 50.24413,
+    "longitude": 127.49016,
+    "timezone": "Asia/Shanghai",
+    "countryCode": "CN"
+  },
+  {
+    "id": "5RY4W",
+    "city": "Punta Arenas",
+    "latitude": -53.151327,
+    "longitude": -70.909708,
+    "timezone": "America/Punta_Arenas",
+    "countryCode": "CL"
+  },
+  {
+    "id": "UDYLU",
+    "city": "Ushuaia",
+    "latitude": -54.8,
+    "longitude": -68.3,
+    "timezone": "America/Argentina/Ushuaia",
+    "countryCode": "AR"
+  },
+  {
+    "id": "V2MSS",
+    "city": "Río Gallegos",
+    "latitude": -51.629526,
+    "longitude": -69.22966,
+    "timezone": "America/Argentina/Rio_Gallegos",
+    "countryCode": "AR"
   }
 ]

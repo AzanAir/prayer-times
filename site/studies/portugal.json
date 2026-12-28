@@ -1,0 +1,49 @@
+{
+  "sources": [
+    {
+      "title": "LISBOA — Início da hora das Orações | Prayer beginning times",
+      "by": "Comunidade Islâmica de Lisboa",
+      "year": "2027",
+      "url": "https://irp.cdn-website.com/cce0f1db/files/uploaded/lisboa_2027.pdf",
+      "kind": "institution",
+      "en": "Lisbon lists two Isha times. On 1 January, Maghrib is at 17:29 and the two Isha entries are 18:32 and 18:46. The second is 77 minutes after Maghrib, as in AzanAir. Lisbon’s footnote 2 says Maghrib is based on rounded sunset times for the area. It does not specify a three-minute delay.",
+      "tr": "Lizbon takviminde iki yatsı vakti yer alıyor. 1 Ocak’ta akşam vakti 17:29, yatsı vakitleri ise 18:32 ve 18:46. İkinci vakit, AzanAir’de olduğu gibi akşamdan 77 dakika sonra. Takvimin ikinci dipnotuna göre akşam vakti, Lizbon ve çevresi için yuvarlanmış gün batımı saatine dayanıyor. Dipnotta üç dakikalık bir gecikme belirtilmiyor."
+    },
+    {
+      "title": "Comunidade Islamica de Lisboa",
+      "by": "AlAdhan",
+      "year": "",
+      "url": "https://api.aladhan.com/v1/methods",
+      "kind": "technical",
+      "en": "Method 22 lists 18° for Fajr, 3 minutes for Maghrib and 77 minutes for Isha. The entry leaves the starting point for the 77 minutes implicit. AzanAir counts from Maghrib, three minutes after sunset.",
+      "tr": "22 numaralı yöntemde sabah vakti için 18°, akşam için 3 dakika ve yatsı için 77 dakika belirtiliyor. Kayıtta 77 dakikanın başlangıcı açıkça belirtilmiyor. AzanAir bu süreyi gün batımından üç dakika sonraki akşam vaktinden başlatıyor."
+    }
+  ],
+  "en": "AzanAir’s Portugal profile places Isha 80 minutes after sunset. In Lisbon’s 2027 timetable, the column marked 01:20 gives an Isha time 14 minutes later than the 12° plus three minutes column on 1 January, but only five minutes later on 21 June. The difference between the two columns varies with the season, so a single correction cannot reconcile them year-round.",
+  "tr": "AzanAir’in Portekiz profilinde yatsı vakti gün batımından 80 dakika sonradır. Lizbon’un 2027 takviminde 01:20 başlıklı sütundaki yatsı vakti, 12° hesabına üç dakika eklenen sütuna göre 1 Ocak’ta 14 dakika, 21 Haziran’da ise yalnızca beş dakika daha geçtir. İki sütun arasındaki fark mevsime göre değiştiği için sabit bir düzeltmeyle yıl boyunca aynı sonuç alınamaz.",
+  "origin": {
+    "authority": {
+      "en": "The Islamic Community of Lisbon publishes both Isha options. AlAdhan assigns the Lisbon name to method 22. The timetable does not identify who selected its 18° Fajr setting or the three-minute Maghrib adjustment used in software.",
+      "tr": "Lizbon İslam Cemaati iki yatsı seçeneğini de yayımlıyor. AlAdhan, 22 numaralı yöntemi bu cemaatin adıyla sunuyor. Takvimde, yazılımdaki 18° fecr açısını ve üç dakikalık akşam ekini kimin seçtiği belirtilmiyor.",
+      "refs": [
+        1,
+        2
+      ]
+    },
+    "rationale": {
+      "en": "AzanAir’s 80 minutes equal three minutes to Maghrib plus 77 to Isha. Lisbon also lists 12° plus three minutes. The calendar cautions against prayer within three minutes of either side of solar noon, but gives no reason for exactly five minutes at Dhuhr or 80 at Isha.",
+      "tr": "AzanAir’da gün batımından akşama üç, akşamdan yatsıya 77 dakika eklenince toplam 80 dakika oluyor. Lizbon takvimi ayrıca 12° hesabına üç dakika ekleyen bir seçenek sunuyor. Takvim, zevalden önceki ve sonraki üçer dakikada namaz kılınmamasını belirtiyor. Öğle için neden tam beş, yatsı için neden 80 dakika seçildiğini açıklamıyor.",
+      "refs": [
+        1,
+        2
+      ]
+    },
+    "scope": {
+      "en": "The sunset note covers Lisbon and its surroundings. Elsewhere in Portugal or abroad, check which Isha column the local mosque uses. The interval between the two changes with the season.",
+      "tr": "Gün batımıyla ilgili dipnot Lizbon ve çevresini kapsıyor. Portekiz’in başka bir şehrinde veya başka bir ülkede yerel caminin hangi yatsı sütununu izlediğini kontrol edin. İki sütun arasındaki fark mevsime göre değişiyor.",
+      "refs": [
+        1
+      ]
+    }
+  }
+}

@@ -5,6 +5,11 @@ const ruleGuide = {
     "Kongre duyurusu bildirgenin yayımlandığını doğruluyor. Kararların içeriği için TRT’nin aktarımına başvurduk. İGMG açıklaması ortak takvimi anlatıyor. Bu kaynakların kapsamları farklı."
   ],
   "sources": {
+    "H": [
+      "Joint calendar criteria for high latitudes",
+      "İleri enlemler için ortak takvim ölçütleri",
+      "https://www.awqatsalah.com/sub/34/tespit-kriterleri"
+    ],
     "A": [
       "Diyanet proceedings, İlhami Aşıkkaya, pp. 222–223",
       "Diyanet istişare tutanağı, İlhami Aşıkkaya, s. 222–223",
@@ -56,7 +61,7 @@ const ruleGuide = {
     ],
     [
       "margins",
-      "AC",
+      "ACH",
       [
         "Daytime events",
         "Gündüz vakitleri"
@@ -68,7 +73,7 @@ const ruleGuide = {
     ],
     [
       "country",
-      "CD",
+      "CDH",
       [
         "16° or 17°",
         "16° veya 17°"
@@ -80,19 +85,19 @@ const ruleGuide = {
     ],
     [
       "dawn",
-      "CD",
+      "CDH",
       [
         "Last dawn",
         "Son fecr"
       ],
       [
-        "IGMG describes one third of the sunset-to-dawn interval and the last observed dawn when twilight disappears. We transfer that fraction to subsequent nights and scale the dawn interval by 18/16. The reported 17° approach uses a different ratio.",
-        "İGMG, akşamdan fecre kadar geçen sürenin üçte birini ve fecr oluşmadığında son oluşan fecri esas alıyor. Bu oranı sonraki gecelere taşımak ve imsak aralığını 18/16 ile ölçeklemek bizim yorumumuz. Aktarılan 17° yaklaşımında oran farklı."
+        "IGMG describes one third of the sunset-to-dawn interval and the last observed dawn when twilight disappears. The joint calendar specifies transferring the ratio to later nights and accounting for two degrees. We implement this adjustment with a factor of 18/16. The reported 17° approach uses a different ratio.",
+        "İGMG, akşamdan fecre kadar geçen sürenin üçte birini ve fecr oluşmadığında son oluşan fecri esas alıyor. Ortak takvim bu oranın sonraki gecelere taşınmasını ve iki derecelik farkın hesaba katılmasını öngörüyor. Bu farkı 18/16 çarpanıyla uygulamak bizim tercihimiz. Aktarılan 17° yaklaşımında oran farklı."
       ]
     ],
     [
       "limits",
-      "BC",
+      "BCH",
       [
         "Day and night limits",
         "Gece ve gündüz sınırları"
@@ -104,19 +109,19 @@ const ruleGuide = {
     ],
     [
       "transition",
-      "E",
+      "EH",
       [
         "Summer transition",
         "Yaz geçişi"
       ],
       [
-        "AzanAir inferred the 22.18° annual minimum night depth, shortest-night reference and linear 20-minute transition from archived times. Calendar agreement does not establish an official formula.",
-        "Yıllık en düşük gece derinliği için 22,18° eşiğini, en kısa gece referansını ve 20 dakikalık doğrusal geçişi arşivden çıkardık. Takvimle eşleşme bu formüllerin resmî olduğunu kanıtlamaz."
+        "The joint calendar specifies a 44.5° seasonal boundary and 20-minute offsets. It uses June 21 where dawn occurs year-round. AzanAir uses the shortest night, a 22.18° annual minimum night depth threshold and linear interpolation. The separate 45° country rule selects an Isha angle.",
+        "Ortak takvim 44,5° enlem sınırını ve 20 dakikalık geçiş farklarını belirtiyor. Fecrin yıl boyunca oluştuğu yerlerde 21 Haziran’ı esas alıyor. AzanAir en kısa geceyi, yıllık en düşük gece derinliği için 22,18° eşiğini ve doğrusal geçişi kullanıyor. Ülke gruplarına uygulanan ayrı 45° eşiği ise yatsı açısını seçiyor."
       ]
     ],
     [
       "polar",
-      "CD",
+      "CDH",
       [
         "Northern polar estimates",
         "Kuzey kutup bölgelerinde takdir"

@@ -1,0 +1,59 @@
+{
+  "sources": [
+    {
+      "title": "الزيج التونسي 2016 · §5, PDF p. 37",
+      "by": "الجمعية التونسية لعلوم الفلك",
+      "year": "2015",
+      "url": "https://www.sat.tn/wp-content/uploads/2014/12/ezzij-Tn-2016.pdf#page=37",
+      "kind": "institution",
+      "en": "The Tunisian Astronomical Society’s 2016 almanac, published in December 2015, places the Sun’s centre 18° below the horizon at both Fajr and Isha, as AzanAir does. It also adds seven minutes to solar noon for Dhuhr and two minutes to sunset for Maghrib. The local Tunisia calculation now applies both delays.",
+      "tr": "Tunus Astronomi Derneğinin Aralık 2015’te yayımladığı 2016 yıllığı, AzanAir gibi sabah ve yatsı için Güneş merkezinin ufkun 18° altında olduğu anı esas alır. Yıllık ayrıca öğle için Güneş’in meridyenden geçişine yedi dakika, akşam için gün batımına iki dakika ekler. AzanAir’in yerel Tunus hesabı artık iki payı da uygular."
+    },
+    {
+      "title": "La qualité scientifique des instruments gnomoniques maghrébo-andalous (XIe-XIXe siècles)",
+      "by": "Eric Mercier",
+      "year": "2018",
+      "url": "https://aucadransolaire.fr/aucadransolaire.fr/Gnomonique_files/EM_colloq_Tunis2018.pdf#page=8",
+      "kind": "paper",
+      "en": "In Figure 2, Mercier compares the 1812 sundial from the former Great Mosque of El Kef with a model for that latitude. The markings correspond to 20° for Fajr and 18° for Isha. Only the evening angle matches AzanAir, and the finding concerns a historical instrument.",
+      "tr": "Mercier, Şekil 2’de El Kef’teki eski Ulu Cami’nin 1812 tarihli güneş saatini o enlem için hesapladığı modelle karşılaştırır. Saatteki çizgiler sabah vakti için 20°, yatsı için 18° ile örtüşür. Bu tarihî örnekte yalnızca yatsı açısı AzanAir ile aynıdır."
+    },
+    {
+      "title": "أوقات الصلاة",
+      "by": "المعهد الوطني للرصد الجوي",
+      "year": "",
+      "url": "https://www.meteo.tn/ar/heures-prieres",
+      "kind": "institution",
+      "en": "Tunisia’s National Institute of Meteorology lists the start times of the morning prayer and Isha under الصبح and العشاء. These entries allow a direct time comparison with AzanAir for the same place and date. The displayed times alone cannot establish the angles used.",
+      "tr": "Tunus Ulusal Meteoroloji Enstitüsü sabah ve yatsı namazlarının başlangıç saatlerini الصبح ve العشاء başlıkları altında yayımlar. Bu saatler aynı yer ve tarih için AzanAir sonuçlarıyla karşılaştırılabilir. Yalnızca yayımlanan saatlere bakarak kullanılan açıları kesin olarak belirlemek mümkün değildir."
+    }
+  ],
+  "en": "The local Tunisia method uses 18° for both twilight events. It adds seven minutes to solar noon and two to sunset in Africa/Tunis unless a different country is specified. We compare these margins against the institute’s own solar table separately from differences in horizon and rounding.",
+  "tr": "Yerel Tunus yöntemi sabah ve yatsı için 18° kullanıyor. Başka ülke belirtilmedikçe Africa/Tunis saat diliminde öğle için meridyen geçişine yedi, akşam için gün batımına iki dakika ekliyor. Ufuk ve yuvarlama farklarını ayırt etmek için payları enstitünün kendi Güneş tablosuyla da karşılaştırıyoruz.",
+  "origin": {
+    "authority": {
+      "en": "The Tunisian Astronomical Society describes 18° for both events in section 5 of its 2016 almanac. The National Institute of Meteorology publishes prayer times. The almanac alone cannot establish the institute’s current algorithm.",
+      "tr": "Tunus Astronomi Derneği 2016 yıllığının 5. bölümünde iki vakit için 18° belirtiyor. Namaz vakitlerini Ulusal Meteoroloji Enstitüsü de yayımlıyor. Yıllık tek başına enstitünün güncel algoritmasını doğrulamıyor.",
+      "refs": [
+        1,
+        3
+      ]
+    },
+    "rationale": {
+      "en": "The almanac uses the beginning of astronomical dawn and the end of astronomical dusk as the two boundaries. The older El Kef sundial used different morning and evening angles. The sources do not date a national change to the symmetric rule.",
+      "tr": "Yıllık, astronomik tanın başlangıcını ve astronomik akşam alacakaranlığının sonunu iki sınır olarak alıyor. El Kef’teki eski güneş saatinde sabah ve akşam açıları farklıydı. Kaynaklar ülke çapında eşit açılara geçildiği bir tarih vermiyor.",
+      "refs": [
+        1,
+        2
+      ]
+    },
+    "scope": {
+      "en": "The sources cover Tunisia. Other time zones retain the two angles without local delays. The eight sampled places do not establish year-round national coverage.",
+      "tr": "Kaynaklar Tunus’u kapsıyor. Diğer saat dilimlerinde iki açı yerel paylar olmadan kullanılıyor. Sekiz yerin örneklemi ülke genelinde yıl boyu uyumu kanıtlamıyor.",
+      "refs": [
+        1,
+        3
+      ]
+    }
+  }
+}

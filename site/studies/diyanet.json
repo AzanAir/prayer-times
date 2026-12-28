@@ -1,0 +1,60 @@
+{
+  "sources": [
+    {
+      "title": "Güncel Dinî Meseleler İstişare Toplantısı – V",
+      "by": "Diyanet İşleri Başkanlığı, Din İşleri Yüksek Kurulu",
+      "year": "2012",
+      "url": "https://www2.diyanet.gov.tr/dinisleriyuksekkurulu/Documents/G%C3%9CNCEL%20D%C4%B0N%C4%B0%20MESELELER%20V.pdf#page=112",
+      "kind": "institution",
+      "en": "On pages 222–223, Diyanet astronomer İlhami Aşıkkaya describes 18° for Fajr and 17° for Isha with no extra minutes for either. AzanAir uses these angles in Türkiye. Rounding to seconds before rounding to minutes is AzanAir’s own choice.",
+      "tr": "Diyanet astronomu İlhami Aşıkkaya, 222–223. sayfalarda imsak için 18°, yatsı için 17° esas aldıklarını ve iki vakte de temkin süresi eklemediklerini anlatıyor. AzanAir Türkiye’de bu açıları kullanıyor. Önce saniyeye, ardından dakikaya yuvarlama tercihi AzanAir’a ait."
+    },
+    {
+      "title": "İmsak ve Tan Vakitlerinin Gözlemsel Yolla Tespiti",
+      "by": "Sacit Özdemir, İlhami Aşıkkaya",
+      "year": "2016",
+      "url": "https://doi.org/10.61304/did.383183",
+      "kind": "paper",
+      "en": "Across 22 photographic observations, the authors detected dawn an average of 0.8 minutes (±3.5) before Diyanet’s listed time. In 21 naked-eye observations, observers first noticed it an average of 15.8 minutes (±1.8) after that time. The study compares detection methods with the calendar and does not test AzanAir’s estimates for nights without astronomical dawn.",
+      "tr": "Araştırmacılar 22 fotoğraf gözleminde fecrin başlangıcını Diyanet takvimindeki imsak vaktinden ortalama 0,8 dakika (±3,5) önce saptadı. Çıplak gözle yapılan 21 gözlemde ise gözlemciler aydınlığı takvimdeki vakitten ortalama 15,8 dakika (±1,8) sonra fark etti. Çalışma, astronomik fecrin oluşmadığı geceler için AzanAir’ın ürettiği tahminleri sınamıyor.",
+      "journal": "Diyanet İlmî Dergi 52(2), 31–42"
+    },
+    {
+      "title": "Vakit Tespit Kriterleri",
+      "by": "Awqat Salah",
+      "year": "",
+      "url": "https://www.awqatsalah.com/sub/34/tespit-kriterleri",
+      "kind": "institution",
+      "en": "The high-latitude calendar specifies 18° for Fajr and 16° for Isha. When dawn disappears, it uses the last day with dawn to calculate the ratio of one third of the sunset-to-dawn interval to the sunset-to-sunrise interval. AzanAir uses this ratio and the published 20-minute transition offsets, with its own linear interpolation between dates.",
+      "tr": "İleri enlemler için hazırlanan takvimde imsak açısı 18°, yatsı açısı 16°. İmsak oluşmadığında, en son oluştuğu gün esas alınıyor. AzanAir da o gün için gün batımından imsaka kadar geçen sürenin üçte birini gün batımından gün doğumuna kadar geçen süreye bölüyor ve takvimde belirtilen 20 dakikalık geçiş paylarını kullanıyor. Ara günlerdeki vakitleri doğrusal olarak hesaplama tercihi AzanAir’a ait."
+    }
+  ],
+  "en": "The joint calendar gives 44.5° as the latitude where seasonal estimates begin. AzanAir uses a separate 45° N threshold to select the Isha angle for a whole country group based on its northernmost catalog entry. This explains why even Sicily uses the 16° profile in AzanAir. The resulting times are experimental estimates and may differ from Diyanet’s published calendar.",
+  "tr": "Ortak takvim, takdir uygulamasının başladığı enlemi 44,5° olarak veriyor. AzanAir ise yatsı açısını ülke grubunun tamamı için seçerken katalogdaki en kuzey noktanın 45° kuzey enlemine ulaşıp ulaşmadığına bakıyor. Bu yüzden Sicilya’da da İtalya’nın geri kalanında olduğu gibi 16° kullanılıyor. Bu deneysel tahminler Diyanet’in yayımladığı takvimden farklı olabilir.",
+  "origin": {
+    "authority": {
+      "en": "Diyanet astronomer İlhami Aşıkkaya described Türkiye’s 18° and 17° convention. The joint calendar for higher latitudes publishes a different evening criterion. AzanAir combines these references in an experimental model.",
+      "tr": "Diyanet astronomu İlhami Aşıkkaya Türkiye’deki 18° ve 17° uygulamasını anlattı. İleri enlemlere yönelik ortak takvim farklı bir yatsı ölçütü yayımlıyor. AzanAir bu kaynakları deneysel bir modelde birleştiriyor.",
+      "refs": [
+        1,
+        3
+      ]
+    },
+    "rationale": {
+      "en": "At high latitudes the sky may stay bright throughout the night. The joint calendar uses a ratio derived from the last observable dawn and a gradual transition to avoid abrupt changes. The observation study shows why photographic and visual dawn records need separate interpretation.",
+      "tr": "İleri enlemlerde gökyüzü gece boyunca aydınlık kalabilir. Ortak takvim, fecrin oluştuğu son günden bir oran çıkarır ve ani değişimleri önlemek için kademeli geçiş uygular. Gözlem çalışması fotoğrafla ve çıplak gözle belirlenen fecrin neden ayrı değerlendirilmesi gerektiğini gösterir.",
+      "refs": [
+        3,
+        2
+      ]
+    },
+    "scope": {
+      "en": "The Türkiye convention and the joint calendar address different settings. The world option can estimate other locations. For a particular town, check the published calendar and its time zone before treating an estimate as a local prayer time.",
+      "tr": "Türkiye’deki uygulama ile ortak takvim farklı koşulları ele alıyor. Dünya seçeneği başka yerler için de tahmin üretebilir. Tahmini yerel vakit olarak kullanmadan önce şehrin yayımlanmış takvimi ve saat dilimiyle karşılaştırın.",
+      "refs": [
+        1,
+        3
+      ]
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "method": "tunisia",
+  "sample": {
+    "days": 68,
+    "compared": 268,
+    "exact": 144,
+    "within": 250,
+    "complete": 40,
+    "completeWithin": 34,
+    "modelled": 268,
+    "geometryWithin": 268,
+    "unavailable": 0,
+    "estimated": 0,
+    "disjoint": 15,
+    "events": [
+      [
+        40,
+        35,
+        40,
+        40,
+        4,
+        5
+      ],
+      [
+        40,
+        36,
+        40,
+        40,
+        4,
+        4
+      ],
+      [
+        40,
+        40,
+        40,
+        40,
+        0,
+        0
+      ],
+      [
+        40,
+        40,
+        40,
+        40,
+        0,
+        0
+      ],
+      [
+        68,
+        63,
+        68,
+        68,
+        4,
+        5
+      ],
+      [
+        40,
+        36,
+        40,
+        40,
+        3,
+        4
+      ]
+    ],
+    "locations": 8,
+    "needed": 266,
+    "ceiling": 253
+  }
+}

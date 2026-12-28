@@ -1,0 +1,89 @@
+{
+  "sources": [
+    {
+      "title": "Prayer Time Calculation Methods",
+      "by": "AlAdhan",
+      "year": "",
+      "url": "https://aladhan.com/calculation-methods",
+      "kind": "technical",
+      "en": "AlAdhan’s Gulf Region method 8 uses 19.5° for Fajr and sets Isha 90 minutes after Maghrib. AzanAir counts from sunset, so the intervals agree when Maghrib coincides with sunset. AlAdhan notes that published UAE times can differ by several minutes.",
+      "tr": "AlAdhan’ın 8 numaralı Körfez yöntemi sabah vakti için 19,5° kullanır ve yatsıyı akşam vaktinden 90 dakika sonraya koyar. AzanAir süreyi gün batımından başlattığı için iki hesap akşam vakti gün batımına denk geldiğinde örtüşür. AlAdhan, Birleşik Arap Emirlikleri’nde yayımlanan vakitlerin birkaç dakika farklı olabileceğini belirtir."
+    },
+    {
+      "title": "Twilight observation by the naked eye of the dawn sincere at Hail and other areas in Saudi Arabia",
+      "by": "N.S. Khalifa, A.H. Hassan, A.I. Taha",
+      "year": "2018",
+      "url": "https://doi.org/10.1016/j.nrjag.2018.01.001",
+      "kind": "paper",
+      "en": "On 32 mornings selected for very good visibility near Hail, observers first saw true dawn with the Sun 13.48° to 14.69° below the horizon. AzanAir’s 19.5° threshold occurs earlier. The sample covers specific desert conditions and cannot establish a single angle for the Gulf.",
+      "tr": "Hail çevresinde görüşün çok iyi olduğu 32 sabahı inceleyen araştırmacılar, fecr-i sadığı ilk gördüklerinde Güneş’in ufkun 13,48° ila 14,69° altında olduğunu bildirdi. AzanAir’in 19,5° eşiğine daha erken ulaşılır. Bu çöl koşullarındaki gözlemlerden Körfez’in tamamı için tek bir açı çıkarılamaz.",
+      "journal": "NRIAG Journal of Astronomy and Geophysics 7(1), 22–26"
+    },
+    {
+      "title": "حساب مواقيت الصلاة",
+      "by": "محمد شوكت عودة",
+      "year": "2001",
+      "url": "https://astronomycenter.net/pdf/2001_salat.pdf",
+      "kind": "technical",
+      "en": "In this paper revised in 2012, Odeh calculates Isha when the Sun is 18° below the horizon. The time from sunset to that angle varies with latitude and season, whereas AzanAir’s Gulf preset holds it at 90 minutes.",
+      "tr": "Odeh, 2012’de gözden geçirdiği çalışmasında yatsı vaktini Güneş’in ufkun 18° altına indiği ana göre hesaplar. Gün batımından bu açıya kadar geçen süre enleme ve mevsime göre değişir. AzanAir’in Körfez yönteminde bu süre 90 dakikadır."
+    },
+    {
+      "title": "Prayer Times Library 1.0.29 · src/PrayerTimes/Method.php",
+      "by": "Islamic Network",
+      "year": "2024",
+      "url": "https://packagist.org/packages/islamic-network/prayer-times#1.0.29",
+      "kind": "technical",
+      "en": "METHOD_GULF (8) pairs 19.5° with 90 minutes. Its reference point lies in Abu Dhabi. The same file lists Dubai separately with two 18.2° angles. The point alone cannot identify a regional authority.",
+      "tr": "METHOD_GULF (8) kaydında 19,5° ve 90 dakika birlikte kullanılıyor. Referans noktası Abu Dabi’de. Aynı dosyada Dubai için iki açı da 18,2°. Referans noktasından bu kuralı hangi kurumun belirlediği çıkarılamaz."
+    },
+    {
+      "by": "دائرة الشؤون الإسلامية والعمل الخيري بدبي",
+      "title": "دُلوك DXB لمواقيت الصلاة",
+      "year": "",
+      "url": "https://www.iacad.gov.ae/ar/prayer-times",
+      "en": "Dubai’s department describes its own service for worldwide calculations. Its description does not endorse AlAdhan’s Gulf parameters. We use this as a local comparison only.",
+      "tr": "Dubai’nin din işleri kurumu dünya genelinde hesap yapan kendi hizmetini tanıtıyor. Bu metin AlAdhan’ın Körfez parametrelerini onaylamıyor. Burada yerel uygulama örneği olarak kullanıyoruz.",
+      "kind": "institution"
+    },
+    {
+      "by": "المجلس الأعلى للشئون الإسلامية · البحرين",
+      "title": "اللجنة العليا للتقويم البحريني تعقد مؤتمرًا صحفيًّا بشأن التقويم الجديد للعام الهجري 1443هـ",
+      "year": "2021",
+      "url": "https://scia.gov.bh/MediaCenter/pressRelease/4Aug2021.aspx",
+      "en": "Bahrain’s calendar committee describes two reference sites, eastern Dilmunia for dawn and sunrise and western Salman City for the later prayers. It uses astronomical twilight for Isha and reports a minimum evening interval of 74 minutes on 21 March and 22 September.",
+      "tr": "Bahreyn Takvim Komitesi sabah ve doğuş için Dilmunia’nın doğusunu, sonraki vakitler için Salman şehrinin batısını esas alıyor. Komite yatsıda astronomik alacakaranlığı kullanıyor. Akşam ile yatsı arasındaki en kısa sürenin 21 Mart ve 22 Eylül’de 74 dakika olduğunu bildiriyor.",
+      "kind": "institution"
+    }
+  ],
+  "en": "AzanAir’s Gulf and Qatar presets give the same Isha time for the same place and date. Where the Sun crosses both morning thresholds, Gulf gives an earlier Fajr because it uses 19.5° and Qatar uses 18°. Agreement at Isha alone therefore tells you little about which dawn rule a local timetable follows.",
+  "tr": "AzanAir’in Körfez ve Katar yöntemleri aynı yer ve tarih için aynı yatsı vaktini verir. Güneş’in sabah her iki açıdan da geçtiği günlerde Körfez yöntemi 19,5° kullandığı için sabah, 18° kullanan Katar yöntemine göre daha erken olur. Bu nedenle yalnızca yatsı vaktinin tutması, yerel takvimin sabah vakti için hangi açıyı kullandığını göstermez.",
+  "origin": {
+    "authority": {
+      "en": "Gulf Region is the name of method 8 in AlAdhan. We found no joint decision by Gulf states establishing 19.5° and 90 minutes as a common standard.",
+      "tr": "Gulf Region, AlAdhan’daki 8 numaralı yöntemin adıdır. Körfez ülkelerinin 19,5° ile 90 dakikayı birlikte benimsediğini gösteren ortak bir karar doğrulayamadık.",
+      "refs": [
+        1
+      ]
+    },
+    "rationale": {
+      "en": "A fixed interval keeps Isha at the same distance from sunset through the seasons. The method table gives no reason for selecting 90 minutes. Observations from Hail cannot establish why this software profile uses 19.5°.",
+      "tr": "Sabit süre, yatsıyla gün batımı arasındaki farkı mevsimler boyunca aynı tutar. Yöntem tablosu 90 dakikanın neden seçildiğini açıklamıyor. Hail gözlemlerinden yazılımın neden 19,5° kullandığı da çıkarılamaz.",
+      "refs": [
+        1,
+        2,
+        3
+      ]
+    },
+    "scope": {
+      "en": "The 90-minute interval differs by 16 minutes from the minimum in Bahrain’s calendar. For Bahrain or another Gulf state, check the local calendar before using this preset.",
+      "tr": "Sabit 90 dakika, Bahreyn takvimindeki en kısa süreden 16 dakika uzun. Bu profili Bahreyn’de veya başka bir Körfez ülkesinde kullanmadan önce yerel takvimi kontrol edin.",
+      "refs": [
+        1,
+        3,
+        5,
+        6
+      ]
+    }
+  }
+}

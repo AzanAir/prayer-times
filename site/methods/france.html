@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>france prayer times · AzanAir</title>
   <!-- metadata -->
-  <meta name="description" content="france prayer times, Fajr and Isha settings and a worked example.">
+  <meta name="description" content="France prayer times, research sources and the history and geographic scope of the calculation method.">
   <link rel="canonical" href="https://docs.azanair.com/methods/france">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="article">
   <meta property="og:title" content="France · AzanAir">
-  <meta property="og:description" content="france prayer times, Fajr and Isha settings and a worked example.">
+  <meta property="og:description" content="France prayer times, research sources and the history and geographic scope of the calculation method.">
   <meta property="og:url" content="https://docs.azanair.com/methods/france">
   <meta property="og:image" content="https://docs.azanair.com/share.png">
   <meta property="og:image:alt" content="AzanAir offline prayer times and location catalog">
@@ -27,6 +27,132 @@
 <body data-section="methods" data-root="../" data-method="france">
   <header></header>
   <main><noscript>Enable JavaScript to explore the guide. <a href="https://github.com/AzanAir/prayer-times">GitHub</a></noscript></main>
+  <!-- study --><div id="calendar"><section class="panel calendar-panel" lang="en"><h2>Comparison by prayer time</h2><p><strong>Third-party table or software</strong> · Paris, Lyon and Marseille · Dec 1, 2026 – Dec 31, 2026 · 93 location-days</p><p>Institution or provider · <a href="https://ramf-mf.fr/mentions-legales">Musulmans de France · UOIF</a> &nbsp; Calendar · <a href="https://fajrtoisha.com/fr/france/paris/">Fajr to Isha</a></p><p>The calculator names the UOIF convention and uses 12° for both events. We used standard Asr. This is an external implementation, not a calendar issued by the association.</p><p>Fajr is the start of the dawn prayer. The separate imsak field is ten minutes earlier and is excluded.</p><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Event</th><th scope="col">Compared</th><th scope="col">Exact</th><th scope="col">±1</th><th scope="col">±2</th><th scope="col">Earlier</th><th scope="col">Later</th><th scope="col">Mean |Δ|</th><th scope="col">Max |Δ|</th></tr></thead><tbody><tr><th scope="row">Fajr</th><td>93</td><td>94.62%</td><td>100%</td><td>100%</td><td>3</td><td>2</td><td>0.05</td><td>1</td></tr><tr><th scope="row">Sunrise</th><td>93</td><td>92.47%</td><td>100%</td><td>100%</td><td>5</td><td>2</td><td>0.08</td><td>1</td></tr><tr><th scope="row">Dhuhr</th><td>93</td><td>91.40%</td><td>100%</td><td>100%</td><td>6</td><td>2</td><td>0.09</td><td>1</td></tr><tr><th scope="row">Asr</th><td>93</td><td>93.55%</td><td>100%</td><td>100%</td><td>4</td><td>2</td><td>0.07</td><td>1</td></tr><tr><th scope="row">Maghrib</th><td>93</td><td>94.62%</td><td>100%</td><td>100%</td><td>3</td><td>2</td><td>0.05</td><td>1</td></tr><tr><th scope="row">Isha</th><td>93</td><td>94.62%</td><td>100%</td><td>100%</td><td>3</td><td>2</td><td>0.05</td><td>1</td></tr><tr><th scope="row">Total</th><td>558</td><td>93.55%</td><td>100%</td><td>100%</td><td>24</td><td>12</td><td>0.07</td><td>1</td></tr></tbody></table></div><p>Earlier and later count AzanAir readings relative to the reference. A dash means no comparable reading.</p><details><summary>Calculation coordinates and time zones</summary><ul><li>Lyon · France (CM9AK) · 45.732398, 4.835571 · Europe/Paris</li><li>Marseille · France (B7JYM) · 43.295314, 5.401581 · Europe/Paris</li><li>Paris · France (6SLH7) · 48.867705, 2.3416618 · Europe/Paris</li></ul></details><h3>Regional check · 99% target</h3><p>Count each available clock once, including exact matches and differences of one minute either way. A complete day requires six matches out of six published clocks. A sample cannot certify an entire region.</p><p><a href="../research.html?lang=en#methods">Research · results by prayer and region →</a></p><p>A separate Roissy mosque timetable matched 34/186. Its twilight rules were unconfirmed, so we kept it separate from the named convention.</p><p>±1 · 558/558 (100.00%). Required 553. All six within tolerance 93/93.</p><p>PyEphem 4.2.1 using the same angles, allowances and points, excluding estimates · 558/558 (±1). </p><p><a href="https://aladhan.com/calculation-methods">AlAdhan 12</a> · 2027 · 2,049/2,190 (±1). One point, software comparison only.</p><p>On dates when Asr differed by more than a minute from AlAdhan, AzanAir agreed with the independent shadow calculation using AzanAir’s margins and rounding · 141/141 (±1).</p><p>Default regression checks · 8,490 × 5 + 578 × 365 (2027, |φ| ≥ 55°). Changed results 0. Unresolved 0.</p><p><a href="https://fajrtoisha.com/fr/france/lyon/">Lyon</a> · <a href="https://fajrtoisha.com/fr/france/marseille/">Marseille</a> · <a href="https://mawaqit.net/fr/calendar/9cca2742-89c9-40af-9a3d-c543f2734702.pdf">Roissy</a> · <a href="../calendar/review/roissy.json">Roissy JSON</a> · <a href="../calendar/review/shadow.json">Shadow check</a> · <a href="https://rhodesmill.org/pyephem/">PyEphem</a> · <a href="../calendar/review/france.json">JSON</a> · <a href="../calendar/review/implementation.json">AlAdhan JSON</a> · <a href="../calendar/review/stress.json">Regression JSON</a></p><p class="note">±1 and ±2 include exact matches. Mean and maximum absolute differences use minutes on the local clock. Each observation counts once.</p><p class="calendar-advice">If unsure, check the official timetable for your location or ask your local religious authority.</p><a href="../calendar/france.csv">Download counts (CSV)</a> · <a href="../accuracy.html?lang=en#calendars">All methods</a></section><section class="panel calendar-panel" lang="tr"><h2>Vakit bazında karşılaştırma</h2><p><strong>Aktarılan takvim veya yazılım</strong> · Paris, Lyon ve Marsilya · 1 Ara 2026 – 31 Ara 2026 · 93 konum-gün</p><p>Kurum veya sağlayıcı · <a href="https://ramf-mf.fr/mentions-legales">Musulmans de France · UOIF</a> &nbsp; Takvim · <a href="https://fajrtoisha.com/fr/france/paris/">Fajr to Isha</a></p><p>Hesaplayıcı UOIF yöntemini belirtiyor ve iki vakit için de 12° kullanıyor. Standart ikindiyi seçtik. Bu karşılaştırma bağımsız bir yazılımla yapıldı. Derneğin yayımladığı bir takvim kullanmadık.</p><p>Sabah satırında namazın başlangıcı olan fajr değerini kullandık. On dakika önceki ayrı imsak değerini karşılaştırmaya katmadık.</p><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Vakit</th><th scope="col">Ölçüm</th><th scope="col">Birebir</th><th scope="col">±1</th><th scope="col">±2</th><th scope="col">Erken</th><th scope="col">Geç</th><th scope="col">Ort. |Δ|</th><th scope="col">En büyük |Δ|</th></tr></thead><tbody><tr><th scope="row">Sabah (Fajr)</th><td>93</td><td>94,62%</td><td>100%</td><td>100%</td><td>3</td><td>2</td><td>0,05</td><td>1</td></tr><tr><th scope="row">Güneş</th><td>93</td><td>92,47%</td><td>100%</td><td>100%</td><td>5</td><td>2</td><td>0,08</td><td>1</td></tr><tr><th scope="row">Öğle</th><td>93</td><td>91,40%</td><td>100%</td><td>100%</td><td>6</td><td>2</td><td>0,09</td><td>1</td></tr><tr><th scope="row">İkindi</th><td>93</td><td>93,55%</td><td>100%</td><td>100%</td><td>4</td><td>2</td><td>0,07</td><td>1</td></tr><tr><th scope="row">Akşam</th><td>93</td><td>94,62%</td><td>100%</td><td>100%</td><td>3</td><td>2</td><td>0,05</td><td>1</td></tr><tr><th scope="row">Yatsı</th><td>93</td><td>94,62%</td><td>100%</td><td>100%</td><td>3</td><td>2</td><td>0,05</td><td>1</td></tr><tr><th scope="row">Toplam</th><td>558</td><td>93,55%</td><td>100%</td><td>100%</td><td>24</td><td>12</td><td>0,07</td><td>1</td></tr></tbody></table></div><p>Erken ve geç sütunları AzanAir’in referanstan önce ve sonra verdiği vakitleri sayar. Çizgi, karşılaştırılabilir veri olmadığını gösterir.</p><details><summary>Hesaplama koordinatları ve saat dilimleri</summary><ul><li>Lyon · France (CM9AK) · 45.732398, 4.835571 · Europe/Paris</li><li>Marseille · France (B7JYM) · 43.295314, 5.401581 · Europe/Paris</li><li>Paris · France (6SLH7) · 48.867705, 2.3416618 · Europe/Paris</li></ul></details><h3>Bölgesel kontrol · %99 hedefi</h3><p>Birebir tutan ve en fazla bir dakika erken veya geç olan her vakti bir kez sayıyoruz. Tam gün başarısı için yayımlanan altı vaktin altısı da sınırda kalmalı. Örneklem bütün bölgeyi doğrulamaz.</p><p><a href="../research.html?lang=tr#methods">Araştırma · vakit ve bölge sonuçları →</a></p><p>Roissy cami takvimiyle 34/186 vakit tuttu. Alacakaranlık kuralları doğrulanamadığı için bu kontrolü adı belirtilen yöntemden ayrı tuttuk.</p><p>±1 · 558/558 (100,00%). Gereken 553. Altı vakti de tutan günler 93/93.</p><p>Aynı açılar, paylar ve noktalarda takdirler hariç PyEphem 4.2.1 kontrolü · 558/558 (±1). </p><p><a href="https://aladhan.com/calculation-methods">AlAdhan 12</a> · 2027 · 2.049/2.190 (±1). Tek noktada yazılım karşılaştırması.</p><p>AlAdhan ile ikindide bir dakikadan fazla fark olan günlerde AzanAir’in pay ve yuvarlama kurallarıyla bağımsız gölge hesabına uyumu · 141/141 (±1).</p><p>Varsayılanların regresyon kontrolü · 8.490 × 5 + 578 × 365 (2027, |φ| ≥ 55°). Değişen sonuç 0. Sonuç alınamayan 0.</p><p><a href="https://fajrtoisha.com/fr/france/lyon/">Lyon</a> · <a href="https://fajrtoisha.com/fr/france/marseille/">Marseille</a> · <a href="https://mawaqit.net/fr/calendar/9cca2742-89c9-40af-9a3d-c543f2734702.pdf">Roissy</a> · <a href="../calendar/review/roissy.json">Roissy JSON</a> · <a href="../calendar/review/shadow.json">Gölge kontrolü</a> · <a href="https://rhodesmill.org/pyephem/">PyEphem</a> · <a href="../calendar/review/france.json">JSON</a> · <a href="../calendar/review/implementation.json">AlAdhan JSON</a> · <a href="../calendar/review/stress.json">Regresyon JSON</a></p><p class="note">±1 ve ±2 dakika birebir eşleşmeleri içerir. Ortalama ve en büyük mutlak fark yerel saate göre dakika cinsindendir. Her ölçüm bir kez sayılır.</p><p class="calendar-advice">Emin değilseniz bulunduğunuz yerin resmî namaz vakitlerini kontrol edin veya yerel dinî kuruma danışın.</p><a href="../calendar/france.csv">Sayıları indir (CSV)</a> · <a href="../accuracy.html?lang=tr#calendars">Tüm yöntemler</a></section></div><div id="study"><article lang="en" class="study-paper" aria-labelledby="en-title">
+    <div class="study-meta">AzanAir · Technical study · v0.5.0 · Not peer reviewed</div>
+    <h2 id="en-title">France · Origins and use of the calculation method</h2>
+    <div class="origin">
+    <section><h3><span>01</span> Who set the rule?</h3><p>According to the Union des Organisations Islamiques de France (UOIF), a majority at its 1994 conference in Château-Chinon backed 12° for Fajr and Isha. The UOIF’s fatwa committee recounted the vote in 2012. <a class="cite" href="#en-ref-1">[1]</a> <a class="cite" href="#en-ref-2">[2]</a></p></section>
+    <section><h3><span>02</span> Why these values?</h3><p>On short summer nights in northern France, the Sun can reach 12° below the horizon without reaching 18°. The UOIF wanted one rule it could use all year and a longer interval for rest between Isha and Fajr. <a class="cite" href="#en-ref-1">[1]</a> <a class="cite" href="#en-ref-3">[3]</a></p></section>
+    <section><h3><span>03</span> Where does it apply?</h3><p>The UOIF recommended this timetable for Muslims in France and acknowledged that some prefer 18°. The France preset follows the UOIF’s angles. Local timetables may use other angles or special summer rules. <a class="cite" href="#en-ref-1">[1]</a> <a class="cite" href="#en-ref-2">[2]</a> <a class="cite" href="#en-ref-3">[3]</a></p></section>
+    </div>
+    <h3><span>04</span> What the sources establish</h3>
+    <p>In a statement published on 27 July 2012, the UOIF’s Dar al-Fatwa credits Faysal Mawlawi with initiating the discussion of 12°. It reports a majority vote in 1994 and explains why the UOIF favoured this angle while acknowledging the 18° alternative. <a class="cite" href="#en-ref-1">[1]</a></p>
+<p>The council’s comparison table attributes 12° for both Fajr and Isha to the Union des Organisations Islamiques de France. AzanAir uses this pair in its France preset. The council’s own recommendations concern the United States and Canada. <a class="cite" href="#en-ref-2">[2]</a></p>
+<p>In Brahami’s Marseille example, Fajr falls 59 minutes later at AzanAir’s 12° setting than at 18°. The table compares calculations for a single example, so the gap cannot be applied as a fixed correction throughout the year. On page 69, Brahami himself favours 16.5° for Fajr below 49° N. <a class="cite" href="#en-ref-3">[3]</a></p>
+<p>In the PHP library used by AlAdhan, METHOD_FRANCE (12) specifies 12° for each twilight. The number in parentheses identifies the preset. The UOIF statement explains the choice of angle. <a class="cite" href="#en-ref-4">[4]</a></p>
+    <h3><span>05</span> Calculation and results</h3>
+    <p>The nominal morning threshold is 12° below the horizon. The nominal evening threshold is 12° below the horizon. <a href="https://github.com/AzanAir/prayer-times/blob/v0.5.0/src/methods.ts">Profile definition ↗</a></p>
+    <p>We compared Paris with Oslo to see how changing the location affects this profile. These are test coordinates, not recommendations for either city.</p>
+    <p>We evaluated 365 local dates per point, January 1 through December 31, 2027. We subtracted rounded UTC minutes before converting the intervals to ranges. Each row gives the minimum and maximum across the year.</p>
+    <ul><li>Paris · 48.867705° N, 2.3416618° E · Europe/Paris · FR</li><li>Oslo · 59.912453° N, 10.768211° E · Europe/Oslo · NO</li></ul>
+    <p>Here Fajr denotes the morning prayer. The separate imsak reminder precedes it by ten minutes and is excluded from the table. </p>
+    <p><code>calculatePrayerEvents</code> · france · standard · ramadanNight = false · <a href="../methods/index.html?lang=en#study">Shared protocol and solar geometry</a></p>
+    <details><summary>Reproduce the daily intervals in JavaScript</summary><pre><code>import { calculatePrayerEvents } from "@azanair/prayer-times";
+
+for (const point of [
+  {
+    "latitude": 48.867705,
+    "longitude": 2.3416618,
+    "timezone": "Europe/Paris",
+    "countryCode": "FR"
+  },
+  {
+    "latitude": 59.912453,
+    "longitude": 10.768211,
+    "timezone": "Europe/Oslo",
+    "countryCode": "NO"
+  }
+]) {
+  for (let d = 1; d &lt;= 365; d++) {
+    const date = new Date(Date.UTC(2027, 0, d)).toISOString().slice(0, 10);
+    const e = calculatePrayerEvents({
+      ...point, date,
+      method: "france", madhab: "standard", ramadanNight: false
+    });
+    console.log(date, point.timezone,
+      e.sunrise.utcMinute - e.fajr.utcMinute,
+      e.isha.utcMinute - e.maghrib.utcMinute,
+      e.isha.dayOffset);
+  }
+}</code></pre></details>
+    <table><caption>Intervals in minutes and number of days with Isha after midnight</caption>
+    <thead><tr><th scope="col">City</th><th scope="col">Fajr to sunrise</th><th scope="col">Maghrib to Isha</th><th scope="col">Next day</th></tr></thead>
+    <tbody><tr><th scope="row">Paris</th><td>68–98</td><td>68–97</td><td>0</td></tr><tr><th scope="row">Oslo</th><td>62–115</td><td>62–115</td><td>0</td></tr></tbody></table>
+    <p>The library marked Fajr or Isha as estimated on 41 days in Paris and 130 days in Oslo.</p>
+    <a class="dataset" download href="../studies/france.csv">Download the 730 daily calculations · CSV ↓</a>
+    <h3><span>06</span> Discussion and limitations</h3>
+    <p>Where both angles occur, using 12° instead of 18° moves Fajr later and Isha earlier. The difference in minutes depends on the date and latitude. When comparing a local timetable with AzanAir, check which angle it uses for each prayer and how it handles short nights. <a class="cite" href="#en-ref-1">[1]</a> <a class="cite" href="#en-ref-2">[2]</a> <a class="cite" href="#en-ref-3">[3]</a></p>
+    <p>These two locations illustrate the model’s response to latitude and season. They cannot establish local religious practice or the accuracy of an observed dawn. The literature selection is a narrative review and may omit unpublished decisions or studies in other languages.</p>
+    <h3><span>07</span> References</h3>
+    <ol class="study-refs"><li id="en-ref-1"><small>Institution</small> <bdi>Dar al-Fatwa de l’UOIF (Saphirnews)</bdi> (2012). <a href="https://www.saphirnews.com/Pourquoi-le-12e-degre-de-latitude-pour-determiner-l-horaire-du-Ichaa-et-du-Soubh_a14908.html"><bdi>Pourquoi le 12e degré de latitude pour déterminer l’horaire du Ichaa et du Soubh ?</bdi></a></li>
+<li id="en-ref-2"><small>Institution</small> <bdi>Fiqh Council of North America</bdi> (2021). <a href="https://fiqhcouncil.org/the-suggested-calculation-method-for-fajr-and-isha/"><bdi>How should the times of Fajr and Isha be calculated?</bdi></a></li>
+<li id="en-ref-3"><small>Technical source</small> <bdi>Mostafa Brahami</bdi> (2020). <a href="https://www.ujm.fr/wp-content/uploads/2020/04/Temps-prieres_-Presentation_2020_B.pdf#page=58"><bdi>Les temps des prières</bdi></a></li>
+<li id="en-ref-4"><small>Technical source</small> <bdi>Islamic Network</bdi> (2024). <a href="https://packagist.org/packages/islamic-network/prayer-times#1.0.29"><bdi>Prayer Times Library 1.0.29 · src/PrayerTimes/Method.php</bdi></a></li></ol>
+    <p class="study-meta">Suggested citation · AzanAir. France. Technical study, v0.5.0. <a href="https://docs.azanair.com/methods/france?lang=en#study">Article link</a></p>
+  </article>
+<article lang="tr" class="study-paper" aria-labelledby="tr-title">
+    <div class="study-meta">AzanAir · Teknik inceleme · v0.5.0 · Hakem değerlendirmesinden geçmedi</div>
+    <h2 id="tr-title">Fransa · Yöntemin kökeni ve kullanım alanı</h2>
+    <div class="origin">
+    <section><h3><span>01</span> Kuralı kim belirledi?</h3><p>Fransa İslami Kuruluşlar Birliğinin (UOIF) aktardığına göre, 1994’te Château-Chinon’da düzenlediği toplantıda katılımcıların çoğu sabah ve yatsı için 12° kullanılmasını destekledi. Birliğin fetva kurulu oylamayı 2012 tarihli açıklamasında anlattı. <a class="cite" href="#tr-ref-1">[1]</a> <a class="cite" href="#tr-ref-2">[2]</a></p></section>
+    <section><h3><span>02</span> Bu değerler neden seçildi?</h3><p>Kuzey Fransa’nın kısa yaz gecelerinde Güneş ufkun 12° altına inebildiği hâlde 18°’ye ulaşamayabilir. UOIF, yıl boyunca aynı kuralı kullanmayı ve yatsı ile sabah namazı arasında dinlenmeye daha çok zaman bırakmayı amaçladı. <a class="cite" href="#tr-ref-1">[1]</a> <a class="cite" href="#tr-ref-3">[3]</a></p></section>
+    <section><h3><span>03</span> Nerede uygulanabilir?</h3><p>UOIF bu takvimi Fransa’daki Müslümanlara önerdi ve 18°’yi tercih edenlerin de olduğunu belirtti. AzanAir’ın Fransa seçeneği UOIF’in açılarını kullanıyor. Yerel takvimler farklı açılar veya yaza özgü kurallar uygulayabilir. <a class="cite" href="#tr-ref-1">[1]</a> <a class="cite" href="#tr-ref-2">[2]</a> <a class="cite" href="#tr-ref-3">[3]</a></p></section>
+    </div>
+    <h3><span>04</span> Kaynaklar neyi doğruluyor?</h3>
+    <p>UOIF’in fetva kurulu, 27 Temmuz 2012’de yayımlanan açıklamasında 12° önerisini tartışmaya açan kişinin Faysal Mevlevî olduğunu belirtiyor. Kurul, 1994’teki çoğunluk kararını ve UOIF’in 12° tercihinin gerekçelerini anlatıyor. Ayrıca 18° seçeneğine de yer veriyor. <a class="cite" href="#tr-ref-1">[1]</a></p>
+<p>Konseyin karşılaştırma tablosuna göre Union des Organisations Islamiques de France, sabah ve yatsı için 12° kullanıyor. AzanAir’ın Fransa seçeneğinde de her iki açı 12°. Konseyin kendi tavsiyeleri ise ABD ve Kanada’yı kapsıyor. <a class="cite" href="#tr-ref-2">[2]</a></p>
+<p>Brahami’nin Marsilya örneğinde AzanAir’ın kullandığı 12° ile hesaplanan sabah, 18° ile hesaplanandan 59 dakika sonraya denk geliyor. Tablodaki bu fark tek bir örneğe ait olduğu için yıl boyunca sabit bir düzeltme olarak kullanılamaz. Brahami, 69. sayfada 49° kuzey enleminin güneyinde sabah için 16,5°’yi öneriyor. <a class="cite" href="#tr-ref-3">[3]</a></p>
+<p>AlAdhan’ın PHP kütüphanesinde METHOD_FRANCE kaydının kimliği 12. Sabah ve yatsı açıları ayrı alanlarda 12° olarak tanımlı. Açının tercih gerekçesi UOIF açıklamasında yer alıyor. <a class="cite" href="#tr-ref-4">[4]</a></p>
+    <h3><span>05</span> Hesaplama ve bulgular</h3>
+    <p>Sabah için temel eşik ufkun 12° altındadır. Yatsı için temel eşik ufkun 12° altındadır. <a href="https://github.com/AzanAir/prayer-times/blob/v0.5.0/src/methods.ts">Profil tanımı ↗</a></p>
+    <p>Paris ve Oslo örneklerinde aynı yöntemin konuma göre nasıl değiştiğini inceledik. Bu noktaları hesaplamayı sınamak için seçtik. Deney iki şehir için de yöntem önerisi anlamına gelmiyor.</p>
+    <p>Her noktada 1 Ocak–31 Aralık 2027 arasındaki 365 yerel günü hesapladık. Yuvarlanmış UTC dakikalarının farklarını aldık. Her satırda yılın en kısa ve en uzun süreleri yer alıyor.</p>
+    <ul><li>Paris · 48.867705° N, 2.3416618° E · Europe/Paris · FR</li><li>Oslo · 59.912453° N, 10.768211° E · Europe/Oslo · NO</li></ul>
+    <p>Burada sabah vaktini fajr alanından aldık. On dakika önceki imsak hatırlatmasını tabloya katmadık. </p>
+    <p><code>calculatePrayerEvents</code> · france · standard · ramadanNight = false · <a href="../methods/index.html?lang=tr#study">Ortak deney düzeni ve Güneş geometrisi</a></p>
+    <details><summary>Günlük süreleri JavaScript ile yeniden hesapla</summary><pre><code>import { calculatePrayerEvents } from "@azanair/prayer-times";
+
+for (const point of [
+  {
+    "latitude": 48.867705,
+    "longitude": 2.3416618,
+    "timezone": "Europe/Paris",
+    "countryCode": "FR"
+  },
+  {
+    "latitude": 59.912453,
+    "longitude": 10.768211,
+    "timezone": "Europe/Oslo",
+    "countryCode": "NO"
+  }
+]) {
+  for (let d = 1; d &lt;= 365; d++) {
+    const date = new Date(Date.UTC(2027, 0, d)).toISOString().slice(0, 10);
+    const e = calculatePrayerEvents({
+      ...point, date,
+      method: "france", madhab: "standard", ramadanNight: false
+    });
+    console.log(date, point.timezone,
+      e.sunrise.utcMinute - e.fajr.utcMinute,
+      e.isha.utcMinute - e.maghrib.utcMinute,
+      e.isha.dayOffset);
+  }
+}</code></pre></details>
+    <table><caption>Dakika cinsinden süreler ve yatsının ertesi güne geçtiği gün sayısı</caption>
+    <thead><tr><th scope="col">Şehir</th><th scope="col">Sabah – doğuş</th><th scope="col">Akşam – yatsı</th><th scope="col">Ertesi gün</th></tr></thead>
+    <tbody><tr><th scope="row">Paris</th><td>68–98</td><td>68–97</td><td>0</td></tr><tr><th scope="row">Oslo</th><td>62–115</td><td>62–115</td><td>0</td></tr></tbody></table>
+    <p>Sabah veya yatsının tahmin olarak işaretlendiği gün sayısı Paris için 41, Oslo için 130 oldu.</p>
+    <a class="dataset" download href="../studies/france.csv">730 günlük hesaplamayı indir · CSV ↓</a>
+    <h3><span>06</span> Tartışma ve sınırlılıklar</h3>
+    <p>Güneş’in her iki açıya da ulaştığı gecelerde 18° yerine 12° kullanıldığında sabah vakti daha geç, yatsı daha erken olur. Aradaki dakika farkı tarihe ve enleme göre değişir. Yerel bir takvimi AzanAir ile karşılaştırırken her vakit için hangi açıyı kullandığını ve kısa gecelerde nasıl hesap yaptığını kontrol edin. <a class="cite" href="#tr-ref-1">[1]</a> <a class="cite" href="#tr-ref-2">[2]</a> <a class="cite" href="#tr-ref-3">[3]</a></p>
+    <p>Bu iki konum modelin enlem ve mevsime verdiği yanıtı gösterir. Yerel dinî uygulamayı ya da gözlenen fecrin doğruluğunu tek başına belirleyemez. Kaynakları anlatı derlemesi biçiminde seçtik. Yayımlanmamış kararlar ve başka dillerdeki çalışmalar eksik kalabilir.</p>
+    <h3><span>07</span> Kaynakça</h3>
+    <ol class="study-refs"><li id="tr-ref-1"><small>Kurum</small> <bdi>Dar al-Fatwa de l’UOIF (Saphirnews)</bdi> (2012). <a href="https://www.saphirnews.com/Pourquoi-le-12e-degre-de-latitude-pour-determiner-l-horaire-du-Ichaa-et-du-Soubh_a14908.html"><bdi>Pourquoi le 12e degré de latitude pour déterminer l’horaire du Ichaa et du Soubh ?</bdi></a></li>
+<li id="tr-ref-2"><small>Kurum</small> <bdi>Fiqh Council of North America</bdi> (2021). <a href="https://fiqhcouncil.org/the-suggested-calculation-method-for-fajr-and-isha/"><bdi>How should the times of Fajr and Isha be calculated?</bdi></a></li>
+<li id="tr-ref-3"><small>Teknik kaynak</small> <bdi>Mostafa Brahami</bdi> (2020). <a href="https://www.ujm.fr/wp-content/uploads/2020/04/Temps-prieres_-Presentation_2020_B.pdf#page=58"><bdi>Les temps des prières</bdi></a></li>
+<li id="tr-ref-4"><small>Teknik kaynak</small> <bdi>Islamic Network</bdi> (2024). <a href="https://packagist.org/packages/islamic-network/prayer-times#1.0.29"><bdi>Prayer Times Library 1.0.29 · src/PrayerTimes/Method.php</bdi></a></li></ol>
+    <p class="study-meta">Önerilen atıf · AzanAir. Fransa. Teknik inceleme, v0.5.0. <a href="https://docs.azanair.com/methods/france?lang=tr#study">Makale bağlantısı</a></p>
+  </article></div><!-- end study -->
   <footer>AzanAir &nbsp; / &nbsp; <a href="https://github.com/AzanAir/prayer-times">@azanair/prayer-times</a> &nbsp; · &nbsp; MIT</footer>
 </body>
 </html>

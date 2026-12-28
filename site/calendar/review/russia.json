@@ -1,0 +1,69 @@
+{
+  "method": "russia",
+  "sample": {
+    "days": 30,
+    "compared": 180,
+    "exact": 43,
+    "within": 133,
+    "complete": 30,
+    "completeWithin": 6,
+    "modelled": 146,
+    "geometryWithin": 146,
+    "unavailable": 0,
+    "estimated": 34,
+    "disjoint": 1,
+    "events": [
+      [
+        30,
+        12,
+        13,
+        13,
+        1,
+        1
+      ],
+      [
+        30,
+        30,
+        30,
+        30,
+        0,
+        0
+      ],
+      [
+        30,
+        18,
+        30,
+        30,
+        0,
+        12
+      ],
+      [
+        30,
+        30,
+        30,
+        30,
+        0,
+        0
+      ],
+      [
+        30,
+        30,
+        30,
+        30,
+        0,
+        0
+      ],
+      [
+        30,
+        13,
+        13,
+        13,
+        0,
+        0
+      ]
+    ],
+    "locations": 1,
+    "needed": 179,
+    "ceiling": 179
+  }
+}

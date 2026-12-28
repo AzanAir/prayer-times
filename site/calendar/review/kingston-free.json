@@ -1,0 +1,166 @@
+{
+  "rows": {
+    "2022": {
+      "days": 120,
+      "raw": {
+        "within": 120,
+        "loss": 0,
+        "exactLoss": 0
+      },
+      "same": {
+        "within": 103,
+        "loss": 17,
+        "exactLoss": 4
+      },
+      "summer": {
+        "within": 101,
+        "loss": 19,
+        "exactLoss": 14
+      },
+      "later": {
+        "within": 120,
+        "loss": 0,
+        "exactLoss": 2
+      }
+    },
+    "2024": {
+      "days": 184,
+      "raw": {
+        "within": 137,
+        "loss": 0,
+        "exactLoss": 0
+      },
+      "same": {
+        "within": 184,
+        "loss": 0,
+        "exactLoss": 4
+      },
+      "summer": {
+        "within": 98,
+        "loss": 46,
+        "exactLoss": 4
+      },
+      "later": {
+        "within": 178,
+        "loss": 0,
+        "exactLoss": 4
+      }
+    },
+    "2025": {
+      "days": 304,
+      "raw": {
+        "within": 277,
+        "loss": 0,
+        "exactLoss": 0
+      },
+      "same": {
+        "within": 222,
+        "loss": 67,
+        "exactLoss": 21
+      },
+      "summer": {
+        "within": 304,
+        "loss": 0,
+        "exactLoss": 1
+      },
+      "later": {
+        "within": 289,
+        "loss": 0,
+        "exactLoss": 21
+      }
+    },
+    "2026": {
+      "days": 365,
+      "raw": {
+        "within": 227,
+        "loss": 0,
+        "exactLoss": 0
+      },
+      "same": {
+        "within": 365,
+        "loss": 0,
+        "exactLoss": 5
+      },
+      "summer": {
+        "within": 195,
+        "loss": 68,
+        "exactLoss": 44
+      },
+      "later": {
+        "within": 365,
+        "loss": 0,
+        "exactLoss": 0
+      }
+    },
+    "subset": {
+      "days": 749,
+      "raw": {
+        "within": 587,
+        "loss": 0,
+        "exactLoss": 0
+      },
+      "same": {
+        "within": 669,
+        "loss": 67,
+        "exactLoss": 28
+      },
+      "summer": {
+        "within": 530,
+        "loss": 107,
+        "exactLoss": 56
+      },
+      "later": {
+        "within": 730,
+        "loss": 0,
+        "exactLoss": 23
+      }
+    },
+    "NJ": {
+      "days": 1095,
+      "raw": {
+        "within": 1095,
+        "loss": 0,
+        "exactLoss": 0
+      },
+      "same": {
+        "within": 970,
+        "loss": 125,
+        "exactLoss": 565
+      },
+      "summer": {
+        "within": 1026,
+        "loss": 69,
+        "exactLoss": 418
+      },
+      "later": {
+        "within": 970,
+        "loss": 125,
+        "exactLoss": 461
+      }
+    },
+    "London": {
+      "days": 31,
+      "raw": {
+        "within": 31,
+        "loss": 0,
+        "exactLoss": 0
+      },
+      "same": {
+        "within": 31,
+        "loss": 0,
+        "exactLoss": 8
+      },
+      "summer": {
+        "within": 31,
+        "loss": 0,
+        "exactLoss": 8
+      },
+      "later": {
+        "within": 31,
+        "loss": 0,
+        "exactLoss": 8
+      }
+    }
+  },
+  "ceiling": 950
+}

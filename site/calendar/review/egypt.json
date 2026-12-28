@@ -1,0 +1,69 @@
+{
+  "method": "egypt",
+  "sample": {
+    "days": 38,
+    "compared": 228,
+    "exact": 184,
+    "within": 228,
+    "complete": 38,
+    "completeWithin": 38,
+    "modelled": 228,
+    "geometryWithin": 228,
+    "unavailable": 0,
+    "estimated": 0,
+    "disjoint": 0,
+    "events": [
+      [
+        38,
+        38,
+        38,
+        38,
+        0,
+        0
+      ],
+      [
+        38,
+        38,
+        38,
+        38,
+        0,
+        0
+      ],
+      [
+        38,
+        38,
+        38,
+        38,
+        0,
+        0
+      ],
+      [
+        38,
+        38,
+        38,
+        38,
+        0,
+        0
+      ],
+      [
+        38,
+        38,
+        38,
+        38,
+        0,
+        0
+      ],
+      [
+        38,
+        38,
+        38,
+        38,
+        0,
+        0
+      ]
+    ],
+    "locations": 19,
+    "needed": 226,
+    "ceiling": 228
+  }
+}

@@ -1,0 +1,8 @@
+method,source_type,preview,start,end,locations,location_days,event,compared,exact,within_1,within_2,early,late,mean_abs_minutes,max_abs_minutes
+france,relay,false,2026-12-01,2026-12-31,3,93,Fajr,93,88,93,93,3,2,0.054,1
+france,relay,false,2026-12-01,2026-12-31,3,93,Sunrise,93,86,93,93,5,2,0.075,1
+france,relay,false,2026-12-01,2026-12-31,3,93,Dhuhr,93,85,93,93,6,2,0.086,1
+france,relay,false,2026-12-01,2026-12-31,3,93,Asr,93,87,93,93,4,2,0.065,1
+france,relay,false,2026-12-01,2026-12-31,3,93,Maghrib,93,88,93,93,3,2,0.054,1
+france,relay,false,2026-12-01,2026-12-31,3,93,Isha,93,88,93,93,3,2,0.054,1
+france,relay,false,2026-12-01,2026-12-31,3,93,Total,558,522,558,558,24,12,0.065,1

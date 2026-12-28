@@ -1,0 +1,93 @@
+[
+  {
+    "key": "catalog",
+    "jpl": [
+      -168.4101,
+      522.7297
+    ],
+    "ephem": [
+      -168.3298,
+      522.8089
+    ],
+    "utcSeconds": -16645.908,
+    "deltaSeconds": 0.062
+  },
+  {
+    "key": "yandex",
+    "jpl": [
+      -183.836,
+      507.3039
+    ],
+    "ephem": [
+      -183.753,
+      507.3856
+    ],
+    "utcSeconds": -16614.606,
+    "deltaSeconds": 0.055
+  },
+  {
+    "key": "dms",
+    "jpl": [
+      -179.5345,
+      511.6053
+    ],
+    "ephem": [
+      -179.4561,
+      511.6886
+    ],
+    "utcSeconds": -16622.93,
+    "deltaSeconds": 0.057
+  },
+  {
+    "key": "sphere-south",
+    "jpl": [
+      -154.0356,
+      537.1049
+    ],
+    "ephem": [
+      -153.9577,
+      537.1871
+    ],
+    "utcSeconds": -16679.963,
+    "deltaSeconds": 0.07
+  },
+  {
+    "key": "sphere-north",
+    "jpl": [
+      -148.6318,
+      542.5086
+    ],
+    "ephem": [
+      -148.5482,
+      542.5905
+    ],
+    "utcSeconds": -16691.485,
+    "deltaSeconds": 0.073
+  },
+  {
+    "key": "WGS84-south",
+    "jpl": [
+      -154.0795,
+      537.0624
+    ],
+    "ephem": [
+      -154.0007,
+      537.1441
+    ],
+    "utcSeconds": -16685.266,
+    "deltaSeconds": 0.07
+  },
+  {
+    "key": "WGS84-north",
+    "jpl": [
+      -121.6565,
+      569.4846
+    ],
+    "ephem": [
+      -121.5744,
+      569.5643
+    ],
+    "utcSeconds": -16757.969,
+    "deltaSeconds": 0.092
+  }
+]

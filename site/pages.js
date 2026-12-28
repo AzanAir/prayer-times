@@ -39,7 +39,7 @@ function sample(row) {
 }
 function home() {
   const packages = [
-    ["prayer-times","Prayer Times",t("Choose from 21 methods, calculate six prayer times and see each adjustment.","21 yöntemden birini seçin. Altı vakti hesaplayın ve her düzeltmenin etkisini görün."),"0.4.0"],
+    ["prayer-times","Prayer Times",t("Choose from 21 methods, calculate six prayer times and see each adjustment.","21 yöntemden birini seçin. Altı vakti hesaplayın ve her düzeltmenin etkisini görün."),"0.5.0"],
     ["location-catalog","Location Catalog",t("Find coordinates, country codes and IANA time zones for 8,490 places.","8.490 yerin koordinatlarına, ülke koduna ve IANA saat dilimine ulaşın."),"1.4.1"],
   ];
   return `<section class="welcome"><div><small>AzanAir · ${t("Open source","Açık kaynak")}</small>
@@ -51,7 +51,7 @@ function home() {
  ${link("status.html",t("Changelog","Sürüm geçmişi"))}</div></div>
  <img src="dusk.svg" alt="" width="360" height="360"></section>
  <div class="shelf">${packages.map(([id,name,desc,v])=>`<a href="libraries.html?lang=${t("en","tr")}#${id}"><small>v${v}</small><h2>${name} <span>↗</span></h2><p>${desc}</p></a>`).join("")}</div>
- <p class="study-link">${link("accuracy.html",t("2027 · Compare prayer times with Diyanet by continent →","2027 · Kıtalara göre Diyanet takvimiyle uyumu incele →"))}</p>
+ <p class="study-link">${link("accuracy.html",t("Compare 22 methods with published calendars →","22 yöntemin takvim karşılaştırmasını incele →"))}</p>
  ${sample(examples.find((r) => r.method === "mwl"))}
  <section class="dev"><small>TypeScript · MIT</small><h2>${t("Calculate a day in Istanbul", "İstanbul için bir günlük hesaplama")}</h2>
  <p>${t("Pass a date, coordinates, time zone and method. The library returns local times without contacting a server.", "Tarih, koordinatlar, saat dilimi ve yöntemi seçin. Kütüphane bir sunucuya bağlanmadan yerel saatleri hesaplar.")}</p>
@@ -71,7 +71,7 @@ console.log(day.asr); // ${examples.find((r) => r.method === "mwl").times[3]}</c
 function methodsList() {
   return `<section class="intro"><small>AzanAir · ${examples.length + 1} ${t("profiles", "profil")}</small>
  <h1>${t("Calculation methods", "Hesaplama yöntemleri")}</h1>
- <p>${t("Choose a method to see an example. Degrees show how far the Sun is below the horizon. Minutes count from sunset. Local calendars may adjust these times.", "Örnek vakitleri görmek için bir yöntem seçin. Dereceler Güneş’in ufkun ne kadar altında olduğunu, dakikalar gün batımından sonra geçen süreyi gösterir. Yerel takvimlerde vakitler değişebilir.")}</p></section>
+ <p>${t("Each method includes a technical study, a comparison of two cities and an annotated bibliography. Degrees show how far the Sun is below the horizon. Minutes count from sunset. Local calendars may adjust these times.", "Her yöntemde teknik inceleme, iki şehir için karşılaştırma ve açıklamalı kaynakça bulunuyor. Dereceler Güneş’in ufkun ne kadar altında olduğunu, dakikalar gün batımından sonra geçen süreyi gösterir. Yerel takvimlerde vakitler değişebilir.")}</p></section>
  <div class="profiles">${examples.map(({ method, policy: p }) => link("methods/" + method + ".html", `<b>${names()[method]} ↗</b><span>${t("Fajr", "Sabah")} ${angle(p.fajr)} · ${t("Isha", "Yatsı")} ${p.isha ? angle(p.isha) : p.afterSunset + t(" min", " dk")}</span>`)).join("")}
  ${link("diyanet/index.html", `<b>Diyanet ↗ <span class="experimental-label">${t("Experimental","Deneysel")}</span></b><span>${t("Fajr", "Sabah")} ${angle(18)} · ${t("Isha", "Yatsı")} ${angle(16)} / ${angle(17)}</span>`)}
  </div>`;
@@ -85,17 +85,29 @@ function profile(row) {
   const dawn = angle(p.fajr);
   const night = p.isha ? angle(p.isha) : p.afterSunset;
   const extra = [];
+  if (p.sunriseAdjustment) extra.push(t(
+    `The timetable shows sunrise ${-p.sunriseAdjustment} minutes before the calculated solar event. This does not change the angle used for Fajr.`,
+    `Takvimde doğuş, hesaplanan astronomik doğuştan ${-p.sunriseAdjustment} dakika önce gösterilir. Sabah açısı değişmez.`));
+  if (p.directionalRounding) extra.push(t(
+    "Prayer times round up and sunrise rounds down. Exact minutes stay unchanged during rounding.",
+    "Vakitler yukarı, doğuş aşağı yuvarlanır. Tam dakikalar yuvarlama sırasında değişmez."));
+  if (method === "jakim") extra.push(t(
+    'For Kelantan, set jakimRegion to "kelantan" to use 17° for Isha. Coordinates do not select a state.',
+    'Kelantan’da yatsı için 17° kullanmak üzere jakimRegion alanına "kelantan" verin. Koordinattan eyalet seçilmez.'));
+  if (p.ikhtiyat) extra.push(t(
+    "Add two minutes to each prayer and subtract two from sunrise. The reminder remains ten minutes before Fajr.",
+    "Namaz vakitlerine iki dakika eklenir, doğuştan iki dakika çıkarılır. Hatırlatma sabah vaktinden on dakika öncedir."));
   if (p.maghribAngle)
     extra.push(
       t(
-        "Maghrib begins when the Sun is 4.5° below the horizon in the evening.",
-        "Akşam için Güneş’in ufkun 4,5° altına inmesi beklenir.",
+        "The 4.5° crossing sets Maghrib only if it falls after sunset and before Isha. Otherwise the profile uses sunset.",
+        "Akşam için 4,5° eşiği yalnızca gün batımından sonra ve yatsıdan önceyse kullanılır. Aksi durumda gün batımı esas alınır.",
       ),
     );
   if (p.noonDelay)
     extra.push(
       t(
-        `Dhuhr starts ${p.noonDelay} minutes after solar noon.`,
+        `Dhuhr starts ${p.noonDelay} minute${p.noonDelay===1?"":"s"} after solar noon.`,
         `Öğle vakti, Güneş’in en yüksek konumuna ulaşmasından ${p.noonDelay} dakika sonra başlar.`,
       ),
     );
@@ -133,8 +145,8 @@ function profile(row) {
  ${sample(row)}
  <div class="content-grid">
  <section class="panel"><h2>${t("Fajr and Isha", "Sabah ve yatsı")}</h2>
- <p><strong>${t("Fajr", "Sabah")}</strong> · ${t(`Before sunrise, when the Sun rises to ${dawn} below the horizon.`, `Güneş doğmadan önce ufkun ${dawn} altındayken başlar.`)}</p>
- <p><strong>${t("Isha", "Yatsı")}</strong> · ${p.isha ? t(`When the Sun sinks to ${night} below the horizon.`, `Güneş ufkun ${night} altına indiğinde başlar.`) : t(`${night} minutes after sunset.`, `Gün batımından ${night} dakika sonra başlar.`)}</p>
+ <p><strong>${t("Fajr", "Sabah")}</strong> · ${t(`Nominal morning angle before twilight adjustments, ${dawn} below the horizon.`, `Takdir uygulanmadan önce esas alınan sabah açısı ufkun ${dawn} altındadır.`)}</p>
+ <p><strong>${t("Isha", "Yatsı")}</strong> · ${p.isha ? t(`Nominal evening angle before twilight adjustments, ${night} below the horizon.`, `Takdir uygulanmadan önce esas alınan yatsı açısı ufkun ${night} altındadır.`) : t(`${night} minutes after sunset.`, `Gün batımından ${night} dakika sonra başlar.`)}</p>
  ${extra.map((x) => "<p>" + x + "</p>").join("")}
  </section>
  <section class="panel"><h2>${t("Why does Asr change?", "İkindi neden değişir?")}</h2>
@@ -276,7 +288,7 @@ function diyanet() {
   <p>${t("We checked six prayer times per day against Diyanet’s archive. After adjusting Winnipeg’s winter clock to UTC−5, every time in all 78 cities was within one minute.", "Her gün altı vakti Diyanet arşiviyle karşılaştırdık. Winnipeg’in kış saatlerini UTC−5’e uyarladıktan sonra 78 şehrin tamamında fark en fazla bir dakika oldu.")}</p>
   <p class="note">${t("This measures agreement with the archive. Some records also helped us develop the model. For 28 cities we estimated coordinates from winter calendars and checked them against geographic records.", "Sonuçlar bu arşivle uyumu gösterir. Bazı kayıtları modeli geliştirirken de kullandık. 28 şehrin koordinatlarını kış takvimlerinden tahmin edip coğrafi kayıtlarla kontrol ettik.")}</p>
   <div class="actions">${link("diyanet/chart.html",t("Explore monthly differences by city →","Şehirlere göre aylık farkları incele →"))}
-  ${link("accuracy.html",t("Calendar agreement by continent →","Kıtalara göre takvim uyumu →"))}</div>
+  <a href="${root}accuracy.html?lang=${t("en","tr")}#world">${t("Diyanet by continent →","Kıtalara göre Diyanet →")}</a></div>
   <label for="annualMode">${t("Group by","Gruplama")}</label>
   <select id="annualMode"><option value="slots">${t("Event","Vakit")}</option><option value="regions">${t("Region","Bölge")}</option><option value="cities">${t("City","Şehir")}</option><option value="countries">${t("Country","Ülke")}</option></select>
   <div id="annualTable" class="scroll" tabindex="0" role="region" aria-label="${t("2027 agreement","2027 eşleşmeleri")}">${annualTable("slots")}</div>
@@ -336,6 +348,22 @@ function show() {
     };
     const input = document.getElementById("studyMode");
     input.onchange = () => document.getElementById("studyTable").innerHTML = studyTable(input.value);
+  }
+  if (document.getElementById("study")) {
+    const jump = document.createElement("a");
+    jump.href = "#study";
+    jump.className = "study-link";
+    jump.textContent = method || section==="diyanet"
+      ? t("Who chose this method and why? ↓","Bu yöntemi kim, neden seçti? ↓")
+      : t("Shared solar geometry and sources ↓","Ortak Güneş geometrisi ve kaynaklar ↓");
+    main.querySelector("h1").after(jump);
+    if(document.getElementById("calendar")){
+      const compare=document.createElement("a");
+      compare.href="#calendar";
+      compare.className="calendar-link";
+      compare.textContent=t("Compare prayer times ↓","Vakitleri karşılaştır ↓");
+      jump.after(compare);
+    }
   }
   document.title = main.querySelector("h1").textContent + " · AzanAir";
 }

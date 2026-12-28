@@ -40,6 +40,8 @@ revised = {
     "QWGZH": [1.28967, 103.85007],
     "QXCX7": [49.04839, 8.9975],
 }
+web = review("web-point-corrections.csv")
+assert len(web) == 11
 rows = []
 for current in json.loads((catalog/"locations.json").read_text()):
     k = current["id"]
@@ -81,6 +83,10 @@ for current in json.loads((catalog/"locations.json").read_text()):
     if k in revised:
         xy = revised[k]
         sources = ["https://github.com/AzanAir/location-catalog/blob/main/LOCATION-REVIEW.md"]
+    if k in web:
+        correction = web[k]
+        assert xy == [float(correction[key]) for key in ("old_lat","old_lon")]
+        xy = [float(correction[key]) for key in ("latitude","longitude")]
     assert xy == [current["latitude"], current["longitude"]]
     if name["geonames"]:
         sources.append("https://www.geonames.org/"+name["geonames"]+"/")
@@ -88,6 +94,8 @@ for current in json.loads((catalog/"locations.json").read_text()):
         sources.append(name["reference"])
     if name["wikidata"]:
         sources.append("https://www.wikidata.org/wiki/"+name["wikidata"])
+    if k in web:
+        sources = [web[k][key] for key in ("point_source","check_source","context")]
     sources = list(dict.fromkeys(sources))
     assert sources
 

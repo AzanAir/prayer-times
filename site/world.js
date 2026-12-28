@@ -205,7 +205,9 @@ const worldResults = {"DE":["EU",39,85410,80013,85164,6],
 "WS":["OC",1,2190,1521,2190,1],
 "GL":["NA",1,1848,1753,1848,1]};
 
+const verifiedCountries = {"CA":["NA",16,34404,31557,34386,13],"AU":["OC",13,28470,26292,28470,1],"GE":["AS",5,10950,10510,10950,1],"MN":["AS",31,67890,61038,65270,61],"CU":["NA",1,2190,1984,2190,1]};
 function worldStudy(t, detailed) {
+  const localResults={...worldResults,...verifiedCountries};
   const regions = t(
     {AF:"Africa",AS:"Asia",EU:"Europe",NA:"North America",SA:"South America",OC:"Oceania"},
     {AF:"Afrika",AS:"Asya",EU:"Avrupa",NA:"Kuzey Amerika",SA:"Güney Amerika",OC:"Okyanusya"}
@@ -215,25 +217,26 @@ function worldStudy(t, detailed) {
   const percent=(n,total)=>(n/total).toLocaleString(locale,{style:"percent",minimumFractionDigits:2});
   const totals=rows=>rows.reduce((sum,row)=>sum.map((n,i)=>
     i===4?Math.max(n,row[i+1]):n+row[i+1]),Array(5).fill(0));
-  const all=Object.values(worldResults);
+  const all=Object.values(localResults);
   const counts=totals(all);
   const head=label=>`<thead><tr><th>${label}</th><th>${t("Places","Konum")}</th><th>${t("Readings","Vakit")}</th><th>${t("Exact","Birebir")}</th><th>±1 ${t("min","dk")}</th><th>${t("Max (min)","En fazla (dk)")}</th></tr></thead>`;
   const line=(name,r,i)=>`<tr><th scope="row">${name}</th><td>${number(r[0])}</td><td>${number(r[1])}</td>${[i,i+1].map(k=>`<td>${percent(r[k],r[1])}<br><small>${number(r[k])}</small></td>`).join("")}<td>${r[i+2]}</td></tr>`;
   function breakdown(i) {
     const names=new Intl.DisplayNames([locale],{type:"region"});
-    const countries=Object.keys(worldResults).sort((a,b)=>names.of(a).localeCompare(names.of(b),locale));
+    const countries=Object.keys(localResults).sort((a,b)=>names.of(a).localeCompare(names.of(b),locale));
     return `<div class="scroll" tabindex="0"><table>${head(t("Continent","Kıta"))}<tbody>
       ${Object.entries(regions).map(([code,name])=>line(name,totals(all.filter(r=>r[0]===code)),i)).join("")}
       </tbody></table></div>
       <details><summary>${t("All 204 country and territory codes","204 ülke ve bölge kodunun tamamı")}</summary>
       <div class="scroll" tabindex="0"><table>${head(t("Country or territory","Ülke veya bölge"))}<tbody>
-      ${countries.map(c=>line(names.of(c)+" · "+c,worldResults[c].slice(1),i)).join("")}</tbody></table></div></details>`;
+      ${countries.map(c=>line(names.of(c)+" · "+c,localResults[c].slice(1),i)).join("")}</tbody></table></div></details>`;
   }
-  return `<section class="panel" id="world"><small>Prayer Times 0.4.0 · Location Catalog 1.4.1</small>
+  return `<section class="panel" id="world"><small>Prayer Times 0.5.0 · Location Catalog 1.4.1</small>
     <h2>${t("2027 · 750 places across six continents","2027 · Altı kıtada 750 konum")}</h2>
     <p>${t("We compared six daily times using the experimental world profile with the seasonal option. For northern polar years, it estimates missing events at the original latitude.","Deneysel world profilinin seasonal seçeneğiyle günde altı vakti karşılaştırdık. Kuzeyde kutup koşullarının görüldüğü yıllarda bu seçenek eksik vakitleri aynı enlemde takdir eder.")}</p>
     <div class="scroll" tabindex="0"><table>${head(t("Polar option","Kutup seçeneği"))}<tbody>${line("seasonal",counts,2)}</tbody></table></div>
-    <p class="note">${t("Exact matches count toward ±1 minute. We used the original calendar clocks without adjustments. Each reading counts equally. We have 365 days for 748 places, 308 for Nuuk and 259 for Inuvik. We excluded 163 missing days. We used the reviewed Bodø and Murmansk points and a separate reference for Kirovsk in Leningrad Oblast.","±1 dakika sütunu birebir eşleşmeleri içerir. Takvimdeki saatleri düzeltmeden kullandık. Her vakte eşit ağırlık verdik. 748 konumda 365 gün, Nuuk’ta 308 ve Inuvik’te 259 gün var. Eksik 163 günü dışarıda bıraktık. Bodø ve Murmansk’ta güncellenen noktaları, Leningrad bölgesindeki Kirovsk için ayrı bir referans kullandık.")}</p>
+    <p class="note">${t("Exact matches count toward ±1 minute. We converted the reference clock on 4,253 location-days across 13 locations after checking civil time and solar noon. Each reading counts equally. We have 365 days for 748 places, 308 for Nuuk and 259 for Inuvik. We excluded 163 missing days. We used the reviewed Bodø and Murmansk points and a separate reference for Kirovsk in Leningrad Oblast.","±1 dakika sütunu birebir eşleşmeleri içerir. Yerel saati ve güneş öğlesini kontrol ederek 13 konumda 4.253 günün referans saatini çevirdik. Her vakte eşit ağırlık verdik. 748 konumda 365 gün, Nuuk’ta 308 ve Inuvik’te 259 gün var. Eksik 163 günü dışarıda bıraktık. Bodø ve Murmansk’ta güncellenen noktaları, Leningrad bölgesindeki Kirovsk için ayrı bir referans kullandık.")}</p>
+    <p><a href="${detailed?"":"../"}research.html?lang=${locale}#regions">${t("Sources, raw results and corrections","Kaynaklar, ham sonuçlar ve düzeltmeler")}</a></p>
     <details><summary>${t("Polar transitions in Narvik and Sveagruva","Narvik ve Sveagruva’da kutup geçişleri")}</summary>
     <p>${t("In 2027, 2,098 of 2,190 times in Narvik were within one minute. The largest difference was four minutes. In Sveagruva, 2,189 were within one minute. On October 29 the model returned to astronomical dawn at 05:00 while the calendar gave 05:21. Check a local calendar before relying on transition dates.","2027’de Narvik’te 2.190 vaktin 2.098’i bir dakika içinde kaldı. En büyük fark dört dakikaydı. Sveagruva’da 2.189 vakit bir dakika içinde kaldı. Model 29 Ekim’de astronomik imsağa döndü ve 05:00 sonucunu verdi. Takvimde imsak 05:21’di. Geçiş günlerinde yerel takvimi kontrol edin.")}</p></details>
     ${detailed ? `<h3>${t("Results by region","Bölgelere göre sonuçlar")}</h3>

@@ -1,0 +1,8 @@
+method,source_type,preview,start,end,locations,location_days,event,compared,exact,within_1,within_2,early,late,mean_abs_minutes,max_abs_minutes
+mwl,local,false,2026-12-01,2026-12-31,1,31,Fajr,31,0,0,0,31,0,19.000,23
+mwl,local,false,2026-12-01,2026-12-31,1,31,Sunrise,31,0,0,0,0,31,3.935,4
+mwl,local,false,2026-12-01,2026-12-31,1,31,Dhuhr,31,0,0,0,31,0,4.032,5
+mwl,local,false,2026-12-01,2026-12-31,1,31,Asr,31,20,31,31,0,11,0.355,1
+mwl,local,false,2026-12-01,2026-12-31,1,31,Maghrib,31,0,0,27,31,0,2.129,3
+mwl,local,false,2026-12-01,2026-12-31,1,31,Isha,31,0,0,0,0,31,17.710,19
+mwl,local,false,2026-12-01,2026-12-31,1,31,Total,186,20,31,58,93,73,7.860,23

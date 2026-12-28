@@ -9,3 +9,5 @@ coverage/
 
 .wrangler/
 /site/version.json
+
+__pycache__/

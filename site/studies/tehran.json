@@ -1,0 +1,60 @@
+{
+  "sources": [
+    {
+      "title": "01 Murdad 1391 · English translation by Hayder Shirazi, 30 December 2016, p. 2",
+      "by": "Mohsen Qummi, Office of the Supreme Leadership, International Relations",
+      "year": "2012",
+      "url": "https://abraar.org/wp-content/uploads/2017/05/WHITE-NIGHTS-ISTEFTA-AYATOLLAH-SEESTANI-KHAMENEI-1.pdf#page=2",
+      "kind": "institution",
+      "en": "This letter reports that University of Tehran Calendar Centre teams observed dawn in several months of the year. It gives the same 17.7° Fajr angle as AzanAir for places where the sky gets dark, even briefly, and treats white nights separately. The letter gives no individual measurements.",
+      "tr": "Mektuba göre Tahran Üniversitesi Takvim Merkezi ekipleri yılın farklı aylarında fecri gözlemledi. Mektup, gökyüzünün kısa süreliğine de olsa karardığı yerlerde sabah vakti için AzanAir ile aynı 17,7° açıyı veriyor ve beyaz geceleri ayrı ele alıyor. Tek tek gözlem sonuçlarına yer vermiyor."
+    },
+    {
+      "title": "Calculation Methods",
+      "by": "Pray Times",
+      "year": "",
+      "url": "https://praytimes.org/docs/methods",
+      "kind": "technical",
+      "en": "The Tehran row lists 17.7° for Fajr, 4.5° for Maghrib and 14° for Isha, matching AzanAir. A note explains that the Tehran method does not explicitly specify an Isha angle.",
+      "tr": "Tablonun Tahran satırında AzanAir ile aynı açılar yer alıyor. Sabah için 17,7°, akşam için 4,5° ve yatsı için 14° veriliyor. Dipnota göre Tahran yöntemi yatsı açısını açıkça belirtmiyor."
+    },
+    {
+      "title": "The Time for the Prayer after Sunset (Maghrib) and the Evening (ʿIshāʾ) Prayer",
+      "by": "Office of Al-Sayyid Ali Al-Husseini Al-Sistani",
+      "year": "",
+      "url": "https://www.sistani.org/english/book/48/2212/",
+      "kind": "institution",
+      "en": "Ruling 722 requires waiting until the eastern redness passes overhead when sunset may be obscured. Without such doubt, it prescribes the same wait as an obligatory precaution. It specifies no angle and cannot establish the origin of the Tehran preset.",
+      "tr": "722. hüküm, ufku kapatan bir engel nedeniyle gün batımı şüpheliyse doğudaki kızıllık başucunu geçene kadar beklemeyi öngörür. Şüphe yoksa aynı bekleyişi zorunlu ihtiyat olarak belirtir. Metin bir açı vermez ve Tahran profilinin kaynağını göstermez."
+    }
+  ],
+  "en": "AzanAir uses the 4.5° evening crossing only if it falls strictly between sunset and Isha. Otherwise Maghrib stays at sunset. The 14° Isha setting is a software convention. Pray Times does not attribute it to the University of Tehran.",
+  "tr": "AzanAir, Güneş’in akşam ufkun 4,5° altına indiği anı yalnızca gün batımından sonra ve yatsıdan önceyse kullanır. Aksi durumda akşam vakti gün batımında kalır. Yatsı için 14° yazılımda benimsenen bir değerdir. Pray Times bu açıyı Tahran Üniversitesine atfetmez.",
+  "origin": {
+    "authority": {
+      "en": "A 2012 letter from Mohsen Qummi reports observations by the University of Tehran Calendar Centre. It supports the 17.7° dawn threshold. The complete combination of angles is documented by Pray Times.",
+      "tr": "Muhsin Kummî’nin 2012 tarihli mektubu Tahran Üniversitesi Takvim Merkezi ekiplerinin gözlemlerini aktarıyor. Mektup 17,7° sabah eşiğini destekliyor. Açıların tamamı Pray Times tablosunda birlikte yer alıyor.",
+      "refs": [
+        1,
+        2
+      ]
+    },
+    "rationale": {
+      "en": "The letter links 17.7° to observations of true dawn in several months. It does not derive 4.5° for Maghrib or 14° for Isha. Al-Sistani’s ruling describes a visual sign for Maghrib without converting it into degrees.",
+      "tr": "Mektup 17,7° değerini farklı aylardaki fecr gözlemlerine bağlıyor. Akşam için 4,5° ve yatsı için 14° hesabını türetmiyor. Sistanî’nin hükmü akşam için gözle görülen bir belirtiyi tarif ediyor ve bunu dereceye çevirmiyor.",
+      "refs": [
+        1,
+        2,
+        3
+      ]
+    },
+    "scope": {
+      "en": "The letter discusses Europe and distinguishes places with darkness from white nights. For white nights it gives a separate timing instruction. The library’s default night fraction does not implement that instruction. Check the guidance followed by the local community.",
+      "tr": "Mektup Avrupa’yı ele alıyor ve karanlığın oluştuğu yerlerle beyaz geceleri ayırıyor. Beyaz geceler için ayrı bir zamanlama tarif ediyor. Kütüphanenin varsayılan gece oranı bu talimatı uygulamıyor. Yerel topluluğun izlediği görüşü kontrol edin.",
+      "refs": [
+        1,
+        2
+      ]
+    }
+  }
+}

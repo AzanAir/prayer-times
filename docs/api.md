@@ -103,6 +103,23 @@ events. The winter fitting experiment is documented separately and is
 never applied by the library. See [model limits](methods.md) and
 the earlier study in `research/seasonal-validation.md` in the source tree.
 
+### Check the −18° crossing
+
+`inspectDiyanetDawn` requires world mode and seasonal estimates. The pre-midnight trial is optional. The returned `estimate` is the unchanged Fajr event. `depth` is the modelled maximum solar depression in degrees near local solar midnight. When `status` is `"crossing"`, `solar` contains the separate geometric clock with its UTC minute and day offset. For `"absent"` or `"uncertain"` it is null. The inspection withholds the clock within one arcminute of tangency. Use the calendar date together with the day offset. Both readings below fall on 14 July.
+
+```ts
+import { inspectDiyanetDawn } from "@azanair/prayer-times";
+
+const result = inspectDiyanetDawn({
+  date: "2027-07-15", latitude: 50.24413, longitude: 127.49016,
+  countryCode: "CN", timezone: "Asia/Shanghai",
+  diyanetProfile: "world", polar: "seasonal",
+  diyanetDawnTransition: "pre-midnight"
+});
+console.log(result.estimate.time, result.solar?.time, result.solar?.dayOffset);
+// 23:58 23:55 -1
+```
+
 ## Explain a calculation
 
 ```ts
@@ -135,7 +152,7 @@ location list to the calculator. This package contains no district database.
 Use Node.js 24 for development. Run `npm ci`, `npm test` and
 `node examples/london.mjs`. To install the built package in another project,
 run `npm pack` and install the archive with
-`npm install /path/to/azanair-prayer-times-0.4.0.tgz`.
+`npm install /path/to/azanair-prayer-times-0.5.0.tgz`.
 
 ## Research
 

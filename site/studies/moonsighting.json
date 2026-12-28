@@ -1,0 +1,145 @@
+{
+  "sources": [
+    {
+      "title": "How Moonsighting.com Calculates Prayer Times",
+      "by": "Moonsighting.com",
+      "year": "2024",
+      "url": "https://www.moonsighting.com/how-we.html",
+      "kind": "institution",
+      "en": "Between the equator and 55° latitude, Moonsighting.com compares the 18° times with curves fitted to observations by latitude and day of year. AzanAir follows the same selection rule below 55° N in the Northern Hemisphere, taking the later Fajr and the earlier Isha. Section 5 describes a comparison with one seventh of the night between 55° and 60°. The earlier discussion of General Shafaq and the closing seasonal example reverse the red and white twilight assignments. The text alone cannot establish one unambiguous colour rule.",
+      "tr": "Moonsighting.com, ekvator ile 55° enlemi arasında 18° açısıyla hesaplanan vakitleri, gözlemlerden enleme ve yılın gününe göre elde ettiği eğrilerle karşılaştırıyor. AzanAir da Kuzey Yarımküre’de 55° enleminin güneyinde aynı kuralı uyguluyor. Sabah için iki vakitten geç olanı, yatsı için erken olanı seçiyor. Sonuçların 5. maddesi 55° ile 60° arasında gecenin yedide biriyle karşılaştırmayı açıklıyor. Genel şafak açıklaması ile sondaki mevsim örneği yaz ve kış için kırmızı ve beyaz şafağı ters sırayla veriyor. Bu metinden tek bir renk kuralı çıkarılamıyor."
+    },
+    {
+      "title": "The Islamic Prayer Times – Computational Philosophy with Particular Reference to the Lack of Twilight Cessation at Higher Latitudes",
+      "by": "Tariq Muneer",
+      "year": "",
+      "url": "https://www.islamicity.org/PrayerTimes/Salat.pdf",
+      "kind": "paper",
+      "en": "Muneer calculates that near the summer solstice the Sun in Glasgow reaches only about 10.7° below the horizon at solar midnight. He discusses dividing the night into sevenths as one of several ways to estimate missing twilight times. His comparison does not test AzanAir’s seasonal curves.",
+      "tr": "Muneer’in hesabına göre yaz gündönümü civarında Glasgow’da Güneş, güneş saatine göre gece yarısında ufkun ancak 10,7° altına iniyor. Muneer, alacakaranlık vakitlerinin hesaplanamadığı günler için ele aldığı seçenekler arasında geceyi yediye bölme yöntemine de yer veriyor. Çalışma AzanAir’ın mevsimsel eğrilerini sınamıyor."
+    },
+    {
+      "title": "About Us",
+      "by": "Moonsighting.com",
+      "year": "",
+      "url": "https://moonsighting.com/about-us.html",
+      "kind": "institution",
+      "en": "The site identifies Khalid Shaukat as the founder of both Moonsighting.com and the Moonsighting Committee Worldwide. It describes a prayer timetable service that also covers polar regions.",
+      "tr": "Site, Moonsighting.com ve Moonsighting Committee Worldwide’ın kurucusunun Khalid Shaukat olduğunu belirtiyor. Namaz takvimi hizmeti kutup bölgelerini de kapsıyor."
+    },
+    {
+      "title": "Al-Qayyim Hijri Calendar · p. 75",
+      "by": "Shihabudheen Kozhikkoden",
+      "year": "2022",
+      "kind": "technical",
+      "url": "https://docs.google.com/document/d/1l4gn0bCXut8qrNUCCUQEgGihVqEH9oIEQXBEoQoUuVw/edit?tab=t.0",
+      "en": "On page 75 of this Hijri calendar proposal (revision of 30 April 2024), Kozhikkoden distinguishes horizontal dawn light from a vertical glow and discusses a 12°–18° range. This is the author’s interpretation. It does not specify the committee’s seasonal coefficients or a fixed 15° setting for AzanAir.",
+      "tr": "Kozhikkoden, Hicrî takvim önerisinin 30 Nisan 2024 tarihli sürümünde 75. sayfada yatay yayılan fecr ışığını dikey aydınlıktan ayırıyor ve 12°–18° aralığını tartışıyor. Bu, yazarın yorumudur. Buradan komitenin mevsimsel katsayıları veya AzanAir için sabit 15° kuralı çıkarılamaz."
+    },
+    {
+      "title": "Moonsighting & Hijri Calendar Articles",
+      "by": "Moonsighting.com",
+      "year": "2022",
+      "kind": "institution",
+      "url": "https://www.moonsighting.com/articles.html",
+      "en": "The article index covers lunar calendars and explicitly leaves endorsement open. A link in this collection alone does not establish a prayer time rule.",
+      "tr": "Hicrî takvim yazılarını derleyen site, her yazıdaki görüşü benimsemeyebileceğini belirtiyor. Bir yazının bu dizinde yer alması tek başına namaz vakti kuralını doğrulamıyor."
+    },
+    {
+      "title": "PrayerTimesCalculation.ts · Fajr and Isha",
+      "by": "AzanAir",
+      "year": "",
+      "kind": "technical",
+      "url": "https://github.com/AzanAir/prayer-times/blob/v0.4.0/src/vendor/adhan/PrayerTimesCalculation.ts",
+      "en": "The implementation tests signed latitude ≥ 55° before applying seasonal bounds. At 55° S the one-seventh branch does not run. If a sunrise or sunset is missing, check the selected polar policy separately.",
+      "tr": "Kod, mevsimsel sınırları uygulamadan önce işaretli enlemin 55° veya daha büyük olup olmadığına bakar. 55° güneyde yedide bir kuralı devreye girmez. Güneş doğmuyorsa veya batmıyorsa ayrıca seçilen kutup kuralına bakın."
+    },
+    {
+      "title": "Frequently Asked Questions About Prayer Times · §§ 1.2, 2.2, 2.9–2.10, 3.1, 5.1",
+      "by": "Moonsighting.com",
+      "year": "2020",
+      "kind": "institution",
+      "url": "https://www.moonsighting.com/faq_pt.html",
+      "en": "For missing solar events, §1.2 describes moving toward the equator in 0.1° steps at the same longitude until sunset is available. Sections 2.2 and 2.9–2.10 explain why the angle and duration of twilight vary. Sections 3.1 and 5.1 recommend at least five minutes after solar noon and three after calculated sunset. The sunset margin accounts for weather, terrain and distance from the reference point.",
+      "tr": "Güneş olaylarının eksik olduğu günlerde 1.2 bölümü, gün batımı bulunana kadar aynı boylamda 0,1° adımlarla ekvatora yaklaşmayı anlatıyor. 2.2 ve 2.9–2.10 bölümleri alacakaranlık açısının ve süresinin neden değiştiğini açıklıyor. 3.1 ve 5.1 bölümleri, güneş öğlesinden sonra en az beş, hesaplanan gün batımından sonra en az üç dakika beklemeyi öneriyor. Akşam payının gerekçeleri hava koşulları, arazi ve referans noktasına uzaklık."
+    },
+    {
+      "title": "PolarCircleResolution.ts · AqrabBalad",
+      "by": "AzanAir",
+      "year": "",
+      "kind": "technical",
+      "url": "https://github.com/AzanAir/prayer-times/blob/v0.4.0/src/vendor/adhan/PolarCircleResolution.ts",
+      "en": "AzanAir’s default nearest-latitude search keeps longitude fixed and steps 0.5° toward the equator until a valid daily schedule is found. Both the step and the stopping condition differ from the FAQ. This fallback is separate from the seasonal twilight calculation on a day with a usable horizon.",
+      "tr": "AzanAir varsayılan en yakın enlem aramasında boylamı sabit tutuyor. Geçerli bir günlük çizelge bulana kadar 0,5° adımlarla ekvatora yaklaşıyor. Adım büyüklüğü ve durma koşulu SSS’deki tariften farklı. Bu arama, güneşin doğup battığı günlerdeki mevsimsel alacakaranlık hesabından ayrı bir işlem."
+    },
+    {
+      "title": "The Role of Astronomy in Islam",
+      "by": "Shirin Haque-Copilah",
+      "year": "",
+      "kind": "paper",
+      "url": "https://moonsighting.com/articles/roleofislam.html",
+      "en": "Haque-Copilah mentions software for calculating prayer times alongside lunar dates and the qibla. This gives historical context without specifying twilight coefficients or a rule for polar regions.",
+      "tr": "Haque-Copilah, ay takvimi ve kıble yönüyle birlikte namaz vakitlerini hesaplayan yazılımlardan da söz ediyor. Bu metin tarihsel bağlam sağlıyor. Alacakaranlık katsayıları veya kutuplara özgü bir kural için dayanak oluşturmuyor."
+    },
+    {
+      "title": "Fajr and Isha · §§11–12, pp. 24–26",
+      "by": "Syed Khalid Shaukat",
+      "year": "2015",
+      "kind": "paper",
+      "url": "https://1x.ax/islamic-network/libraries/prayer-times-moonsighting/~files/master/booklet-fajr-isha.pdf",
+      "en": "Section 11 defines the seasonal intervals before sunrise and after sunset. Day zero is 21 December in the north and 21 June in the south. The four coefficient sets cover dawn, red twilight, white twilight and a blended evening curve. The later discussion treats high latitudes separately.",
+      "tr": "11. bölüm, güneş doğmadan önceki ve battıktan sonraki mevsimsel süreleri tanımlıyor. Başlangıç günü kuzeyde 21 Aralık, güneyde 21 Haziran. Dört katsayı grubu fecr, kırmızı şafak, beyaz şafak ve karma akşam eğrisini kapsıyor. Yüksek enlemler ayrıca ele alınıyor."
+    },
+    {
+      "title": "PrayerTimeAPI · README and Angular example · eb4ea07",
+      "by": "PrayerTimeResearch",
+      "year": "2025",
+      "kind": "technical",
+      "url": "https://github.com/PrayerTimeResearch/PrayerTimeAPI/tree/eb4ea07ca2db86b46b2ef9ba7240f3d0b91f010d",
+      "en": "The README pairs option 2 with red twilight and standard Asr. The Angular client passes the year, coordinates, zone and option to an external service. Its source establishes the parameter mapping but cannot verify the server’s formulas.",
+      "tr": "README dosyası 2 numaralı seçeneği kırmızı şafak ve standart ikindiyle eşleştiriyor. Angular örneği yılı, koordinatları, saat dilimini ve seçeneği dış hizmete gönderiyor. Kod parametrelerin anlamını açıklıyor. Sunucudaki formülleri buradan doğrulayamıyoruz."
+    },
+    {
+      "title": "Prayer Times Moonsighting · PHP · c6176f7",
+      "by": "Islamic Network",
+      "year": "2026",
+      "kind": "technical",
+      "url": "https://1x.ax/islamic-network/libraries/prayer-times-moonsighting",
+      "en": "The PHP classes return whole-minute intervals relative to sunrise and sunset. They implement the four seasonal curves, without solar positions or a full timetable. AzanAir keeps the intervals to seconds before rounding the final events. Calendar indexing also differs around the solstices and in leap years.",
+      "tr": "PHP sınıfları, güneşin doğuşuna ve batışına göre süreleri tam dakika olarak veriyor. Dört mevsimsel eğriyi uyguluyor. Güneş konumunu veya tam takvimi hesaplamıyor. AzanAir süreleri saniyeye yuvarlayıp son vakti dakikaya dönüştürüyor. Gündönümlerinde ve artık yıllarda gün sayımı da farklılık gösterebiliyor."
+    }
+  ],
+  "en": "AzanAir measures the night from sunset on the calculation date to sunrise the next day. From 55° N, AzanAir places Fajr one seventh of the night before sunrise and Isha one seventh after sunset, then applies the seasonal limits. Above 60° N in summer, Moonsighting.com describes using the night at 60° latitude for this calculation. AzanAir keeps the local latitude when the solar schedule is available, so the two timetables can differ even on days with both sunrise and sunset. Moonsighting.com also places Dhuhr five minutes after solar noon. AzanAir’s default profile does not add those five minutes. The default profile also omits the three-minute Maghrib margin. For missing events, compare the separate fallback rules in the FAQ and the code. The optional method-2 preview uses red twilight and the two margins. In nearest-latitude mode the preview preserves local sunrise and sunset if only Asr needs an estimate. It also checks for a local shadow during midnight sun and both local −18° crossings during polar night. A different substitute latitude may be needed when the adjusted Dhuhr would otherwise coincide with Asr.",
+  "tr": "AzanAir, gece süresini seçilen günün gün batımından ertesi sabahın gün doğumuna kadar hesaplıyor. AzanAir, 55° kuzey enleminden itibaren gece süresinin yedide birini güneşin doğuşundan çıkararak sabah vaktini, batışına ekleyerek yatsı vaktini buluyor ve ardından mevsimsel sınırları uyguluyor. Moonsighting.com, 60° kuzey enleminin daha kuzeyinde yazın bu hesap için 60° enlemindeki gece süresini esas aldığını belirtiyor. AzanAir ise güneş vakitleri hesaplanabildiği sürece yerel enlemi kullanıyor. Bu yüzden güneşin hem doğduğu hem de battığı günlerde bile iki takvim farklı vakitler verebiliyor. Moonsighting.com ayrıca öğle vaktini Güneş’in meridyenden geçişinden beş dakika sonra başlatıyor. AzanAir varsayılan ayarda bu beş dakikayı eklemiyor. Varsayılan profil akşam için üç dakikalık payı da eklemiyor. Güneş olayları eksikse SSS’deki takdir kuralı ile koddaki enlem aramasını ayrıca karşılaştırın. İsteğe bağlı method-2 önizlemesi kırmızı şafağı ve iki zaman payını kullanıyor. En yakın enlem seçiliyken yalnızca ikindi için takdir yeterliyse yerel doğuş ve batış korunuyor. Gece yarısı güneşinde yerel gölgeyi, kutup gecesinde iki yerel −18° geçişini de kontrol ediyoruz. Pay eklenen öğle vakti ikindiyle çakışacaksa geçerli bir çizelge için farklı bir enlem gerekebiliyor.",
+  "origin": {
+    "authority": {
+      "en": "Moonsighting.com credits its members with collecting twilight observations and its team with fitting the seasonal curves. Khalid Shaukat founded the site and the worldwide committee.",
+      "tr": "Moonsighting.com üyeleri alacakaranlık gözlemlerini topladı. Site ekibi bu verilerden mevsimsel eğrileri çıkardı. Sitenin ve uluslararası komitenin kurucusu Khalid Shaukat’tır.",
+      "refs": [
+        1,
+        3
+      ]
+    },
+    "rationale": {
+      "en": "The team took 18° as its equatorial reference. Its observations of horizontal dawn light and fading evening twilight varied with latitude and season, so it compares the curves with 18° to limit the effect of outliers.",
+      "tr": "Ekip, ekvatorda 18° açısını esas aldı. Sabah ışığının ufuk boyunca yayılması ve akşam aydınlığının kaybolması enleme ve mevsime göre değiştiği için uç gözlemlerin etkisini azaltmak üzere eğrileri 18° hesabıyla karşılaştırıyor.",
+      "refs": [
+        1,
+        10,
+        11,
+        12
+      ]
+    },
+    "scope": {
+      "en": "The service covers cities worldwide. Above 60° N, check the summer rule before comparing schedules. Using the night at 60° and using the local night can give different results.",
+      "tr": "Hizmet dünya genelindeki şehirleri kapsıyor. 60° kuzey enleminin ötesinde yaz takvimlerini karşılaştırırken hangi gecenin esas alındığına bakın. Yerel gece süresi ile 60° enlemindeki gece süresi farklı olabilir.",
+      "refs": [
+        1,
+        3,
+        6,
+        7,
+        8
+      ]
+    }
+  }
+}

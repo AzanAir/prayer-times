@@ -29,10 +29,24 @@ test("full catalog, generated angles, examples and ID lookup agree", {
   for (const id of [...examples.map(x => x.id), "WQGBW", "QU2TK", "VYDN2", "3Y23L", "C984L"]) {
     const row = byId.get(id);
     const input = { date: "2027-03-21", method: "diyanet-experimental" };
-    const expected = calculatePrayerEvents({ ...row, ...input });
-    assert.deepEqual(calculate(id, input), expected);
     const { latitude, longitude, timezone } = row;
-    assert.deepEqual(calculate({ latitude, longitude, timezone }, input), expected);
+    const point = { latitude, longitude, timezone };
+    const profiles = [{ ...input, diyanetProfile: "world", polar: "seasonal" }];
+    if (id === "7AA3E" || row.countryCode === "MY") {
+      // Tunis and Malaysian examples are outside the regional Diyanet profile.
+      for (const location of [id, point])
+        assert.throws(() => calculate(location, input), /unsupported_profile/);
+      assert.throws(() => calculatePrayerEvents({ ...row, ...input }), /unsupported_profile/);
+      profiles.push(row.countryCode === "MY" ? {date:input.date,method:"jakim"} : { date: input.date, method: "tunisia", regionalProfile: "tunis" });
+    } else if (row.latitude < -48) {
+      assert.throws(() => calculate(id, input), /unsupported_profile/);
+      profiles.push({ ...profiles[0], diyanetSouthernTwilight: "last-dawn" });
+    } else profiles.push(input);
+    for (const options of profiles) {
+      const expected = calculatePrayerEvents({ ...row, ...options });
+      assert.deepEqual(calculate(id, options), expected);
+      assert.deepEqual(calculate(point, options), expected);
+    }
   }
 });
 
@@ -82,4 +96,24 @@ test("world estimates cover every catalog point in four seasons and preserve exi
   }
   assert.equal(countries.size, 204);
   assert.deepEqual(Object.fromEntries(unresolved), { AR: 2, CA: 2, CL: 1, FI: 5, NO: 12, RU: 11, SE: 8, SJ: 8 });
+});
+
+test("JAKIM 2026 accepts only the 29 reviewed locations across the full catalog", {
+  skip: !process.env.AZANAIR_CATALOG_URL && !existsSync(catalog)
+}, async () => {
+  const { locations } = await import(catalog);
+  const { calculateJakimCatalogTrial } = await import("@azanair/prayer-times");
+  const { default: ids } = await import("../research/malaysia-ids.json", {with:{type:"json"}});
+  const accepted = [];
+  for (const location of locations) {
+    const run = () => calculateJakimCatalogTrial({location,date:"2026-07-01"});
+    const zone = ids[location.id]?.zone;
+    if (!zone || ["KDH02","KDH05"].includes(zone)) assert.throws(run,/Unsupported/);
+    else {
+      assert.equal(run().zone, zone);
+      accepted.push(location.id);
+    }
+  }
+  assert.equal(locations.length,8490);
+  assert.equal(accepted.length,29);
 });

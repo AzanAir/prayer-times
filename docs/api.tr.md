@@ -66,6 +66,23 @@ Türkiye profili Meeus hesabını kullanır ve önce saniyeye yuvarlar. Kuzey mo
 
 [37 şehirlik önceki çalışmada](https://github.com/AzanAir/prayer-times/blob/main/research/seasonal-validation.md) eklenen sekiz şehirde katalog noktalarını değiştirmeden 17.520 vaktin 17.130’unda fark en fazla bir dakika oldu. Kış verisine göre konum ayarlama deneyi kütüphanede uygulanmaz.
 
+### −18° geçişini kontrol etme
+
+`inspectDiyanetDawn` için world ve seasonal gerekir. Gece yarısı öncesi denemesi isteğe bağlıdır. `estimate` değişmeyen imsak vaktidir. `depth` yerel güneş gece yarısı civarında Güneş’in ufkun altına en fazla kaç derece indiğini gösterir. `status` değeri `"crossing"` ise `solar` ayrı hesaplanan geçişi, UTC dakikasını ve tarih farkını verir. `"absent"` veya `"uncertain"` durumunda `solar` boş döner. Model teğet geçişe bir yay dakikası veya daha yakınsa saat vermez. Aşağıdaki iki saat de 14 Temmuz’a aittir.
+
+```ts
+import { inspectDiyanetDawn } from "@azanair/prayer-times";
+
+const result = inspectDiyanetDawn({
+  date: "2027-07-15", latitude: 50.24413, longitude: 127.49016,
+  countryCode: "CN", timezone: "Asia/Shanghai",
+  diyanetProfile: "world", polar: "seasonal",
+  diyanetDawnTransition: "pre-midnight"
+});
+console.log(result.estimate.time, result.solar?.time, result.solar?.dayOffset);
+// 23:58 23:55 -1
+```
+
 ## Bir vakit nasıl hesaplandı?
 
 ```ts
@@ -102,4 +119,4 @@ node examples/london.mjs
 npm pack
 ```
 
-Başka bir projede `npm install /path/to/azanair-prayer-times-0.4.0.tgz` çalıştırın veya [yayımlanmış arşivleri inceleyin](https://github.com/AzanAir/prayer-times/releases).
+Başka bir projede `npm install /path/to/azanair-prayer-times-0.5.0.tgz` çalıştırın veya [yayımlanmış arşivleri inceleyin](https://github.com/AzanAir/prayer-times/releases).

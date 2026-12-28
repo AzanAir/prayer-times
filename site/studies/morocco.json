@@ -1,0 +1,111 @@
+{
+  "sources": [
+    {
+      "title": "منهجية الحساب والمصادر",
+      "by": "prayer.ma",
+      "year": "",
+      "url": "https://prayer.ma/ar/methode",
+      "kind": "technical",
+      "en": "Like AzanAir, prayer.ma uses 19° for Fajr, 17° for Isha and a five-minute delay for Dhuhr. In its own comparison with ministry tables across 11 cities from October through December 2026, prayer.ma reports a maximum difference of one minute for Fajr and Isha and two minutes for Maghrib. These figures apply only to its own calculations.",
+      "tr": "AzanAir gibi prayer.ma da sabah vakti için 19°, yatsı için 17° kullanıyor ve öğle vaktine beş dakika ekliyor. Site, Ekim–Aralık 2026 döneminde 11 şehir için bakanlık çizelgeleriyle yaptığı karşılaştırmada en büyük farkın sabah ve yatsıda bir, akşamda iki dakika olduğunu bildiriyor. Bu sonuçlar yalnızca sitenin kendi hesaplamaları için geçerli."
+    },
+    {
+      "title": "Two Treatises on Mīqāt from the Maghrib (14th and 15th Centuries A.D.)",
+      "by": "Emilia Calvo",
+      "year": "2004",
+      "url": "https://diposit.ub.edu/server/api/core/bitstreams/67ee459b-faff-44af-a155-6d599972fdeb/content#page=35",
+      "kind": "paper",
+      "en": "Calvo identifies an 18° depression in a historical dawn calculation and describes a separate approximation for the latitude of Fez. This historical evidence illustrates how dawn rules varied and offers no modern observational test of AzanAir’s 19° threshold.",
+      "tr": "Calvo, tarihî bir fecr formülünde Güneş’in ufkun 18° altında kabul edildiğini gösteriyor. Ayrıca Fes şehrinin enlemi için yaklaşık bir hesap yöntemi aktarıyor. Bu tarihî örnekler, AzanAir’ın 19° eşiğini günümüz gözlemleriyle sınamıyor.",
+      "journal": "Suhayl 4, 159–206"
+    },
+    {
+      "title": "سلطة الدولة وسلطان العلماء",
+      "by": "يونس السريفي",
+      "year": "2024",
+      "url": "https://josooor.com/pdfs/eighteen/first/22.pdf#page=39",
+      "kind": "paper",
+      "en": "On page 352, the author quotes Morocco’s mosque guidance assigning the national prayer timetable to the Ministry of Habous and Islamic Affairs. The quoted rule gives no solar angles.",
+      "tr": "Yazar, 352. sayfada camilere yönelik kılavuzdan bir bölüm aktarıyor. Buna göre ülke genelinde namaz vakitlerini Fas Vakıflar ve İslami İşler Bakanlığı belirliyor. Alıntıda Güneş açıları yer almıyor."
+    },
+    {
+      "by": "وزارة الأوقاف والشؤون الإسلامية",
+      "title": "دليل المندوب في مجال المساجد",
+      "year": "",
+      "url": "https://www.habous.gov.ma/component/content/article/1300-%D8%A7%D9%84%D9%85%D9%86%D8%B4%D9%88%D8%B1%D8%A7%D8%AA/%D8%AF%D9%84%D9%8A%D9%84-%D8%A7%D9%84%D9%85%D9%86%D8%AF%D9%88%D8%A8-%D8%A7%D9%84%D9%85%D9%87%D8%A7%D9%85-%D9%88%D8%A7%D9%84%D9%85%D8%B3%D8%A4%D9%88%D9%84%D9%8A%D8%A7%D8%AA/10232-%D8%AF%D9%84%D9%8A%D9%84-%D8%A7%D9%84%D9%85%D9%86%D8%AF%D9%88%D8%A8-%D9%81%D9%8A-%D9%85%D8%AC%D8%A7%D9%84-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%AC%D8%AF.html",
+      "en": "The indexed passage instructs ministry delegates to ensure that the call to prayer follows the ministry timetable exclusively. It does not specify the two angles or the five-minute margins.",
+      "tr": "Bakanlık kılavuzunun dizine alınmış bölümünde görevlilerden ezan için yalnızca bakanlık takvimine uyulmasını sağlamaları isteniyor. Açılar ve beş dakikalık paylar bu bölümde belirtilmiyor.",
+      "kind": "institution"
+    },
+    {
+      "by": "وزارة الأوقاف والشؤون الإسلامية",
+      "title": "مواقيت الصلاة وخطبة الجمعة · مواقيت الصلاة",
+      "year": "2026",
+      "url": "https://www.habous.gov.ma/",
+      "en": "The ministry published monthly schedules in GMT. We matched 15 of 16 catalog cities by exact Arabic name. Salé had no separate exact match. These schedules show the result of the calculation, without deriving the angles or margins.",
+      "tr": "Bakanlık aylık çizelgeleri GMT ile yayımladı. Katalogdaki 16 şehirden 15’ini Arapça adıyla birebir eşleştirdik. Salé için ayrı bir ad eşleşmesi bulamadık. Çizelgeler hesap sonucunu veriyor, açı ve payların nasıl belirlendiğini açıklamıyor.",
+      "kind": "institution"
+    },
+    {
+      "by": "وزارة الأوقاف والشؤون الإسلامية",
+      "title": "مواقيت الصلاة · أكتوبر 2026",
+      "year": "2026",
+      "url": "https://www.habous.gov.ma/data/horaires-2026-10.js?v=426bec493c",
+      "en": "The ministry’s monthly file for 2026-10 contributed 465 city-days. The comparison uses all six daily times and the original city coordinates from the AzanAir catalog.",
+      "tr": "2026 yılının 10. ayına ait bakanlık dosyasından 465 şehir-gün aldık. Her gün altı vakti AzanAir kataloğundaki şehir koordinatlarında karşılaştırdık.",
+      "kind": "institution"
+    },
+    {
+      "by": "وزارة الأوقاف والشؤون الإسلامية",
+      "title": "مواقيت الصلاة · نوفمبر 2026",
+      "year": "2026",
+      "url": "https://www.habous.gov.ma/data/horaires-2026-11.js?v=17f3372351",
+      "en": "The ministry’s monthly file for 2026-11 contributed 450 city-days. The comparison uses all six daily times and the original city coordinates from the AzanAir catalog.",
+      "tr": "2026 yılının 11. ayına ait bakanlık dosyasından 450 şehir-gün aldık. Her gün altı vakti AzanAir kataloğundaki şehir koordinatlarında karşılaştırdık.",
+      "kind": "institution"
+    },
+    {
+      "by": "وزارة الأوقاف والشؤون الإسلامية",
+      "title": "مواقيت الصلاة · ديسمبر 2026",
+      "year": "2026",
+      "url": "https://www.habous.gov.ma/data/horaires-2026-12.js?v=6616d96c80",
+      "en": "The ministry’s monthly file for 2026-12 contributed 465 city-days. The comparison uses all six daily times and the original city coordinates from the AzanAir catalog.",
+      "tr": "2026 yılının 12. ayına ait bakanlık dosyasından 465 şehir-gün aldık. Her gün altı vakti AzanAir kataloğundaki şehir koordinatlarında karşılaştırdık.",
+      "kind": "institution"
+    }
+  ],
+  "en": "Sunrise still falls up to six minutes late. The comparison uses the same dates that informed the change. The profile keeps a zero-height horizon and the five-minute Maghrib allowance. Local terrain and the reference point need separate verification before any further correction.",
+  "tr": "Doğuşta kalan fark bazı günlerde altı dakikaya ulaşıyor. Karşılaştırmada düzeltmeyi seçtiğimiz tarihleri kullandık. Gözlemci yüksekliği sıfır, akşam payı beş dakika olarak kaldı. Yeni bir düzeltmeden önce yerel ufku ve takvimde kullanılan referans noktasını doğrulamak gerekir.",
+  "origin": {
+    "authority": {
+      "en": "Morocco’s Ministry of Habous and Islamic Affairs sets the timetable for mosques. The published guidance quoted here does not identify who chose the exact values used in AzanAir.",
+      "tr": "Fas’ta camilerin uyacağı takvimi Vakıflar ve İslami İşler Bakanlığı belirliyor. Kılavuzdan aktarılan bölümde AzanAir’daki değerleri kimin seçtiği belirtilmiyor.",
+      "refs": [
+        3,
+        4,
+        5
+      ]
+    },
+    "rationale": {
+      "en": "The earlier profile gave sunrise 2–8 minutes late in all 1,380 cases. We adopted the two-minute allowance also used by prayer.ma. This is the smallest observed difference and keeps every tested sunrise at or after the listed time. The ministry has not been shown to prescribe a fixed offset.",
+      "tr": "Önceki hesap 1.380 örneğin tamamında doğuşu 2–8 dakika geç verdi. Bağımsız prayer.ma hesabında da bulunan iki dakikalık payı seçtik. Bu, gözlenen en küçük fark ve denenen hiçbir doğuşu çizelgeden daha erkene almıyor. Bakanlığın sabit bir pay belirlediğini doğrulayamadık.",
+      "refs": [
+        1,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "scope": {
+      "en": "From October through December 2026, 7,022 of 8,280 results in 15 cities were within one minute of ministry times, up from 6,667. This comparison is limited to one season and the cities with matching names.",
+      "tr": "Ekim–Aralık 2026 döneminde 15 şehirde bakanlık çizelgesinden en fazla bir dakika sapan vakit sayısı 8.280 içinde 6.667’den 7.022’ye yükseldi. Karşılaştırma bu üç ayla ve adı eşleşen şehirlerle sınırlı.",
+      "refs": [
+        5,
+        6,
+        7,
+        8
+      ]
+    }
+  }
+}

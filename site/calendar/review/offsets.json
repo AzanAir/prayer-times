@@ -1,0 +1,602 @@
+{
+  "diyanet": {
+    "events": [
+      {
+        "previous": 17758,
+        "best": 17758
+      },
+      {
+        "previous": 17885,
+        "best": 17885
+      },
+      {
+        "previous": 17885,
+        "best": 17885
+      },
+      {
+        "previous": 17885,
+        "best": 17885
+      },
+      {
+        "previous": 17885,
+        "best": 17885
+      },
+      {
+        "previous": 17766,
+        "best": 17766
+      }
+    ],
+    "best": 107064
+  },
+  "mwl": {
+    "events": [
+      {
+        "previous": 0,
+        "best": 15
+      },
+      {
+        "previous": 0,
+        "best": 31
+      },
+      {
+        "previous": 0,
+        "best": 31
+      },
+      {
+        "previous": 31,
+        "best": 31
+      },
+      {
+        "previous": 0,
+        "best": 31
+      },
+      {
+        "previous": 0,
+        "best": 27
+      }
+    ],
+    "best": 166
+  },
+  "isna": {
+    "events": [
+      {
+        "previous": 227,
+        "best": 227
+      },
+      {
+        "previous": 365,
+        "best": 365
+      },
+      {
+        "previous": 365,
+        "best": 365
+      },
+      {
+        "previous": 365,
+        "best": 365
+      },
+      {
+        "previous": 365,
+        "best": 365
+      },
+      {
+        "previous": 363,
+        "best": 365
+      }
+    ],
+    "best": 2052
+  },
+  "egypt": {
+    "events": [
+      {
+        "previous": 38,
+        "best": 38
+      },
+      {
+        "previous": 38,
+        "best": 38
+      },
+      {
+        "previous": 38,
+        "best": 38
+      },
+      {
+        "previous": 38,
+        "best": 38
+      },
+      {
+        "previous": 38,
+        "best": 38
+      },
+      {
+        "previous": 38,
+        "best": 38
+      }
+    ],
+    "best": 228
+  },
+  "umm-al-qura": {
+    "events": [
+      {
+        "previous": 5,
+        "best": 5
+      },
+      {
+        "previous": 5,
+        "best": 5
+      },
+      {
+        "previous": 5,
+        "best": 5
+      },
+      {
+        "previous": 5,
+        "best": 5
+      },
+      {
+        "previous": 5,
+        "best": 5
+      },
+      {
+        "previous": 5,
+        "best": 5
+      }
+    ],
+    "best": 30
+  },
+  "karachi": {
+    "events": [
+      {
+        "previous": 365,
+        "best": 365
+      },
+      {
+        "previous": 365,
+        "best": 365
+      },
+      null,
+      {
+        "previous": 365,
+        "best": 365
+      },
+      {
+        "previous": 365,
+        "best": 365
+      },
+      {
+        "previous": 365,
+        "best": 365
+      }
+    ],
+    "best": 1825
+  },
+  "tehran": {
+    "events": [
+      {
+        "previous": 90,
+        "best": 90
+      },
+      {
+        "previous": 90,
+        "best": 90
+      },
+      {
+        "previous": 90,
+        "best": 90
+      },
+      null,
+      {
+        "previous": 90,
+        "best": 90
+      },
+      null
+    ],
+    "best": 360
+  },
+  "gulf": {
+    "events": [
+      {
+        "previous": 0,
+        "best": 29
+      },
+      {
+        "previous": 29,
+        "best": 29
+      },
+      {
+        "previous": 26,
+        "best": 29
+      },
+      {
+        "previous": 29,
+        "best": 29
+      },
+      {
+        "previous": 29,
+        "best": 29
+      },
+      {
+        "previous": 0,
+        "best": 29
+      }
+    ],
+    "best": 174
+  },
+  "kuwait": {
+    "events": [
+      {
+        "previous": 30,
+        "best": 30
+      },
+      {
+        "previous": 30,
+        "best": 30
+      },
+      {
+        "previous": 30,
+        "best": 30
+      },
+      {
+        "previous": 30,
+        "best": 30
+      },
+      {
+        "previous": 30,
+        "best": 30
+      },
+      {
+        "previous": 30,
+        "best": 30
+      }
+    ],
+    "best": 180
+  },
+  "qatar": {
+    "events": [
+      {
+        "previous": 84,
+        "best": 90
+      },
+      {
+        "previous": 90,
+        "best": 90
+      },
+      {
+        "previous": 81,
+        "best": 90
+      },
+      {
+        "previous": 82,
+        "best": 90
+      },
+      {
+        "previous": 0,
+        "best": 90
+      },
+      {
+        "previous": 0,
+        "best": 90
+      }
+    ],
+    "best": 540
+  },
+  "singapore": {
+    "events": [
+      {
+        "previous": 1077,
+        "best": 1095
+      },
+      {
+        "previous": 1075,
+        "best": 1095
+      },
+      {
+        "previous": 341,
+        "best": 1095
+      },
+      {
+        "previous": 1064,
+        "best": 1064
+      },
+      {
+        "previous": 1030,
+        "best": 1095
+      },
+      {
+        "previous": 1089,
+        "best": 1095
+      }
+    ],
+    "best": 6539
+  },
+  "france": {
+    "events": [
+      {
+        "previous": 93,
+        "best": 93
+      },
+      {
+        "previous": 93,
+        "best": 93
+      },
+      {
+        "previous": 93,
+        "best": 93
+      },
+      {
+        "previous": 93,
+        "best": 93
+      },
+      {
+        "previous": 93,
+        "best": 93
+      },
+      {
+        "previous": 93,
+        "best": 93
+      }
+    ],
+    "best": 558
+  },
+  "russia": {
+    "events": [
+      {
+        "previous": 12,
+        "best": 12
+      },
+      {
+        "previous": 30,
+        "best": 30
+      },
+      {
+        "previous": 18,
+        "best": 30
+      },
+      {
+        "previous": 30,
+        "best": 30
+      },
+      {
+        "previous": 30,
+        "best": 30
+      },
+      {
+        "previous": 13,
+        "best": 29
+      }
+    ],
+    "best": 161
+  },
+  "dubai": {
+    "events": [
+      {
+        "previous": 30,
+        "best": 30
+      },
+      {
+        "previous": 30,
+        "best": 30
+      },
+      {
+        "previous": 30,
+        "best": 30
+      },
+      {
+        "previous": 30,
+        "best": 30
+      },
+      {
+        "previous": 30,
+        "best": 30
+      },
+      {
+        "previous": 30,
+        "best": 30
+      }
+    ],
+    "best": 180
+  },
+  "jakim": {
+    "events": [
+      {
+        "previous": 3505,
+        "best": 3505
+      },
+      {
+        "previous": 3505,
+        "best": 3505
+      },
+      {
+        "previous": 3631,
+        "best": 4216
+      },
+      {
+        "previous": 3595,
+        "best": 3595
+      },
+      {
+        "previous": 3502,
+        "best": 4164
+      },
+      {
+        "previous": 2970,
+        "best": 2970
+      }
+    ],
+    "best": 21955
+  },
+  "tunisia": {
+    "events": [
+      {
+        "previous": 35,
+        "best": 36
+      },
+      {
+        "previous": 36,
+        "best": 37
+      },
+      {
+        "previous": 40,
+        "best": 40
+      },
+      {
+        "previous": 40,
+        "best": 40
+      },
+      {
+        "previous": 63,
+        "best": 64
+      },
+      {
+        "previous": 36,
+        "best": 37
+      }
+    ],
+    "best": 254
+  },
+  "algeria": {
+    "events": [
+      {
+        "previous": 710,
+        "best": 710
+      },
+      {
+        "previous": 710,
+        "best": 710
+      },
+      {
+        "previous": 710,
+        "best": 710
+      },
+      {
+        "previous": 710,
+        "best": 710
+      },
+      {
+        "previous": 710,
+        "best": 710
+      },
+      {
+        "previous": 710,
+        "best": 710
+      }
+    ],
+    "best": 4260
+  },
+  "kemenag": {
+    "events": [
+      {
+        "previous": 365,
+        "best": 365
+      },
+      {
+        "previous": 365,
+        "best": 365
+      },
+      {
+        "previous": 364,
+        "best": 365
+      },
+      {
+        "previous": 365,
+        "best": 365
+      },
+      {
+        "previous": 365,
+        "best": 365
+      },
+      {
+        "previous": 365,
+        "best": 365
+      }
+    ],
+    "best": 2190
+  },
+  "morocco": {
+    "events": [
+      {
+        "previous": 1380,
+        "best": 1380
+      },
+      {
+        "previous": 355,
+        "best": 703
+      },
+      {
+        "previous": 1380,
+        "best": 1380
+      },
+      {
+        "previous": 1380,
+        "best": 1380
+      },
+      {
+        "previous": 1147,
+        "best": 1147
+      },
+      {
+        "previous": 1380,
+        "best": 1380
+      }
+    ],
+    "best": 7370
+  },
+  "portugal": {
+    "events": [
+      {
+        "previous": 314,
+        "best": 314
+      },
+      {
+        "previous": 363,
+        "best": 363
+      },
+      {
+        "previous": 365,
+        "best": 365
+      },
+      {
+        "previous": 365,
+        "best": 365
+      },
+      {
+        "previous": 365,
+        "best": 365
+      },
+      {
+        "previous": 365,
+        "best": 365
+      }
+    ],
+    "best": 2137
+  },
+  "jordan": {
+    "events": [
+      {
+        "previous": 3,
+        "best": 3
+      },
+      {
+        "previous": 0,
+        "best": 3
+      },
+      {
+        "previous": 3,
+        "best": 3
+      },
+      {
+        "previous": 3,
+        "best": 3
+      },
+      {
+        "previous": 0,
+        "best": 3
+      },
+      {
+        "previous": 3,
+        "best": 3
+      }
+    ],
+    "best": 18
+  }
+}

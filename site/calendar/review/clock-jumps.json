@@ -1,0 +1,563 @@
+{
+  "world": [
+    [
+      273587,
+      242226,
+      266466,
+      267192,
+      267579
+    ],
+    [
+      273587,
+      250578,
+      268084,
+      268493,
+      268499
+    ],
+    [
+      273587,
+      252164,
+      268126,
+      268493,
+      268501
+    ],
+    [
+      273587,
+      250128,
+      268078,
+      268493,
+      268499
+    ],
+    [
+      273587,
+      250514,
+      268047,
+      268493,
+      268500
+    ],
+    [
+      273587,
+      243220,
+      266860,
+      267580,
+      267865
+    ]
+  ],
+  "followup": [
+    {
+      "id": "AX9N8",
+      "num": 9078,
+      "name": "Winnipeg",
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/9078/winnipeg-prayer-times",
+      "groups": {
+        "0": 127,
+        "60": 238
+      },
+      "revisions": {
+        "60": 2190
+      },
+      "archive": [
+        [
+          365,
+          233,
+          238,
+          238,
+          238
+        ],
+        [
+          365,
+          231,
+          238,
+          238,
+          238
+        ],
+        [
+          365,
+          238,
+          238,
+          238,
+          238
+        ],
+        [
+          365,
+          235,
+          238,
+          238,
+          238
+        ],
+        [
+          365,
+          234,
+          238,
+          238,
+          238
+        ],
+        [
+          365,
+          227,
+          238,
+          238,
+          238
+        ]
+      ],
+      "annual": [
+        [
+          365,
+          125,
+          127,
+          127,
+          127
+        ],
+        [
+          365,
+          126,
+          127,
+          127,
+          127
+        ],
+        [
+          365,
+          127,
+          127,
+          127,
+          127
+        ],
+        [
+          365,
+          122,
+          127,
+          127,
+          127
+        ],
+        [
+          365,
+          125,
+          127,
+          127,
+          127
+        ],
+        [
+          365,
+          124,
+          127,
+          127,
+          127
+        ]
+      ]
+    },
+    {
+      "id": "44QX8",
+      "num": 15147,
+      "name": "Havana",
+      "url": "https://namazvakitleri.diyanet.gov.tr/en-US/15147/prayer-time-for-havana",
+      "groups": {
+        "0": 72,
+        "60": 293
+      },
+      "revisions": {
+        "0": 2190
+      },
+      "archive": [
+        [
+          365,
+          64,
+          72,
+          72,
+          72
+        ],
+        [
+          365,
+          68,
+          72,
+          72,
+          72
+        ],
+        [
+          365,
+          66,
+          72,
+          72,
+          72
+        ],
+        [
+          365,
+          64,
+          72,
+          72,
+          72
+        ],
+        [
+          365,
+          69,
+          72,
+          72,
+          72
+        ],
+        [
+          365,
+          64,
+          72,
+          72,
+          72
+        ]
+      ],
+      "annual": [
+        [
+          365,
+          64,
+          72,
+          72,
+          72
+        ],
+        [
+          365,
+          68,
+          72,
+          72,
+          72
+        ],
+        [
+          365,
+          66,
+          72,
+          72,
+          72
+        ],
+        [
+          365,
+          64,
+          72,
+          72,
+          72
+        ],
+        [
+          365,
+          69,
+          72,
+          72,
+          72
+        ],
+        [
+          365,
+          64,
+          72,
+          72,
+          72
+        ]
+      ]
+    }
+  ],
+  "tzdb": "2026f",
+  "checked": 85977,
+  "runtime": [],
+  "samples": {
+    "world": {
+      "archive": {
+        "pairs": 272835,
+        "changes": 693,
+        "gaps": 2,
+        "missed": 0,
+        "unexpected": 13,
+        "different": 0
+      },
+      "current": {
+        "pairs": 272835,
+        "changes": 693,
+        "gaps": 2,
+        "missed": 0,
+        "unexpected": 5,
+        "different": 0
+      }
+    },
+    "EU": {
+      "archive": {
+        "pairs": 116116,
+        "changes": 564,
+        "gaps": 0,
+        "missed": 0,
+        "unexpected": 0,
+        "different": 0
+      },
+      "current": {
+        "pairs": 116116,
+        "changes": 564,
+        "gaps": 0,
+        "missed": 0,
+        "unexpected": 0,
+        "different": 0
+      }
+    },
+    "AS": {
+      "archive": {
+        "pairs": 88816,
+        "changes": 12,
+        "gaps": 0,
+        "missed": 0,
+        "unexpected": 0,
+        "different": 0
+      },
+      "current": {
+        "pairs": 88816,
+        "changes": 12,
+        "gaps": 0,
+        "missed": 0,
+        "unexpected": 0,
+        "different": 0
+      }
+    },
+    "NA": {
+      "archive": {
+        "pairs": 27499,
+        "changes": 87,
+        "gaps": 2,
+        "missed": 0,
+        "unexpected": 3,
+        "different": 0
+      },
+      "current": {
+        "pairs": 27499,
+        "changes": 87,
+        "gaps": 2,
+        "missed": 0,
+        "unexpected": 3,
+        "different": 0
+      }
+    },
+    "SA": {
+      "archive": {
+        "pairs": 8736,
+        "changes": 2,
+        "gaps": 0,
+        "missed": 0,
+        "unexpected": 0,
+        "different": 0
+      },
+      "current": {
+        "pairs": 8736,
+        "changes": 2,
+        "gaps": 0,
+        "missed": 0,
+        "unexpected": 0,
+        "different": 0
+      }
+    },
+    "OC": {
+      "archive": {
+        "pairs": 10192,
+        "changes": 22,
+        "gaps": 0,
+        "missed": 0,
+        "unexpected": 10,
+        "different": 0
+      },
+      "current": {
+        "pairs": 10192,
+        "changes": 22,
+        "gaps": 0,
+        "missed": 0,
+        "unexpected": 2,
+        "different": 0
+      }
+    },
+    "AF": {
+      "archive": {
+        "pairs": 21476,
+        "changes": 6,
+        "gaps": 0,
+        "missed": 0,
+        "unexpected": 0,
+        "different": 0
+      },
+      "current": {
+        "pairs": 21476,
+        "changes": 6,
+        "gaps": 0,
+        "missed": 0,
+        "unexpected": 0,
+        "different": 0
+      }
+    }
+  },
+  "issues": [
+    {
+      "snapshot": "archive",
+      "id": "AX9N8",
+      "region": "NA",
+      "zone": "America/Winnipeg",
+      "date": "2027-03-14",
+      "delta": 60,
+      "expected": 0,
+      "type": "unexpected"
+    },
+    {
+      "snapshot": "archive",
+      "id": "AX9N8",
+      "region": "NA",
+      "zone": "America/Winnipeg",
+      "date": "2027-11-07",
+      "delta": -60,
+      "expected": 0,
+      "type": "unexpected"
+    },
+    {
+      "snapshot": "current",
+      "id": "AX9N8",
+      "region": "NA",
+      "zone": "America/Winnipeg",
+      "date": "2027-03-14",
+      "delta": 60,
+      "expected": 0,
+      "type": "unexpected"
+    },
+    {
+      "snapshot": "current",
+      "id": "AX9N8",
+      "region": "NA",
+      "zone": "America/Winnipeg",
+      "date": "2027-11-07",
+      "delta": -60,
+      "expected": 0,
+      "type": "unexpected"
+    },
+    {
+      "snapshot": "archive",
+      "id": "ET9YU",
+      "region": "OC",
+      "zone": "Australia/Darwin",
+      "date": "2027-04-04",
+      "delta": -61,
+      "expected": 0,
+      "type": "unexpected"
+    },
+    {
+      "snapshot": "archive",
+      "id": "ET9YU",
+      "region": "OC",
+      "zone": "Australia/Darwin",
+      "date": "2027-10-03",
+      "delta": 59,
+      "expected": 0,
+      "type": "unexpected"
+    },
+    {
+      "snapshot": "current",
+      "id": "ET9YU",
+      "region": "OC",
+      "zone": "Australia/Darwin",
+      "date": "2027-04-04",
+      "delta": -61,
+      "expected": 0,
+      "type": "unexpected"
+    },
+    {
+      "snapshot": "current",
+      "id": "ET9YU",
+      "region": "OC",
+      "zone": "Australia/Darwin",
+      "date": "2027-10-03",
+      "delta": 59,
+      "expected": 0,
+      "type": "unexpected"
+    },
+    {
+      "snapshot": "archive",
+      "id": "4XA4X",
+      "region": "OC",
+      "zone": "Australia/Perth",
+      "date": "2027-04-04",
+      "delta": -61,
+      "expected": 0,
+      "type": "unexpected"
+    },
+    {
+      "snapshot": "archive",
+      "id": "4XA4X",
+      "region": "OC",
+      "zone": "Australia/Perth",
+      "date": "2027-10-03",
+      "delta": 59,
+      "expected": 0,
+      "type": "unexpected"
+    },
+    {
+      "snapshot": "archive",
+      "id": "CK6SU",
+      "region": "OC",
+      "zone": "Australia/Brisbane",
+      "date": "2027-04-04",
+      "delta": -61,
+      "expected": 0,
+      "type": "unexpected"
+    },
+    {
+      "snapshot": "archive",
+      "id": "CK6SU",
+      "region": "OC",
+      "zone": "Australia/Brisbane",
+      "date": "2027-10-03",
+      "delta": 59,
+      "expected": 0,
+      "type": "unexpected"
+    },
+    {
+      "snapshot": "archive",
+      "id": "E3Q5T",
+      "region": "OC",
+      "zone": "Australia/Darwin",
+      "date": "2027-04-04",
+      "delta": -61,
+      "expected": 0,
+      "type": "unexpected"
+    },
+    {
+      "snapshot": "archive",
+      "id": "E3Q5T",
+      "region": "OC",
+      "zone": "Australia/Darwin",
+      "date": "2027-10-03",
+      "delta": 59,
+      "expected": 0,
+      "type": "unexpected"
+    },
+    {
+      "snapshot": "archive",
+      "id": "X4PUU",
+      "region": "OC",
+      "zone": "Australia/Darwin",
+      "date": "2027-04-04",
+      "delta": -60,
+      "expected": 0,
+      "type": "unexpected"
+    },
+    {
+      "snapshot": "archive",
+      "id": "X4PUU",
+      "region": "OC",
+      "zone": "Australia/Darwin",
+      "date": "2027-10-03",
+      "delta": 60,
+      "expected": 0,
+      "type": "unexpected"
+    },
+    {
+      "snapshot": "archive",
+      "id": "44QX8",
+      "region": "NA",
+      "zone": "America/Havana",
+      "date": "2027-03-14",
+      "delta": 60,
+      "expected": 0,
+      "type": "unexpected"
+    },
+    {
+      "snapshot": "current",
+      "id": "44QX8",
+      "region": "NA",
+      "zone": "America/Havana",
+      "date": "2027-03-14",
+      "delta": 60,
+      "expected": 0,
+      "type": "unexpected"
+    }
+  ]
+}

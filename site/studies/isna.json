@@ -1,0 +1,97 @@
+{
+  "sources": [
+    {
+      "title": "How should the times of Fajr and Isha be calculated?",
+      "by": "Fiqh Council of North America",
+      "year": "2021",
+      "url": "https://fiqhcouncil.org/the-suggested-calculation-method-for-fajr-and-isha/",
+      "kind": "institution",
+      "en": "The council recommends the same angle for both prayers throughout the year, 15° in the United States and 13° in Canada. AzanAir’s ISNA profile matches the US recommendation and retains 15° in Canada.",
+      "tr": "Konsey yıl boyunca hem sabah hem de yatsı için ABD’de 15°, Kanada’da 13° öneriyor. AzanAir’in ISNA profili ABD önerisiyle örtüşüyor ve Kanada’da da 15° kullanıyor."
+    },
+    {
+      "title": "Fifteen or Eighteen Degrees: Calculating Prayer & Fasting Times in Islam",
+      "by": "Mustafa Umar",
+      "year": "2024",
+      "url": "https://fiqhcouncil.org/fifteen-or-eighteen-degrees-calculating-prayer-fasting-times-in-islam/",
+      "kind": "technical",
+      "en": "Umar reports that observations compiled by Moonsighting.com in the US and Canada ranged from 14.8° to 17.5° for Fajr and 11.2° to 17.6° for Isha. AzanAir’s 15° falls within both ranges, but the pooled observations cannot establish the best angle for a particular city and season.",
+      "tr": "Umar’ın aktardığına göre Moonsighting.com’un ABD ve Kanada’da derlediği gözlemlerde açılar sabah vakti için 14,8° ile 17,5°, yatsı için 11,2° ile 17,6° arasında değişiyor. AzanAir’in kullandığı 15° her iki aralığa da giriyor. Bu toplu verilerden belirli bir şehir ve mevsim için en uygun açıyı seçmek mümkün değil."
+    },
+    {
+      "title": "ISNA Adopts New Angles for Fajer and Isha",
+      "by": "International Astronomical Center",
+      "year": "2012",
+      "url": "https://astronomycenter.net/articles/2012/07/30/81?l=en",
+      "kind": "institution",
+      "en": "In a letter reproduced by the center, Zulfiqar Ali Shah describes the council’s 2011 approach based on latitude and season. The letter also offers a fixed option of 17.5° for Fajr and 15° for Isha, which differs from AzanAir’s ISNA profile only at dawn.",
+      "tr": "Merkezin yayımladığı mektupta Zulfiqar Ali Shah, konseyin 2011’de benimsediği, enlem ve mevsime göre değişen hesabı anlatıyor. Mektupta sabit açı kullanmak isteyenlere sabah vakti için 17,5°, yatsı için 15° öneriliyor. Bu seçenek AzanAir’in ISNA profilinden yalnızca sabah vakti açısında ayrılıyor."
+    },
+    {
+      "title": "Perfecting Prayer Times",
+      "by": "Khalid Shaukat",
+      "year": "2001",
+      "url": "https://cme.asu.edu/sites/g/files/litvpz1056/files/2025-07/May_June%202001%20.pdf#page=26",
+      "kind": "technical",
+      "en": "Writing as an astronomy consultant to ISNA, Shaukat lists 15° for both prayers under ISNA and 18° for both under Karachi. He describes the 15° dawn angle as allowing a margin against observations at 13.5° to 14°.",
+      "tr": "ISNA’nın astronomi danışmanı Shaukat, sabah ve yatsı için ISNA’da 15°, Karaçi’de 18° kullanıldığını yazıyor. Sabah için 15° seçiminin 13,5° ile 14° arasındaki gözlemlere göre ihtiyat payı bıraktığını belirtiyor."
+    },
+    {
+      "title": "Prayer times and locations in Kingston",
+      "url": "https://kingstonmuslims.ca/prayertimes/prayer.htm",
+      "by": "Islamic Society of Kingston",
+      "year": "",
+      "kind": "institution",
+      "en": "The older local page identifies PrayTimer 2.0, 15° on both sides of the day and one shadow length at Asr. It does not identify the tool used for 2026.",
+      "tr": "Eski yerel sayfa PrayTimer 2.0 adını, sabah ve yatsı için 15° açıyı ve ikindi için bir gölge boyunu veriyor. 2026’da kullanılan aracı doğrulamıyor."
+    },
+    {
+      "title": "Prayer Timings · Kingston, Ontario",
+      "url": "https://kingstonmuslims.ca/prayer-timings/",
+      "by": "Islamic Society of Kingston",
+      "year": "",
+      "kind": "institution",
+      "en": "Kingston identifies the 15° ISNA convention for both twilight events. Its downloadable monthly files supply the comparison clocks. The clocks alone cannot identify the rounding rule.",
+      "tr": "Kingston iki tan vakti için de ISNA’nın 15° ölçütünü belirtiyor. Karşılaştırma saatlerini aylık dosyalardan aldık. Saatler tek başına yuvarlama kuralını belirlemeye yetmiyor."
+    },
+    {
+      "title": "Daily prayers at the masjid",
+      "by": "Dar Omar Al-Farooq",
+      "year": "",
+      "url": "https://daromaralfarooq.org/prayer-times/",
+      "kind": "institution",
+      "en": "In Minneapolis the centre publishes its own adhan schedule. For dates beyond that schedule it uses ISNA with 15° for Fajr and Isha. The centre’s published adhan can therefore differ from the calculator even at the same coordinates.",
+      "tr": "Minneapolis’te merkez kendi ezan çizelgesini yayımlıyor. Çizelgenin kapsamadığı tarihlerde imsak ve yatsı için 15° kullanan ISNA hesabına geçiyor. Bu nedenle aynı koordinatlarda bile yayımlanan ezan saati ile hesap sonucu farklı olabilir."
+    }
+  ],
+  "en": "AzanAir’s ISNA profile uses 15° for both prayers. In Canada, a direct comparison of solar angles puts Fajr earlier and Isha later at 15° than at the council’s recommended 13°. The difference depends on latitude and season. At high latitudes, the app may limit the times using a fraction of the night.",
+  "tr": "AzanAir’in ISNA profili her iki vakit için 15° kullanır. Kanada’da yalnızca Güneş’in konumuna göre hesaplandığında 15° ölçütü, konseyin önerdiği 13° ölçütüne göre sabah vaktini daha erken, yatsıyı daha geç verir. Fark enleme ve mevsime göre değişir. Yüksek enlemlerde uygulama, gece süresinin bir bölümünü esas alarak bu vakitlere sınır koyabilir.",
+  "origin": {
+    "authority": {
+      "en": "ISNA’s astronomy consultant documented its 15° pair in 2001. The Fiqh Council of North America later recommended that pair for the US. Neither account identifies the original vote.",
+      "tr": "ISNA’nın astronomi danışmanı, kurumun her iki vakitte de 15° kullandığını 2001’de yazdı. Kuzey Amerika Fıkıh Konseyi daha sonra ABD için bu açıları önerdi. İlk kararı kimin aldığı bu metinlerde belirtilmiyor.",
+      "refs": [
+        1,
+        4
+      ]
+    },
+    "rationale": {
+      "en": "Shaukat saw 15° as a precaution for dawn given observations at 13.5° to 14°. The council wanted a practical approximation for people unable to watch the sky daily. Umar later explained 15° as midway between 12° and 18°.",
+      "tr": "Shaukat, 13,5° ile 14° arasındaki gözlemler karşısında sabah için 15°’yi ihtiyatlı buldu. Konsey her gün gökyüzünü gözleyemeyenler için uygulanabilir bir ölçü aradı. Umar daha sonra 15°’nin 12° ile 18°’nin tam ortası olduğunu belirtti.",
+      "refs": [
+        1,
+        2,
+        4
+      ]
+    },
+    "scope": {
+      "en": "The council recommends 13° in Canada. Elsewhere, local observations may give different results as latitude, elevation and season change. Kingston explicitly uses 15° in Canada. Its earlier software attribution does not establish how the current year is computed.",
+      "tr": "Konsey Kanada için 13° öneriyor. Başka yerlerde enlem, rakım ve mevsime göre yerel gözlemler farklı sonuçlar verebilir. Kanada’daki Kingston açıkça 15° kullanıyor. Eski yazılım bilgisi güncel yılın nasıl hesaplandığını kanıtlamıyor.",
+      "refs": [
+        1,
+        5,
+        6
+      ]
+    }
+  }
+}

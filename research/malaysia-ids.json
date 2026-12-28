@@ -1,0 +1,126 @@
+{
+  "365FH": {
+    "district": "KDH-kulim",
+    "zone": "KDH05"
+  },
+  "36NKC": {
+    "district": "SBH-sandakan",
+    "zone": "SBH01"
+  },
+  "5AHSG": {
+    "district": "KDH-kuala-muda",
+    "zone": "KDH02"
+  },
+  "5U7J7": {
+    "district": "KUL-w.p.-kuala-lumpur",
+    "zone": "WLY01"
+  },
+  "6R9LM": {
+    "district": "SBH-kota-kinabalu",
+    "zone": "SBH07"
+  },
+  "724BC": {
+    "district": "JHR-mersing",
+    "zone": "JHR02"
+  },
+  "7SK2Y": {
+    "district": "PHG-kuantan",
+    "zone": "PHG02"
+  },
+  "7ZSHF": {
+    "district": "SWK-sibu",
+    "zone": "SWK04"
+  },
+  "86Q2D": {
+    "district": "JHR-kluang",
+    "zone": "JHR03"
+  },
+  "9NR94": {
+    "district": "MLK-melaka-tengah",
+    "zone": "MLK01"
+  },
+  "BWWLT": {
+    "district": "PNG-timur-laut",
+    "zone": "PNG01"
+  },
+  "D2ZTF": {
+    "district": "SGR-klang",
+    "zone": "SGR03"
+  },
+  "D6UV8": {
+    "district": "PRK-kinta",
+    "zone": "PRK02"
+  },
+  "DARKA": {
+    "district": "NSN-seremban",
+    "zone": "NGS03"
+  },
+  "FHZYG": {
+    "district": "PNG-timur-laut",
+    "zone": "PNG01"
+  },
+  "G6G6K": {
+    "district": "JHR-johor-bahru",
+    "zone": "JHR02"
+  },
+  "JMXW3": {
+    "district": "PRK-kinta",
+    "zone": "PRK02"
+  },
+  "KR8QD": {
+    "district": "PLS-perlis",
+    "zone": "PLS01"
+  },
+  "M4NPY": {
+    "district": "PRK-hilir-perak",
+    "zone": "PRK05"
+  },
+  "MS27B": {
+    "district": "KDH-kota-setar",
+    "zone": "KDH01"
+  },
+  "MX4PP": {
+    "district": "JHR-muar",
+    "zone": "JHR04"
+  },
+  "NWQGD": {
+    "district": "JHR-segamat",
+    "zone": "JHR04"
+  },
+  "PLL9H": {
+    "district": "KTN-kota-bharu",
+    "zone": "KTN01"
+  },
+  "R64ZK": {
+    "district": "JHR-batu-pahat",
+    "zone": "JHR04"
+  },
+  "SLKGC": {
+    "district": "LBN-w.p.-labuan",
+    "zone": "WLY02"
+  },
+  "TWZ4X": {
+    "district": "TRG-kuala-terengganu",
+    "zone": "TRG01"
+  },
+  "VGY8A": {
+    "district": "SWK-kuching",
+    "zone": "SWK08"
+  },
+  "XN98D": {
+    "district": "SWK-lubok-antu",
+    "zone": "SWK06"
+  },
+  "XP4MA": {
+    "district": "SBH-tawau",
+    "zone": "SBH04"
+  },
+  "Y25F9": {
+    "district": "SWK-miri",
+    "zone": "SWK02"
+  },
+  "Z6EGA": {
+    "district": "PRK-larut-dan-matang",
+    "zone": "PRK06"
+  }
+}

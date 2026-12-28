@@ -1,5 +1,7 @@
 # World estimates and 2027 calendar comparison
 
+The [annual export check](calendar-audit.md#annual-diyanet-exports-checked-on-28-december-2026) supersedes the original comparison for five districts. The [paired CSV](../site/calendar/review/annual-clock-refresh.csv) retains both versions. The study below uses the original archive.
+
 The opt-in [world profile](../docs/diyanet.md#opting-into-world-estimates)
 uses the same country rule across six continents. The default regional
 estimator retains its existing scope. No city-specific correction, provider
@@ -108,8 +110,12 @@ one direction by 59–61 minutes. For 221 days only dawn diverged. The
 remaining 2,149 days include mixed effects. No shift is subtracted.
 
 At Aihui, the 38 dawn outliers run from July 13 through August 19.
-From July 14 onward, direct solar dawn agreed within one minute on all
-37 dates. July 13 has no direct solar solution. The alternative column
+The fixed-declination calculation agreed with the calendar within one
+minute on the 37 flagged dates starting July 14. It gave no time on July 13.
+Both [PyEphem](../site/calendar/review/returning-dawn.json) and
+[DE421](../site/calendar/review/returning-dawn-jpl.json) found no physical
+−18° crossing on the nights preceding July 13 and 14. The first rising
+crossing was at 23:55 on July 14 local time for the July 15 morning. The alternative column
 is diagnostic only, evaluated on flagged dawns where a regional profile
 is available. A blank signifies no comparison. Selecting the closer
 value after seeing the calendar would bias the measured score.

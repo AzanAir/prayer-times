@@ -1,0 +1,458 @@
+[
+  {
+    "zone": "WLY01",
+    "year": 2026,
+    "source": "https://www.e-solat.gov.my/index.php?r=esolatApi/takwimsolat&period=year&zone=WLY01",
+    "sha256": "13a90255acecf4fd6348e4a749474ee8e7780c3233bc132eaeb552573e308a00",
+    "events": [
+      {
+        "same": 365,
+        "exact": 349,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 315,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 332,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 345,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 345,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 338,
+        "within": 365
+      }
+    ]
+  },
+  {
+    "zone": "WLY02",
+    "year": 2026,
+    "source": "https://www.e-solat.gov.my/index.php?r=esolatApi/takwimsolat&period=year&zone=WLY02",
+    "sha256": "c19a6e282195dafe068527105b135e676fbc8e2935bcedbc75f910ca342d4d38",
+    "events": [
+      {
+        "same": 365,
+        "exact": 339,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 313,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 354,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 325,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 335,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 343,
+        "within": 365
+      }
+    ]
+  },
+  {
+    "zone": "MLK01",
+    "year": 2026,
+    "source": "https://www.e-solat.gov.my/index.php?r=esolatApi/takwimsolat&period=year&zone=MLK01",
+    "sha256": "6dcbd94573018599e06455d8a2a5c1a867f8615007214739431f5d714341694f",
+    "events": [
+      {
+        "same": 365,
+        "exact": 333,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 341,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 315,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 338,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 337,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 331,
+        "within": 365
+      }
+    ]
+  },
+  {
+    "zone": "SWK08",
+    "year": 2026,
+    "source": "https://www.e-solat.gov.my/index.php?r=esolatApi/takwimsolat&period=year&zone=SWK08",
+    "sha256": "fc9211f4b76a552cfaa7a9c91029ee31d68dc7d526b1529c567056e1766a0cf1",
+    "events": [
+      {
+        "same": 365,
+        "exact": 340,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 345,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 337,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 343,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 352,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 345,
+        "within": 365
+      }
+    ]
+  },
+  {
+    "zone": "KTN01",
+    "year": 2026,
+    "source": "https://www.e-solat.gov.my/index.php?r=esolatApi/takwimsolat&period=year&zone=KTN01",
+    "sha256": "6d93aa9bb6af147a7a3b19ab67a3e57b4575975ae4011e11fa40d52b550a578d",
+    "events": [
+      {
+        "same": 365,
+        "exact": 347,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 348,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 334,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 354,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 334,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 339,
+        "within": 365
+      }
+    ]
+  },
+  {
+    "zone": "KTN02",
+    "year": 2026,
+    "source": "https://www.e-solat.gov.my/index.php?r=esolatApi/takwimsolat&period=year&zone=KTN02",
+    "sha256": "d8e3195fae6510111f8e409d562c97f615585730629aad90ff666b6c3205f7ad",
+    "events": [
+      {
+        "same": 365,
+        "exact": 341,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 349,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 343,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 353,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 337,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 329,
+        "within": 365
+      }
+    ]
+  },
+  {
+    "zone": "SGR01",
+    "year": 2026,
+    "source": "https://www.e-solat.gov.my/index.php?r=esolatApi/takwimsolat&period=year&zone=SGR01",
+    "sha256": "08a48082bcfcfd54aa30a367a963a34ffa8c5040d126a8de5fde84c4976d57db",
+    "events": [
+      {
+        "same": 365,
+        "exact": 349,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 349,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 332,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 345,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 345,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 338,
+        "within": 365
+      }
+    ]
+  },
+  {
+    "zone": "JHR02",
+    "year": 2026,
+    "source": "https://www.e-solat.gov.my/index.php?r=esolatApi/takwimsolat&period=year&zone=JHR02",
+    "sha256": "cc575364ee584fe636723ac17e48739e4e5ba2f8fed680b401efd3d6d0eccc09",
+    "events": [
+      {
+        "same": 365,
+        "exact": 360,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 358,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 308,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 320,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 357,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 361,
+        "within": 365
+      }
+    ]
+  },
+  {
+    "zone": "SBH07",
+    "year": 2026,
+    "source": "https://www.e-solat.gov.my/index.php?r=esolatApi/takwimsolat&period=year&zone=SBH07",
+    "sha256": "8d823b82d00b4f38d60d9e244f2f28dda341b9e087b6fa8c14ae0ed1ab954da1",
+    "events": [
+      {
+        "same": 365,
+        "exact": 329,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 333,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 337,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 314,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 338,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 342,
+        "within": 365
+      }
+    ]
+  },
+  {
+    "zone": "PLS01",
+    "year": 2026,
+    "source": "https://www.e-solat.gov.my/index.php?r=esolatApi/takwimsolat&period=year&zone=PLS01",
+    "sha256": "d588c3f7439234447b3b6eae024347d87d7b5cb1631d22da842af1181418d7eb",
+    "events": [
+      {
+        "same": 365,
+        "exact": 226,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 314,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 334,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 339,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 341,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 338,
+        "within": 365
+      }
+    ]
+  },
+  {
+    "zone": "TRG01",
+    "year": 2026,
+    "source": "https://www.e-solat.gov.my/index.php?r=esolatApi/takwimsolat&period=year&zone=TRG01",
+    "sha256": "99b735b3378e374ea3e15c04d1854c00c170d45037d02feacff354478a1fb3cf",
+    "events": [
+      {
+        "same": 365,
+        "exact": 337,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 341,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 338,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 342,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 354,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 335,
+        "within": 365
+      }
+    ]
+  },
+  {
+    "zone": "PNG01",
+    "year": 2026,
+    "source": "https://www.e-solat.gov.my/index.php?r=esolatApi/takwimsolat&period=year&zone=PNG01",
+    "sha256": "24dd0428eb321fccddc7dfe6a46081f367c2f88c96091a0ee5d30f1bfa312bc6",
+    "events": [
+      {
+        "same": 365,
+        "exact": 351,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 291,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 343,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 262,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 336,
+        "within": 365
+      },
+      {
+        "same": 365,
+        "exact": 343,
+        "within": 365
+      }
+    ]
+  }
+]

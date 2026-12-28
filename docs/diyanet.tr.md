@@ -157,3 +157,9 @@ yol açabilir. Sveagruva’da 29 Ekim 2027 için tahmin 05:00, takvimdeki
 imsak 05:21’di. Narvik’te 2027 boyunca en büyük fark dört dakikaydı.
 Model iki şehirde de aynı kuralları uygular. Geçiş günleri için bildirim
 planlamadan önce yayımlanmış yerel takvimi kontrol edin.
+
+### Güney yazı denemesi
+
+Güney yarımkürede 17° yatsı kullanan bir nokta için ülke koduyla birlikte `diyanetProfile: "world"`, `polar: "seasonal"` ve `diyanetSouthernTwilight: "last-dawn"` seçilir. Tam takvimler korunur. Hesap sonuç vermezse yerel doğuş, öğle, ikindi ve akşam korunarak iki alacakaranlık geçişi kendi anında hesaplanır. Eksik veya belirsiz geçişlerde takdir uygulanır. Yerel doğuş veya batış yoksa bu seçenek takvim üretmez.
+
+Punta Arenas, Ushuaia ve Río Gallegos’ta 2025–28 döneminde 840 gün tamamlandı. Bunların 210’u 2027’de. Astronomi kontrolünde 107 yatsı geçişinin 104’ü ±3 dakika içinde kaldı. Bu sonuç resmî takvim uyumunu göstermiyor. Modelde üç yatsı geçişi belirsiz kaldı. Yerel takvimi kontrol edin.

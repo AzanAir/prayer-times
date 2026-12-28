@@ -1,0 +1,209 @@
+{
+  "algeria": {
+    "id": "8JVJW",
+    "en": "Algiers",
+    "tr": "Cezayir",
+    "latitude": 36.73225,
+    "longitude": 3.08746,
+    "timezone": "Africa/Algiers",
+    "countryCode": "DZ"
+  },
+  "diyanet": {
+    "id": "BJU89",
+    "en": "Istanbul",
+    "tr": "İstanbul",
+    "latitude": 41.007107,
+    "longitude": 28.972182,
+    "timezone": "Europe/Istanbul",
+    "countryCode": "TR"
+  },
+  "dubai": {
+    "id": "QLB6B",
+    "en": "Dubai",
+    "tr": "Dubai",
+    "latitude": 25.080209,
+    "longitude": 55.283596,
+    "timezone": "Asia/Dubai",
+    "countryCode": "AE"
+  },
+  "egypt": {
+    "id": "35Z5Y",
+    "en": "Cairo",
+    "tr": "Kahire",
+    "latitude": 30.079694,
+    "longitude": 31.323437,
+    "timezone": "Africa/Cairo",
+    "countryCode": "EG"
+  },
+  "france": {
+    "id": "6SLH7",
+    "en": "Paris",
+    "tr": "Paris",
+    "latitude": 48.867705,
+    "longitude": 2.3416618,
+    "timezone": "Europe/Paris",
+    "countryCode": "FR"
+  },
+  "gulf": {
+    "id": "PALSX",
+    "en": "Riyadh",
+    "tr": "Riyad",
+    "latitude": 24.664126,
+    "longitude": 46.814232,
+    "timezone": "Asia/Riyadh",
+    "countryCode": "SA"
+  },
+  "isna": {
+    "id": "BBXT7",
+    "en": "Chicago",
+    "tr": "Chicago",
+    "latitude": 41.87897,
+    "longitude": -87.66063,
+    "timezone": "America/Chicago",
+    "countryCode": "US"
+  },
+  "jakim": {
+    "id": "5U7J7",
+    "en": "Kuala Lumpur",
+    "tr": "Kuala Lumpur",
+    "latitude": 3.160318,
+    "longitude": 101.691466,
+    "timezone": "Asia/Kuala_Lumpur",
+    "countryCode": "MY"
+  },
+  "jordan": {
+    "id": "D4TZU",
+    "en": "Amman",
+    "tr": "Amman",
+    "latitude": 31.95522,
+    "longitude": 35.94503,
+    "timezone": "Asia/Amman",
+    "countryCode": "JO"
+  },
+  "karachi": {
+    "id": "VSUY9",
+    "en": "Karachi",
+    "tr": "Karaçi",
+    "latitude": 24.8608,
+    "longitude": 67.0104,
+    "timezone": "Asia/Karachi",
+    "countryCode": "PK"
+  },
+  "kemenag": {
+    "id": "Y6DE7",
+    "en": "Jakarta",
+    "tr": "Cakarta",
+    "latitude": -6.182283,
+    "longitude": 106.839426,
+    "timezone": "Asia/Jakarta",
+    "countryCode": "ID"
+  },
+  "kuwait": {
+    "id": "BEZZB",
+    "en": "Kuwait City",
+    "tr": "Kuveyt",
+    "latitude": 29.329477,
+    "longitude": 47.945901,
+    "timezone": "Asia/Kuwait",
+    "countryCode": "KW"
+  },
+  "moonsighting": {
+    "id": "5ZFPR",
+    "en": "London",
+    "tr": "Londra",
+    "latitude": 51.521648,
+    "longitude": -0.1067255,
+    "timezone": "Europe/London",
+    "countryCode": "GB"
+  },
+  "morocco": {
+    "id": "GCXB9",
+    "en": "Rabat",
+    "tr": "Rabat",
+    "latitude": 33.970785,
+    "longitude": -6.842736,
+    "timezone": "Africa/Casablanca",
+    "countryCode": "MA"
+  },
+  "mwl": {
+    "id": "5ZFPR",
+    "en": "London",
+    "tr": "Londra",
+    "latitude": 51.521648,
+    "longitude": -0.1067255,
+    "timezone": "Europe/London",
+    "countryCode": "GB"
+  },
+  "portugal": {
+    "id": "S36C8",
+    "en": "Lisbon",
+    "tr": "Lizbon",
+    "latitude": 38.72509,
+    "longitude": -9.1498,
+    "timezone": "Europe/Lisbon",
+    "countryCode": "PT"
+  },
+  "qatar": {
+    "id": "NPZJS",
+    "en": "Doha",
+    "tr": "Doha",
+    "latitude": 25.251557,
+    "longitude": 51.564826,
+    "timezone": "Asia/Qatar",
+    "countryCode": "QA"
+  },
+  "russia": {
+    "id": "629V5",
+    "en": "Moscow",
+    "tr": "Moskova",
+    "latitude": 55.741469,
+    "longitude": 37.615561,
+    "timezone": "Europe/Moscow",
+    "countryCode": "RU"
+  },
+  "singapore": {
+    "id": "QWGZH",
+    "en": "Singapore",
+    "tr": "Singapur",
+    "latitude": 1.28967,
+    "longitude": 103.85007,
+    "timezone": "Asia/Singapore",
+    "countryCode": "SG"
+  },
+  "tehran": {
+    "id": "2MY67",
+    "en": "Tehran",
+    "tr": "Tahran",
+    "latitude": 35.69439,
+    "longitude": 51.42151,
+    "timezone": "Asia/Tehran",
+    "countryCode": "IR"
+  },
+  "tunisia": {
+    "id": "7AA3E",
+    "en": "Tunis",
+    "tr": "Tunus",
+    "latitude": 36.81897,
+    "longitude": 10.16579,
+    "timezone": "Africa/Tunis",
+    "countryCode": "TN"
+  },
+  "umm-al-qura": {
+    "id": "9TBAN",
+    "en": "Makkah",
+    "tr": "Mekke",
+    "latitude": 21.399587,
+    "longitude": 39.820917,
+    "timezone": "Asia/Riyadh",
+    "countryCode": "SA"
+  },
+  "control": {
+    "id": "2TPD2",
+    "en": "Oslo",
+    "tr": "Oslo",
+    "latitude": 59.912453,
+    "longitude": 10.768211,
+    "timezone": "Europe/Oslo",
+    "countryCode": "NO"
+  }
+}

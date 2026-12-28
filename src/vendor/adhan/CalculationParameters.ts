@@ -44,6 +44,11 @@ export default class CalculationParameters {
   polarCircleResolution: ValueOf<typeof PolarCircleResolution> =
     PolarCircleResolution.AqrabBalad;
 
+  // AzanAir: ceil prayer times and floor sunrise, including polar candidate checks.
+  directionalRounding = false;
+  // Singapore also rounds sunrise up. Keep this policy for unrounded trace replay.
+  upwardRounding = false;
+
   // How seconds are rounded when calculating prayer times
   rounding: ValueOf<typeof Rounding> = Rounding.Nearest;
 

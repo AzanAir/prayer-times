@@ -1,0 +1,69 @@
+{
+  "method": "algeria",
+  "sample": {
+    "days": 710,
+    "compared": 4260,
+    "exact": 2190,
+    "within": 4260,
+    "complete": 710,
+    "completeWithin": 710,
+    "modelled": 4260,
+    "geometryWithin": 4260,
+    "unavailable": 0,
+    "estimated": 0,
+    "disjoint": 0,
+    "events": [
+      [
+        710,
+        710,
+        710,
+        710,
+        0,
+        0
+      ],
+      [
+        710,
+        710,
+        710,
+        710,
+        0,
+        0
+      ],
+      [
+        710,
+        710,
+        710,
+        710,
+        0,
+        0
+      ],
+      [
+        710,
+        710,
+        710,
+        710,
+        0,
+        0
+      ],
+      [
+        710,
+        710,
+        710,
+        710,
+        0,
+        0
+      ],
+      [
+        710,
+        710,
+        710,
+        710,
+        0,
+        0
+      ]
+    ],
+    "locations": 2,
+    "needed": 4218,
+    "ceiling": 4260
+  }
+}

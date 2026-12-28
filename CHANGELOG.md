@@ -1,5 +1,94 @@
 # Changelog
 
+## 0.5.0 (2026-12-28)
+
+Recalculate cached schedules and review notifications for Algeria, Tunisia, Dubai, Morocco, JAKIM and Kemenag. Default changes are documented below. Experimental estimates require explicit selection.
+
+- Add the Austin 2025 printed Fajr comparison and an optional independent spring onset for the 2027 Diyanet forecast. Keep ISNA and Diyanet defaults unchanged.
+- Fix the guide bibliography on narrow and wide screens. Link the original Kemenag timetable separately from the archived test input.
+
+- Add the optional Moonsighting `method-2-local-asr` comparison for local shadows at high northern latitudes. Preserve all estimated Asr times and existing profiles.
+
+- Add `calculateMoroccoCatalogTrial` for the 15 matched catalog cities in October–December 2026. The historical replay uses earlier local horizon estimates and leaves the default method unchanged.
+
+- Add `calculateDiyanetSpringTrial` for one-day forecasts using the preceding seven local observations during the northern 2027 spring transition. Default calculations are unchanged.
+
+- Add `estimateDiyanetPrintedOffset` to measure a shared 2–5 minute timetable difference over seven consecutive 2027 dates. This diagnostic never changes a prayer time or a time zone.
+
+- Add `calculateDiyanetReturnTrial` for the autumn transition after the 2027 northern week trial below 60° N. It requires seven earlier observations and leaves default calculations untouched.
+
+- Add `calculateDiyanetWeekTrial` for retrospective 2027 northern twilight estimates using seven earlier observations from a single local timetable. The default world calculation is unchanged.
+
+- Add `calculateTunisiaTimetableTrial` for the Gafsa, Kairouan and Bizerte INM points in 2025–26. This optional comparison leaves the Tunisia method and catalog unchanged.
+
+- Add `calculateLondonTimetableTrial` for the M25 area in 2026–32. The explicit local estimate supports both Asr rules and leaves the general MWL method unchanged.
+
+- Extend explicit KTN01 and KTN02 historical zone calculations to 2022–25. The 2026 and 2027 results, coordinate defaults and catalog mappings are unchanged.
+
+- Add the opt-in `calculateMoroccoTimetableTrial` for predictions after seven consecutive days of local GMT observations. It preserves default sunrise and Maghrib independently when within one minute of the unrounded local estimate.
+
+- Validate an optional Selangor `eSolatZone` against the explicitly selected 2027 district in `calculateJakim2027Trial`. Existing district calculations are unchanged. Klang uses SGR08 in 2027, while SGR03 now returns Petaling.
+
+- Add an opt-in southern twilight trial for incomplete world seasonal schedules with local sunrise and sunset. Complete schedules and defaults are unchanged.
+
+- Add `inspectDiyanetDawn` to compare a world seasonal estimate with a separately computed −18° crossing. The inspection preserves date offsets and withholds uncertain solar times. Existing estimates are unchanged.
+
+- Extend the opt-in Malaysian 2027 preview to 24 e-Solat zone codes and nine Selangor districts. `calculateJakim2027CatalogTrial` supports 29 reviewed catalog records, including Kangar. Only the 2027 Perlis trial adds the eastern point for sunrise. The 2026 trial is unchanged.
+
+- Support explicit Moonsighting Hanafi previews `method-0` (General) and `method-1` (white twilight). Both require `madhab: "hanafi"`. Existing defaults and option 2 are unchanged.
+
+- Add an optional Doha evening preview. It moves only Maghrib and Isha three minutes later in Asia/Qatar. The Qatar default and full Doha preview are unchanged.
+
+- Add `estimateKingstonPrintedFajr` to compare the 2026 Kingston print estimate with ordinary ISNA Fajr. This diagnostic leaves prayer and fasting schedules unchanged.
+
+- Add `fitMoroccoHorizon` for estimating the optional local horizons from a week of GMT observations. The default Morocco method is unchanged.
+
+- Add 13 Malaysian zones to the 2026 historical calculation. The optional `calculateJakimCatalogTrial` checks 29 catalog records against their reviewed zones. Default JAKIM calculations and catalog records are unchanged.
+
+- Add an optional `guard: "dual"` to calculateKingstonTimetableTrial for 2024–26. It checks allowed minutes against two independent solar calculations. Default ISNA times and the original Kingston trial stay unchanged.
+
+- Algeria now adds three minutes to Maghrib in Africa/Algiers when the country is DZ or unspecified. Select `regionalProfile: "algeria-sunset"` for the previous behavior. The explicit `algeria-3` override still applies once.
+
+- Add an optional Singapore timetable trial with local fasting dates for 2024–27 and a separate 2025 afternoon estimate. Keep the point calculation and both existing Singapore profiles unchanged.
+
+- Add an optional Moscow calendar trial for 670 historical dates. Keep Russia defaults unchanged and report cross-year limits separately.
+
+- Add a historical Kingston, Ontario trial for 2024–26. It limits Fajr movement to one minute and keeps the general ISNA calculation unchanged.
+
+- Extend the WLY01 and WLY02 studies back to 2020 and SGR01–03 to 2023. Support the explicit Bukit Jugra summit instruction for SGR03 in 2026. Add nine other 2026-only zones. Preserve city defaults.
+
+- Tunisia now adds seven minutes at Dhuhr and two at Maghrib in Africa/Tunis when country is TN or unspecified. Select `regionalProfile: "tunisia-solar"` for the previous behavior. The explicit `tunis` and evening-only `tunisia-2` options remain available.
+
+- Add calculateOceanCountyTimetableTrial for the local Toms River schedule in 2025–27. Preserve ISNA defaults and flag only adjusted Asr times.
+
+- Add calculateJakim2027Trial for the 2027 WLY01, WLY02 and nine Selangor district calendars. Require an explicit area.
+
+- Add the opt-in Moonsighting method-2-previous-night trial using the preceding local sunset for high-latitude dawns.
+
+- Add calculateLisbonTimetableTrial for the 2026–27 Lisbon calendars. The Portugal default is unchanged.
+
+- Add calculateAmmanTimetableTrial for the local Amman/Zarqa comparison.
+
+- Add opt-in trials for the pre-midnight return of Diyanet dawn and separate effective Morocco horizon angles. Keep original calendars and all default profiles unchanged.
+
+- Add calculateJakimHistoricalZone for explicitly selected Malaysian zone calendars through 2026.
+- Add per-prayer research tables, Diyanet regional coverage, regional controls for Doha, Algeria, Tunisia and Singapore fasting days, and calculateJakimZoneEvents for caller-supplied points.
+
+- Add the optional Singapore upward-rounding profile with one extra minute at noon. Keep nearest-minute rounding as the default. Report regional samples and independent checks separately for the 22 profiles.
+
+- Add an optional Moonsighting method 2 profile with standard Asr, red
+  twilight, five minutes after solar noon and three after sunset. Existing
+  calls keep their earlier results. Include the option in calendar cache keys.
+  The preview preserves local −18° crossings during polar night when both
+  surround the borrowed horizon. Overnight calculations use its sunset margin.
+
+- Dubai reports sunrise three minutes earlier and Morocco two minutes earlier.
+  These timetable allowances leave solar geometry and twilight bounds unchanged.
+  Recompute cached schedules for both profiles.
+
+- JAKIM now uses 18° Fajr, a one-minute Dhuhr allowance and optional `jakimRegion: "kelantan"` for 17° Isha.
+- JAKIM and Kemenag round prayers up and sunrise down. Kemenag adds two minutes to prayers and subtracts two minutes from sunrise. Recompute cached schedules for both profiles.
+
 ## 0.4.0 (2026-12-27)
 
 - Breaking change. Removed the experimental `seasonal-horizon` option.

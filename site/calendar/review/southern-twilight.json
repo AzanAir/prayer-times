@@ -1,0 +1,299 @@
+{
+  "events": [
+    "fajr",
+    "sunrise",
+    "dhuhr",
+    "asr",
+    "maghrib",
+    "isha"
+  ],
+  "cities": [
+    {
+      "id": "5RY4W",
+      "name": "Punta Arenas",
+      "missing": {
+        "2025": 70,
+        "2026": 70,
+        "2027": 70,
+        "2028": 71
+      },
+      "localIsha": 33,
+      "jplAvailable": [
+        1,
+        35
+      ],
+      "jplWithin3": [
+        1,
+        33
+      ],
+      "uncertain": [
+        0,
+        2
+      ],
+      "available": [
+        1,
+        281,
+        281,
+        281,
+        281,
+        35
+      ],
+      "within3": [
+        1,
+        281,
+        281,
+        281,
+        281,
+        33
+      ],
+      "proxyWithin3": [
+        0,
+        2,
+        281,
+        51,
+        17,
+        0
+      ],
+      "filledWithCrossing": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "UDYLU",
+      "name": "Ushuaia",
+      "missing": {
+        "2025": 82,
+        "2026": 82,
+        "2027": 83,
+        "2028": 84
+      },
+      "localIsha": 29,
+      "jplAvailable": [
+        1,
+        30
+      ],
+      "jplWithin3": [
+        1,
+        29
+      ],
+      "uncertain": [
+        0,
+        2
+      ],
+      "available": [
+        1,
+        331,
+        331,
+        331,
+        331,
+        30
+      ],
+      "within3": [
+        1,
+        331,
+        331,
+        331,
+        331,
+        29
+      ],
+      "proxyWithin3": [
+        0,
+        6,
+        331,
+        49,
+        15,
+        0
+      ],
+      "filledWithCrossing": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "V2MSS",
+      "name": "Río Gallegos",
+      "missing": {
+        "2025": 56,
+        "2026": 57,
+        "2027": 57,
+        "2028": 58
+      },
+      "localIsha": 42,
+      "jplAvailable": [
+        1,
+        42
+      ],
+      "jplWithin3": [
+        1,
+        42
+      ],
+      "uncertain": [
+        1,
+        2
+      ],
+      "available": [
+        1,
+        228,
+        228,
+        228,
+        228,
+        42
+      ],
+      "within3": [
+        1,
+        228,
+        228,
+        228,
+        228,
+        42
+      ],
+      "proxyWithin3": [
+        0,
+        2,
+        228,
+        42,
+        9,
+        0
+      ],
+      "filledWithCrossing": [
+        0,
+        0
+      ]
+    }
+  ],
+  "diagnostics": {
+    "5": {
+      "minimumGap": 42,
+      "maxJump": [
+        21,
+        20
+      ],
+      "over20": 1
+    },
+    "10": {
+      "minimumGap": 62,
+      "maxJump": [
+        21,
+        20
+      ],
+      "over20": 1
+    },
+    "15": {
+      "minimumGap": 64,
+      "maxJump": [
+        21,
+        20
+      ],
+      "over20": 1
+    },
+    "20": {
+      "minimumGap": 64,
+      "maxJump": [
+        21,
+        21
+      ],
+      "over20": 39
+    },
+    "999": {
+      "minimumGap": 64,
+      "maxJump": [
+        140,
+        140
+      ],
+      "over20": 49
+    },
+    "trial": {
+      "minimumGap": 64,
+      "maxJump": [
+        21,
+        20
+      ],
+      "over20": 1
+    },
+    "proxy": {
+      "minimumGap": 60,
+      "maxJump": [
+        49,
+        21
+      ],
+      "over20": 143
+    },
+    "separate": {
+      "minimumGap": 6,
+      "maxJump": [
+        21,
+        20
+      ],
+      "over20": 1
+    },
+    "shared": {
+      "minimumGap": 21,
+      "maxJump": [
+        49,
+        62
+      ],
+      "over20": 167
+    },
+    "interpolate": {
+      "minimumGap": 18,
+      "maxJump": [
+        21,
+        20
+      ],
+      "over20": 1
+    }
+  },
+  "borderline": [
+    {
+      "id": "5RY4W",
+      "date": "2025-01-20",
+      "event": "isha",
+      "pyephem": "1732.166709",
+      "jpl": "1732.193563"
+    },
+    {
+      "id": "5RY4W",
+      "date": "2027-11-20",
+      "event": "isha",
+      "pyephem": "1707.930391",
+      "jpl": "1707.875116"
+    },
+    {
+      "id": "UDYLU",
+      "date": "2026-01-27",
+      "event": "isha",
+      "pyephem": "1722.541818",
+      "jpl": "1722.56192"
+    },
+    {
+      "id": "UDYLU",
+      "date": "2026-11-13",
+      "event": "isha",
+      "pyephem": null,
+      "jpl": null
+    },
+    {
+      "id": "V2MSS",
+      "date": "2027-01-19",
+      "event": "fajr",
+      "pyephem": null,
+      "jpl": null
+    },
+    {
+      "id": "V2MSS",
+      "date": "2028-01-13",
+      "event": "isha",
+      "pyephem": null,
+      "jpl": null
+    },
+    {
+      "id": "V2MSS",
+      "date": "2028-11-27",
+      "event": "isha",
+      "pyephem": null,
+      "jpl": null
+    }
+  ],
+  "officialComparisons": 0
+}

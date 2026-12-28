@@ -1,0 +1,77 @@
+{
+  "sources": [
+    {
+      "title": "أوقات الصلاة لمدينة الدوحة ـ شهر رمضان 1447هـ",
+      "by": "دار التقويم القطري",
+      "year": "2026",
+      "url": "https://www.qatarch.com/public/uploads/orginal/emsakia/emsakya.pdf",
+      "kind": "institution",
+      "en": "All 30 rows in the Doha timetable for Ramadan 1447 place Isha 90 minutes after Maghrib. AzanAir’s Qatar preset keeps that interval during Ramadan, counting from calculated sunset.",
+      "tr": "Doha için yayımlanan 1447 Ramazan imsakiyesinde 30 günün tamamında yatsı vakti akşamdan 90 dakika sonra başlıyor. AzanAir’in Katar yöntemi ramazanda da bu süreyi koruyor ve başlangıç olarak hesaplanan gün batımını alıyor."
+    },
+    {
+      "title": "ربيع الآخر 1448 هـ",
+      "by": "دار التقويم القطري",
+      "year": "2026",
+      "url": "https://qatarch.com/public/uploads/orginal/documents/4%29%20Rabia%20II%201448.pdf",
+      "kind": "institution",
+      "en": "The calendar’s opening note recommends Doha times for east coast towns from Al Khor to Al Wakrah. AzanAir calculates times for each location’s coordinates, so nearby towns can show small differences even when they share a published timetable.",
+      "tr": "Takvimin girişindeki not, doğu kıyısında El Hor’dan El Vekre’ye kadar uzanan bölge için Doha vakitlerini öneriyor. AzanAir her yerin kendi koordinatlarını kullandığından aynı takvimi izleyen komşu şehirlerin hesaplanan vakitleri arasında küçük farklar görülebilir."
+    },
+    {
+      "title": "Adhan JS – METHODS.md",
+      "by": "Batoul Apps",
+      "year": "",
+      "url": "https://github.com/batoulapps/adhan-js/blob/develop/METHODS.md",
+      "kind": "technical",
+      "en": "Adhan JS documents an 18° Fajr angle and a 90-minute Isha interval for Qatar, matching AzanAir’s parameters. The documentation describes a software convention and gives no local dawn observations.",
+      "tr": "Adhan JS belgelerinde Katar için belirtilen 18° sabah vakti açısı ve 90 dakikalık yatsı aralığı AzanAir’in değerleriyle örtüşüyor. Belge yazılımın hesaplama tercihlerini açıklıyor ve Katar’da yapılmış fecr gözlemleri içermiyor."
+    },
+    {
+      "title": "عن دار التقويم القطري",
+      "by": "دار التقويم القطري",
+      "year": "",
+      "url": "https://www.qatarch.com/brief-altakwem",
+      "kind": "institution",
+      "en": "The institution dates the first handwritten calendar to 1951, its first printed edition to 1957 and its official adoption by the state to 1966.",
+      "tr": "Kurumun tarihçesine göre elle hazırlanan ilk takvim 1951’de, ilk basılı takvim 1957’de çıktı. Devlet bu takvimi 1966’da resmen kabul etti."
+    },
+    {
+      "by": "دار التقويم القطري",
+      "title": "المحرم 1447 · ملحوظة مهمة",
+      "year": "2025",
+      "url": "https://www.qatarch.com/public/uploads/orginal/documents/1%29%20ALMOHARAM%20NEW%20BG%20AR%201447%20OK.pdf#page=3",
+      "en": "The calendar’s note designates Doha as a time reference along the eastern coast from Al Khor to Al Wakrah. Applying that timetable is a regional choice distinct from calculating at each town’s coordinates.",
+      "tr": "Takvim notunda El Hor’dan El Vekre’ye kadar doğu kıyısı için Doha saatleri referans gösteriliyor. Bu bölgesel uygulama ile her şehrin kendi koordinatında hesap yapmak farklı sonuç verebilir.",
+      "kind": "institution"
+    }
+  ],
+  "en": "In AzanAir, selecting a Ramadan night extends the Umm al-Qura interval to 120 minutes while Qatar stays at 90 minutes. The Doha timetable supports the shorter interval for Ramadan 1447. To compare clock times, first check whether local Maghrib coincides with calculated sunset, since any difference carries through to Isha. The timetable alone cannot establish the exact Fajr angle.",
+  "tr": "AzanAir’de ramazan gecesi seçildiğinde Ümmü’l-Kurâ yönteminde yatsı aralığı 120 dakikaya çıkar, Katar yönteminde ise 90 dakika kalır. Doha’nın 1447 Ramazan imsakiyesi 90 dakikalık aralığı destekliyor. Saatleri karşılaştırırken önce yerel takvimdeki akşam vaktiyle hesaplanan gün batımına bakmak gerekir çünkü aradaki fark yatsıya da yansır. Sabah için kullanılan açıyı yalnızca bu tablodan kesin olarak belirlemek mümkün değildir.",
+  "origin": {
+    "authority": {
+      "en": "Ibrahim bin Abdullah Al Ansari, judge of Al Khor, prepared Qatar’s first independent calendar. His son Abdullah continued it. The institutional history does not attribute today’s 18° and 90 minutes to either man.",
+      "tr": "El Hor kadısı İbrahim bin Abdullah el-Ensari, Katar’ın ilk bağımsız takvimini hazırladı. Oğlu Abdullah çalışmayı sürdürdü. Kurumun tarihçesi bugünkü 18° ve 90 dakika değerlerini kimin seçtiğini belirtmiyor.",
+      "refs": [
+        4
+      ]
+    },
+    "rationale": {
+      "en": "The calendar was created to give the community reliable astronomical times for worship and daily affairs. Doha’s Ramadan table confirms the 90-minute interval. Adhan JS supplies the 18° setting. Neither explains the choice of those numbers.",
+      "tr": "Takvim, ibadet ve günlük işler için güvenilir astronomik hesaplara duyulan ihtiyaçtan doğdu. Doha imsakiyesi 90 dakikalık aralığı doğruluyor. 18° açısı Adhan JS belgesinde geçiyor. İki kaynak da sayıların seçilme gerekçesini açıklamıyor.",
+      "refs": [
+        1,
+        3,
+        4
+      ]
+    },
+    "scope": {
+      "en": "The calendar recommends Doha times along the east coast from Al Khor to Al Wakrah to keep schedules consistent. Outside that area, verify the local sunset and Isha practice before applying the same interval.",
+      "tr": "Takvim, vakitlerde birlik sağlamak için El Hor ile El Vekre arasındaki doğu kıyısında Doha saatlerini öneriyor. Bu bölgenin dışında aynı aralığı uygulamadan önce yerel gün batımını ve yatsı uygulamasını kontrol edin.",
+      "refs": [
+        2,
+        5
+      ]
+    }
+  }
+}

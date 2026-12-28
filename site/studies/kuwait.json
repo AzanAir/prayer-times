@@ -1,0 +1,49 @@
+{
+  "sources": [
+    {
+      "title": "المواقيت والقبلة — دليل الحساب الفلكي",
+      "by": "أحمد محمد الأنصاري",
+      "year": "2025",
+      "url": "https://bookslibrary.com/files/books-library.com-06172026Gr4V8.pdf#page=143",
+      "kind": "technical",
+      "en": "On page 142, Al-Ansari lists 18° for Fajr and 17.5° for Isha in Kuwait, matching AzanAir. The worked example on the next page uses 18° for both events, so its Isha result illustrates a different rule.",
+      "tr": "Ensârî, 142. sayfada Kuveyt için AzanAir ile aynı açıları veriyor. Sabah için 18°, yatsı için 17,5° kullanılıyor. Bir sonraki sayfadaki hesap örneğinde ise her iki açı da 18° olduğundan yatsı sonucu farklı bir kurala dayanıyor."
+    },
+    {
+      "title": "دليل العمل بالمساجد — اللوائح والنظم",
+      "by": "وزارة الأوقاف والشؤون الإسلامية، قطاع المساجد، الكويت",
+      "year": "",
+      "url": "https://content.awqaf.gov.kw/MinistryReleases/2020/9/1d03eea3b0c94b1294e49b716f101445.pdf#page=49",
+      "kind": "institution",
+      "en": "Article 4 calls for local time differences outside Kuwait City to be taken into account. Article 5 places the first dawn call 30 minutes before Fajr and the second at its onset, the event AzanAir calculates. Neither article specifies a twilight angle.",
+      "tr": "4. madde, Kuveyt şehri dışında yerel vakit farklarının dikkate alınmasını istiyor. 5. maddeye göre ilk sabah ezanı sabah vaktinden 30 dakika önce, ikincisi ise AzanAir’in hesapladığı sabah vaktinde okunuyor. Bu iki maddede alacakaranlık açısı belirtilmiyor."
+    }
+  ],
+  "en": "AzanAir’s Kuwait and Muslim World League profiles both use 18° for Fajr. When Isha is calculated directly from the solar angle, Kuwait places it later because the Sun must descend half a degree farther, from 17° to 17.5° below the horizon. The difference in minutes varies with latitude and season.",
+  "tr": "AzanAir’in Kuveyt ve Dünya İslam Birliği profilleri sabah vakti için 18° kullanır. Yatsı doğrudan Güneş’in konumuna göre hesaplandığında Kuveyt profili daha geç bir saat verir. Güneş’in ufkun altında 17° yerine 17,5°’ye kadar inmesi gerekir. Aradaki dakika farkı enleme ve mevsime göre değişir.",
+  "origin": {
+    "authority": {
+      "en": "Al-Ansari attributes the 18° and 17.5° pair to Kuwait’s Ministry of Islamic Affairs. The ministry’s mosque regulations describe when to call the prayers. They do not identify the original decision on angles.",
+      "tr": "Ensârî, 18° ve 17,5° açılarını Kuveyt İslami İşler Bakanlığına atfediyor. Bakanlığın cami yönetmeliği ezan vakitlerini tarif ediyor. Açıların ilk kez hangi kararla belirlendiğini açıklamıyor.",
+      "refs": [
+        1,
+        2
+      ]
+    },
+    "rationale": {
+      "en": "Al-Ansari explains why the first light of dawn and the end of evening redness are hard to observe in populated areas. He gives no reason for choosing 17.5° for Isha, and his worked example uses 18° for both prayers.",
+      "tr": "Ensârî, yerleşim yerlerinde tanın ilk aydınlığını ve akşam kızıllığının kayboluşunu gözlemenin güçlüğünü anlatıyor. Yatsı için neden 17,5° seçildiğini açıklamıyor. Hesap örneğinde ise iki vakit için de 18° kullanıyor.",
+      "refs": [
+        1
+      ]
+    },
+    "scope": {
+      "en": "The regulations use Kuwait City’s local time for its mosques and require adjustments outside the city. They give no basis for treating Kuwait’s angles as a regional standard across the Gulf.",
+      "tr": "Yönetmelik Kuveyt şehrindeki camilerde şehrin yerel saatini esas alıyor ve şehir dışında vakit farklarının gözetilmesini istiyor. Bu hükümler Kuveyt’in açılarını tüm Körfez için ortak ölçüt saymaya dayanak oluşturmuyor.",
+      "refs": [
+        1,
+        2
+      ]
+    }
+  }
+}

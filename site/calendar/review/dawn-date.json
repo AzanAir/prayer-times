@@ -1,0 +1,102 @@
+{
+  "isna": [
+    {
+      "offset": -1,
+      "n": 365,
+      "within": 85,
+      "lost": 142
+    },
+    {
+      "offset": 0,
+      "n": 365,
+      "within": 227,
+      "lost": 0
+    },
+    {
+      "offset": 1,
+      "n": 365,
+      "within": 335,
+      "lost": 30
+    }
+  ],
+  "portugal": [
+    {
+      "offset": -1,
+      "n": 365,
+      "within": 114,
+      "lost": 200
+    },
+    {
+      "offset": 0,
+      "n": 365,
+      "within": 314,
+      "lost": 0
+    },
+    {
+      "offset": 1,
+      "n": 365,
+      "within": 363,
+      "lost": 2
+    }
+  ],
+  "mwl": [
+    {
+      "offset": -1,
+      "n": 31,
+      "within": 0,
+      "lost": 0
+    },
+    {
+      "offset": 0,
+      "n": 31,
+      "within": 0,
+      "lost": 0
+    },
+    {
+      "offset": 1,
+      "n": 31,
+      "within": 0,
+      "lost": 0
+    }
+  ],
+  "russia": [
+    {
+      "offset": -1,
+      "n": 30,
+      "within": 1,
+      "lost": 12
+    },
+    {
+      "offset": 0,
+      "n": 30,
+      "within": 12,
+      "lost": 0
+    },
+    {
+      "offset": 1,
+      "n": 30,
+      "within": 0,
+      "lost": 12
+    }
+  ],
+  "singapore": [
+    {
+      "offset": -1,
+      "n": 1095,
+      "within": 1005,
+      "lost": 72
+    },
+    {
+      "offset": 0,
+      "n": 1095,
+      "within": 1077,
+      "lost": 0
+    },
+    {
+      "offset": 1,
+      "n": 1095,
+      "within": 1076,
+      "lost": 19
+    }
+  ]
+}

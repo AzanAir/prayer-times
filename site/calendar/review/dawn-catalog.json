@@ -1,0 +1,46 @@
+{
+  "2027-03-20": {
+    "days": 8490,
+    "direct": 8488,
+    "matched": 8488,
+    "uncertain": 0,
+    "withheld": 0,
+    "absent": 2,
+    "unresolved": [],
+    "maxSeconds": 31
+  },
+  "2027-06-21": {
+    "days": 8490,
+    "direct": 5707,
+    "matched": 5699,
+    "uncertain": 13,
+    "withheld": 8,
+    "absent": 2778,
+    "unresolved": [],
+    "maxSeconds": 31
+  },
+  "2027-09-23": {
+    "days": 8490,
+    "direct": 8488,
+    "matched": 8488,
+    "uncertain": 0,
+    "withheld": 0,
+    "absent": 2,
+    "unresolved": [],
+    "maxSeconds": 32
+  },
+  "2027-12-22": {
+    "days": 8490,
+    "direct": 8487,
+    "matched": 8487,
+    "uncertain": 0,
+    "withheld": 0,
+    "absent": 0,
+    "unresolved": [
+      "5RY4W",
+      "UDYLU",
+      "V2MSS"
+    ],
+    "maxSeconds": 31
+  }
+}

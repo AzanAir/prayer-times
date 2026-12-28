@@ -1,0 +1,60 @@
+{
+  "sources": [
+    {
+      "title": "Prayer Times by City or Location · Makkah",
+      "by": "تقويم أم القرى",
+      "year": "",
+      "url": "https://ummulqura.org.sa/prayer-times",
+      "kind": "institution",
+      "en": "The Makkah page indexed for 26 December 2026 showed Maghrib at 17:47 and Isha at 19:17. This 90-minute interval agrees with the ordinary preset on this date. The daily page changes and does not specify the Fajr angle.",
+      "tr": "26 Aralık 2026 için dizine alınan Mekke sayfasında akşam 17.47, yatsı 19.17 olarak görünüyor. Aradaki 90 dakika o gün için standart süreyle uyumlu. Günlük sayfa değişiyor ve sabah açısını belirtmiyor."
+    },
+    {
+      "title": "عام / الشؤون الإسلامية بمكة المكرمة تهيئ الجوامع والمساجد استعداداً لشهر رمضان",
+      "by": "وكالة الأنباء السعودية",
+      "year": "2016",
+      "url": "https://www.spa.gov.sa/1505281",
+      "kind": "institution",
+      "en": "The Saudi Press Agency reported that Makkah mosques were instructed to call Isha two hours after the Maghrib call during Ramadan. AzanAir counts the same interval from calculated sunset, so a difference in the starting time carries through to Isha.",
+      "tr": "Suudi Arabistan Haber Ajansına göre Mekke’deki camilere Ramazan’da yatsı ezanını akşam ezanından iki saat sonra okumaları talimatı verildi. AzanAir aynı süreyi hesaplanan gün batımından başlatır. Başlangıçtaki fark yatsı vaktine de yansır."
+    },
+    {
+      "title": "Twilight observation by the naked eye of the dawn sincere at Hail and other areas in Saudi Arabia",
+      "by": "N.S. Khalifa, A.H. Hassan, A.I. Taha",
+      "year": "2018",
+      "url": "https://doi.org/10.1016/j.nrjag.2018.01.001",
+      "kind": "paper",
+      "en": "On 32 mornings selected for very good visibility in Hail, observers saw dawn when the Sun was 13.48° to 14.69° below the horizon. AzanAir’s 18.5° Fajr threshold occurs earlier at that site. The sample covers only selected conditions in 2014 and 2015.",
+      "tr": "Hail’de görüşün çok iyi olduğu 32 sabahta gözlemciler, Güneş ufkun 13,48° ile 14,69° altındayken fecri çıplak gözle gördü. AzanAir’in sabah vakti için kullandığı 18,5° eşiğine bu konumda daha erken ulaşılır. Örneklem 2014 ve 2015 yıllarında seçilen sabahlarla sınırlıdır.",
+      "journal": "NRIAG Journal of Astronomy and Geophysics 7(1), 22–26"
+    }
+  ],
+  "en": "AzanAir uses the Sun’s position for Fajr and a fixed interval after sunset for Isha. The application supplies the first evening of Ramadan and the eve of Eid. If it marks either boundary one evening too early or too late, Isha shifts by 30 minutes on the affected evening while the Fajr angle stays the same.",
+  "tr": "AzanAir sabah vakti için Güneş’in konumunu, yatsı için gün batımından sonra geçen sabit süreyi esas alır. Ramazan’ın başladığı akşamı ve bayram arifesinin akşamını uygulama belirler. Bu tarihlerden biri bir gün erken ya da geç seçilirse ilgili akşam yatsı vakti 30 dakika kayar. Sabah açısı aynı kalır.",
+  "origin": {
+    "authority": {
+      "en": "The Umm al-Qura calendar publishes city times in Saudi Arabia. In 2016 the Saudi Press Agency reported Makkah’s Ramadan instruction. This documents the extended interval, while the origin of the preset’s 18.5° dawn angle remains unverified.",
+      "tr": "Ümmü’l-Kurâ takvimi Suudi Arabistan’daki şehirlerin vakitlerini yayımlıyor. Suudi Arabistan Haber Ajansı 2016’da Mekke’deki Ramazan talimatını aktardı. Talimat uzatılmış süreyi belgeliyor. Profildeki 18,5° sabah açısının ilk kaynağını doğrulayamadık.",
+      "refs": [
+        1,
+        2
+      ]
+    },
+    "rationale": {
+      "en": "The Ramadan instruction specifies two hours between calls to prayer. This is a scheduling rule. Neither the notice nor the Hail observations explain the initial selection of 90 minutes on ordinary evenings.",
+      "tr": "Ramazan talimatı iki ezan arasında iki saat öngörüyor. Bu bir zamanlama kuralıdır. Diğer akşamlarda 90 dakikanın başlangıçta neden seçildiği duyurudan veya Hail gözlemlerinden anlaşılamıyor.",
+      "refs": [
+        2,
+        3
+      ]
+    },
+    "scope": {
+      "en": "The examples concern Saudi Arabia. Outside that setting, confirm both the local start of Ramadan and the interval observed by mosques. A fixed interval can extend past midnight or even conflict with the next dawn on short nights.",
+      "tr": "Örnekler Suudi Arabistan’a ait. Başka yerlerde Ramazan’ın yerel başlangıcını ve camilerde uygulanan süreyi ayrı ayrı doğrulayın. Kısa gecelerde sabit süre gece yarısını aşabilir, hatta ertesi sabah vaktiyle çakışabilir.",
+      "refs": [
+        1,
+        2
+      ]
+    }
+  }
+}

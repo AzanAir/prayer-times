@@ -1,0 +1,8 @@
+method,source_type,preview,start,end,locations,location_days,event,compared,exact,within_1,within_2,early,late,mean_abs_minutes,max_abs_minutes
+morocco,public,false,2026-10-01,2026-12-31,15,1380,Fajr,1380,766,1380,1380,0,614,0.445,1
+morocco,public,false,2026-10-01,2026-12-31,15,1380,Sunrise,1380,26,355,703,0,1354,2.470,6
+morocco,public,false,2026-10-01,2026-12-31,15,1380,Dhuhr,1380,1272,1380,1380,96,12,0.078,1
+morocco,public,false,2026-10-01,2026-12-31,15,1380,Asr,1380,1003,1380,1380,377,0,0.273,1
+morocco,public,false,2026-10-01,2026-12-31,15,1380,Maghrib,1380,411,1147,1352,632,337,0.891,3
+morocco,public,false,2026-10-01,2026-12-31,15,1380,Isha,1380,1255,1380,1380,105,20,0.091,1
+morocco,public,false,2026-10-01,2026-12-31,15,1380,Total,8280,4733,7022,7575,1210,2337,0.708,6

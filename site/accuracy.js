@@ -106,7 +106,8 @@ function renderResults(){
   }).join("");
 }
 mount(()=>{
-  main.innerHTML=heading("AzanAir · 2027",t("Diyanet calendar comparison by continent","Kıtalara göre Diyanet takvimiyle uyum"),t("We compared the experimental model with the available days in Diyanet’s 2027 calendar. The percentages measure agreement only at the places studied. They cannot establish astronomical accuracy.","Deneysel modeli Diyanet’in 2027 takviminde erişebildiğimiz günlerle karşılaştırdık. Oranlar yalnızca incelediğimiz yerlerde takvimle uyumu gösterir. Astronomik doğruluğu ölçmez."))+
+  main.innerHTML=heading("AzanAir",t("Calendar comparisons for 22 methods","22 yöntemin takvim karşılaştırması"),t("The samples cover different places, dates and prayers. Agreement with a timetable cannot rank methods or establish astronomical accuracy.","Örnekler farklı yerleri, tarihleri ve vakitleri kapsıyor. Takvimle uyum oranları yöntemleri sıralamak veya astronomik doğruluğu ölçmek için kullanılamaz."))+
+    document.getElementById("calendar-summary").innerHTML+
     worldStudy(t,true)+
     `<section class="panel"><h2>${t("Earlier studies","Önceki çalışmalar")}</h2><p>${t("The controls below apply only to earlier samples. Their clock adjustments and calculation rules differ from the 750-place study.","Aşağıdaki seçimler yalnızca önceki örneklemleri etkiler. Saat uyarlamaları ve hesap kuralları 750 konumluk çalışmadan farklıdır.")}</p><div class="study-filters"><label for="sample">${t("Places to compare","Karşılaştırılacak yerler")}</label>
     <select id="sample">${[["expanded","305 places · experimental","305 konum · deneysel"],["raw","78 cities · initial study","78 şehir · ilk çalışma"],["trial","445 places · regional trial","445 konum · bölgesel araştırma"],["solar","183 places · solar research","183 konum · güneş araştırması"]].map(([key,en,translated])=>`<option value="${key}">${t(en,translated)}</option>`).join("")}</select>

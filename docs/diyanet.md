@@ -120,3 +120,9 @@ to astronomical dawn. In Sveagruva on 29 October 2027, the estimate was
 05:00 and the published time was 05:21. In Narvik, the largest difference
 in 2027 was four minutes. The model uses the same rules in both places.
 Check the published local calendar before scheduling alerts on these dates.
+
+### Southern summer trial
+
+For a southern point using 17° Isha, set `diyanetProfile: "world"`, `polar: "seasonal"` and `diyanetSouthernTwilight: "last-dawn"` with the country code. Complete schedules take precedence. If the schedule fails but sunrise, noon, Asr and sunset exist, the trial keeps those local events and solves both twilight crossings at their actual times. Missing or uncertain crossings receive estimates. It cannot supply a missing local horizon.
+
+For Punta Arenas, Ushuaia and Río Gallegos in 2025–28 this recovered 840 schedules, including 210 in 2027. The solar checks matched 104 of 107 evening crossings within three minutes and do not establish calendar agreement. Three evening crossings near the threshold remain uncertain in the model. Check local published times.

@@ -1,0 +1,59 @@
+{
+  "sources": [
+    {
+      "title": "Fajr Prayer Times Review in Fiqh, Astronomy, and Modern Instruments",
+      "by": "Najmuddin Saifullah, Fahri Roja Sitepu, Ibrahim Hasan",
+      "year": "2026",
+      "url": "https://jurnal.umsu.ac.id/index.php/alhisab/article/view/27442",
+      "kind": "paper",
+      "en": "Table 1 (p. 273) lists the Sun at 18° below the horizon for Fajr and 17° for Isha under the Muslim World League convention. These angles match AzanAir’s MWL profile. The table compares conventions and provides no local observations to validate either threshold.",
+      "tr": "Makalenin ilk tablosunda (s. 273) Dünya İslam Birliği için Güneş’in ufkun altında bulunduğu açılar fecr için 18°, yatsı için 17° olarak veriliyor. Bu değerler AzanAir’in MWL profiliyle örtüşüyor. Tablo farklı hesaplama yöntemlerini karşılaştırıyor ve bu eşikleri doğrulayacak yerel gözlem verisi sunmuyor.",
+      "journal": "Al-Hisab 2(4), 2025, 265–277",
+      "doi": "10.33096/jah.v2i4.27442"
+    },
+    {
+      "title": "حساب مواقيت الصلاة في مناطق خطوط العرض العليا",
+      "by": "International Astronomical Center",
+      "year": "",
+      "url": "https://astronomycenter.net/latitude.html?l=ar",
+      "kind": "institution",
+      "en": "The center describes a 2009 committee decision involving the Muslim World League’s Islamic Fiqh Council for latitudes from 48.6° to 66.6°. When twilight signs disappear or produce a change of more than ten minutes from an adjacent day, the method uses a local annual average of the fraction of the night from sunset to Isha and eases transitions in five-minute steps. AzanAir derives its default night fractions from the angles alone.",
+      "tr": "Merkez, Dünya İslam Birliği Fıkıh Konseyinin de katıldığı komisyonun 2009 yılında 48,6° ile 66,6° arasındaki enlemler için aldığı kararı aktarıyor. Alacakaranlık belirtileri kaybolduğunda veya vakitler bir önceki ya da sonraki güne göre on dakikadan fazla değiştiğinde, gün batımından yatsıya kadar geçen sürenin gece uzunluğuna oranının yerel yıllık ortalaması kullanılıyor. Geçişler beşer dakikalık adımlarla yumuşatılıyor. AzanAir’de ise varsayılan oranları yalnızca açılar belirliyor."
+    },
+    {
+      "title": "قرارات المجمع الفقهي الإسلامي بمكة المكرمة – الدورة التاسعة، القرار السادس",
+      "by": "المجمع الفقهي الإسلامي برابطة العالم الإسلامي",
+      "year": "1986",
+      "url": "https://d1.islamhouse.com/data/ar/ih_books/single_010/ar_qrarat_elmogama3_alfiqhy.pdf#page=217",
+      "kind": "institution",
+      "en": "Section II of the resolution allows a two-minute margin, earlier for Fajr and sunrise and later for Dhuhr, Asr, Maghrib and Isha. AzanAir’s MWL profile uses the two twilight angles without those margins.",
+      "tr": "Kararın ikinci maddesine göre ihtiyat payı uygulanırken fecr ve gün doğumu iki dakika erkene, öğle, ikindi, akşam ve yatsı iki dakika ileriye alınır. AzanAir’ın MWL profili iki alacakaranlık açısını bu payları eklemeden kullanıyor."
+    }
+  ],
+  "en": "On short nights, AzanAir by default limits the interval before sunrise for Fajr to 18/60 of the night and the interval after sunset for Isha to 17/60. For a five-hour night, those limits are 90 and 85 minutes respectively. A local timetable using the committee’s annual averages can therefore differ even when it uses the same twilight angles on longer nights.",
+  "tr": "AzanAir varsayılan ayarlarda kısa gecelerde fecr ile gün doğumu arasındaki süreyi gecenin 18/60’ı, gün batımı ile yatsı arasındaki süreyi ise gecenin 17/60’ı ile sınırlar. Beş saatlik bir gecede bu sınırlar sırasıyla 90 ve 85 dakikadır. Komisyonun önerdiği yıllık ortalamaları kullanan yerel bir takvim, uzun gecelerde aynı açıları esas alsa bile kısa gecelerde farklı vakitler verebilir.",
+  "origin": {
+    "authority": {
+      "en": "In Mecca in 1986, the Muslim World League’s Islamic Fiqh Council adopted the two angles in its sixth resolution of the ninth session, after consulting a panel of astronomers.",
+      "tr": "Dünya İslam Birliği Fıkıh Konseyi, astronomlardan oluşan bir heyete danışarak iki açıyı 1986’da Mekke’de düzenlenen dokuzuncu oturumun altıncı kararıyla kabul etti.",
+      "refs": [
+        3
+      ]
+    },
+    "rationale": {
+      "en": "To reduce disagreements between calculations, the council associated 18° in the east with the first white light spreading across the horizon and 17° in the west with the disappearance of red twilight.",
+      "tr": "Konsey, hesap yöntemleri arasındaki uyuşmazlığı azaltmak için doğuda ufkun 18° altını ilk beyaz ışığın yatay biçimde yayılmasıyla, batıda 17° altını ise akşam kızıllığının kaybolmasıyla eşleştirdi.",
+      "refs": [
+        3
+      ]
+    },
+    "scope": {
+      "en": "The resolution addressed high latitudes. The angles can be calculated elsewhere wherever the Sun reaches them. Where twilight persists, the council’s estimation rules and AzanAir’s default fractions can give different times.",
+      "tr": "Karar yüksek enlemler için alındı. Güneş’in bu açılara ulaştığı başka yerlerde de aynı hesap yapılabilir. Alacakaranlığın gece boyu sürdüğü yerlerde konseyin takdir kuralları ile AzanAir’ın varsayılan oranları farklı vakitler verebilir.",
+      "refs": [
+        2,
+        3
+      ]
+    }
+  }
+}

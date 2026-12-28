@@ -1,0 +1,8 @@
+method,source_type,preview,start,end,locations,location_days,event,compared,exact,within_1,within_2,early,late,mean_abs_minutes,max_abs_minutes
+dubai,public,false,2026-02-18,2026-03-19,1,30,Fajr,30,20,30,30,0,10,0.333,1
+dubai,public,false,2026-02-18,2026-03-19,1,30,Sunrise,30,18,30,30,0,12,0.400,1
+dubai,public,false,2026-02-18,2026-03-19,1,30,Dhuhr,30,22,30,30,0,8,0.267,1
+dubai,public,false,2026-02-18,2026-03-19,1,30,Asr,30,2,30,30,28,0,0.933,1
+dubai,public,false,2026-02-18,2026-03-19,1,30,Maghrib,30,20,30,30,10,0,0.333,1
+dubai,public,false,2026-02-18,2026-03-19,1,30,Isha,30,30,30,30,0,0,0.000,0
+dubai,public,false,2026-02-18,2026-03-19,1,30,Total,180,112,180,180,38,30,0.378,1

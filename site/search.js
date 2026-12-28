@@ -66,10 +66,16 @@ const docsIndex = [
     "Explore the historical 13-city Diyanet comparison."
   ],
   [
+    "research.html",
+    "Prayer time research",
+    "Namaz vakti araştırmaları",
+    "Per-prayer agreement across 22 methods and Diyanet coverage by country and continent."
+  ],
+  [
     "accuracy.html",
-    "Diyanet calendar comparison by continent",
-    "Kıtalara göre Diyanet takvimiyle uyum",
-    "Compare 750 places across 204 country and territory codes using the experimental seasonal policy. Explore exact matches and one-minute differences."
+    "Calendar comparisons for 22 methods",
+    "22 yöntemin takvim karşılaştırması",
+    "Compare individual prayer times with published samples, including the 750-place Diyanet study."
   ],
   [
     "status.html",
@@ -81,133 +87,271 @@ const docsIndex = [
     "methods/mwl.html",
     "Muslim World League",
     "Dünya İslam Birliği",
-    "mwl prayer times, Fajr and Isha settings and a worked example."
+    "Muslim World League prayer times, research sources and the history and geographic scope of the calculation method."
   ],
   [
     "methods/isna.html",
     "Islamic Society of North America",
     "Kuzey Amerika İslam Topluluğu",
-    "isna prayer times, Fajr and Isha settings and a worked example."
+    "Islamic Society of North America prayer times, research sources and the history and geographic scope of the calculation method."
   ],
   [
     "methods/egypt.html",
     "Egypt",
     "Mısır",
-    "egypt prayer times, Fajr and Isha settings and a worked example."
+    "Egypt prayer times, research sources and the history and geographic scope of the calculation method."
   ],
   [
     "methods/umm-al-qura.html",
     "Umm al-Qura",
     "Ümmü’l-Kurâ",
-    "umm-al-qura prayer times, Fajr and Isha settings and a worked example."
+    "Umm al-Qura prayer times, research sources and the history and geographic scope of the calculation method."
   ],
   [
     "methods/karachi.html",
     "Karachi",
     "Karaçi",
-    "karachi prayer times, Fajr and Isha settings and a worked example."
+    "Karachi prayer times, research sources and the history and geographic scope of the calculation method."
   ],
   [
     "methods/tehran.html",
     "Tehran",
     "Tahran",
-    "tehran prayer times, Fajr and Isha settings and a worked example."
+    "Tehran prayer times, research sources and the history and geographic scope of the calculation method."
   ],
   [
     "methods/gulf.html",
     "Gulf",
     "Körfez",
-    "gulf prayer times, Fajr and Isha settings and a worked example."
+    "Gulf prayer times, research sources and the history and geographic scope of the calculation method."
   ],
   [
     "methods/kuwait.html",
     "Kuwait",
     "Kuveyt",
-    "kuwait prayer times, Fajr and Isha settings and a worked example."
+    "Kuwait prayer times, research sources and the history and geographic scope of the calculation method."
   ],
   [
     "methods/qatar.html",
     "Qatar",
     "Katar",
-    "qatar prayer times, Fajr and Isha settings and a worked example."
+    "Qatar prayer times, research sources and the history and geographic scope of the calculation method."
   ],
   [
     "methods/singapore.html",
     "Singapore",
     "Singapur",
-    "singapore prayer times, Fajr and Isha settings and a worked example."
+    "Singapore prayer times, research sources and the history and geographic scope of the calculation method."
   ],
   [
     "methods/france.html",
     "France",
     "Fransa",
-    "france prayer times, Fajr and Isha settings and a worked example."
+    "France prayer times, research sources and the history and geographic scope of the calculation method."
   ],
   [
     "methods/russia.html",
     "Russia",
     "Rusya",
-    "russia prayer times, Fajr and Isha settings and a worked example."
+    "Russia prayer times, research sources and the history and geographic scope of the calculation method."
   ],
   [
     "methods/moonsighting.html",
     "Moonsighting Committee",
     "Moonsighting Committee",
-    "moonsighting prayer times, Fajr and Isha settings and a worked example."
+    "Moonsighting Committee prayer times, research sources and the history and geographic scope of the calculation method."
   ],
   [
     "methods/dubai.html",
     "Dubai",
     "Dubai",
-    "dubai prayer times, Fajr and Isha settings and a worked example."
+    "Dubai prayer times, research sources and the history and geographic scope of the calculation method."
   ],
   [
     "methods/jakim.html",
     "JAKIM Malaysia",
     "Malezya",
-    "jakim prayer times, Fajr and Isha settings and a worked example."
+    "JAKIM Malaysia prayer times, research sources and the history and geographic scope of the calculation method."
   ],
   [
     "methods/tunisia.html",
     "Tunisia",
     "Tunus",
-    "tunisia prayer times, Fajr and Isha settings and a worked example."
+    "Tunisia prayer times, research sources and the history and geographic scope of the calculation method."
   ],
   [
     "methods/algeria.html",
     "Algeria",
     "Cezayir",
-    "algeria prayer times, Fajr and Isha settings and a worked example."
+    "Algeria prayer times, research sources and the history and geographic scope of the calculation method."
   ],
   [
     "methods/kemenag.html",
     "Kemenag Indonesia",
     "Endonezya",
-    "kemenag prayer times, Fajr and Isha settings and a worked example."
+    "Kemenag Indonesia prayer times, research sources and the history and geographic scope of the calculation method."
   ],
   [
     "methods/morocco.html",
     "Morocco",
     "Fas",
-    "morocco prayer times, Fajr and Isha settings and a worked example."
+    "Morocco prayer times, research sources and the history and geographic scope of the calculation method."
   ],
   [
     "methods/portugal.html",
     "Portugal",
     "Portekiz",
-    "portugal prayer times, Fajr and Isha settings and a worked example."
+    "Portugal prayer times, research sources and the history and geographic scope of the calculation method."
   ],
   [
     "methods/jordan.html",
     "Jordan",
     "Ürdün",
-    "jordan prayer times, Fajr and Isha settings and a worked example."
+    "Jordan prayer times, research sources and the history and geographic scope of the calculation method."
+  ],
+  [
+    "methods/index.html#study",
+    "Shared solar geometry",
+    "Ortak Güneş geometrisi",
+    "research protocol yöntem kaynaklar"
+  ],
+  [
+    "diyanet/index.html#study",
+    "Experimental Diyanet · Technical study",
+    "Deneysel Diyanet · Teknik inceleme",
+    "paper bibliography references makale kaynakça araştırma atıf"
+  ],
+  [
+    "methods/mwl.html#study",
+    "Muslim World League · Technical study",
+    "Dünya İslam Birliği · Teknik inceleme",
+    "paper bibliography references makale kaynakça araştırma atıf"
+  ],
+  [
+    "methods/isna.html#study",
+    "Islamic Society of North America · Technical study",
+    "Kuzey Amerika İslam Topluluğu · Teknik inceleme",
+    "paper bibliography references makale kaynakça araştırma atıf"
+  ],
+  [
+    "methods/egypt.html#study",
+    "Egypt · Technical study",
+    "Mısır · Teknik inceleme",
+    "paper bibliography references makale kaynakça araştırma atıf"
+  ],
+  [
+    "methods/umm-al-qura.html#study",
+    "Umm al-Qura · Technical study",
+    "Ümmü’l-Kurâ · Teknik inceleme",
+    "paper bibliography references makale kaynakça araştırma atıf"
+  ],
+  [
+    "methods/karachi.html#study",
+    "Karachi · Technical study",
+    "Karaçi · Teknik inceleme",
+    "paper bibliography references makale kaynakça araştırma atıf"
+  ],
+  [
+    "methods/tehran.html#study",
+    "Tehran · Technical study",
+    "Tahran · Teknik inceleme",
+    "paper bibliography references makale kaynakça araştırma atıf"
+  ],
+  [
+    "methods/gulf.html#study",
+    "Gulf · Technical study",
+    "Körfez · Teknik inceleme",
+    "paper bibliography references makale kaynakça araştırma atıf"
+  ],
+  [
+    "methods/kuwait.html#study",
+    "Kuwait · Technical study",
+    "Kuveyt · Teknik inceleme",
+    "paper bibliography references makale kaynakça araştırma atıf"
+  ],
+  [
+    "methods/qatar.html#study",
+    "Qatar · Technical study",
+    "Katar · Teknik inceleme",
+    "paper bibliography references makale kaynakça araştırma atıf"
+  ],
+  [
+    "methods/singapore.html#study",
+    "Singapore · Technical study",
+    "Singapur · Teknik inceleme",
+    "paper bibliography references makale kaynakça araştırma atıf"
+  ],
+  [
+    "methods/france.html#study",
+    "France · Technical study",
+    "Fransa · Teknik inceleme",
+    "paper bibliography references makale kaynakça araştırma atıf"
+  ],
+  [
+    "methods/russia.html#study",
+    "Russia · Technical study",
+    "Rusya · Teknik inceleme",
+    "paper bibliography references makale kaynakça araştırma atıf"
+  ],
+  [
+    "methods/moonsighting.html#study",
+    "Moonsighting Committee · Technical study",
+    "Moonsighting Committee · Teknik inceleme",
+    "paper bibliography references makale kaynakça araştırma atıf"
+  ],
+  [
+    "methods/dubai.html#study",
+    "Dubai · Technical study",
+    "Dubai · Teknik inceleme",
+    "paper bibliography references makale kaynakça araştırma atıf"
+  ],
+  [
+    "methods/jakim.html#study",
+    "JAKIM Malaysia · Technical study",
+    "Malezya · Teknik inceleme",
+    "paper bibliography references makale kaynakça araştırma atıf"
+  ],
+  [
+    "methods/tunisia.html#study",
+    "Tunisia · Technical study",
+    "Tunus · Teknik inceleme",
+    "paper bibliography references makale kaynakça araştırma atıf"
+  ],
+  [
+    "methods/algeria.html#study",
+    "Algeria · Technical study",
+    "Cezayir · Teknik inceleme",
+    "paper bibliography references makale kaynakça araştırma atıf"
+  ],
+  [
+    "methods/kemenag.html#study",
+    "Kemenag Indonesia · Technical study",
+    "Endonezya · Teknik inceleme",
+    "paper bibliography references makale kaynakça araştırma atıf"
+  ],
+  [
+    "methods/morocco.html#study",
+    "Morocco · Technical study",
+    "Fas · Teknik inceleme",
+    "paper bibliography references makale kaynakça araştırma atıf"
+  ],
+  [
+    "methods/portugal.html#study",
+    "Portugal · Technical study",
+    "Portekiz · Teknik inceleme",
+    "paper bibliography references makale kaynakça araştırma atıf"
+  ],
+  [
+    "methods/jordan.html#study",
+    "Jordan · Technical study",
+    "Ürdün · Teknik inceleme",
+    "paper bibliography references makale kaynakça araştırma atıf"
   ],
   [
     "libraries.html#prayer-times",
     "Prayer Times API",
     "Prayer Times API",
-    "calculatePrayerEvents calculatePrayerTimes calculateOvernightEvents calculateCheckedOvernightEvents isRamadanNight isMethod createCatalogCalculator calculateDiyanetEstimate explainPrayerEvents"
+    "calculateJakimZoneEvents calculatePrayerEvents calculatePrayerTimes calculateOvernightEvents calculateCheckedOvernightEvents isRamadanNight isMethod createCatalogCalculator calculateDiyanetEstimate explainPrayerEvents"
   ],
   [
     "libraries.html#location-catalog",

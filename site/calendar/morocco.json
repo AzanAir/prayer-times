@@ -1,0 +1,150 @@
+{
+  "locations": 15,
+  "days": 1380,
+  "start": "2026-10-01",
+  "end": "2026-12-31",
+  "points": [
+    [
+      "5P88B",
+      "سطات · Morocco",
+      32.998259,
+      -7.623671,
+      "Africa/Casablanca"
+    ],
+    [
+      "9QC9C",
+      "الدار البيضاء · Morocco",
+      33.590627,
+      -7.603352,
+      "Africa/Casablanca"
+    ],
+    [
+      "ARHAC",
+      "أكادير · Morocco",
+      30.42018,
+      -9.59815,
+      "Africa/Casablanca"
+    ],
+    [
+      "BLT56",
+      "فاس · Morocco",
+      34.05838,
+      -4.97604,
+      "Africa/Casablanca"
+    ],
+    [
+      "F6MV7",
+      "بني ملال · Morocco",
+      32.33725,
+      -6.34983,
+      "Africa/Casablanca"
+    ],
+    [
+      "FGXVG",
+      "وجدة · Morocco",
+      34.689455,
+      -1.911855,
+      "Africa/Casablanca"
+    ],
+    [
+      "FJV9Y",
+      "مراكش · Morocco",
+      31.63416,
+      -7.99994,
+      "Africa/Casablanca"
+    ],
+    [
+      "GCXB9",
+      "الرباط · Morocco",
+      33.970785,
+      -6.842736,
+      "Africa/Casablanca"
+    ],
+    [
+      "HD6VH",
+      "المحمدية · Morocco",
+      33.68607,
+      -7.38298,
+      "Africa/Casablanca"
+    ],
+    [
+      "J59XG",
+      "طنجة · Morocco",
+      35.75894,
+      -5.829375,
+      "Africa/Casablanca"
+    ],
+    [
+      "JDRFN",
+      "آسفي · Morocco",
+      32.29939,
+      -9.23718,
+      "Africa/Casablanca"
+    ],
+    [
+      "JPJKX",
+      "خريبكة · Morocco",
+      32.88108,
+      -6.9063,
+      "Africa/Casablanca"
+    ],
+    [
+      "SLED5",
+      "تطوان · Morocco",
+      35.57845,
+      -5.36837,
+      "Africa/Casablanca"
+    ],
+    [
+      "YGSDP",
+      "مكناس · Morocco",
+      33.89352,
+      -5.54727,
+      "Africa/Casablanca"
+    ],
+    [
+      "ZELAG",
+      "القنيطرة · Morocco",
+      34.26101,
+      -6.5802,
+      "Africa/Casablanca"
+    ]
+  ],
+  "hist": [
+    {
+      "0": 766,
+      "1": 614
+    },
+    {
+      "0": 26,
+      "1": 329,
+      "2": 348,
+      "3": 403,
+      "4": 201,
+      "5": 67,
+      "6": 6
+    },
+    {
+      "0": 1272,
+      "1": 12,
+      "-1": 96
+    },
+    {
+      "0": 1003,
+      "-1": 377
+    },
+    {
+      "0": 411,
+      "1": 324,
+      "2": 13,
+      "-1": 412,
+      "-2": 192,
+      "-3": 28
+    },
+    {
+      "0": 1255,
+      "1": 20,
+      "-1": 105
+    }
+  ]
+}

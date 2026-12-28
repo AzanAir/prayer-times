@@ -1,0 +1,31 @@
+{
+  "ephem": "4.2.1",
+  "zawalVsLibrary": {
+    "observed": 365,
+    "exact": 300,
+    "within": 365,
+    "differences": {
+      "0": 300,
+      "1": 65
+    }
+  },
+  "zawalVsTransit": {
+    "observed": 365,
+    "exact": 305,
+    "within": 365,
+    "differences": {
+      "0": 305,
+      "1": 60
+    }
+  },
+  "libraryMinusTransit": {
+    "observed": 365,
+    "exact": 358,
+    "within": 365,
+    "differences": {
+      "-1": 1,
+      "0": 358,
+      "1": 6
+    }
+  }
+}

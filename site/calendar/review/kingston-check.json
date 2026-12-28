@@ -1,0 +1,40 @@
+{
+  "years": [
+    {
+      "year": 2024,
+      "days": 366,
+      "maxJpl": 59.006,
+      "maxPy": 58.98,
+      "maxDifference": 0.087
+    },
+    {
+      "year": 2025,
+      "days": 365,
+      "maxJpl": 59.613,
+      "maxPy": 59.641,
+      "maxDifference": 0.118
+    },
+    {
+      "year": 2026,
+      "days": 365,
+      "maxJpl": 58.774,
+      "maxPy": 58.668,
+      "maxDifference": 0.138,
+      "ceiling": 303
+    }
+  ],
+  "edge": [
+    {
+      "date": "2026-09-18",
+      "engine": 61.749,
+      "jpl": 59.856,
+      "py": 59.767
+    },
+    {
+      "date": "2026-09-29",
+      "engine": 60.803,
+      "jpl": 59.92,
+      "py": 59.829
+    }
+  ]
+}

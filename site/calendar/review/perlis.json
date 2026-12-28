@@ -1,0 +1,171 @@
+{
+  "west": {
+    "latitude": 6.422777777777778,
+    "longitude": 100.12083333333332
+  },
+  "east": {
+    "latitude": 6.53059,
+    "longitude": 100.37136
+  },
+  "results": [
+    {
+      "year": 2025,
+      "single": [
+        332,
+        364,
+        364,
+        365
+      ],
+      "pair": [
+        16,
+        341,
+        365,
+        365
+      ],
+      "fixed": [
+        15,
+        347,
+        365,
+        365
+      ],
+      "jpl": [
+        19,
+        339,
+        365,
+        365
+      ],
+      "pyephem": [
+        19,
+        339,
+        365,
+        365
+      ],
+      "lostExact": 323,
+      "lost": 23,
+      "gained": 0,
+      "changed": 341,
+      "maxSeconds": 0.175,
+      "misses": [
+        {
+          "date": "2025-03-21",
+          "single": 3,
+          "pair": 2,
+          "jpl": 2,
+          "pyephem": 2
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "single": [
+        314,
+        365,
+        365,
+        365
+      ],
+      "pair": [
+        24,
+        335,
+        365,
+        365
+      ],
+      "fixed": [
+        26,
+        340,
+        365,
+        365
+      ],
+      "jpl": [
+        24,
+        335,
+        365,
+        365
+      ],
+      "pyephem": [
+        25,
+        335,
+        365,
+        365
+      ],
+      "lostExact": 308,
+      "lost": 30,
+      "gained": 0,
+      "changed": 343,
+      "maxSeconds": 0.204,
+      "misses": []
+    },
+    {
+      "year": 2027,
+      "single": [
+        15,
+        361,
+        365,
+        365
+      ],
+      "pair": [
+        330,
+        365,
+        365,
+        365
+      ],
+      "fixed": [
+        346,
+        365,
+        365,
+        365
+      ],
+      "jpl": [
+        332,
+        365,
+        365,
+        365
+      ],
+      "pyephem": [
+        331,
+        365,
+        365,
+        365
+      ],
+      "lostExact": 6,
+      "lost": 0,
+      "gained": 4,
+      "changed": 350,
+      "maxSeconds": 0.222,
+      "misses": [
+        {
+          "date": "2027-03-20",
+          "single": 2,
+          "pair": 1,
+          "jpl": 1,
+          "pyephem": 1
+        },
+        {
+          "date": "2027-04-08",
+          "single": 2,
+          "pair": 0,
+          "jpl": 0,
+          "pyephem": 0
+        },
+        {
+          "date": "2027-08-18",
+          "single": 2,
+          "pair": 0,
+          "jpl": 0,
+          "pyephem": 0
+        },
+        {
+          "date": "2027-09-16",
+          "single": 2,
+          "pair": 0,
+          "jpl": 0,
+          "pyephem": 0
+        }
+      ]
+    }
+  ],
+  "hulu": {
+    "date": "2027-03-03",
+    "jplSeconds": 61.12,
+    "pyephemSeconds": 61.24
+  }
+}
