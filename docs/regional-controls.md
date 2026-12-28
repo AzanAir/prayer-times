@@ -330,7 +330,15 @@ We compared [all nine 2027 district calendars](https://www.muftiselangor.gov.my/
 
 The [Selangor ruling](https://www.muftiselangor.gov.my/fatwa/pandangan-hukum-syarak-penilaian-semula-nilai-altitud-matahari-di-bawah-ufuk-bagi-penentuan-awal-waktu-solat-subuh-di-negeri-selangor/) specifies 18°. The [astronomy FAQ, PDF page 17, questions 24–25](https://www.muftiselangor.gov.my/wp-content/uploads/2024/07/FULL-soalan-falak-240624-1.pdf#page=17) describes the older three zones, upward rounding and a permitted two-minute precaution. Adding that precaution uniformly to the district estimates would lose every dawn match. We retained upward rounding alone.
 
-With the same vertices, PyEphem agreed with the trial within one minute for all 3,285 dawns, including 3,202 exact minutes. It reproduced the same two-minute discrepancies on March 3 in Hulu Selangor, October 20 and November 18 in Klang, and January 30 and December 17 in Kuala Langat. The independent computation verifies the crossing at the chosen points. It does not identify the authority’s points.
+With the same vertices, PyEphem agreed with the trial within one minute for all 3,285 dawns, including 3,202 exact minutes. With fractional seconds retained, PyEphem reproduces all five library misses and adds 20 others. Dropping fractional seconds first leaves five misses but moves one in Klang from November 18 to January 7. The independent computation verifies the crossing at the chosen points. It does not identify the authority’s points.
+
+### Whole seconds and fractional seconds in Selangor
+
+We solved the unrefracted −18° crossing at each of the two district points and retained the later instant. Rounding up directly gives 3,265/3,285 within one minute for DE421 and 3,260/3,285 for PyEphem. Dropping fractional seconds before rounding up gives both 3,280/3,285. The library has the same total. In Klang on 7 January the independent crossings are 61.020 and 61.161 seconds after print. On 18 November the gaps are 60.770 and 60.917 seconds. The subsecond differences explain the change of date at the rounding boundary. They do not measure observational precision.
+
+In Hulu Selangor (SGR01), keeping fractions gives 361 and 360 matches respectively. Four dates exceed a minute in both engines. On 28 March they straddle the threshold by fractions of a second. If a whole-minute estimate must never precede either computed crossing at these points, at most 360 days could match, short of the required 362. The point selection is experimental. This conditional limit does not identify the official calculation. No settings changed.
+
+After extracting the nine calendars with `research/selangor-pdf.py`, run `python3 research/selangor-minute.py EXTRACTS DE421_PATH` and `node research/selangor-minute.mjs EXTRACTS`. The two independent calculations use the same source calendars and do not increase the sample.
 
 ### Checking all mapped district vertices
 

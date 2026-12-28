@@ -499,3 +499,24 @@ test("Longitude grid keeps prior one-minute matches separate from exact ones",()
   }
  }
 });
+
+test("Selangor whole-second agreements change dates in Klang even when totals agree",()=>{
+ const rows=read("selangor-minute");
+ assert.equal(new Set(rows.map(r=>r.area)).size,9);
+ const sum=k=>rows.reduce((n,r)=>n+r[k],0);
+ assert.deepEqual(["n","library","wholeJpl","wholeEphem","jpl","ephem","both","split","loss","exactLoss"].map(sum),
+  [3285,3280,3280,3280,3265,3260,20,5,20,63]);
+ assert.deepEqual(rows.flatMap(r=>r.swaps.map(s=>[r.area,s.date,s.library,s.jpl,s.ephem])),
+  [["klang","2027-01-07",1,2,2],["klang","2027-11-18",2,1,1]]);
+ for(const r of rows){
+  assert.equal(r.n,365);
+  assert.equal(r.n-r.protected,r.misses.length);
+  assert.equal(r.both,r.misses.filter(m=>Math.min(m.jplSeconds,m.ephemSeconds)>60).length);
+  assert.equal(r.library,r.wholeJpl);
+  assert.equal(r.wholeJpl,r.wholeEphem);
+ }
+ const h=rows.find(r=>r.area==="hulu-selangor");
+ assert.deepEqual([h.library,h.jpl,h.ephem,h.protected],[364,361,360,360]);
+ const edge=h.misses.find(r=>r.date==="2027-03-28");
+ assert.ok(edge.jplSeconds<60&&edge.ephemSeconds>60);
+});
