@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { classify } from "../research/build-country-groups.mjs";
 import examples from "../research/calculator-cities.json" with { type: "json" };
 import { countryIshaAngle } from "../dist/country.js";
@@ -11,6 +11,8 @@ test("full catalog, generated angles, examples and ID lookup agree", {
   skip: !process.env.AZANAIR_CATALOG_URL && !existsSync(catalog) && "Run with the sibling location-catalog checkout",
 }, async () => {
   const { locations, createCountryLookup } = await import(catalog);
+  const regression = JSON.parse(readFileSync(new URL("../site/calendar/review/algeria-regression.json",import.meta.url)));
+  assert.deepEqual(regression.sites,locations.filter(p=>p.countryCode==="DZ").map(p=>p.id));
   const groups = classify(locations);
   assert.equal(groups.size, 87);
   for (const [code, maximum] of groups)
