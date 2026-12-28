@@ -100,7 +100,8 @@ const malaysiaSummary=["WLY01","WLY02","SGR01","SGR02","SGR03"].map(id=>{
 const us=read("review/isna-us");
 const cross=read("review/isna-crossings");
 const office=read("review/mwl-office");
-const catalogNames=new Map(JSON.parse(readFileSync(new URL("../../location-catalog/locations.json",import.meta.url))).map(p=>[p.id,p.city]));
+// Pin the 1.4.1 labels for this study so the site builds without a sibling checkout.
+const catalogNames=new Map(Object.entries(JSON.parse(readFileSync(new URL("./noon-labels.json",import.meta.url)))));
 const noon=read("review/noon-control").filter(r=>r.intervals.some(i=>i[2])).map(r=>{
  const intervals=r.intervals.filter(i=>i[2]);
  const days=Object.entries(r.residuals).reduce((n,[v,count])=>n+(Math.abs(v)>=55?count:0),0);
