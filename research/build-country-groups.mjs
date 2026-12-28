@@ -74,8 +74,9 @@ export function worldIshaAngle(countryCode: string, timezone: string): 16 | 17 {
   const examples = cities.map(city => {
     const row = byId.get(city.id);
     if (!row || row.timezone !== city.timezone) throw Error("Missing catalog example");
-    const countryCode = codeFor(row);
-    if (!countryCode) throw Error("Missing country group");
+    // Examples also cover world-only profiles outside the regional subset.
+    const countryCode = row.countryCode;
+    if (!world.has(countryCode)) throw Error("Missing country group");
     return { ...city, countryCode };
   });
   writeFileSync(new URL("../src/country.ts", import.meta.url), output);
