@@ -43,12 +43,12 @@ test("full catalog, generated angles, examples and ID lookup agree", {
       for (const location of [id, point])
         assert.throws(()=>calculate(location,input), /unsupported_profile/);
       assert.throws(()=>calculatePrayerEvents({...row,...input}), /unsupported_profile/);
-    } else if (id === "7AA3E" || row.countryCode === "MY") {
-      // Tunis and Malaysian examples are outside the regional Diyanet profile.
+    } else if (id === "7AA3E" || ["MY","MA"].includes(row.countryCode)) {
+      // Tunis, Moroccan and Malaysian examples are outside the regional Diyanet profile.
       for (const location of [id, point])
         assert.throws(() => calculate(location, input), /unsupported_profile/);
       assert.throws(() => calculatePrayerEvents({ ...row, ...input }), /unsupported_profile/);
-      profiles.push(row.countryCode === "MY" ? {date:input.date,method:"jakim"} : { date: input.date, method: "tunisia", regionalProfile: "tunis" });
+      profiles.push(row.countryCode === "MA" ? {date:input.date,method:"morocco"} : row.countryCode === "MY" ? {date:input.date,method:"jakim"} : { date: input.date, method: "tunisia", regionalProfile: "tunis" });
     } else if (row.latitude < -48) {
       assert.throws(() => calculate(id, input), /unsupported_profile/);
       profiles.push({ ...profiles[0], diyanetSouthernTwilight: "last-dawn" });

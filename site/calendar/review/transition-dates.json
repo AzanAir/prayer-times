@@ -1,0 +1,1386 @@
+[
+  {
+    "year": 2025,
+    "changed": 2299,
+    "sites": 22,
+    "events": [
+      2298,
+      1968
+    ],
+    "previous": [
+      7,
+      0
+    ],
+    "next": [
+      0,
+      0
+    ],
+    "changedDate": [
+      7,
+      0
+    ],
+    "rows": [
+      {
+        "id": "7JHLD",
+        "date": "2025-07-14",
+        "reduction": 122,
+        "interval": 164,
+        "crossing": true,
+        "differenceSeconds": 0.081,
+        "crossingDates": [
+          -1,
+          -1
+        ],
+        "offsetSeconds": [
+          335.86,
+          335.779
+        ],
+        "within60": false
+      },
+      {
+        "id": "DTT5D",
+        "date": "2025-07-12",
+        "reduction": 124,
+        "interval": 162,
+        "crossing": true,
+        "differenceSeconds": 0.084,
+        "crossingDates": [
+          -1,
+          -1
+        ],
+        "offsetSeconds": [
+          172.822,
+          172.738
+        ],
+        "within60": false
+      },
+      {
+        "id": "KQRGQ",
+        "date": "2025-08-10",
+        "reduction": 136,
+        "interval": 164,
+        "crossing": false
+      },
+      {
+        "id": "PF5R7",
+        "date": "2025-09-01",
+        "reduction": 138,
+        "interval": 203,
+        "crossing": true,
+        "differenceSeconds": 0.202,
+        "crossingDates": [
+          -1,
+          -1
+        ],
+        "offsetSeconds": [
+          240.575,
+          240.373
+        ],
+        "within60": false
+      },
+      {
+        "id": "V97VM",
+        "date": "2025-08-06",
+        "reduction": 139,
+        "interval": 159,
+        "crossing": false
+      },
+      {
+        "id": "VU59X",
+        "date": "2025-08-06",
+        "reduction": 136,
+        "interval": 161,
+        "crossing": false
+      },
+      {
+        "id": "YUNYU",
+        "date": "2025-07-15",
+        "reduction": 124,
+        "interval": 163,
+        "crossing": true,
+        "differenceSeconds": 0.073,
+        "crossingDates": [
+          -1,
+          -1
+        ],
+        "offsetSeconds": [
+          239.2,
+          239.126
+        ],
+        "within60": false
+      }
+    ],
+    "absent": 3,
+    "within60": 0
+  },
+  {
+    "year": 2026,
+    "changed": 3018,
+    "sites": 26,
+    "events": [
+      3018,
+      2739
+    ],
+    "previous": [
+      4,
+      0
+    ],
+    "next": [
+      0,
+      0
+    ],
+    "changedDate": [
+      4,
+      0
+    ],
+    "rows": [
+      {
+        "id": "53VZL",
+        "date": "2026-08-10",
+        "reduction": 138,
+        "interval": 171,
+        "crossing": true,
+        "differenceSeconds": 1.039,
+        "crossingDates": [
+          -1,
+          -1
+        ],
+        "offsetSeconds": [
+          536.373,
+          535.335
+        ],
+        "within60": false
+      },
+      {
+        "id": "DUFFT",
+        "date": "2026-08-08",
+        "reduction": 127,
+        "interval": 176,
+        "crossing": true,
+        "differenceSeconds": 0.187,
+        "crossingDates": [
+          -1,
+          -1
+        ],
+        "offsetSeconds": [
+          213.288,
+          213.101
+        ],
+        "within60": false
+      },
+      {
+        "id": "PF5R7",
+        "date": "2026-09-01",
+        "reduction": 143,
+        "interval": 192,
+        "crossing": true,
+        "differenceSeconds": 0.428,
+        "crossingDates": [
+          -1,
+          -1
+        ],
+        "offsetSeconds": [
+          372.511,
+          372.083
+        ],
+        "within60": false
+      },
+      {
+        "id": "YUNYU",
+        "date": "2026-07-15",
+        "reduction": 128,
+        "interval": 156,
+        "crossing": false
+      }
+    ],
+    "absent": 1,
+    "within60": 0
+  },
+  {
+    "year": 2027,
+    "changed": 3108,
+    "sites": 26,
+    "events": [
+      3106,
+      2798
+    ],
+    "previous": [
+      7,
+      0
+    ],
+    "next": [
+      0,
+      0
+    ],
+    "changedDate": [
+      7,
+      0
+    ],
+    "rows": [
+      {
+        "id": "7JHLD",
+        "date": "2027-07-14",
+        "reduction": 133,
+        "interval": 157,
+        "crossing": false
+      },
+      {
+        "id": "7JHLD",
+        "date": "2027-07-15",
+        "reduction": 119,
+        "interval": 173,
+        "crossing": true,
+        "differenceSeconds": 0.102,
+        "crossingDates": [
+          -1,
+          -1
+        ],
+        "offsetSeconds": [
+          204.726,
+          204.625
+        ],
+        "within60": false
+      },
+      {
+        "id": "DTT5D",
+        "date": "2027-07-12",
+        "reduction": 138,
+        "interval": 153,
+        "crossing": false
+      },
+      {
+        "id": "DTT5D",
+        "date": "2027-07-13",
+        "reduction": 120,
+        "interval": 172,
+        "crossing": true,
+        "differenceSeconds": 0.107,
+        "crossingDates": [
+          -1,
+          -1
+        ],
+        "offsetSeconds": [
+          142.724,
+          142.617
+        ],
+        "within60": false
+      },
+      {
+        "id": "DUFFT",
+        "date": "2027-08-08",
+        "reduction": 131,
+        "interval": 166,
+        "crossing": true,
+        "differenceSeconds": 0.379,
+        "crossingDates": [
+          -1,
+          -1
+        ],
+        "offsetSeconds": [
+          398.996,
+          398.617
+        ],
+        "within60": false
+      },
+      {
+        "id": "PF5R7",
+        "date": "2027-09-01",
+        "reduction": 157,
+        "interval": 173,
+        "crossing": false
+      },
+      {
+        "id": "TAGT7",
+        "date": "2027-08-08",
+        "reduction": 124,
+        "interval": 171,
+        "crossing": true,
+        "differenceSeconds": 0.209,
+        "crossingDates": [
+          -1,
+          -1
+        ],
+        "offsetSeconds": [
+          200.667,
+          200.458
+        ],
+        "within60": false
+      }
+    ],
+    "absent": 3,
+    "within60": 0
+  },
+  {
+    "year": 2028,
+    "changed": 2300,
+    "sites": 22,
+    "events": [
+      2299,
+      1974
+    ],
+    "previous": [
+      7,
+      0
+    ],
+    "next": [
+      0,
+      0
+    ],
+    "changedDate": [
+      7,
+      0
+    ],
+    "rows": [
+      {
+        "id": "7JHLD",
+        "date": "2028-07-14",
+        "reduction": 119,
+        "interval": 169,
+        "crossing": true,
+        "differenceSeconds": 0.138,
+        "crossingDates": [
+          -1,
+          -1
+        ],
+        "offsetSeconds": [
+          282.026,
+          281.888
+        ],
+        "within60": false
+      },
+      {
+        "id": "93JHL",
+        "date": "2028-08-09",
+        "reduction": 135,
+        "interval": 173,
+        "crossing": true,
+        "differenceSeconds": 0.401,
+        "crossingDates": [
+          -1,
+          -1
+        ],
+        "offsetSeconds": [
+          344.481,
+          344.08
+        ],
+        "within60": false
+      },
+      {
+        "id": "DTT5D",
+        "date": "2028-07-12",
+        "reduction": 122,
+        "interval": 167,
+        "crossing": true,
+        "differenceSeconds": 0.137,
+        "crossingDates": [
+          -1,
+          -1
+        ],
+        "offsetSeconds": [
+          146.039,
+          145.902
+        ],
+        "within60": false
+      },
+      {
+        "id": "PF5R7",
+        "date": "2028-09-01",
+        "reduction": 139,
+        "interval": 215,
+        "crossing": true,
+        "differenceSeconds": 0.264,
+        "crossingDates": [
+          -1,
+          -1
+        ],
+        "offsetSeconds": [
+          155.821,
+          155.557
+        ],
+        "within60": false
+      },
+      {
+        "id": "TAGT7",
+        "date": "2028-08-07",
+        "reduction": 138,
+        "interval": 171,
+        "crossing": false
+      },
+      {
+        "id": "V97VM",
+        "date": "2028-08-06",
+        "reduction": 130,
+        "interval": 173,
+        "crossing": true,
+        "differenceSeconds": 0.266,
+        "crossingDates": [
+          -1,
+          -1
+        ],
+        "offsetSeconds": [
+          212.267,
+          212.001
+        ],
+        "within60": false
+      },
+      {
+        "id": "XY5YT",
+        "date": "2028-08-26",
+        "reduction": 147,
+        "interval": 181,
+        "crossing": false
+      }
+    ],
+    "absent": 2,
+    "within60": 0
+  },
+  {
+    "year": 2029,
+    "changed": 1638,
+    "sites": 17,
+    "events": [
+      1638,
+      1372
+    ],
+    "previous": [
+      6,
+      0
+    ],
+    "next": [
+      0,
+      0
+    ],
+    "changedDate": [
+      6,
+      0
+    ],
+    "rows": [
+      {
+        "id": "4Q28R",
+        "date": "2029-08-17",
+        "reduction": 142,
+        "interval": 166,
+        "crossing": false
+      },
+      {
+        "id": "7JHLD",
+        "date": "2029-07-14",
+        "reduction": 121,
+        "interval": 165,
+        "crossing": true,
+        "differenceSeconds": 0.156,
+        "crossingDates": [
+          -1,
+          -1
+        ],
+        "offsetSeconds": [
+          334.381,
+          334.225
+        ],
+        "within60": false
+      },
+      {
+        "id": "DTT5D",
+        "date": "2029-07-12",
+        "reduction": 123,
+        "interval": 163,
+        "crossing": true,
+        "differenceSeconds": 0.144,
+        "crossingDates": [
+          -1,
+          -1
+        ],
+        "offsetSeconds": [
+          178.81,
+          178.666
+        ],
+        "within60": false
+      },
+      {
+        "id": "PF5R7",
+        "date": "2029-09-01",
+        "reduction": 138,
+        "interval": 204,
+        "crossing": true,
+        "differenceSeconds": 0.272,
+        "crossingDates": [
+          -1,
+          -1
+        ],
+        "offsetSeconds": [
+          252.744,
+          252.472
+        ],
+        "within60": false
+      },
+      {
+        "id": "V97VM",
+        "date": "2029-08-06",
+        "reduction": 136,
+        "interval": 163,
+        "crossing": false
+      },
+      {
+        "id": "VU59X",
+        "date": "2029-08-06",
+        "reduction": 135,
+        "interval": 164,
+        "crossing": false
+      }
+    ],
+    "absent": 3,
+    "within60": 0
+  },
+  {
+    "year": 2030,
+    "changed": 2826,
+    "sites": 25,
+    "events": [
+      2825,
+      2532
+    ],
+    "previous": [
+      5,
+      0
+    ],
+    "next": [
+      0,
+      0
+    ],
+    "changedDate": [
+      5,
+      0
+    ],
+    "rows": [
+      {
+        "id": "53VZL",
+        "date": "2030-08-10",
+        "reduction": 137,
+        "interval": 173,
+        "crossing": true,
+        "differenceSeconds": 0.132,
+        "crossingDates": [
+          -1,
+          -1
+        ],
+        "offsetSeconds": [
+          369.495,
+          369.362
+        ],
+        "within60": false
+      },
+      {
+        "id": "D4N4D",
+        "date": "2030-07-28",
+        "reduction": 135,
+        "interval": 154,
+        "crossing": false
+      },
+      {
+        "id": "DUFFT",
+        "date": "2030-08-08",
+        "reduction": 126,
+        "interval": 177,
+        "crossing": true,
+        "differenceSeconds": 0.123,
+        "crossingDates": [
+          -1,
+          -1
+        ],
+        "offsetSeconds": [
+          193.399,
+          193.276
+        ],
+        "within60": false
+      },
+      {
+        "id": "PF5R7",
+        "date": "2030-09-01",
+        "reduction": 142,
+        "interval": 193,
+        "crossing": true,
+        "differenceSeconds": 0.365,
+        "crossingDates": [
+          -1,
+          -1
+        ],
+        "offsetSeconds": [
+          307.159,
+          306.794
+        ],
+        "within60": false
+      },
+      {
+        "id": "YUNYU",
+        "date": "2030-07-15",
+        "reduction": 127,
+        "interval": 158,
+        "crossing": true,
+        "differenceSeconds": 0.091,
+        "crossingDates": [
+          -1,
+          -1
+        ],
+        "offsetSeconds": [
+          358.023,
+          358.115
+        ],
+        "within60": false
+      }
+    ],
+    "absent": 1,
+    "within60": 0
+  },
+  {
+    "year": 2031,
+    "changed": 3009,
+    "sites": 26,
+    "events": [
+      3006,
+      2673
+    ],
+    "previous": [
+      8,
+      0
+    ],
+    "next": [
+      0,
+      0
+    ],
+    "changedDate": [
+      8,
+      0
+    ],
+    "rows": [
+      {
+        "id": "7JHLD",
+        "date": "2031-07-14",
+        "reduction": 132,
+        "interval": 158,
+        "crossing": false
+      },
+      {
+        "id": "7JHLD",
+        "date": "2031-07-15",
+        "reduction": 118,
+        "interval": 174,
+        "crossing": true,
+        "differenceSeconds": 0.09,
+        "crossingDates": [
+          -1,
+          -1
+        ],
+        "offsetSeconds": [
+          226.426,
+          226.336
+        ],
+        "within60": false
+      },
+      {
+        "id": "DTT5D",
+        "date": "2031-07-12",
+        "reduction": 135,
+        "interval": 156,
+        "crossing": false
+      },
+      {
+        "id": "DTT5D",
+        "date": "2031-07-13",
+        "reduction": 120,
+        "interval": 172,
+        "crossing": true,
+        "differenceSeconds": 0.076,
+        "crossingDates": [
+          -1,
+          -1
+        ],
+        "offsetSeconds": [
+          106.38,
+          106.304
+        ],
+        "within60": false
+      },
+      {
+        "id": "DUFFT",
+        "date": "2031-08-08",
+        "reduction": 131,
+        "interval": 168,
+        "crossing": true,
+        "differenceSeconds": 0.11,
+        "crossingDates": [
+          -1,
+          -1
+        ],
+        "offsetSeconds": [
+          306.822,
+          306.711
+        ],
+        "within60": false
+      },
+      {
+        "id": "PF5R7",
+        "date": "2031-09-01",
+        "reduction": 152,
+        "interval": 178,
+        "crossing": false
+      },
+      {
+        "id": "TAGT7",
+        "date": "2031-08-08",
+        "reduction": 123,
+        "interval": 173,
+        "crossing": true,
+        "differenceSeconds": 0.1,
+        "crossingDates": [
+          -1,
+          -1
+        ],
+        "offsetSeconds": [
+          194.029,
+          193.929
+        ],
+        "within60": false
+      },
+      {
+        "id": "YUNYU",
+        "date": "2031-07-15",
+        "reduction": 141,
+        "interval": 152,
+        "crossing": false
+      }
+    ],
+    "absent": 4,
+    "within60": 0
+  },
+  {
+    "year": 2032,
+    "changed": 2248,
+    "sites": 22,
+    "events": [
+      2246,
+      1901
+    ],
+    "previous": [
+      8,
+      0
+    ],
+    "next": [
+      0,
+      0
+    ],
+    "changedDate": [
+      8,
+      0
+    ],
+    "rows": [
+      {
+        "id": "7JHLD",
+        "date": "2032-07-14",
+        "reduction": 119,
+        "interval": 169,
+        "crossing": true,
+        "differenceSeconds": 0.106,
+        "crossingDates": [
+          -1,
+          -1
+        ],
+        "offsetSeconds": [
+          227.902,
+          227.796
+        ],
+        "within60": false
+      },
+      {
+        "id": "93JHL",
+        "date": "2032-08-09",
+        "reduction": 134,
+        "interval": 174,
+        "crossing": true,
+        "differenceSeconds": 0.277,
+        "crossingDates": [
+          -1,
+          -1
+        ],
+        "offsetSeconds": [
+          269.036,
+          268.758
+        ],
+        "within60": false
+      },
+      {
+        "id": "DTT5D",
+        "date": "2032-07-12",
+        "reduction": 121,
+        "interval": 168,
+        "crossing": true,
+        "differenceSeconds": 0.102,
+        "crossingDates": [
+          -1,
+          -1
+        ],
+        "offsetSeconds": [
+          154.586,
+          154.484
+        ],
+        "within60": false
+      },
+      {
+        "id": "PF5R7",
+        "date": "2032-09-01",
+        "reduction": 125,
+        "interval": 204,
+        "crossing": true,
+        "differenceSeconds": 0.244,
+        "crossingDates": [
+          -1,
+          -1
+        ],
+        "offsetSeconds": [
+          172.581,
+          172.337
+        ],
+        "within60": false
+      },
+      {
+        "id": "TAGT7",
+        "date": "2032-08-07",
+        "reduction": 138,
+        "interval": 172,
+        "crossing": true,
+        "differenceSeconds": 0.431,
+        "crossingDates": [
+          -1,
+          -1
+        ],
+        "offsetSeconds": [
+          361.248,
+          360.817
+        ],
+        "within60": false
+      },
+      {
+        "id": "V97VM",
+        "date": "2032-08-06",
+        "reduction": 130,
+        "interval": 174,
+        "crossing": true,
+        "differenceSeconds": 0.227,
+        "crossingDates": [
+          -1,
+          -1
+        ],
+        "offsetSeconds": [
+          186.747,
+          186.521
+        ],
+        "within60": false
+      },
+      {
+        "id": "XY5YT",
+        "date": "2032-08-26",
+        "reduction": 146,
+        "interval": 183,
+        "crossing": false
+      },
+      {
+        "id": "ZMQGM",
+        "date": "2032-08-06",
+        "reduction": 135,
+        "interval": 158,
+        "crossing": false
+      }
+    ],
+    "absent": 2,
+    "within60": 0
+  },
+  {
+    "year": 2033,
+    "changed": 1853,
+    "sites": 19,
+    "events": [
+      1852,
+      1554
+    ],
+    "previous": [
+      7,
+      0
+    ],
+    "next": [
+      0,
+      0
+    ],
+    "changedDate": [
+      7,
+      0
+    ],
+    "rows": [
+      {
+        "id": "4Q28R",
+        "date": "2033-08-17",
+        "reduction": 140,
+        "interval": 169,
+        "crossing": false
+      },
+      {
+        "id": "7JHLD",
+        "date": "2033-07-14",
+        "reduction": 121,
+        "interval": 165,
+        "crossing": true,
+        "differenceSeconds": 0.099,
+        "crossingDates": [
+          -1,
+          -1
+        ],
+        "offsetSeconds": [
+          273.577,
+          273.478
+        ],
+        "within60": false
+      },
+      {
+        "id": "93JHL",
+        "date": "2033-08-09",
+        "reduction": 144,
+        "interval": 158,
+        "crossing": false
+      },
+      {
+        "id": "DTT5D",
+        "date": "2033-07-12",
+        "reduction": 123,
+        "interval": 164,
+        "crossing": true,
+        "differenceSeconds": 0.094,
+        "crossingDates": [
+          -1,
+          -1
+        ],
+        "offsetSeconds": [
+          180.114,
+          180.02
+        ],
+        "within60": false
+      },
+      {
+        "id": "PF5R7",
+        "date": "2033-09-01",
+        "reduction": 138,
+        "interval": 204,
+        "crossing": true,
+        "differenceSeconds": 0.221,
+        "crossingDates": [
+          -1,
+          -1
+        ],
+        "offsetSeconds": [
+          175.567,
+          175.346
+        ],
+        "within60": false
+      },
+      {
+        "id": "V97VM",
+        "date": "2033-08-06",
+        "reduction": 134,
+        "interval": 165,
+        "crossing": false
+      },
+      {
+        "id": "VU59X",
+        "date": "2033-08-06",
+        "reduction": 133,
+        "interval": 166,
+        "crossing": true,
+        "differenceSeconds": 0.711,
+        "crossingDates": [
+          -1,
+          -1
+        ],
+        "offsetSeconds": [
+          496.1,
+          495.389
+        ],
+        "within60": false
+      }
+    ],
+    "absent": 3,
+    "within60": 0
+  },
+  {
+    "year": 2034,
+    "changed": 3349,
+    "sites": 29,
+    "events": [
+      3347,
+      2996
+    ],
+    "previous": [
+      7,
+      0
+    ],
+    "next": [
+      0,
+      0
+    ],
+    "changedDate": [
+      7,
+      0
+    ],
+    "rows": [
+      {
+        "id": "53VZL",
+        "date": "2034-08-10",
+        "reduction": 136,
+        "interval": 175,
+        "crossing": true,
+        "differenceSeconds": 0.517,
+        "crossingDates": [
+          -1,
+          -1
+        ],
+        "offsetSeconds": [
+          310.73,
+          310.213
+        ],
+        "within60": false
+      },
+      {
+        "id": "DTT5D",
+        "date": "2034-07-12",
+        "reduction": 125,
+        "interval": 159,
+        "crossing": true,
+        "differenceSeconds": 0.237,
+        "crossingDates": [
+          -1,
+          -1
+        ],
+        "offsetSeconds": [
+          223.39,
+          223.153
+        ],
+        "within60": false
+      },
+      {
+        "id": "DTT5D",
+        "date": "2034-07-13",
+        "reduction": 114,
+        "interval": 172,
+        "crossing": true,
+        "differenceSeconds": 0.069,
+        "crossingDates": [
+          -1,
+          -1
+        ],
+        "offsetSeconds": [
+          108.264,
+          108.194
+        ],
+        "within60": false
+      },
+      {
+        "id": "DUFFT",
+        "date": "2034-08-08",
+        "reduction": 125,
+        "interval": 178,
+        "crossing": true,
+        "differenceSeconds": 0.222,
+        "crossingDates": [
+          -1,
+          -1
+        ],
+        "offsetSeconds": [
+          203.041,
+          202.819
+        ],
+        "within60": false
+      },
+      {
+        "id": "F9F74",
+        "date": "2034-08-09",
+        "reduction": 131,
+        "interval": 163,
+        "crossing": false
+      },
+      {
+        "id": "PF5R7",
+        "date": "2034-09-01",
+        "reduction": 141,
+        "interval": 195,
+        "crossing": true,
+        "differenceSeconds": 0.493,
+        "crossingDates": [
+          -1,
+          -1
+        ],
+        "offsetSeconds": [
+          340.41,
+          339.917
+        ],
+        "within60": false
+      },
+      {
+        "id": "YUNYU",
+        "date": "2034-07-15",
+        "reduction": 126,
+        "interval": 159,
+        "crossing": true,
+        "differenceSeconds": 0.336,
+        "crossingDates": [
+          -1,
+          -1
+        ],
+        "offsetSeconds": [
+          293.908,
+          293.572
+        ],
+        "within60": false
+      }
+    ],
+    "absent": 1,
+    "within60": 0
+  },
+  {
+    "year": 2035,
+    "changed": 3402,
+    "sites": 30,
+    "events": [
+      3397,
+      2960
+    ],
+    "previous": [
+      10,
+      0
+    ],
+    "next": [
+      0,
+      0
+    ],
+    "changedDate": [
+      10,
+      0
+    ],
+    "rows": [
+      {
+        "id": "2BJ64",
+        "date": "2035-06-29",
+        "reduction": 139,
+        "interval": 155,
+        "crossing": false
+      },
+      {
+        "id": "7JHLD",
+        "date": "2035-07-14",
+        "reduction": 131,
+        "interval": 159,
+        "crossing": false
+      },
+      {
+        "id": "7JHLD",
+        "date": "2035-07-15",
+        "reduction": 118,
+        "interval": 174,
+        "crossing": true,
+        "differenceSeconds": 0.04,
+        "crossingDates": [
+          -1,
+          -1
+        ],
+        "offsetSeconds": [
+          194.064,
+          194.103
+        ],
+        "within60": false
+      },
+      {
+        "id": "CR2AV",
+        "date": "2035-07-26",
+        "reduction": 140,
+        "interval": 156,
+        "crossing": false
+      },
+      {
+        "id": "DTT5D",
+        "date": "2035-07-12",
+        "reduction": 134,
+        "interval": 158,
+        "crossing": false
+      },
+      {
+        "id": "DTT5D",
+        "date": "2035-07-13",
+        "reduction": 120,
+        "interval": 173,
+        "crossing": true,
+        "differenceSeconds": 0.036,
+        "crossingDates": [
+          -1,
+          -1
+        ],
+        "offsetSeconds": [
+          134.45,
+          134.486
+        ],
+        "within60": false
+      },
+      {
+        "id": "DUFFT",
+        "date": "2035-08-08",
+        "reduction": 130,
+        "interval": 169,
+        "crossing": true,
+        "differenceSeconds": 0.324,
+        "crossingDates": [
+          -1,
+          -1
+        ],
+        "offsetSeconds": [
+          251.937,
+          251.613
+        ],
+        "within60": false
+      },
+      {
+        "id": "PF5R7",
+        "date": "2035-09-01",
+        "reduction": 149,
+        "interval": 182,
+        "crossing": false
+      },
+      {
+        "id": "TAGT7",
+        "date": "2035-08-08",
+        "reduction": 123,
+        "interval": 174,
+        "crossing": true,
+        "differenceSeconds": 0.151,
+        "crossingDates": [
+          -1,
+          -1
+        ],
+        "offsetSeconds": [
+          190.517,
+          190.365
+        ],
+        "within60": false
+      },
+      {
+        "id": "YUNYU",
+        "date": "2035-07-15",
+        "reduction": 138,
+        "interval": 156,
+        "crossing": false
+      }
+    ],
+    "absent": 6,
+    "within60": 0
+  },
+  {
+    "year": 2036,
+    "changed": 2732,
+    "sites": 24,
+    "events": [
+      2730,
+      2417
+    ],
+    "previous": [
+      6,
+      0
+    ],
+    "next": [
+      0,
+      0
+    ],
+    "changedDate": [
+      6,
+      0
+    ],
+    "rows": [
+      {
+        "id": "7JHLD",
+        "date": "2036-07-14",
+        "reduction": 118,
+        "interval": 171,
+        "crossing": true,
+        "differenceSeconds": 0.069,
+        "crossingDates": [
+          -1,
+          -1
+        ],
+        "offsetSeconds": [
+          263.316,
+          263.385
+        ],
+        "within60": false
+      },
+      {
+        "id": "DTT5D",
+        "date": "2036-07-12",
+        "reduction": 121,
+        "interval": 168,
+        "crossing": true,
+        "differenceSeconds": 0.083,
+        "crossingDates": [
+          -1,
+          -1
+        ],
+        "offsetSeconds": [
+          131.318,
+          131.402
+        ],
+        "within60": false
+      },
+      {
+        "id": "DUFFT",
+        "date": "2036-08-07",
+        "reduction": 140,
+        "interval": 155,
+        "crossing": false
+      },
+      {
+        "id": "V97VM",
+        "date": "2036-08-06",
+        "reduction": 129,
+        "interval": 176,
+        "crossing": true,
+        "differenceSeconds": 0.118,
+        "crossingDates": [
+          -1,
+          -1
+        ],
+        "offsetSeconds": [
+          187.044,
+          186.926
+        ],
+        "within60": false
+      },
+      {
+        "id": "XY5YT",
+        "date": "2036-08-26",
+        "reduction": 144,
+        "interval": 186,
+        "crossing": true,
+        "differenceSeconds": 1.104,
+        "crossingDates": [
+          -1,
+          -1
+        ],
+        "offsetSeconds": [
+          517.801,
+          516.697
+        ],
+        "within60": false
+      },
+      {
+        "id": "ZMQGM",
+        "date": "2036-08-06",
+        "reduction": 134,
+        "interval": 160,
+        "crossing": false
+      }
+    ],
+    "absent": 2,
+    "within60": 0
+  }
+]

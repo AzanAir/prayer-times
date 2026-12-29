@@ -1,0 +1,24 @@
+[
+  {
+    "start": "2025-03-02",
+    "id": "VSUY9",
+    "url": "https://darululoomkarachi.edu.pk/wp-content/uploads/Ramadan_Calender%281446-2025%29.pdf",
+    "digest": "0b761966aa4d7457218bec250f0df37cdaa5fba71c319a2bb3d0349bb33650ad",
+    "event": "isha",
+    "days": 30,
+    "exact": 9,
+    "earlyOne": 21,
+    "solarWithin": 30
+  },
+  {
+    "start": "2026-02-19",
+    "id": "VSUY9",
+    "url": "https://darululoomkarachi.edu.pk/wp-content/uploads/2026/02/Ramzan-CALENDER-2026-scaled.jpg",
+    "digest": "85228c37c1b2baed363a1c7b4917757b04469e9d87301c696e1c257dc1ed21e7",
+    "event": "isha",
+    "days": 30,
+    "exact": 5,
+    "earlyOne": 25,
+    "solarWithin": 30
+  }
+]

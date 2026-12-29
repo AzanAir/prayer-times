@@ -58,10 +58,14 @@ function translate() {
   if (sunset) sunset.textContent = t("Algeria · sunset without margin","Cezayir · paysız gün batımı");
   const solar = Array.from(ui("method").options).find(o => o.value === "tunisia-solar");
   if (solar) solar.textContent = t("Tunisia · no margins","Tunus · paysız");
+  const ma = Array.from(ui("method").options).find(o => o.value === "morocco-elevation");
+  if (ma) ma.textContent = t("Morocco · Sunrise by elevation","Fas · Rakıma göre doğuş");
   const my = Array.from(ui("method").options).find(o => o.value === "jakim-catalog");
   if (my) my.textContent = t("JAKIM · Catalog zones by year","JAKIM · Yıla göre katalog bölgeleri");
   const history = Array.from(ui("method").options).find(o => o.value === "jakim-history");
   if (history) history.textContent = t("JAKIM · select zone (2014–26)","JAKIM · bölge seç (2014–26)");
+  const labuan = ui("historyZone").querySelector('option[value="WLY02"]');
+  if (labuan) labuan.textContent = "WLY02 · " + historyYears.WLY02 + t(" except Aug 2018"," (Ağustos 2018 hariç)");
   const my27 = Array.from(ui("method").options).find(o => o.value === "jakim-2027");
   if (my27) my27.textContent = t("Malaysia · 2027 catalog areas","Malezya · 2027 katalog bölgeleri");
   const tunis = Array.from(ui("method").options).find(o => o.value === "tunisia-tunis");
@@ -154,6 +158,7 @@ function draw() {
   ui("answer").hidden = true;
   ui("error").textContent = "";
   ui("ramadanField").hidden = ui("method").value !== "umm-al-qura";
+  const elevation = ui("method").value === "morocco-elevation";
   const malaysia27 = ui("method").value === "jakim-2027";
   const history = ui("method").value === "jakim-history";
   ui("historyZone").closest("label").hidden = !history;
@@ -167,10 +172,10 @@ function draw() {
   ui("countryLabel").textContent = ui("worldPolicy").value ? t("Country code","Ülke kodu") : t("Country code (optional)", "Ülke kodu (isteğe bağlı)");
   ui("country").disabled = !experimental;
   ui("country").closest("label").hidden = !experimental;
-  for (const id of ["rule","polar","limit"]) ui(id).closest("label").hidden = experimental || malaysia;
-  ui("traceLabel").closest("details").hidden = experimental || malaysia;
+  for (const id of ["rule","polar","limit"]) ui(id).closest("label").hidden = elevation || experimental || malaysia;
+  ui("traceLabel").closest("details").hidden = elevation || experimental || malaysia;
   const moonProfile = /^moonsighting-([012]|general-standard)$/.exec(ui("method").value);
-  ui("rule").closest("label").hidden = experimental || malaysia || moonProfile || ["qatar-doha","tunisia-tunis"].includes(ui("method").value);
+  ui("rule").closest("label").hidden = elevation || experimental || malaysia || moonProfile || ["qatar-doha","tunisia-tunis"].includes(ui("method").value);
   if (!ui("settings").checkValidity()) return;
   if (!history && ui("city").value && !points.has(ui("city").value)) {
     ui("error").textContent = t(
@@ -256,7 +261,10 @@ function draw() {
     const zoneTrial = history ? { zone, events: AzanAir.calculateJakimHistoricalZone({date:options.date, zone}) }
       : malaysia27 ? AzanAir.calculateJakim2027CatalogTrial({date: options.date, location})
       : malaysia ? AzanAir.calculateJakimCatalogTrial({date: options.date, location}) : null;
-    const { events, details } = zoneTrial ? { events: zoneTrial.events, details: {} } : experimental
+    const moroccoTrial = elevation ? {date:options.date,location,model:"elevation-sunrise"} : null;
+    const { events, details } = elevation
+      ? {events:AzanAir.calculateMoroccoCatalogTrial(moroccoTrial),details:{}}
+      : zoneTrial ? { events: zoneTrial.events, details: {} } : experimental
       ? { events: AzanAir.calculatePrayerEvents(options), details: {} }
       : AzanAir.explainPrayerEvents(options);
     const labels = t(
@@ -317,7 +325,10 @@ function draw() {
         }
       }
     }
-    if (malaysia27) {
+    if (elevation) {
+      ui("status").textContent = t("Morocco · Sunrise trial","Fas · Doğuş denemesi");
+      ui("warning").textContent += t(" Only sunrise can change. The trial uses the earlier of the standard time and the elevation estimate. Check the local calendar."," Yalnızca doğuş değişebilir. Standart saat ve rakım tahmininden erken olanı kullanılır. Yerel takvimi kontrol edin.");
+    } else if (malaysia27) {
       ui("status").textContent = t("Malaysia · 2027 area preview · ","Malezya · 2027 bölge önizlemesi · ") + zoneTrial.area;
       ui("warning").textContent = t("Standard Asr. Check the federal or district calendar. Imsak is a ten-minute reminder.","Standart ikindi. Federal takvimi veya ilçe takvimini kontrol edin. İmsak on dakikalık bir hatırlatmadır.");
       if (zoneTrial.area === "klang") ui("warning").textContent += t(" Klang uses SGR08 in 2027. SGR03 now returns Petaling. Klang dawn is two minutes later than printed on 20 October and 18 November."," Klang’ın 2027 kodu SGR08. SGR03 artık Petaling’i veriyor. Klang’da 20 Ekim ve 18 Kasım sabahı takvimden iki dakika geç çıkıyor.");
@@ -427,7 +438,12 @@ function draw() {
       'import { explainPrayerEvents } from "@azanair/prayer-times";\n\nconst { events, details } = explainPrayerEvents(' +
       JSON.stringify(options, null, 2) +
       ");\nconsole.log(events, details);";
-    if (history) {
+    if (elevation) {
+      const {id,latitude,longitude,timezone,countryCode}=location;
+      ui("source").textContent =
+        'import { calculateMoroccoCatalogTrial } from "@azanair/prayer-times";\n\nconst events = calculateMoroccoCatalogTrial(' +
+        JSON.stringify({...moroccoTrial,location:{id,latitude,longitude,timezone,countryCode}},null,2) + ");\nconsole.log(events);";
+    } else if (history) {
       ui("source").textContent =
         'import { calculateJakimHistoricalZone } from "@azanair/prayer-times";\n\nconst events = calculateJakimHistoricalZone(' +
         JSON.stringify({date:options.date,zone},null,2) + ");\nconsole.log(events);";
@@ -453,6 +469,16 @@ function draw() {
     }
     ui("answer").hidden = false;
   } catch (e) {
+    if (elevation) {
+      ui("error").textContent = t("Choose a reviewed Moroccan catalog city such as Tétouan (SLED5) and a date from October through December 2026.","Tetuan (SLED5) gibi incelenmiş bir Fas katalog şehri ve Ekim–Aralık 2026 içinde bir tarih seçin.");
+      return;
+    }
+    if (malaysia && !malaysia27 && options.date.startsWith("2018-08-") &&
+        (history ? ui("historyZone").value === "WLY02" : points.get(ui("city").value)?.id === "SLKGC")) {
+      ui("error").textContent = t("Labuan is unavailable for August 2018. The federal calendar repeats Isha under Maghrib throughout that month.",
+        "Labuan için Ağustos 2018 desteklenmiyor. Federal takvimde ay boyunca akşam sütununda yatsı vakti tekrarlanıyor.");
+      return;
+    }
     if (history) {
       ui("error").textContent = t("Choose a zone and a date within its listed years. For 2027 use the separate catalog areas.",
         "Bölgeyi ve yanında yazan yıllardan bir tarih seçin. 2027 için ayrı katalog bölgelerini kullanın.");
@@ -463,7 +489,7 @@ function draw() {
       return;
     }
     if (malaysia) {
-      ui("error").textContent = t("Select a verified catalog city for 2025–26. Earlier coverage starts in 2014 for Kuala Lumpur, 2019 for Labuan, 2022 for Kota Bharu and 2023 for Klang, Sungai Petani and Kulim. A GPS point alone cannot select a zone.","2025–26 için doğrulanmış bir katalog şehri seçin. Kuala Lumpur için 2014, Labuan için 2019, Kota Bharu için 2022, Klang, Sungai Petani ve Kulim için 2023 yılından itibaren seçim yapabilirsiniz. Tek başına GPS noktası bölge seçemez.");
+      ui("error").textContent = t("Select a verified catalog city for 2025–26. Earlier coverage starts in 2014 for Kuala Lumpur, 2018 for Labuan (except August 2018), 2022 for Kota Bharu and 2023 for Klang, Sungai Petani and Kulim. A GPS point alone cannot select a zone.","2025–26 için doğrulanmış bir katalog şehri seçin. Kuala Lumpur için 2014, Labuan için 2018 (Ağustos 2018 hariç), Kota Bharu için 2022, Klang, Sungai Petani ve Kulim için 2023 yılından itibaren seçim yapabilirsiniz. Tek başına GPS noktası bölge seçemez.");
       return;
     }
     if (experimental && !ui("worldPolicy").value && e.message === "turkey_experimental_unsupported_profile") {
@@ -493,10 +519,11 @@ select(
     : m === "algeria" ? [[m,"ALGERIA"],["algeria-3","Algeria · +3"],["algeria-sunset","Algeria · sunset"]]
     : m === "tunisia" ? [[m,"TUNISIA"],["tunisia-solar","Tunisia · solar"],["tunisia-2","Tunisia · +2"],["tunisia-tunis","Tunis"]]
     : m === "singapore" ? [[m,"SINGAPORE"],["singapore-upward","Singapore · round up"],["singapore-iftar","Singapore · Ramadan fasting day only"]]
+    : m === "morocco" ? [[m,"MOROCCO"],["morocco-elevation","Morocco · Sunrise by elevation"]]
     : m === "jakim" ? [[m,"JAKIM"],["jakim-kelantan","JAKIM · Kelantan"],["jakim-history","JAKIM · 2014–26"],["jakim-catalog","JAKIM · Catalog"],["jakim-2027","Malaysia · 2027"]] : [[m,m.toUpperCase()]]), ["diyanet-experimental","Diyanet · Experimental"]],
 );
 const historyYears = {
-  KDH02:"2023–26", KDH05:"2023–26", WLY01:"2014–26", WLY02:"2019–26", KTN01:"2022–26", KTN02:"2022–26",
+  KDH02:"2023–26", KDH05:"2023–26", WLY01:"2014–26", WLY02:"2018–26", KTN01:"2022–26", KTN02:"2022–26",
   SGR01:"2018–21, 2023–26", SGR02:"2023–26", SGR03:"2023–26"
 };
 const historyCodes = Object.keys(historyYears).concat(
@@ -506,7 +533,13 @@ select("historyZone", [["","—"],...historyCodes.map(code=>[code,code+" · "+(h
 const zoneParams = new URLSearchParams(location.search);
 const zoneYear = zoneParams.has("jakim2026") ? "2026" : ["2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014"].find(y=>zoneParams.has("jakim"+y)) ?? "2027";
 const zoneId = zoneParams.get("jakim"+zoneYear);
-if (zoneParams.has("jakimZone")) {
+if (zoneParams.has("moroccoElevation")) {
+  const match = [...points].find(([,p])=>p.id===zoneParams.get("moroccoElevation") && p.countryCode==="MA");
+  if (match) choose(match[0]);
+  else ui("city").value = "";
+  ui("method").value = "morocco-elevation";
+  ui("date").value = zoneParams.get("date") ?? "2026-12-01";
+} else if (zoneParams.has("jakimZone")) {
   ui("method").value = "jakim-history";
   ui("historyZone").value = zoneParams.get("jakimZone");
   ui("date").value = zoneParams.get("date") ?? "2025-03-15";

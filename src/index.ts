@@ -489,10 +489,18 @@ export function calculateMoroccoTimetableTrial({
   return guardedMorocco(date, latitude, longitude, moroccoHorizon);
 }
 
-/** Historical Habous replay for the reviewed catalog points, 1 Oct – 31 Dec 2026. */
-export function calculateMoroccoCatalogTrial({ date, location }: {
+// SRTM30m at each validated catalog point via Open Topo Data, metres.
+// These are terrain elevations, not measured angles of the local skyline.
+const moroccoElevations: Record<keyof typeof moroccoCatalog, number> = {
+  "5P88B": 372, "9QC9C": 25, "ARHAC": 32, "BLT56": 342, "F6MV7": 540, "FGXVG": 553, "FJV9Y": 457, "GCXB9": 90, "HD6VH": 29, "J59XG": 32, "JDRFN": 51, "JPJKX": 804, "SLED5": 124, "YGSDP": 532, "ZELAG": 13
+};
+
+/** Historical Habous trial, 1 Oct – 31 Dec 2026. The elevation model
+ * changes only sunrise relative to standard Morocco, with no calendar input. */
+export function calculateMoroccoCatalogTrial({ date, location, model = "calendar" }: {
   date: string;
   location: CatalogLocation;
+  model?: "calendar" | "elevation-sunrise";
 }): PrayerEvents {
   calendarDay(date);
   if (date < "2026-10-01" || date > "2026-12-31")
@@ -503,6 +511,16 @@ export function calculateMoroccoCatalogTrial({ date, location }: {
   if (location.countryCode !== "MA" || location.timezone !== "Africa/Casablanca" ||
       location.latitude !== latitude || location.longitude !== longitude)
     throw new RangeError("Morocco catalog location mismatch");
+  if (model === "elevation-sunrise") {
+    const height = moroccoElevations[location.id as keyof typeof moroccoCatalog];
+    const dip = Math.acos(6371000 / (6371000 + height)) * 180 / Math.PI;
+    const point = { date, latitude, longitude, timezone: "Africa/Casablanca", method: "morocco" } as const;
+    const events = calculatePrayerEvents(point);
+    const { sunrise } = calculatePrayerEvents({ ...point, moroccoHorizon: { east: dip, west: 0 } });
+    if (sunrise.utcMinute < events.sunrise.utcMinute) events.sunrise = sunrise;
+    return validateSchedule(events);
+  }
+  if (model !== "calendar") throw new RangeError("Unknown Morocco catalog model");
   if (date === "2026-10-01")
     return calculatePrayerEvents({ date, latitude, longitude, timezone: "Africa/Casablanca", method: "morocco" });
   // Only past information is available. Replace the first-day fit once a week is complete.
@@ -1252,8 +1270,12 @@ function kedahHistorical(date: string, zone: KedahZone): PrayerEvents {
   return validateSchedule(events);
 }
 
+// The federal Labuan sheet repeats Isha in the Maghrib column all through
+// August 2018. Support only the independently verified months of that year.
+const labuanDates = /^(2018-(?!08-)|2019-|202[0-6]-)/;
+
 /**
- * WLY01 from 2014, WLY02 from 2019, KTN01–02 from 2022, SGR01–03, KDH02 and KDH05 from 2023. SGR01 also supports 2018–21.
+ * WLY01 from 2014, WLY02 from 2018 except August 2018, KTN01–02 from 2022, SGR01–03, KDH02 and KDH05 from 2023. SGR01 also supports 2018–21.
  * All twenty other supported zones cover 2025–26.
  * In WLY01 and SGR01 the third point approximates Tanjung Rhu, not a certified
  * survey mark. Never infer a zone from a coordinate or reuse it after 2026.
@@ -1269,7 +1291,7 @@ export function calculateJakimHistoricalZone(options: {
     throw new RangeError("Bukit Jugra summit requires SGR03 in 2026");
   if (zone === "KDH02" || zone === "KDH05") return kedahHistorical(date, zone);
   if (typeof zone === "string" && Object.hasOwn(malaysia2026, zone)) {
-    const allowed = zone === "WLY02" ? /^(2019|202[0-6])-/ :
+    const allowed = zone === "WLY02" ? labuanDates :
       zone === "KTN01" || zone === "KTN02" ? /^202[2-6]-/ :
       /^202[56]-/;
     if (!allowed.test(date)) throw new RangeError("Unsupported year for this Malaysian zone");
@@ -1366,14 +1388,14 @@ const malaysiaCatalog = {
   "Z6EGA": ["PRK06", 4.832926, 100.708101, "Asia/Kuala_Lumpur"],
 } as const;
 
-/** Reviewed catalog zones for 2025–26. Earlier coverage starts in 2014 for Kuala Lumpur, 2019 for Labuan, 2022 for Kota Bharu and 2023 for Klang, Sungai Petani and Kulim. */
+/** Reviewed catalog zones for 2025–26. Earlier coverage starts in 2014 for Kuala Lumpur, 2018 for Labuan (except August 2018), 2022 for Kota Bharu and 2023 for Klang, Sungai Petani and Kulim. */
 export function calculateJakimCatalogTrial({ date, location }: {
   date: string;
   location: CatalogLocation;
 }) {
   const zone = reviewedMalaysiaZone(location);
   const supported = zone === "WLY01" ? /^(201[4-9]|202[0-6])-/
-    : zone === "WLY02" ? /^(2019|202[0-6])-/
+    : zone === "WLY02" ? labuanDates
     : zone === "KTN01" ? /^202[2-6]-/
     : zone === "SGR03" || zone === "KDH02" || zone === "KDH05" ? /^202[3-6]-/ : /^202[56]-/;
   if (typeof date !== "string" || !supported.test(date))

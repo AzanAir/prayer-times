@@ -49,3 +49,29 @@ test("Reject unreviewed dates, Salé, moved points and mismatched catalog fields
  for(const change of [{id:"BKZ2V"},{id:"__proto__"},{latitude:0},{longitude:0},{timezone:"UTC"},{countryCode:"FR"}])
   assert.throws(()=>trial({date:"2026-10-07",location:{...location,...change}}),RangeError);
 });
+
+test("SRTM trial changes only sunrise and preserves the original calendar replay",()=>{
+ const browser=runInNewContext(readFileSync(new URL("../site/engine.js",import.meta.url),"utf8")+"\nAzanAir");
+ const heights=read("atlas46").moroccoSrtm.sites;
+ const model="elevation-sunrise";
+ assert.deepEqual(Object.keys(heights).sort(),Object.keys(moroccoCatalog).sort());
+ for(const [id,{height}] of Object.entries(heights)){
+  const location=point(id);
+  const east=Math.acos(6371000/(6371000+height))*180/Math.PI;
+  for(let n=1;n<=92;n++){
+   const date=new Date(Date.UTC(2026,9,n)).toISOString().slice(0,10);
+   const options={...location,date,method:"morocco"};
+   const raw=calculatePrayerEvents(options);
+   const horizon=calculatePrayerEvents({...options,moroccoHorizon:{east,west:0}});
+   const result=trial({date,location,model});
+   if(horizon.sunrise.utcMinute<raw.sunrise.utcMinute)raw.sunrise=horizon.sunrise;
+   assert.deepEqual(result,raw);
+   assert.equal(JSON.stringify(result),JSON.stringify(browser.calculateMoroccoCatalogTrial({date,location,model})));
+  }
+ }
+ const args={location:point("SLED5"),date:"2026-10-10"};
+ assert.deepEqual(trial(args),trial({...args,model:"calendar"}));
+ assert.throws(()=>trial({...args,model:"invalid"}),RangeError);
+ assert.throws(()=>trial({...args,model,date:"2027-01-01"}),RangeError);
+ assert.throws(()=>trial({...args,model,location:{...args.location,latitude:0}}),RangeError);
+});

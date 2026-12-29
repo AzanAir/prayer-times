@@ -422,5 +422,125 @@
     "longitude": 91.71782,
     "timezone": "Asia/Hovd",
     "countryCode": "MN"
+  },
+  {
+    "id": "5P88B",
+    "city": "سطات · Morocco",
+    "latitude": 32.998259,
+    "longitude": -7.623671,
+    "timezone": "Africa/Casablanca",
+    "countryCode": "MA"
+  },
+  {
+    "id": "9QC9C",
+    "city": "الدار البيضاء · Morocco",
+    "latitude": 33.590627,
+    "longitude": -7.603352,
+    "timezone": "Africa/Casablanca",
+    "countryCode": "MA"
+  },
+  {
+    "id": "ARHAC",
+    "city": "أكادير · Morocco",
+    "latitude": 30.42018,
+    "longitude": -9.59815,
+    "timezone": "Africa/Casablanca",
+    "countryCode": "MA"
+  },
+  {
+    "id": "BLT56",
+    "city": "فاس · Morocco",
+    "latitude": 34.05838,
+    "longitude": -4.97604,
+    "timezone": "Africa/Casablanca",
+    "countryCode": "MA"
+  },
+  {
+    "id": "F6MV7",
+    "city": "بني ملال · Morocco",
+    "latitude": 32.33725,
+    "longitude": -6.34983,
+    "timezone": "Africa/Casablanca",
+    "countryCode": "MA"
+  },
+  {
+    "id": "FGXVG",
+    "city": "وجدة · Morocco",
+    "latitude": 34.689455,
+    "longitude": -1.911855,
+    "timezone": "Africa/Casablanca",
+    "countryCode": "MA"
+  },
+  {
+    "id": "FJV9Y",
+    "city": "مراكش · Morocco",
+    "latitude": 31.63416,
+    "longitude": -7.99994,
+    "timezone": "Africa/Casablanca",
+    "countryCode": "MA"
+  },
+  {
+    "id": "GCXB9",
+    "city": "الرباط · Morocco",
+    "latitude": 33.970785,
+    "longitude": -6.842736,
+    "timezone": "Africa/Casablanca",
+    "countryCode": "MA"
+  },
+  {
+    "id": "HD6VH",
+    "city": "المحمدية · Morocco",
+    "latitude": 33.68607,
+    "longitude": -7.38298,
+    "timezone": "Africa/Casablanca",
+    "countryCode": "MA"
+  },
+  {
+    "id": "J59XG",
+    "city": "طنجة · Morocco",
+    "latitude": 35.75894,
+    "longitude": -5.829375,
+    "timezone": "Africa/Casablanca",
+    "countryCode": "MA"
+  },
+  {
+    "id": "JDRFN",
+    "city": "آسفي · Morocco",
+    "latitude": 32.29939,
+    "longitude": -9.23718,
+    "timezone": "Africa/Casablanca",
+    "countryCode": "MA"
+  },
+  {
+    "id": "JPJKX",
+    "city": "خريبكة · Morocco",
+    "latitude": 32.88108,
+    "longitude": -6.9063,
+    "timezone": "Africa/Casablanca",
+    "countryCode": "MA"
+  },
+  {
+    "id": "SLED5",
+    "city": "تطوان · Morocco",
+    "latitude": 35.57845,
+    "longitude": -5.36837,
+    "timezone": "Africa/Casablanca",
+    "countryCode": "MA"
+  },
+  {
+    "id": "YGSDP",
+    "city": "مكناس · Morocco",
+    "latitude": 33.89352,
+    "longitude": -5.54727,
+    "timezone": "Africa/Casablanca",
+    "countryCode": "MA"
+  },
+  {
+    "id": "ZELAG",
+    "city": "القنيطرة · Morocco",
+    "latitude": 34.26101,
+    "longitude": -6.5802,
+    "timezone": "Africa/Casablanca",
+    "countryCode": "MA"
   }
 ]

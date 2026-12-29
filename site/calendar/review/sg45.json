@@ -1,0 +1,714 @@
+{
+  "rows": [
+    {
+      "year": 2023,
+      "days": 365,
+      "raw": {
+        "exact": 112,
+        "within": 363,
+        "far": 0,
+        "lost": 0,
+        "prior": 132,
+        "lostOne": 0,
+        "vacuum": 0,
+        "earlier": 0,
+        "peak": 34.623,
+        "misses": [
+          "2023-03-29",
+          "2023-12-27"
+        ]
+      },
+      "trial": {
+        "exact": 207,
+        "within": 365,
+        "far": 0,
+        "lost": 37,
+        "prior": 0,
+        "lostOne": 0,
+        "vacuum": 1,
+        "earlier": 0,
+        "peak": 56.185,
+        "misses": []
+      },
+      "ordinary": {
+        "exact": 207,
+        "within": 365,
+        "far": 0,
+        "lost": 37,
+        "prior": 0,
+        "lostOne": 0,
+        "vacuum": 1,
+        "earlier": 0,
+        "peak": 56.185,
+        "misses": []
+      },
+      "s55": {
+        "exact": 209,
+        "within": 365,
+        "far": 0,
+        "lost": 37,
+        "prior": 1,
+        "lostOne": 0,
+        "vacuum": 1,
+        "earlier": 0,
+        "peak": 55.266,
+        "misses": []
+      },
+      "s56": {
+        "exact": 212,
+        "within": 365,
+        "far": 0,
+        "lost": 37,
+        "prior": 0,
+        "lostOne": 0,
+        "vacuum": 3,
+        "earlier": 0,
+        "peak": 57.337,
+        "misses": []
+      },
+      "s57": {
+        "exact": 215,
+        "within": 365,
+        "far": 0,
+        "lost": 40,
+        "prior": 3,
+        "lostOne": 0,
+        "vacuum": 12,
+        "earlier": 0,
+        "peak": 58.101,
+        "misses": []
+      },
+      "s58": {
+        "exact": 217,
+        "within": 365,
+        "far": 0,
+        "lost": 43,
+        "prior": 6,
+        "lostOne": 0,
+        "vacuum": 20,
+        "earlier": 0,
+        "peak": 59.533,
+        "misses": []
+      },
+      "s59": {
+        "exact": 217,
+        "within": 365,
+        "far": 0,
+        "lost": 45,
+        "prior": 8,
+        "lostOne": 0,
+        "vacuum": 24,
+        "earlier": 0,
+        "peak": 59.583,
+        "misses": []
+      },
+      "s60": {
+        "exact": 225,
+        "within": 365,
+        "far": 9,
+        "lost": 46,
+        "prior": 9,
+        "lostOne": 0,
+        "vacuum": 34,
+        "earlier": 0,
+        "peak": 61.814,
+        "misses": []
+      },
+      "allowed": {
+        "exact": 218,
+        "within": 365,
+        "far": 0,
+        "lost": 45,
+        "prior": 8,
+        "lostOne": 0,
+        "vacuum": 25,
+        "earlier": 0,
+        "peak": 59.65,
+        "misses": []
+      }
+    },
+    {
+      "year": 2024,
+      "days": 366,
+      "raw": {
+        "exact": 120,
+        "within": 359,
+        "far": 0,
+        "lost": 0,
+        "prior": 135,
+        "lostOne": 0,
+        "vacuum": 0,
+        "earlier": 0,
+        "peak": 34.074,
+        "misses": [
+          "2024-03-24",
+          "2024-03-26",
+          "2024-03-31",
+          "2024-04-06",
+          "2024-12-08",
+          "2024-12-10",
+          "2024-12-12"
+        ]
+      },
+      "trial": {
+        "exact": 220,
+        "within": 366,
+        "far": 0,
+        "lost": 35,
+        "prior": 0,
+        "lostOne": 0,
+        "vacuum": 2,
+        "earlier": 0,
+        "peak": 55.672,
+        "misses": []
+      },
+      "ordinary": {
+        "exact": 220,
+        "within": 366,
+        "far": 0,
+        "lost": 35,
+        "prior": 0,
+        "lostOne": 0,
+        "vacuum": 2,
+        "earlier": 0,
+        "peak": 55.672,
+        "misses": []
+      },
+      "s55": {
+        "exact": 220,
+        "within": 366,
+        "far": 0,
+        "lost": 36,
+        "prior": 1,
+        "lostOne": 0,
+        "vacuum": 4,
+        "earlier": 0,
+        "peak": 55.672,
+        "misses": []
+      },
+      "s56": {
+        "exact": 220,
+        "within": 366,
+        "far": 0,
+        "lost": 38,
+        "prior": 3,
+        "lostOne": 0,
+        "vacuum": 8,
+        "earlier": 0,
+        "peak": 56.6,
+        "misses": []
+      },
+      "s57": {
+        "exact": 224,
+        "within": 366,
+        "far": 0,
+        "lost": 38,
+        "prior": 3,
+        "lostOne": 0,
+        "vacuum": 12,
+        "earlier": 0,
+        "peak": 58.206,
+        "misses": []
+      },
+      "s58": {
+        "exact": 223,
+        "within": 366,
+        "far": 0,
+        "lost": 43,
+        "prior": 8,
+        "lostOne": 0,
+        "vacuum": 21,
+        "earlier": 0,
+        "peak": 58.596,
+        "misses": []
+      },
+      "s59": {
+        "exact": 223,
+        "within": 366,
+        "far": 0,
+        "lost": 47,
+        "prior": 12,
+        "lostOne": 0,
+        "vacuum": 29,
+        "earlier": 0,
+        "peak": 59.654,
+        "misses": []
+      },
+      "s60": {
+        "exact": 228,
+        "within": 366,
+        "far": 9,
+        "lost": 50,
+        "prior": 15,
+        "lostOne": 0,
+        "vacuum": 40,
+        "earlier": 0,
+        "peak": 61.042,
+        "misses": []
+      },
+      "allowed": {
+        "exact": 221,
+        "within": 366,
+        "far": 0,
+        "lost": 49,
+        "prior": 14,
+        "lostOne": 0,
+        "vacuum": 31,
+        "earlier": 0,
+        "peak": 59.902,
+        "misses": []
+      }
+    },
+    {
+      "year": 2025,
+      "days": 365,
+      "raw": {
+        "exact": 170,
+        "within": 336,
+        "far": 0,
+        "lost": 0,
+        "prior": 136,
+        "lostOne": 0,
+        "vacuum": 0,
+        "earlier": 0,
+        "peak": 34.014,
+        "misses": [
+          "2025-02-28",
+          "2025-03-03",
+          "2025-03-07",
+          "2025-03-11",
+          "2025-03-12",
+          "2025-03-13",
+          "2025-03-14",
+          "2025-08-10",
+          "2025-08-18",
+          "2025-08-23",
+          "2025-08-26",
+          "2025-08-27",
+          "2025-08-30",
+          "2025-08-31",
+          "2025-09-01",
+          "2025-09-05",
+          "2025-09-06",
+          "2025-09-07",
+          "2025-09-08",
+          "2025-09-09",
+          "2025-09-10",
+          "2025-09-11",
+          "2025-09-12",
+          "2025-09-13",
+          "2025-09-14",
+          "2025-09-15",
+          "2025-09-16",
+          "2025-09-17",
+          "2025-09-18"
+        ]
+      },
+      "trial": {
+        "exact": 271,
+        "within": 365,
+        "far": 19,
+        "lost": 35,
+        "prior": 0,
+        "lostOne": 0,
+        "vacuum": 25,
+        "earlier": 0,
+        "peak": 87.315,
+        "misses": []
+      },
+      "ordinary": {
+        "exact": 251,
+        "within": 361,
+        "far": 0,
+        "lost": 35,
+        "prior": 20,
+        "lostOne": 0,
+        "vacuum": 1,
+        "earlier": 0,
+        "peak": 55.637,
+        "misses": [
+          "2025-09-05",
+          "2025-09-16",
+          "2025-09-17",
+          "2025-09-18"
+        ]
+      },
+      "s55": {
+        "exact": 250,
+        "within": 361,
+        "far": 0,
+        "lost": 36,
+        "prior": 21,
+        "lostOne": 0,
+        "vacuum": 2,
+        "earlier": 0,
+        "peak": 56.515,
+        "misses": [
+          "2025-09-05",
+          "2025-09-16",
+          "2025-09-17",
+          "2025-09-18"
+        ]
+      },
+      "s56": {
+        "exact": 250,
+        "within": 361,
+        "far": 0,
+        "lost": 37,
+        "prior": 22,
+        "lostOne": 0,
+        "vacuum": 4,
+        "earlier": 0,
+        "peak": 57.694,
+        "misses": [
+          "2025-09-05",
+          "2025-09-16",
+          "2025-09-17",
+          "2025-09-18"
+        ]
+      },
+      "s57": {
+        "exact": 246,
+        "within": 362,
+        "far": 0,
+        "lost": 43,
+        "prior": 27,
+        "lostOne": 0,
+        "vacuum": 12,
+        "earlier": 0,
+        "peak": 59.223,
+        "misses": [
+          "2025-09-16",
+          "2025-09-17",
+          "2025-09-18"
+        ]
+      },
+      "s58": {
+        "exact": 245,
+        "within": 362,
+        "far": 0,
+        "lost": 46,
+        "prior": 29,
+        "lostOne": 0,
+        "vacuum": 17,
+        "earlier": 0,
+        "peak": 59.223,
+        "misses": [
+          "2025-09-16",
+          "2025-09-17",
+          "2025-09-18"
+        ]
+      },
+      "s59": {
+        "exact": 246,
+        "within": 362,
+        "far": 0,
+        "lost": 47,
+        "prior": 29,
+        "lostOne": 0,
+        "vacuum": 20,
+        "earlier": 0,
+        "peak": 59.326,
+        "misses": [
+          "2025-09-16",
+          "2025-09-17",
+          "2025-09-18"
+        ]
+      },
+      "s60": {
+        "exact": 243,
+        "within": 363,
+        "far": 4,
+        "lost": 51,
+        "prior": 33,
+        "lostOne": 0,
+        "vacuum": 26,
+        "earlier": 0,
+        "peak": 61.755,
+        "misses": [
+          "2025-09-17",
+          "2025-09-18"
+        ]
+      },
+      "allowed": {
+        "exact": 244,
+        "within": 363,
+        "far": 0,
+        "lost": 49,
+        "prior": 31,
+        "lostOne": 0,
+        "vacuum": 23,
+        "earlier": 0,
+        "peak": 59.76,
+        "misses": [
+          "2025-09-17",
+          "2025-09-18"
+        ]
+      }
+    },
+    {
+      "year": 2026,
+      "days": 365,
+      "raw": {
+        "exact": 117,
+        "within": 364,
+        "far": 0,
+        "lost": 0,
+        "prior": 138,
+        "lostOne": 0,
+        "vacuum": 0,
+        "earlier": 0,
+        "peak": 35.154,
+        "misses": [
+          "2026-03-29"
+        ]
+      },
+      "trial": {
+        "exact": 213,
+        "within": 365,
+        "far": 0,
+        "lost": 42,
+        "prior": 0,
+        "lostOne": 0,
+        "vacuum": 4,
+        "earlier": 0,
+        "peak": 57.234,
+        "misses": []
+      },
+      "ordinary": {
+        "exact": 213,
+        "within": 365,
+        "far": 0,
+        "lost": 42,
+        "prior": 0,
+        "lostOne": 0,
+        "vacuum": 4,
+        "earlier": 0,
+        "peak": 57.234,
+        "misses": []
+      },
+      "s55": {
+        "exact": 213,
+        "within": 365,
+        "far": 0,
+        "lost": 42,
+        "prior": 1,
+        "lostOne": 0,
+        "vacuum": 4,
+        "earlier": 0,
+        "peak": 57.003,
+        "misses": []
+      },
+      "s56": {
+        "exact": 216,
+        "within": 365,
+        "far": 0,
+        "lost": 44,
+        "prior": 2,
+        "lostOne": 0,
+        "vacuum": 10,
+        "earlier": 0,
+        "peak": 57.384,
+        "misses": []
+      },
+      "s57": {
+        "exact": 219,
+        "within": 365,
+        "far": 0,
+        "lost": 46,
+        "prior": 4,
+        "lostOne": 0,
+        "vacuum": 16,
+        "earlier": 0,
+        "peak": 59.004,
+        "misses": []
+      },
+      "s58": {
+        "exact": 223,
+        "within": 365,
+        "far": 0,
+        "lost": 48,
+        "prior": 6,
+        "lostOne": 0,
+        "vacuum": 24,
+        "earlier": 0,
+        "peak": 59.758,
+        "misses": []
+      },
+      "s59": {
+        "exact": 224,
+        "within": 365,
+        "far": 1,
+        "lost": 48,
+        "prior": 6,
+        "lostOne": 0,
+        "vacuum": 25,
+        "earlier": 0,
+        "peak": 61.169,
+        "misses": []
+      },
+      "s60": {
+        "exact": 223,
+        "within": 365,
+        "far": 3,
+        "lost": 50,
+        "prior": 8,
+        "lostOne": 0,
+        "vacuum": 28,
+        "earlier": 0,
+        "peak": 61.169,
+        "misses": []
+      },
+      "allowed": {
+        "exact": 222,
+        "within": 365,
+        "far": 0,
+        "lost": 49,
+        "prior": 7,
+        "lostOne": 0,
+        "vacuum": 25,
+        "earlier": 0,
+        "peak": 59.758,
+        "misses": []
+      }
+    },
+    {
+      "year": 2027,
+      "days": 365,
+      "raw": {
+        "exact": 116,
+        "within": 364,
+        "far": 0,
+        "lost": 0,
+        "prior": 135,
+        "lostOne": 0,
+        "vacuum": 0,
+        "earlier": 0,
+        "peak": 34.886,
+        "misses": [
+          "2027-03-29"
+        ]
+      },
+      "trial": {
+        "exact": 210,
+        "within": 365,
+        "far": 0,
+        "lost": 41,
+        "prior": 0,
+        "lostOne": 0,
+        "vacuum": 2,
+        "earlier": 0,
+        "peak": 55.87,
+        "misses": []
+      },
+      "ordinary": {
+        "exact": 210,
+        "within": 365,
+        "far": 0,
+        "lost": 41,
+        "prior": 0,
+        "lostOne": 0,
+        "vacuum": 2,
+        "earlier": 0,
+        "peak": 55.87,
+        "misses": []
+      },
+      "s55": {
+        "exact": 212,
+        "within": 365,
+        "far": 0,
+        "lost": 40,
+        "prior": 0,
+        "lostOne": 0,
+        "vacuum": 3,
+        "earlier": 0,
+        "peak": 55.87,
+        "misses": []
+      },
+      "s56": {
+        "exact": 216,
+        "within": 365,
+        "far": 0,
+        "lost": 41,
+        "prior": 0,
+        "lostOne": 0,
+        "vacuum": 8,
+        "earlier": 0,
+        "peak": 56.98,
+        "misses": []
+      },
+      "s57": {
+        "exact": 218,
+        "within": 365,
+        "far": 0,
+        "lost": 43,
+        "prior": 2,
+        "lostOne": 0,
+        "vacuum": 14,
+        "earlier": 0,
+        "peak": 58.063,
+        "misses": []
+      },
+      "s58": {
+        "exact": 221,
+        "within": 365,
+        "far": 0,
+        "lost": 43,
+        "prior": 2,
+        "lostOne": 0,
+        "vacuum": 17,
+        "earlier": 0,
+        "peak": 58.517,
+        "misses": []
+      },
+      "s59": {
+        "exact": 223,
+        "within": 365,
+        "far": 0,
+        "lost": 46,
+        "prior": 5,
+        "lostOne": 0,
+        "vacuum": 25,
+        "earlier": 0,
+        "peak": 59.785,
+        "misses": []
+      },
+      "s60": {
+        "exact": 228,
+        "within": 365,
+        "far": 4,
+        "lost": 48,
+        "prior": 7,
+        "lostOne": 0,
+        "vacuum": 34,
+        "earlier": 0,
+        "peak": 60.542,
+        "misses": []
+      },
+      "allowed": {
+        "exact": 226,
+        "within": 365,
+        "far": 0,
+        "lost": 47,
+        "prior": 6,
+        "lostOne": 0,
+        "vacuum": 30,
+        "earlier": 0,
+        "peak": 59.938,
+        "misses": []
+      }
+    }
+  ],
+  "infeasible": [
+    {
+      "date": "2025-09-17",
+      "minSeconds": 65.696,
+      "maxSeconds": 65.984
+    },
+    {
+      "date": "2025-09-18",
+      "minSeconds": 72.879,
+      "maxSeconds": 73.162
+    }
+  ]
+}

@@ -1,0 +1,573 @@
+{
+  "keys": [
+    "fajr",
+    "sunrise",
+    "dhuhr",
+    "asr",
+    "maghrib",
+    "isha"
+  ],
+  "reversed": 31,
+  "rows": [
+    {
+      "id": "mwl",
+      "start": "2026-12-01",
+      "days": 31,
+      "predictions": "2a2442a50c4a9f85f2168e1d823ce22e2f708653c55b35617d901a44b11a564a",
+      "scores": [
+        {
+          "before": 0,
+          "after": 31,
+          "gained": 31,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0
+        },
+        {
+          "before": 2,
+          "after": 31,
+          "gained": 29,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0
+        },
+        {
+          "before": 0,
+          "after": 31,
+          "gained": 31,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0
+        },
+        {
+          "before": 31,
+          "after": 31,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 20,
+          "oneLost": 0
+        },
+        {
+          "before": 31,
+          "after": 31,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0
+        },
+        {
+          "before": 0,
+          "after": 31,
+          "gained": 31,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0
+        }
+      ]
+    },
+    {
+      "id": "russia",
+      "start": "2021-04-13",
+      "days": 30,
+      "predictions": "22f24865cabdeb10057988d49ccd8b919f19c418139619712844fc4fb2129419",
+      "scores": [
+        {
+          "before": 14,
+          "after": 30,
+          "gained": 16,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0
+        },
+        {
+          "before": 30,
+          "after": 30,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0
+        },
+        {
+          "before": 30,
+          "after": 30,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0
+        },
+        {
+          "before": 30,
+          "after": 30,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0
+        },
+        {
+          "before": 30,
+          "after": 30,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0
+        },
+        {
+          "before": 30,
+          "after": 30,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 3,
+          "oneLost": 0
+        }
+      ]
+    },
+    {
+      "id": "2026-01",
+      "start": "2026-01-01",
+      "days": 31,
+      "predictions": "e5f37be85749181a92fef2f0814821305437094b30b9ad96bc2dfcae2fd6c77a",
+      "scores": [
+        {
+          "before": 0,
+          "after": 31,
+          "gained": 31,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0
+        },
+        {
+          "before": 4,
+          "after": 31,
+          "gained": 27,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0
+        },
+        {
+          "before": 0,
+          "after": 31,
+          "gained": 31,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0
+        },
+        {
+          "before": 31,
+          "after": 31,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 12,
+          "oneLost": 0
+        },
+        {
+          "before": 31,
+          "after": 31,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0
+        },
+        {
+          "before": 0,
+          "after": 31,
+          "gained": 31,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0
+        }
+      ]
+    },
+    {
+      "id": "2026-04",
+      "start": "2026-04-01",
+      "days": 30,
+      "predictions": "c09c8d0b9c0b87a3bbd4b771a6dfaf1ded2d65da3ee0cc0df13f3e13abeb4e50",
+      "scores": [
+        {
+          "before": 0,
+          "after": 30,
+          "gained": 30,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0
+        },
+        {
+          "before": 1,
+          "after": 30,
+          "gained": 29,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0
+        },
+        {
+          "before": 0,
+          "after": 30,
+          "gained": 30,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0
+        },
+        {
+          "before": 30,
+          "after": 30,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 6,
+          "oneLost": 0
+        },
+        {
+          "before": 30,
+          "after": 30,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0
+        },
+        {
+          "before": 0,
+          "after": 30,
+          "gained": 30,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0
+        }
+      ]
+    },
+    {
+      "id": "2026-07",
+      "start": "2026-07-01",
+      "days": 31,
+      "predictions": "1e50c7c58e05701843e0a0ef9c07f1cf27621e1ae6145b31aebf85f7d5942226",
+      "scores": [
+        {
+          "before": 0,
+          "after": 31,
+          "gained": 31,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0
+        },
+        {
+          "before": 4,
+          "after": 31,
+          "gained": 27,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0
+        },
+        {
+          "before": 0,
+          "after": 31,
+          "gained": 31,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0
+        },
+        {
+          "before": 31,
+          "after": 31,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 10,
+          "oneLost": 0
+        },
+        {
+          "before": 31,
+          "after": 31,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0
+        },
+        {
+          "before": 0,
+          "after": 31,
+          "gained": 31,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0
+        }
+      ]
+    },
+    {
+      "id": "2026-10",
+      "start": "2026-10-01",
+      "days": 31,
+      "predictions": "d42eb48dae769e165580d9aefd27b1648bdd07eb8413433e6dcda26ca228ae0f",
+      "scores": [
+        {
+          "before": 0,
+          "after": 30,
+          "gained": 30,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0
+        },
+        {
+          "before": 3,
+          "after": 28,
+          "gained": 25,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0
+        },
+        {
+          "before": 0,
+          "after": 30,
+          "gained": 30,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0
+        },
+        {
+          "before": 29,
+          "after": 28,
+          "gained": 0,
+          "lost": 1,
+          "exactLost": 11,
+          "oneLost": 1
+        },
+        {
+          "before": 27,
+          "after": 28,
+          "gained": 1,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0
+        },
+        {
+          "before": 0,
+          "after": 28,
+          "gained": 28,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0
+        }
+      ]
+    },
+    {
+      "id": "2025-old",
+      "start": "2025-04-13",
+      "days": 30,
+      "predictions": "eae89a198bfe68547faef0aac47bf78de33a824ca42da7505421e40393115692",
+      "scores": [
+        {
+          "before": 0,
+          "after": 0,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0
+        },
+        {
+          "before": 0,
+          "after": 0,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0
+        },
+        {
+          "before": 0,
+          "after": 0,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0
+        },
+        {
+          "before": 30,
+          "after": 30,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0
+        },
+        {
+          "before": 0,
+          "after": 0,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0
+        },
+        {
+          "before": 23,
+          "after": 23,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0
+        }
+      ]
+    },
+    {
+      "id": "2025-local",
+      "start": "2025-04-13",
+      "days": 30,
+      "predictions": "08ceb1dca63c2faa12aff38ea16a57009c25aab9cc610bcc872d0772587986ed",
+      "scores": [
+        {
+          "before": 0,
+          "after": 30,
+          "gained": 30,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0
+        },
+        {
+          "before": 0,
+          "after": 30,
+          "gained": 30,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0
+        },
+        {
+          "before": 0,
+          "after": 30,
+          "gained": 30,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0
+        },
+        {
+          "before": 30,
+          "after": 30,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0
+        },
+        {
+          "before": 0,
+          "after": 30,
+          "gained": 30,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0
+        },
+        {
+          "before": 23,
+          "after": 30,
+          "gained": 7,
+          "lost": 0,
+          "exactLost": 9,
+          "oneLost": 0
+        }
+      ]
+    },
+    {
+      "id": "2026-old",
+      "start": "2026-04-13",
+      "days": 30,
+      "predictions": "7d1821fc651f1793acc9ccb19944bbe2b7eb674be61fb6549f746ccd6e2740fb",
+      "scores": [
+        {
+          "before": 0,
+          "after": 0,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0
+        },
+        {
+          "before": 0,
+          "after": 0,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0
+        },
+        {
+          "before": 0,
+          "after": 0,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0
+        },
+        {
+          "before": 30,
+          "after": 30,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0
+        },
+        {
+          "before": 0,
+          "after": 0,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0
+        },
+        {
+          "before": 19,
+          "after": 19,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0
+        }
+      ]
+    },
+    {
+      "id": "2026-local",
+      "start": "2026-04-13",
+      "days": 30,
+      "predictions": "418a5a19257cf78d63d79a8b91c7eb5f295d3df62d47ec91441f92ab3c8f1d9f",
+      "scores": [
+        {
+          "before": 0,
+          "after": 30,
+          "gained": 30,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0
+        },
+        {
+          "before": 0,
+          "after": 30,
+          "gained": 30,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0
+        },
+        {
+          "before": 0,
+          "after": 30,
+          "gained": 30,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0
+        },
+        {
+          "before": 30,
+          "after": 30,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0
+        },
+        {
+          "before": 0,
+          "after": 30,
+          "gained": 30,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0
+        },
+        {
+          "before": 19,
+          "after": 30,
+          "gained": 11,
+          "lost": 0,
+          "exactLost": 4,
+          "oneLost": 0
+        }
+      ]
+    }
+  ]
+}

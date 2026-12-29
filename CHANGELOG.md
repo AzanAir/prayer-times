@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Add an optional `elevation-sunrise` model for the Moroccan catalog trial. The default calendar replay and standard calculation are unchanged.
+
+- Extend the optional WLY02 historical and Labuan catalog calculations to 334 verified days in 2018. August remains unsupported because the published columns conflict.
+
 - Extend the opt-in WLY01 historical and Kuala Lumpur catalog calculations to 2014–17. Retain the three one-hour discrepancies in the 2015 comparison.
 
 - Add the opt-in `autumn-dawn` transition for experimental Diyanet world seasonal calculations. Keep defaults unchanged.

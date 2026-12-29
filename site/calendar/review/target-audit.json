@@ -1,0 +1,1764 @@
+[
+  {
+    "method": "mwl",
+    "key": "fajr",
+    "days": 31,
+    "counts": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "needed": 31,
+    "shift": 19,
+    "fitted": {
+      "hits": 30,
+      "gains": 30,
+      "lost": 0,
+      "exact": 2,
+      "displaced": 0
+    },
+    "unit": "week",
+    "folds": [
+      {
+        "group": "1",
+        "days": 7,
+        "delta": 20,
+        "hits": 2,
+        "gains": 2,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "2",
+        "days": 7,
+        "delta": 19,
+        "hits": 7,
+        "gains": 7,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "3",
+        "days": 7,
+        "delta": 19,
+        "hits": 7,
+        "gains": 7,
+        "lost": 0,
+        "exact": 2,
+        "displaced": 0
+      },
+      {
+        "group": "4",
+        "days": 7,
+        "delta": 19,
+        "hits": 7,
+        "gains": 7,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "5",
+        "days": 3,
+        "delta": 19,
+        "hits": 2,
+        "gains": 2,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      }
+    ],
+    "transfer": {
+      "hits": 25,
+      "gains": 25,
+      "lost": 0,
+      "exact": 2,
+      "displaced": 0
+    }
+  },
+  {
+    "method": "mwl",
+    "key": "sunrise",
+    "days": 31,
+    "counts": [
+      0,
+      0,
+      0,
+      2
+    ],
+    "needed": 29,
+    "shift": -1,
+    "fitted": {
+      "hits": 31,
+      "gains": 29,
+      "lost": 0,
+      "exact": 0,
+      "displaced": 0
+    },
+    "unit": "week",
+    "folds": [
+      {
+        "group": "1",
+        "days": 7,
+        "delta": -1,
+        "hits": 7,
+        "gains": 7,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "2",
+        "days": 7,
+        "delta": -1,
+        "hits": 7,
+        "gains": 7,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "3",
+        "days": 7,
+        "delta": -1,
+        "hits": 7,
+        "gains": 6,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "4",
+        "days": 7,
+        "delta": -1,
+        "hits": 7,
+        "gains": 6,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "5",
+        "days": 3,
+        "delta": -1,
+        "hits": 3,
+        "gains": 3,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      }
+    ],
+    "transfer": {
+      "hits": 31,
+      "gains": 29,
+      "lost": 0,
+      "exact": 0,
+      "displaced": 0
+    }
+  },
+  {
+    "method": "mwl",
+    "key": "dhuhr",
+    "days": 31,
+    "counts": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "needed": 31,
+    "shift": 2,
+    "fitted": {
+      "hits": 31,
+      "gains": 31,
+      "lost": 0,
+      "exact": 0,
+      "displaced": 0
+    },
+    "unit": "week",
+    "folds": [
+      {
+        "group": "1",
+        "days": 7,
+        "delta": 2,
+        "hits": 7,
+        "gains": 7,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "2",
+        "days": 7,
+        "delta": 1,
+        "hits": 6,
+        "gains": 6,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "3",
+        "days": 7,
+        "delta": 2,
+        "hits": 7,
+        "gains": 7,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "4",
+        "days": 7,
+        "delta": 2,
+        "hits": 7,
+        "gains": 7,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "5",
+        "days": 3,
+        "delta": 2,
+        "hits": 3,
+        "gains": 3,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      }
+    ],
+    "transfer": {
+      "hits": 30,
+      "gains": 30,
+      "lost": 0,
+      "exact": 0,
+      "displaced": 0
+    }
+  },
+  {
+    "method": "mwl",
+    "key": "isha",
+    "days": 31,
+    "counts": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "needed": 31,
+    "shift": -16,
+    "fitted": {
+      "hits": 31,
+      "gains": 31,
+      "lost": 0,
+      "exact": 4,
+      "displaced": 0
+    },
+    "unit": "week",
+    "folds": [
+      {
+        "group": "1",
+        "days": 7,
+        "delta": -16,
+        "hits": 7,
+        "gains": 7,
+        "lost": 0,
+        "exact": 4,
+        "displaced": 0
+      },
+      {
+        "group": "2",
+        "days": 7,
+        "delta": -16,
+        "hits": 7,
+        "gains": 7,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "3",
+        "days": 7,
+        "delta": -16,
+        "hits": 7,
+        "gains": 7,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "4",
+        "days": 7,
+        "delta": -16,
+        "hits": 7,
+        "gains": 7,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "5",
+        "days": 3,
+        "delta": -16,
+        "hits": 3,
+        "gains": 3,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      }
+    ],
+    "transfer": {
+      "hits": 31,
+      "gains": 31,
+      "lost": 0,
+      "exact": 4,
+      "displaced": 0
+    }
+  },
+  {
+    "method": "qatar",
+    "key": "maghrib",
+    "days": 90,
+    "counts": [
+      0,
+      0,
+      44,
+      88
+    ],
+    "needed": 2,
+    "shift": 1,
+    "fitted": {
+      "hits": 90,
+      "gains": 2,
+      "lost": 0,
+      "exact": 0,
+      "displaced": 0
+    },
+    "unit": "month",
+    "folds": [
+      {
+        "group": "2025-06",
+        "days": 5,
+        "delta": 1,
+        "hits": 5,
+        "gains": 0,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "2025-07",
+        "days": 25,
+        "delta": 1,
+        "hits": 25,
+        "gains": 0,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "2026-02",
+        "days": 11,
+        "delta": 1,
+        "hits": 11,
+        "gains": 1,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "2026-03",
+        "days": 19,
+        "delta": 1,
+        "hits": 19,
+        "gains": 1,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "2026-09",
+        "days": 19,
+        "delta": 1,
+        "hits": 19,
+        "gains": 0,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "2026-10",
+        "days": 11,
+        "delta": 1,
+        "hits": 11,
+        "gains": 0,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      }
+    ],
+    "transfer": {
+      "hits": 90,
+      "gains": 2,
+      "lost": 0,
+      "exact": 0,
+      "displaced": 0
+    }
+  },
+  {
+    "method": "qatar",
+    "key": "isha",
+    "days": 90,
+    "counts": [
+      0,
+      0,
+      44,
+      88
+    ],
+    "needed": 2,
+    "shift": 1,
+    "fitted": {
+      "hits": 90,
+      "gains": 2,
+      "lost": 0,
+      "exact": 0,
+      "displaced": 0
+    },
+    "unit": "month",
+    "folds": [
+      {
+        "group": "2025-06",
+        "days": 5,
+        "delta": 1,
+        "hits": 5,
+        "gains": 0,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "2025-07",
+        "days": 25,
+        "delta": 1,
+        "hits": 25,
+        "gains": 0,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "2026-02",
+        "days": 11,
+        "delta": 1,
+        "hits": 11,
+        "gains": 1,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "2026-03",
+        "days": 19,
+        "delta": 1,
+        "hits": 19,
+        "gains": 1,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "2026-09",
+        "days": 19,
+        "delta": 1,
+        "hits": 19,
+        "gains": 0,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "2026-10",
+        "days": 11,
+        "delta": 1,
+        "hits": 11,
+        "gains": 0,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      }
+    ],
+    "transfer": {
+      "hits": 90,
+      "gains": 2,
+      "lost": 0,
+      "exact": 0,
+      "displaced": 0
+    }
+  },
+  {
+    "method": "russia",
+    "key": "fajr",
+    "days": 30,
+    "counts": [
+      7,
+      12,
+      12,
+      14
+    ],
+    "needed": 16,
+    "shift": 1,
+    "fitted": {
+      "hits": 30,
+      "gains": 16,
+      "lost": 0,
+      "exact": 0,
+      "displaced": 7
+    },
+    "unit": "month",
+    "folds": [
+      {
+        "group": "2021-04",
+        "days": 18,
+        "delta": 1,
+        "hits": 18,
+        "gains": 4,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 7
+      },
+      {
+        "group": "2021-05",
+        "days": 12,
+        "delta": 1,
+        "hits": 12,
+        "gains": 12,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      }
+    ],
+    "transfer": {
+      "hits": 30,
+      "gains": 16,
+      "lost": 0,
+      "exact": 0,
+      "displaced": 7
+    }
+  },
+  {
+    "method": "moonsighting",
+    "key": "dhuhr",
+    "days": 365,
+    "counts": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "needed": 362,
+    "shift": 2,
+    "fitted": {
+      "hits": 365,
+      "gains": 365,
+      "lost": 0,
+      "exact": 0,
+      "displaced": 0
+    },
+    "unit": "month",
+    "folds": [
+      {
+        "group": "2026-01",
+        "days": 31,
+        "delta": 2,
+        "hits": 31,
+        "gains": 31,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "2026-02",
+        "days": 28,
+        "delta": 2,
+        "hits": 28,
+        "gains": 28,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "2026-03",
+        "days": 31,
+        "delta": 2,
+        "hits": 31,
+        "gains": 31,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "2026-04",
+        "days": 30,
+        "delta": 2,
+        "hits": 30,
+        "gains": 30,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "2026-05",
+        "days": 31,
+        "delta": 2,
+        "hits": 31,
+        "gains": 31,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "2026-06",
+        "days": 30,
+        "delta": 2,
+        "hits": 30,
+        "gains": 30,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "2026-07",
+        "days": 31,
+        "delta": 2,
+        "hits": 31,
+        "gains": 31,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "2026-08",
+        "days": 31,
+        "delta": 2,
+        "hits": 31,
+        "gains": 31,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "2026-09",
+        "days": 30,
+        "delta": 2,
+        "hits": 30,
+        "gains": 30,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "2026-10",
+        "days": 31,
+        "delta": 2,
+        "hits": 31,
+        "gains": 31,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "2026-11",
+        "days": 30,
+        "delta": 2,
+        "hits": 30,
+        "gains": 30,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "2026-12",
+        "days": 31,
+        "delta": 2,
+        "hits": 31,
+        "gains": 31,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      }
+    ],
+    "transfer": {
+      "hits": 365,
+      "gains": 365,
+      "lost": 0,
+      "exact": 0,
+      "displaced": 0
+    },
+    "provider": {
+      "hits": 365,
+      "gains": 365,
+      "lost": 0,
+      "exact": 358,
+      "displaced": 0
+    },
+    "general": {
+      "hits": 365,
+      "gains": 365,
+      "lost": 0,
+      "exact": 358,
+      "displaced": 0
+    }
+  },
+  {
+    "method": "moonsighting",
+    "key": "maghrib",
+    "days": 365,
+    "counts": [
+      0,
+      0,
+      7,
+      354
+    ],
+    "needed": 8,
+    "shift": 1,
+    "fitted": {
+      "hits": 365,
+      "gains": 11,
+      "lost": 0,
+      "exact": 0,
+      "displaced": 0
+    },
+    "unit": "month",
+    "folds": [
+      {
+        "group": "2026-01",
+        "days": 31,
+        "delta": 1,
+        "hits": 31,
+        "gains": 4,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "2026-02",
+        "days": 28,
+        "delta": 1,
+        "hits": 28,
+        "gains": 2,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "2026-03",
+        "days": 31,
+        "delta": 1,
+        "hits": 31,
+        "gains": 0,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "2026-04",
+        "days": 30,
+        "delta": 1,
+        "hits": 30,
+        "gains": 0,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "2026-05",
+        "days": 31,
+        "delta": 1,
+        "hits": 31,
+        "gains": 0,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "2026-06",
+        "days": 30,
+        "delta": 1,
+        "hits": 30,
+        "gains": 0,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "2026-07",
+        "days": 31,
+        "delta": 1,
+        "hits": 31,
+        "gains": 2,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "2026-08",
+        "days": 31,
+        "delta": 1,
+        "hits": 31,
+        "gains": 2,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "2026-09",
+        "days": 30,
+        "delta": 1,
+        "hits": 30,
+        "gains": 1,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "2026-10",
+        "days": 31,
+        "delta": 1,
+        "hits": 31,
+        "gains": 0,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "2026-11",
+        "days": 30,
+        "delta": 1,
+        "hits": 30,
+        "gains": 0,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "2026-12",
+        "days": 31,
+        "delta": 1,
+        "hits": 31,
+        "gains": 0,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      }
+    ],
+    "transfer": {
+      "hits": 365,
+      "gains": 11,
+      "lost": 0,
+      "exact": 0,
+      "displaced": 0
+    },
+    "provider": {
+      "hits": 365,
+      "gains": 11,
+      "lost": 0,
+      "exact": 347,
+      "displaced": 0
+    },
+    "general": {
+      "hits": 365,
+      "gains": 11,
+      "lost": 0,
+      "exact": 347,
+      "displaced": 0
+    }
+  },
+  {
+    "method": "moonsighting",
+    "key": "isha",
+    "days": 365,
+    "counts": [
+      81,
+      102,
+      104,
+      109
+    ],
+    "needed": 253,
+    "shift": -19,
+    "fitted": {
+      "hits": 208,
+      "gains": 208,
+      "lost": 109,
+      "exact": 3,
+      "displaced": 81
+    },
+    "unit": "month",
+    "folds": [
+      {
+        "group": "2026-01",
+        "days": 31,
+        "delta": -19,
+        "hits": 31,
+        "gains": 31,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "2026-02",
+        "days": 28,
+        "delta": -19,
+        "hits": 28,
+        "gains": 28,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "2026-03",
+        "days": 31,
+        "delta": -19,
+        "hits": 31,
+        "gains": 31,
+        "lost": 0,
+        "exact": 2,
+        "displaced": 0
+      },
+      {
+        "group": "2026-04",
+        "days": 30,
+        "delta": -19,
+        "hits": 4,
+        "gains": 4,
+        "lost": 1,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "2026-05",
+        "days": 31,
+        "delta": -19,
+        "hits": 0,
+        "gains": 0,
+        "lost": 31,
+        "exact": 0,
+        "displaced": 23
+      },
+      {
+        "group": "2026-06",
+        "days": 30,
+        "delta": -19,
+        "hits": 0,
+        "gains": 0,
+        "lost": 30,
+        "exact": 0,
+        "displaced": 22
+      },
+      {
+        "group": "2026-07",
+        "days": 31,
+        "delta": -19,
+        "hits": 0,
+        "gains": 0,
+        "lost": 31,
+        "exact": 0,
+        "displaced": 27
+      },
+      {
+        "group": "2026-08",
+        "days": 31,
+        "delta": -19,
+        "hits": 0,
+        "gains": 0,
+        "lost": 16,
+        "exact": 0,
+        "displaced": 9
+      },
+      {
+        "group": "2026-09",
+        "days": 30,
+        "delta": -19,
+        "hits": 22,
+        "gains": 22,
+        "lost": 0,
+        "exact": 1,
+        "displaced": 0
+      },
+      {
+        "group": "2026-10",
+        "days": 31,
+        "delta": -19,
+        "hits": 31,
+        "gains": 31,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "2026-11",
+        "days": 30,
+        "delta": -19,
+        "hits": 30,
+        "gains": 30,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "2026-12",
+        "days": 31,
+        "delta": -19,
+        "hits": 31,
+        "gains": 31,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      }
+    ],
+    "transfer": {
+      "hits": 208,
+      "gains": 208,
+      "lost": 109,
+      "exact": 3,
+      "displaced": 81
+    },
+    "provider": {
+      "hits": 365,
+      "gains": 256,
+      "lost": 0,
+      "exact": 342,
+      "displaced": 4
+    },
+    "general": {
+      "hits": 109,
+      "gains": 0,
+      "lost": 0,
+      "exact": 81,
+      "displaced": 0
+    }
+  },
+  {
+    "method": "jakim",
+    "key": "isha",
+    "days": 4380,
+    "counts": [
+      1124,
+      2970,
+      3648,
+      4177
+    ],
+    "needed": 160,
+    "shift": 0,
+    "fitted": {
+      "hits": 4177,
+      "gains": 0,
+      "lost": 0,
+      "exact": 1124,
+      "displaced": 0
+    },
+    "unit": "site",
+    "folds": [
+      {
+        "group": "WLY01",
+        "days": 365,
+        "delta": -1,
+        "hits": 346,
+        "gains": 0,
+        "lost": 19,
+        "exact": 0,
+        "displaced": 15
+      },
+      {
+        "group": "WLY02",
+        "days": 365,
+        "delta": 0,
+        "hits": 365,
+        "gains": 0,
+        "lost": 0,
+        "exact": 227,
+        "displaced": 0
+      },
+      {
+        "group": "MLK01",
+        "days": 365,
+        "delta": 0,
+        "hits": 365,
+        "gains": 0,
+        "lost": 0,
+        "exact": 26,
+        "displaced": 0
+      },
+      {
+        "group": "SWK08",
+        "days": 365,
+        "delta": -1,
+        "hits": 212,
+        "gains": 0,
+        "lost": 153,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "KTN01",
+        "days": 365,
+        "delta": 0,
+        "hits": 277,
+        "gains": 0,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "KTN02",
+        "days": 365,
+        "delta": 0,
+        "hits": 250,
+        "gains": 0,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "SGR01",
+        "days": 365,
+        "delta": 0,
+        "hits": 365,
+        "gains": 0,
+        "lost": 0,
+        "exact": 143,
+        "displaced": 0
+      },
+      {
+        "group": "JHR02",
+        "days": 365,
+        "delta": 0,
+        "hits": 365,
+        "gains": 0,
+        "lost": 0,
+        "exact": 79,
+        "displaced": 0
+      },
+      {
+        "group": "SBH07",
+        "days": 365,
+        "delta": 0,
+        "hits": 365,
+        "gains": 0,
+        "lost": 0,
+        "exact": 150,
+        "displaced": 0
+      },
+      {
+        "group": "PLS01",
+        "days": 365,
+        "delta": 0,
+        "hits": 365,
+        "gains": 0,
+        "lost": 0,
+        "exact": 256,
+        "displaced": 0
+      },
+      {
+        "group": "TRG01",
+        "days": 365,
+        "delta": 0,
+        "hits": 365,
+        "gains": 0,
+        "lost": 0,
+        "exact": 121,
+        "displaced": 0
+      },
+      {
+        "group": "PNG01",
+        "days": 365,
+        "delta": 0,
+        "hits": 365,
+        "gains": 0,
+        "lost": 0,
+        "exact": 107,
+        "displaced": 0
+      }
+    ],
+    "transfer": {
+      "hits": 4005,
+      "gains": 0,
+      "lost": 172,
+      "exact": 1109,
+      "displaced": 15
+    }
+  },
+  {
+    "method": "tunisia",
+    "key": "fajr",
+    "days": 40,
+    "counts": [
+      18,
+      35,
+      36,
+      39
+    ],
+    "needed": 1,
+    "shift": -1,
+    "fitted": {
+      "hits": 40,
+      "gains": 1,
+      "lost": 0,
+      "exact": 17,
+      "displaced": 18
+    },
+    "unit": "site",
+    "folds": [
+      {
+        "group": "INM Tunis",
+        "days": 12,
+        "delta": -1,
+        "hits": 12,
+        "gains": 0,
+        "lost": 0,
+        "exact": 6,
+        "displaced": 6
+      },
+      {
+        "group": "INM Sfax",
+        "days": 4,
+        "delta": -1,
+        "hits": 4,
+        "gains": 0,
+        "lost": 0,
+        "exact": 3,
+        "displaced": 1
+      },
+      {
+        "group": "INM Kairouan",
+        "days": 4,
+        "delta": -1,
+        "hits": 4,
+        "gains": 0,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 4
+      },
+      {
+        "group": "INM Bizerte",
+        "days": 4,
+        "delta": -1,
+        "hits": 4,
+        "gains": 0,
+        "lost": 0,
+        "exact": 3,
+        "displaced": 0
+      },
+      {
+        "group": "INM Sousse",
+        "days": 4,
+        "delta": -1,
+        "hits": 4,
+        "gains": 0,
+        "lost": 0,
+        "exact": 3,
+        "displaced": 1
+      },
+      {
+        "group": "INM Gabès",
+        "days": 4,
+        "delta": -1,
+        "hits": 4,
+        "gains": 0,
+        "lost": 0,
+        "exact": 2,
+        "displaced": 2
+      },
+      {
+        "group": "INM Gafsa",
+        "days": 4,
+        "delta": 0,
+        "hits": 3,
+        "gains": 0,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "INM Raoued",
+        "days": 4,
+        "delta": -1,
+        "hits": 4,
+        "gains": 0,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 4
+      }
+    ],
+    "transfer": {
+      "hits": 39,
+      "gains": 0,
+      "lost": 0,
+      "exact": 17,
+      "displaced": 18
+    }
+  },
+  {
+    "method": "tunisia",
+    "key": "maghrib",
+    "days": 68,
+    "counts": [
+      32,
+      63,
+      64,
+      66
+    ],
+    "needed": 2,
+    "shift": 1,
+    "fitted": {
+      "hits": 68,
+      "gains": 2,
+      "lost": 0,
+      "exact": 31,
+      "displaced": 32
+    },
+    "unit": "site",
+    "folds": [
+      {
+        "group": "INM Tunis",
+        "days": 40,
+        "delta": 1,
+        "hits": 40,
+        "gains": 0,
+        "lost": 0,
+        "exact": 17,
+        "displaced": 23
+      },
+      {
+        "group": "INM Sfax",
+        "days": 4,
+        "delta": 1,
+        "hits": 4,
+        "gains": 0,
+        "lost": 0,
+        "exact": 1,
+        "displaced": 3
+      },
+      {
+        "group": "INM Kairouan",
+        "days": 4,
+        "delta": 1,
+        "hits": 4,
+        "gains": 0,
+        "lost": 0,
+        "exact": 3,
+        "displaced": 0
+      },
+      {
+        "group": "INM Bizerte",
+        "days": 4,
+        "delta": 1,
+        "hits": 4,
+        "gains": 0,
+        "lost": 0,
+        "exact": 4,
+        "displaced": 0
+      },
+      {
+        "group": "INM Sousse",
+        "days": 4,
+        "delta": 1,
+        "hits": 4,
+        "gains": 0,
+        "lost": 0,
+        "exact": 4,
+        "displaced": 0
+      },
+      {
+        "group": "INM Gabès",
+        "days": 4,
+        "delta": 1,
+        "hits": 4,
+        "gains": 0,
+        "lost": 0,
+        "exact": 2,
+        "displaced": 2
+      },
+      {
+        "group": "INM Gafsa",
+        "days": 4,
+        "delta": 0,
+        "hits": 2,
+        "gains": 0,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "INM Raoued",
+        "days": 4,
+        "delta": 1,
+        "hits": 4,
+        "gains": 0,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 4
+      }
+    ],
+    "transfer": {
+      "hits": 66,
+      "gains": 0,
+      "lost": 0,
+      "exact": 31,
+      "displaced": 32
+    }
+  },
+  {
+    "method": "tunisia",
+    "key": "isha",
+    "days": 40,
+    "counts": [
+      18,
+      36,
+      37,
+      39
+    ],
+    "needed": 1,
+    "shift": 1,
+    "fitted": {
+      "hits": 40,
+      "gains": 1,
+      "lost": 0,
+      "exact": 18,
+      "displaced": 18
+    },
+    "unit": "site",
+    "folds": [
+      {
+        "group": "INM Tunis",
+        "days": 12,
+        "delta": 1,
+        "hits": 12,
+        "gains": 0,
+        "lost": 0,
+        "exact": 5,
+        "displaced": 7
+      },
+      {
+        "group": "INM Sfax",
+        "days": 4,
+        "delta": 1,
+        "hits": 4,
+        "gains": 0,
+        "lost": 0,
+        "exact": 3,
+        "displaced": 1
+      },
+      {
+        "group": "INM Kairouan",
+        "days": 4,
+        "delta": 1,
+        "hits": 4,
+        "gains": 0,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 4
+      },
+      {
+        "group": "INM Bizerte",
+        "days": 4,
+        "delta": 1,
+        "hits": 4,
+        "gains": 0,
+        "lost": 0,
+        "exact": 3,
+        "displaced": 1
+      },
+      {
+        "group": "INM Sousse",
+        "days": 4,
+        "delta": 1,
+        "hits": 4,
+        "gains": 0,
+        "lost": 0,
+        "exact": 3,
+        "displaced": 1
+      },
+      {
+        "group": "INM Gabès",
+        "days": 4,
+        "delta": 1,
+        "hits": 4,
+        "gains": 0,
+        "lost": 0,
+        "exact": 3,
+        "displaced": 1
+      },
+      {
+        "group": "INM Gafsa",
+        "days": 4,
+        "delta": 0,
+        "hits": 3,
+        "gains": 0,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "INM Raoued",
+        "days": 4,
+        "delta": 1,
+        "hits": 4,
+        "gains": 0,
+        "lost": 0,
+        "exact": 1,
+        "displaced": 3
+      }
+    ],
+    "transfer": {
+      "hits": 39,
+      "gains": 0,
+      "lost": 0,
+      "exact": 18,
+      "displaced": 18
+    }
+  },
+  {
+    "method": "morocco",
+    "key": "sunrise",
+    "days": 1380,
+    "counts": [
+      26,
+      355,
+      703,
+      1106
+    ],
+    "needed": 261,
+    "shift": -3,
+    "fitted": {
+      "hits": 1380,
+      "gains": 274,
+      "lost": 0,
+      "exact": 403,
+      "displaced": 26
+    },
+    "unit": "site",
+    "folds": [
+      {
+        "group": "5P88B",
+        "days": 92,
+        "delta": -3,
+        "hits": 92,
+        "gains": 0,
+        "lost": 0,
+        "exact": 50,
+        "displaced": 0
+      },
+      {
+        "group": "9QC9C",
+        "days": 92,
+        "delta": -3,
+        "hits": 92,
+        "gains": 0,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "ARHAC",
+        "days": 92,
+        "delta": -3,
+        "hits": 92,
+        "gains": 0,
+        "lost": 0,
+        "exact": 17,
+        "displaced": 0
+      },
+      {
+        "group": "BLT56",
+        "days": 92,
+        "delta": -3,
+        "hits": 92,
+        "gains": 0,
+        "lost": 0,
+        "exact": 52,
+        "displaced": 0
+      },
+      {
+        "group": "F6MV7",
+        "days": 92,
+        "delta": -2,
+        "hits": 86,
+        "gains": 86,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "FGXVG",
+        "days": 92,
+        "delta": -3,
+        "hits": 92,
+        "gains": 62,
+        "lost": 0,
+        "exact": 30,
+        "displaced": 0
+      },
+      {
+        "group": "FJV9Y",
+        "days": 92,
+        "delta": -3,
+        "hits": 92,
+        "gains": 8,
+        "lost": 0,
+        "exact": 78,
+        "displaced": 0
+      },
+      {
+        "group": "GCXB9",
+        "days": 92,
+        "delta": -3,
+        "hits": 92,
+        "gains": 0,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 6
+      },
+      {
+        "group": "HD6VH",
+        "days": 92,
+        "delta": -3,
+        "hits": 92,
+        "gains": 0,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 20
+      },
+      {
+        "group": "J59XG",
+        "days": 92,
+        "delta": -3,
+        "hits": 92,
+        "gains": 0,
+        "lost": 0,
+        "exact": 18,
+        "displaced": 0
+      },
+      {
+        "group": "JDRFN",
+        "days": 92,
+        "delta": -3,
+        "hits": 92,
+        "gains": 0,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "JPJKX",
+        "days": 92,
+        "delta": -3,
+        "hits": 92,
+        "gains": 80,
+        "lost": 0,
+        "exact": 12,
+        "displaced": 0
+      },
+      {
+        "group": "SLED5",
+        "days": 92,
+        "delta": -3,
+        "hits": 92,
+        "gains": 14,
+        "lost": 0,
+        "exact": 76,
+        "displaced": 0
+      },
+      {
+        "group": "YGSDP",
+        "days": 92,
+        "delta": -3,
+        "hits": 92,
+        "gains": 18,
+        "lost": 0,
+        "exact": 70,
+        "displaced": 0
+      },
+      {
+        "group": "ZELAG",
+        "days": 92,
+        "delta": -3,
+        "hits": 92,
+        "gains": 0,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      }
+    ],
+    "transfer": {
+      "hits": 1374,
+      "gains": 268,
+      "lost": 0,
+      "exact": 403,
+      "displaced": 26
+    }
+  },
+  {
+    "method": "jordan",
+    "key": "sunrise",
+    "days": 3,
+    "counts": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "needed": 3,
+    "shift": -4,
+    "fitted": {
+      "hits": 3,
+      "gains": 3,
+      "lost": 0,
+      "exact": 0,
+      "displaced": 0
+    },
+    "unit": "date",
+    "folds": [
+      {
+        "group": "2026-01-02",
+        "days": 1,
+        "delta": -4,
+        "hits": 1,
+        "gains": 1,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "2026-01-03",
+        "days": 1,
+        "delta": -4,
+        "hits": 1,
+        "gains": 1,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      },
+      {
+        "group": "2026-01-04",
+        "days": 1,
+        "delta": -4,
+        "hits": 1,
+        "gains": 1,
+        "lost": 0,
+        "exact": 0,
+        "displaced": 0
+      }
+    ],
+    "transfer": {
+      "hits": 3,
+      "gains": 3,
+      "lost": 0,
+      "exact": 0,
+      "displaced": 0
+    }
+  }
+]

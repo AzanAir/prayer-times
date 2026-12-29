@@ -595,7 +595,7 @@ test("Labuan 2019 uses the federal cutoff and preserves both archive discrepanci
   assert.equal(r.check[k].JPL[1],n);assert.equal(r.check[k].PyEphem[1],n);
   assert.ok(r.check[k].maxSeconds<0.261);
  }
- for(const date of ["2018-12-31","2019-02-29","2019-11-31","2027-01-01"])assert.throws(()=>calc({location,date}));
+ for(const date of ["2017-12-31","2019-02-29","2019-11-31","2027-01-01"])assert.throws(()=>calc({location,date}));
 });
 
 test("2018 federal pair and Selangor three points reproduce both annual replays",()=>{
@@ -620,7 +620,12 @@ test("2018 federal pair and Selangor three points reproduce both annual replays"
   assert.equal(hash.digest("hex"),r.digest);
   for(const date of [zone==="WLY01"?"2013-12-31":"2017-12-31","2018-02-29"])assert.throws(()=>historical({zone,date}),RangeError);
  }
- for(const p of places)if(p.id!=="5U7J7")assert.throws(()=>calc({location:p,date:"2018-06-01"}),RangeError);
+ for(const p of places){
+  const june=()=>calc({location:p,date:"2018-06-01"});
+  if(p.id==="5U7J7"||p.id==="SLKGC")assert.equal(june().zone,p.id==="5U7J7"?"WLY01":"WLY02");
+  else assert.throws(june,RangeError);
+  if(p.id!=="5U7J7")assert.throws(()=>calc({location:p,date:"2018-08-01"}),RangeError);
+ }
 });
 
 test("Selangor sunrise-only replay keeps nine years separate and the 2022 physical limit visible",()=>{

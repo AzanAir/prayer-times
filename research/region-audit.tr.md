@@ -788,3 +788,87 @@ Federal müftülüğün yıllık çizelgeleri · [2014](https://muftiwp.gov.my/i
 1.461 günün 8.766 vaktini ayrı ayrı sınadık. 2015 doğuşları için seçilen Gedangsa noktası 2014’te 2.190/2.190 sonucu ±1 dakika içinde verdi. 2016–17 için 2018’in iki noktalı kuralını değiştirmeden kullandık. Bunlar kurumun doğruladığı yazılım ayarları değil. [Federal açıklama](https://www.muftiwp.gov.my/en/artikel/al-kafi-li-al-fatawi/4271-al-kafi-1638-pasca-perubahan-waktu-subuh-adakah-waktu-syuruk-dan-imsak-berubah) sabah, imsak uyarısı ve doğuşu ayırıyor. 27 Kasım 2014’te dokuz dakikalık uyarı farkı var. Puan yalnız Subuh sütununa dayanıyor.
 
 [Sonuçlarda](../site/calendar/review/federal-early.json) 2015 için 11 ve 13 Ekim doğuşları ile 21 Aralık akşamı PDF metninde bir saat erken. PyEphem aynı üç farkı veriyor. Belgeyi doğrudan indiremediğimiz için metin çıkarımını kullandık. Baskı veya metin çıkarımı hatası olup olmadığı açık. Bu üç hücreyi koruduk. DE421 dört yılda 1.461 sabahı da ±1 dakikada doğruluyor. Aynı takvime göre yapılan bu kontroller örneklemi büyütmüyor.
+
+### 2025–36 · İmsak gününün değiştiği geceler
+
+[Geçiş taramasında](../site/calendar/review/transition-dates.json) 3.060 konumun 18’inde toplam 82 imsak önceki akşama geçti. 31 gecede −18° geçişi yoktu. 51 gecede astronomik sonuç iki bağımsız çözüme 45 saniye içinde uydu. Takvim tahmini 106–536 saniye daha geçti. 7 Ağustos 2028 Nijnekamsk için kütüphanenin belirsiz sonucu korunuyor. Yalnız Aihui’de iki tarihin takvimi mevcut.
+
+Kütüphane derlendikten sonra önce `node research/transition-dates.mjs`, sonra `python3 research/transition-dates.py /path/to/de421.bsp` çalıştırılır. Ara kayıtlar için `test-data/private/swarm/day45` kullanılır.
+
+### 2018 · Labuan
+
+[Federal müftülüğün 9. sayfasında](https://muftiwp.gov.my/images/falak/takwim/jadual-waktu-solat/Labuan/JADUAL-WAKTU-SOLAT-LBN-2018.pdf#page=9) ağustos boyunca akşam sütunu yatsıyı tekrarlıyor. [Karşılaştırmada](../site/calendar/review/malaysia45.json) yayımlanan altı sütunu koruduk. WLY02 ve SLKGC için diğer 334 günün 2.004 vakti de bir dakika içinde kaldı. Aynı kontrolü PyEphem ile tekrarladık. Ağustosu destek kapsamına almadık.
+
+### Ek karşılaştırmalar
+
+- [Abuja ve Hargeisa](africa45.md) ve [Fas istasyonları](ma45.md)
+- [ISNA aktarımı](isna45.md), [Singapur ikindisi](sg45.md) ve [Moonsighting seçenekleri](msc45.md)
+- [Katar, Rusya, Tunus](regions45.md) ve [Ürdün, MWL, Körfez](sources45.md)
+- [Kahire 2027 · aylık resmî bültenler](season45.md)
+- [Mekke · 1448 takvimi ve Ramazan seçimi](umm45.md)
+- [Portekiz’de dört şehir ve Fransa’daki kaynak sınırı](west45.md)
+- [Karaçi ve Tahran’da karşılaştırılabilen sütunlar](shadow45.md)
+
+### Ek takvimlerde kaynak ve kapsam
+
+Aşağıdaki kontroller ana örnekleme eklenmedi. Oranlar ±1 dakika içindeki vakitleri gösteriyor. PyEphem ile aynı koordinatlarda güneş merkezinin geçişlerini sıfır basınçla ayrıca hesapladık. İki hesabın uyuşması basılı takvimin hangi noktayı kullandığını kanıtlamıyor.
+
+| Kaynak | Kapsam | Sonuç |
+|---|---|---|
+| [Cezayir Bakanlığı · Adrar 1447](https://marw.gov.dz/media/calendrier/1447/Adrar.pdf#page=8) | 2–13. sayfalarda arama dizininden okunabilen 166 ayrı gün. Kıble sütunu hariç. | 996/996. Akşamda üç dakikalık pay kaldırılınca 166 eşleşme de kayboluyor. |
+| [Kuveyt Ulusal Muhafızları · Ramazan 1441](https://www.kng.gov.kw/uploads_info/magpdf/2212_40.pdf#page=26) | 24 Nisan–23 Mayıs 2020, başkent | 179/180. Her iki hesap 30 Nisan yatsısında iki dakika geç. |
+| [Dubai IACAD · 1445](https://api-crm.iacad.gov.ae/api/hijricalander1445.pdf#page=171) | Eylül 2023 ve Ocak 2024’ten altışar gün. Arama dizininde yalnızca şehir sütunu. | 69/72. İkindi farkları 23 Eylül +9, 2 Ocak −12 ve 14 Ocak −2 dakika. Sayfa görselleriyle doğrulanana kadar üçü de açık. |
+
+[Adrar sonuçları](../site/calendar/review/adrar-check.json) ve [Kuveyt ile Dubai sonuçları](../site/calendar/review/gulf-years.json) ham takvim saatlerini içermez. Yerel arşivle yeniden hesaplamak için derlemeden sonra önce ilgili Python dosyasını, ardından aynı adlı Node betiğini çalıştırın. Dosyalar `research/adrar-check` ve `research/gulf-years` adlarını taşır.
+
+Cakarta için [SIMAS](https://simas.kemenag.go.id/) kontrolünü tekrarladık. Şehir örneğinde 48/48, ilçe örneğinde 65/66 vakit bir dakika içinde. İlçelere ait günleri şehir tablosuna katmadık.
+
+### ±3 dakika hedefinde açık kalan 16 yöntem ve vakit çifti
+
+[Ana tablodaki](../site/calendar/review/tolerance.csv) paydaları sabit tutarak aşağıdaki ayrımı yaptık. Bahreyn’in ayrı değerlendirilen altı vakti ve diğer yöntemlerdeki üç eksik sütun bu 16 çifte dahil değil. Ayrı bir seçeneğin sonucunu varsayılan hesabın yerine yazmadık.
+
+| Yöntem | %99 altında kalan vakitler | Kararı değiştirebilecek kanıt |
+|---|---|---|
+| MWL | İmsak, güneş, öğle, yatsı | [Londra yerel takvimiyle yazılım örneğini](sources45.md) ayıran, kurumca yayımlanmış saat ve yöntem açıklaması |
+| Moonsighting | Öğle, akşam, yatsı | [Aynı sağlayıcı seçeneğiyle](msc45.md) karşılaştırma yapılmalı. Londra’daki 2 numaralı seçim tüm bölgeler için varsayılan kabul edilemez. |
+| Tunus | İmsak, akşam, yatsı | [Kayrevan](regions45.md) için dört gün dışında tam yıllık doğrulama |
+| Katar | Akşam, yatsı | [Doha seçeneğinin](regions45.md) farklı bölgelerdeki geçerliliği |
+| Rusya | İmsak | [Moskova](regions45.md) için takvim yılına bağlı kuralın hangi tarihte yürürlüğe girdiği |
+| JAKIM | Yatsı | [Bölge sınırları ve kullanılan referans noktaları](../docs/regional-controls.md). Labuan 2018 kontrolü başka yıllardaki şehir ve bölge farkını çözmüyor. |
+| Fas | Güneş | [İstasyon denemesinin](ma45.md) önceki takvim günlerine ihtiyaç duymadan bağımsız noktalarda tekrarlanması |
+| Ürdün | Güneş | [Amman’daki](sources45.md) farkların takvim görüntüsünden kontrolü ve başka aylardan kayıtlar |
+
+## 16 çiftin aynı tarihlerde yeniden karşılaştırılması
+
+[Varsayılan puanlar](../site/calendar/review/tolerance.csv) değişmedi. Aşağıda her satır kendi tarihleri ve referans saatleriyle değerlendirildi. Bir denemenin aynı örneklemde başarılı olması, sonraki mevsimlerde veya başka şehirlerde de başarılı olacağını göstermiyor. Yerel denemeler tek bir otomatik hesaplama profili oluşturmuyor.
+
+| Yöntem | Vakit | Varsayılan ±3 | Yerel aday ±3 | Bozulan birebir |
+|---|---|---:|---:|---:|
+| [MWL](north46.md) | İmsak | 0/31 | 31/31 | 0 |
+| MWL | Güneş | 2/31 | 31/31 | 0 |
+| MWL | Öğle | 0/31 | 31/31 | 0 |
+| MWL | Yatsı | 0/31 | 31/31 | 0 |
+| [Rusya](north46.md) | İmsak | 14/30 | 30/30 | 0 |
+| [Katar](east46.md) | Akşam | 88/90 | 90/90 | 0 |
+| Katar | Yatsı | 88/90 | 90/90 | 0 |
+| [JAKIM](east46.md) | Yatsı | 4.177/4.380 | 4.380/4.380 | 0 |
+| [Ürdün](east46.md) | Güneş | 0/3 | 3/3 | 0 |
+| [Moonsighting](msc45.md) | Öğle | 0/365 | 365/365 | 0 |
+| Moonsighting | Akşam | 354/365 | 365/365 | 0 |
+| Moonsighting | Yatsı | 109/365 | 365/365 | 4 |
+| [Fas](atlas46.md) | Güneş | 1.106/1.380 | 1.380/1.380 | 0 |
+| [Tunus](atlas46.md) | İmsak | 39/40 | 40/40 | 0 |
+| Tunus | Akşam | 66/68 | 68/68 | 0 |
+| Tunus | Yatsı | 39/40 | 40/40 | 0 |
+
+Hiçbir satırda önceden ±3 içindeki bir vakit bu aralığın dışına çıkmadı. Londra ve Moskova profillerini tüm vakitlere uygulamak ise tabloda yer almayan 20 ikindi ve 3 yatsı birebir eşleşmesini bozuyor. Amman’da üç gün yetersiz. Mayıs kontrolünde 29/31 doğuş uyuştu. Bu nedenle ana karşılaştırmada her yöntemin varsayılanını koruduk.
+
+### Londra’da şafak seçimi
+
+[Komitenin hesaplama açıklaması](https://www.moonsighting.com/how-we.html) öğle için beş, akşam için üç dakikalık payı açıklıyor. İki payı uygulayan `general-standard` bu iki vakti düzeltiyor. Yatsı yine 109/365. [Takvimin](https://www.moonsighting.com/pray.php) kırmızı şafak ve standart ikindi seçimini `moonsightingProfile: "method-2"` ile eşleştirince yatsı 365/365 oluyor. 256 sonuç tolerans içine giriyor. Dört eski birebir eşleşme bir dakika farklı. Bu seçim yalnızca takvimin seçeneği bilindiğinde kullanılmalı.
+
+### Sabit dakika düzeltmesinin sınırı
+
+[Denetim verileri](../site/calendar/review/target-audit.json) iki ayrı sınama içeriyor. İlkinde aynı örnekleme uyan en iyi tam dakika kaydırmasını aradık. Her hata için ±3 aralığının iki ucunu ve sıfırı denedik. Eşit puanda sıfıra en yakın kaydırmayı, eşit uzaklıkta küçük olanı aldık. İkincisinde her konumu sırayla ayırıp yalnız kalan konumlardan seçilen değeri ayrılan konumda sınadık. Tek konumda ayları, tek ayda yedi günlük blokları, üç günlük Amman örneğinde tarihleri sırayla ayırdık. Bu kontroller geçmiş tarihleri tahmin amacıyla kullanmaz. Aynı takvim içindeki aktarımı ölçer.
+
+Londra yatsısında bütün tarihlerden seçilen en iyi sabit kaydırma bile 208/365’te kalıyor. JAKIM’de bölgeyi sırayla dışarıda bırakınca 172 eski eşleşme kayboluyor. Bu düzeltmeler kütüphaneye eklenmedi. Yerel arşivle yeniden hesaplamak için derlemeden sonra `node research/target-audit.mjs`, `node research/north46.mjs`, `node research/east46.mjs`, `node research/atlas46.mjs` ve ardından `npm run build:site` çalıştırılır.
