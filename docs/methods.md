@@ -61,6 +61,8 @@ a local civil date and an explicit 29- or 30-night interval. firstEvening is
 inclusive and eidEve is exclusive. The application owns the calendar and any
 corrections. No moon sighting is inferred.
 
+The [King Fahd Complex 1448 timetable](https://qurancomplex.gov.sa/files/prayer-calendar-1448-makkah.pdf#page=9) prints the 120-minute interval from 8 February to 8 March 2027 inclusive. The projected evening window in the API example starts and ends one day earlier. To compare printed rows use the interval shown for that row. For reminders, check the local announcement before choosing the first and last evenings. The [2023 Health Ministry calendar](https://www.moh.gov.sa/Documents/small.pdf#page=2) shows 90 minutes even during Ramadan in the six cities checked.
+
 ## Polar regions
 
 The dated API retains Unix minutes, local HH:mm and signed dayOffset. The
@@ -69,7 +71,7 @@ or latitude. A fixed interval is a method rule. It has no astronomical claim.
 
 - polar defaults to nearest-latitude. Alternatives are nearest-day and
   unresolved (reject if no complete solar solution). highLatitude accepts
-  angle, seventh or half. Moonsighting keeps its own seasonal policy.
+  angle, seventh or half. Moonsighting keeps its own seasonal policy for daily results. The overnight reconstruction below has a separate rule.
 - civil-day is an explicit compatibility estimate for single-day devices.
   At absolute latitudes of at least 48° it searches in half-degree steps toward
   45° on the same meridian. If the original solar schedule exists it replaces
@@ -92,6 +94,14 @@ events across rows before use. If the civil-day search fails, the resolver first
 the actual coordinates without a proxy. Tests include Nuuk, Naknek and
 Inuvik. Some short nights still have no ordered solution. This policy
 does not establish local religious practice.
+
+When a missing sunrise forced a proxy and the physical sunset returns, the
+overnight APIs use `highLatitude` for the reconstructed night. Moonsighting
+normally uses 18/60 here. With `method-2-previous-night` at or above 55° N,
+the angle setting instead uses the rounded previous night’s seventh for
+Fajr subject to its seasonal limit, only if it preserves or delays dawn
+and keeps it between Isha and sunrise. Explicit seventh and half settings
+remain separate. Isha keeps its original rule. See the [transition checks](https://github.com/AzanAir/prayer-times/blob/main/research/moonsighting.md#restored-sunset).
 
 ## Checking the night ending on a date
 
@@ -170,7 +180,7 @@ For the fixed Singapore calendar comparison point in 2023–27, [calculateSingap
 - `calculateJakim2027Trial({date, area})` Choose WLY01, WLY02, MLK01, SWK08, KTN01, KTN02, JHR02, SBH07, TRG01, PLS01, PNG01, JHR03, JHR04, KDH01, NGS03, PHG02, PRK02, PRK05, PRK06, SBH01, SBH04, SWK02, SWK04, SWK06 or one of the nine [Selangor districts](regional-controls.md#selangor-and-federal-areas-in-2027) explicitly. The former SGR01 cannot designate a single district. The optional `eSolatZone` checks the district against the 2027 Selangor export. For Klang use `area: "klang", eSolatZone: "SGR08"`. Its 2026 code SGR03 would select Petaling. SWK codes identify e-Solat exports. See the [2027 Sarawak state numbers](regional-controls.md#sarawak-in-2027).
 - `calculateJakim2027CatalogTrial({date, location})` returns `{area, events}` for [29 verified catalog entries](regional-controls.md#selangor-and-federal-areas-in-2027) in 2027. Use the original record. Klang dawn is two minutes later than printed on October 20 and November 18.
 - `calculateJakimCatalogTrial({date, location})` returns `{zone, events}` for 31 reviewed Malaysian catalog records in 2025 and 2026. Earlier coverage starts in 2014 for Kuala Lumpur, 2018 for Labuan (except August 2018), 2022 for Kota Bharu and 2023 for Klang, Sungai Petani and Kulim. Pass the original record. The trial rejects changed coordinates, country or time zone. See [KDH02 for Sungai Petani](regional-controls.md#kedah-monthly-asr) and [KDH05 for Kulim, `365FH`](regional-controls.md#kulim-catalog-comparison).
-- `calculateLondonTimetableTrial({date, madhab})` estimates the [local M25 timetable](regional-controls.md#london-inside-the-m25) for 2026–32. Choose `standard` (default) or `hanafi`. Times use Europe/London and an empirical twilight model. The general MWL method is unchanged.
+- `calculateLondonTimetableTrial({date, madhab})` estimates the [local M25 timetable](regional-controls.md#london-inside-the-m25) for 2025–32. Choose `standard` (default) or `hanafi`. Times use Europe/London and an empirical twilight model. The general MWL method is unchanged.
 - `calculateJakimHistoricalZone({date, zone})` supports WLY01 in 2014–26, WLY02 in 2018–26 except August 2018, KTN01–02 in 2022–26, and KDH02, KDH05 and SGR01–03 in 2023–26 plus SGR01 in 2018–21. SGR01 excludes 2022. The [2019 Fajr transition](regional-controls.md#malaysia-in-2019) from 20° to 18° takes effect on 29 November in SGR01. WLY01 and WLY02 use 30 November. The Labuan catalog record is `SLKGC`. On 28 November, SGR01 returns 05:43 while e-Solat lists 05:51. Only at the Bukit Jugra summit in SGR03 in 2026, add `site: "bukit-jugra-summit"` for sunrise one minute earlier and Maghrib one minute later. Twenty additional codes cover 2025–26 (MLK01, SWK08, JHR02, SBH07, PLS01, TRG01, PNG01, JHR03, JHR04, KDH01, NGS03, PHG02, PRK02, PRK05, PRK06, SBH01, SBH04, SWK02, SWK04, SWK06). WLY01 and SGR01 use a proxy for Tanjung Rhu. SGR02 and SGR03 use one western reference and two eastern map points. Other years and zones throw. See [the controls](regional-controls.md).
 - `calculateJakimZoneEvents({date, points, jakimRegion})` takes a nonempty array of latitude/longitude points. It uses Malaysian local time, standard Asr, earliest sunrise and latest starts. Optionally select `jakimRegion: "kelantan"`. Supply the reference points explicitly.
 

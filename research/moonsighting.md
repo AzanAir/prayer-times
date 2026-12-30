@@ -334,3 +334,22 @@ Use the same 2027 HTML directory and geometry JSONL as above. Save the six addit
     npm run build:site
 
 The separate [catalog regression](../site/calendar/review/moonsighting-asr-stress.json) checks each date for 578 sites at absolute latitude ≥55° and four seasonal dates a year for the remaining 7,912 sites over 2025–28. Of 971,050 comparisons, only the 262 Asr readings at the two Svalbard points changed. The 696 existing Isha–Fajr overlaps in the annual runs remain. Use the checked overnight API when joining days. The calendar validation covers the changed events, not all 971,050 dates.
+
+## Restored sunset
+
+We compared the two opt-in overnight calculations against [method 2 in Tromsø](https://www.moonsighting.com/praytable.php?year=2027&tz=Europe/Oslo&lat=69.683661&lon=18.975338&method=2&both=false&time=0) and the other saved polar calendars. The first date must have a sunset but no sunrise and the following date must have a sunrise. We counted rejected calculations as misses when a reference was available. Of 27 printed sequences, eight were complete and strictly ordered under the shortest clock-gap interpretation. Printed clocks do not carry dates.
+
+The [27 transitions](../site/calendar/review/moon-restored56.json) include 21 sites in 2027 and two of them in each of 2025, 2026 and 2028. The next printed Fajr was consistent within a minute with a seventh based on that printed row’s horizons, assuming a three-minute Maghrib margin. This is a diagnostic using printed times. The library uses the previous physical sunset and next sunrise without reading a calendar. In checked overnight mode both variants returned 25 ordered nights. Method 2 matched zero Fajr times at ±3 minutes. The previous-night trial matched 19, including five within a minute. Neither matched any of the 20 available Isha clocks within three minutes. The underlying daily API is unchanged.
+
+A [separate scheduling scan](../site/calendar/review/short-night56.json) covered 42,369 location-days at 29 sites from 65° N in 2025–28. Of 104 transitions, 68 were ordered under both fractions, 23 only under the angle rule and 13 under neither. All 23 losses put the rounded seventh at or before Maghrib. We kept Isha unchanged. No general accuracy claim follows from this scan.
+
+For the 7,665 polar days, let g be printed Asr minus printed Dhuhr in minutes and d be calculated method 2 Dhuhr minus printed Dhuhr. With fixed Dhuhr, strict ordering requires g − d + tolerance ≥ 1. At ±3 minutes 149 rows fail, limiting Asr to 7,516 matches. If both clocks can move, only g + 2 × tolerance < 1 is impossible by ordering alone. That affects 209 rows at ±1 but zero at ±3. This does not justify moving noon.
+
+Replay with local inputs only. The geometry file comes from the polar replay above.
+
+```sh
+node research/moon-restored56.mjs "$primary" "$supplemental" > /tmp/restored.json
+cmp /tmp/restored.json site/calendar/review/moon-restored56.json
+node research/short-night56.mjs
+node research/moonsighting-night.mjs /tmp/geometry.jsonl
+```

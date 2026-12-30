@@ -1,3 +1,4 @@
+import {createHash} from "node:crypto";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
@@ -7,7 +8,7 @@ import data from "../site/calendar/review/london-unified.json" with {type:"json"
 import office from "../site/calendar/review/mwl-office.json" with {type:"json"};
 
 test("London trial preserves the default policy and rejects unsupported dates and Asr rules",()=>{
- for(const date of ["2025-12-31","2033-01-01","2027-02-29","2032-04-31",null,["2027-01-01"]])
+ for(const date of ["2024-12-31","2033-01-01","2027-02-29","2032-04-31",null,["2027-01-01"]])
   assert.throws(()=>london({date}),RangeError);
  const date="2027-01-01";
  for(const madhab of ["",null,"other",["standard"]])assert.throws(()=>london({date,madhab}),RangeError);
@@ -35,10 +36,10 @@ test("London annual controls count 2027 once and compare both Asr conventions",(
  }
 });
 
-test("London browser parity, chronological ordering and summer time for 2026–32",()=>{
+test("London browser parity, chronological ordering and summer time for 2025–32",()=>{
  const browser=runInNewContext(readFileSync(new URL("../site/engine.js",import.meta.url),"utf8")+"\nAzanAir");
  let prior;
- for(let ms=Date.UTC(2026,0,1);ms<Date.UTC(2033,0,1);ms+=86400000){
+ for(let ms=Date.UTC(2025,0,1);ms<Date.UTC(2033,0,1);ms+=86400000){
   const date=new Date(ms).toISOString().slice(0,10);
   const a=london({date}),b=london({date,madhab:"hanafi"});
   assert.ok(a.asr.utcMinute<b.asr.utcMinute&&b.asr.utcMinute<a.maghrib.utcMinute);
@@ -52,4 +53,12 @@ test("London browser parity, chronological ordering and summer time for 2026–3
   assert.equal(JSON.stringify(a),JSON.stringify(browser.calculateLondonTimetableTrial({date})));
   assert.equal(JSON.stringify(b),JSON.stringify(browser.calculateLondonTimetableTrial({date,madhab:"hanafi"})));
  }
+});
+
+test("Extending London to 2025 preserves all 5,114 previous schedules",()=>{
+ const hash=createHash("sha256");
+ for(let ms=Date.UTC(2026,0,1);ms<Date.UTC(2033,0,1);ms+=86400000)
+  for(const madhab of ["standard","hanafi"])
+   hash.update(JSON.stringify(london({date:new Date(ms).toISOString().slice(0,10),madhab})));
+ assert.equal(hash.digest("hex"),"9b1f95303101ff2505721da96e5c5109d50c685e12a79cb658853c404b3d2a22");
 });

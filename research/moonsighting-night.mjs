@@ -7,12 +7,16 @@ const keys=["fajr","sunrise","dhuhr","asr","maghrib","isha"];
 const empty=()=>keys.map(()=>[0,0,0]);
 const trial={id:"previousNight",days:0,events:empty(),baseline:empty(),
   changed:0,lost:0,exactLost:0,large:0,largest:0,conflicts:0};
+let fixedNoonMisses=0, freePairMisses=0;
 const seen=new Set();
 for(const line of readFileSync(process.argv[2],"utf8").trim().split(/\r?\n/)){
  const {id,date,lat:latitude,lon:longitude,tz:timezone,utc,est,diffs,noonAsrGap}=JSON.parse(line);
  assert.ok(!seen.has(id+date));
  seen.add(id+date);
  trial.days++;
+ assert.ok(Number.isInteger(diffs[2]));
+ fixedNoonMisses+=+(noonAsrGap-diffs[2]<=-3);
+ freePairMisses+=+(noonAsrGap<=-6);
  trial.conflicts+=+(noonAsrGap<=-2);
  const o={method:"moonsighting",date,timezone,latitude,longitude};
  const alt=calc({...o,moonsightingProfile:"method-2-previous-night"});
@@ -32,4 +36,5 @@ for(const line of readFileSync(process.argv[2],"utf8").trim().split(/\r?\n/)){
  }
 }
 assert.equal(trial.days,7665);
+assert.deepEqual([trial.conflicts,fixedNoonMisses,freePairMisses],[209,149,0]);
 writeFileSync(new URL("../site/calendar/review/previous-night.json",import.meta.url),JSON.stringify(trial)+"\n");

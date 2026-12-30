@@ -1,0 +1,124 @@
+{
+  "digest": "781bb49cb814e141ad84be45c825e3c45dd988356cef667d7535bd71a71ca762",
+  "keys": [
+    "fajr",
+    "sunrise",
+    "dhuhr",
+    "asr",
+    "maghrib",
+    "isha"
+  ],
+  "fresh": [
+    "2025-02-18",
+    "2025-02-19",
+    "2025-02-21",
+    "2025-02-22",
+    "2025-02-23",
+    "2025-02-25",
+    "2025-02-26"
+  ],
+  "pairedDays": 18,
+  "withinOne": [
+    18,
+    16,
+    18,
+    18,
+    9,
+    18
+  ],
+  "exceptions": [
+    {
+      "md": "02-17",
+      "key": "maghrib",
+      "change": -10
+    },
+    {
+      "md": "02-18",
+      "key": "maghrib",
+      "change": -2
+    },
+    {
+      "md": "02-20",
+      "key": "maghrib",
+      "change": -10
+    },
+    {
+      "md": "02-21",
+      "key": "maghrib",
+      "change": -10
+    },
+    {
+      "md": "02-22",
+      "key": "maghrib",
+      "change": 10
+    },
+    {
+      "md": "02-24",
+      "key": "maghrib",
+      "change": -10
+    },
+    {
+      "md": "02-26",
+      "key": "maghrib",
+      "change": -10
+    },
+    {
+      "md": "02-27",
+      "key": "maghrib",
+      "change": -10
+    },
+    {
+      "md": "02-28",
+      "key": "sunrise",
+      "change": 50
+    },
+    {
+      "md": "02-28",
+      "key": "maghrib",
+      "change": -11
+    },
+    {
+      "md": "03-03",
+      "key": "sunrise",
+      "change": 50
+    }
+  ],
+  "newTrial": [
+    [
+      5,
+      7,
+      7,
+      7
+    ],
+    [
+      7,
+      7,
+      7,
+      7
+    ],
+    [
+      6,
+      7,
+      7,
+      7
+    ],
+    [
+      6,
+      7,
+      7,
+      7
+    ],
+    [
+      5,
+      6,
+      6,
+      6
+    ],
+    [
+      7,
+      7,
+      7,
+      7
+    ]
+  ]
+}

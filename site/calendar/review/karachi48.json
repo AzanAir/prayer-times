@@ -1,0 +1,550 @@
+{
+  "keys": [
+    "fajr",
+    "sunrise",
+    "dhuhr",
+    "asr",
+    "maghrib",
+    "isha"
+  ],
+  "yearMapping": 2026,
+  "banuri": [
+    {
+      "city": "Karachi",
+      "id": "VSUY9",
+      "latitude": 24.8608,
+      "longitude": 67.0104,
+      "month": 12,
+      "url": "https://www.banuri.edu.pk/namaz-times?_chk=1&country=110-Pakistan&city=7487-Karachi+-+&month=12-%D8%AF%D8%B3%D9%85%D8%A8%D8%B1&method=1&time_method=1",
+      "tableDigest": "6d9f697ddaf4d48af09b041e7df6087184fd730ea26c1c452356265c990a73e5",
+      "days": 31,
+      "hits": [
+        [
+          24,
+          31,
+          31,
+          31
+        ],
+        [
+          23,
+          31,
+          31,
+          31
+        ],
+        null,
+        [
+          26,
+          31,
+          31,
+          31
+        ],
+        [
+          27,
+          31,
+          31,
+          31
+        ],
+        [
+          29,
+          31,
+          31,
+          31
+        ]
+      ],
+      "zawalVsNoon": [
+        28,
+        31,
+        31,
+        31
+      ],
+      "predictions": "9635b2fc9aaecf8d80bd36cd9a9bd62967ef5022321fc6a894a4400bf231e282"
+    },
+    {
+      "city": "Lahore",
+      "id": "YT8KA",
+      "latitude": 31.529702,
+      "longitude": 74.347287,
+      "month": 3,
+      "url": "https://www.banuri.edu.pk/namaz-times?_chk=1&country=110-Pakistan&city=7488-Lahore+-+&month=3-%D9%85%D8%A7%D8%B1%DA%86&method=1&time_method=1",
+      "tableDigest": "df05dd1fb1dfcf9477397e81ea3324a36a9b4f049b53c3596e07f40ad7c19742",
+      "days": 31,
+      "hits": [
+        [
+          29,
+          31,
+          31,
+          31
+        ],
+        [
+          30,
+          31,
+          31,
+          31
+        ],
+        null,
+        [
+          23,
+          31,
+          31,
+          31
+        ],
+        [
+          30,
+          31,
+          31,
+          31
+        ],
+        [
+          31,
+          31,
+          31,
+          31
+        ]
+      ],
+      "zawalVsNoon": [
+        31,
+        31,
+        31,
+        31
+      ],
+      "predictions": "0f01ca026392c50310abc8a60abad3a7b2d2ea9214c9e4492398412d8b61c398"
+    },
+    {
+      "city": "Islamabad",
+      "id": "6AKY6",
+      "latitude": 33.679668,
+      "longitude": 73.029883,
+      "month": 6,
+      "url": "https://www.banuri.edu.pk/namaz-times?_chk=1&country=110-Pakistan&city=7496-Islamabad+-+&month=6-%D8%AC%D9%88%D9%86&method=1&time_method=1",
+      "tableDigest": "805963d13f501e1157a2afccf8ca957cb33a3170905a88dc41158c9771aa3cee",
+      "days": 30,
+      "hits": [
+        [
+          18,
+          30,
+          30,
+          30
+        ],
+        [
+          28,
+          30,
+          30,
+          30
+        ],
+        null,
+        [
+          21,
+          30,
+          30,
+          30
+        ],
+        [
+          23,
+          30,
+          30,
+          30
+        ],
+        [
+          10,
+          30,
+          30,
+          30
+        ]
+      ],
+      "zawalVsNoon": [
+        25,
+        30,
+        30,
+        30
+      ],
+      "predictions": "5b6e2a8502fa4c054b5a08410a6c44ebc6007afa131ba6eb77d6f3276603cc3d"
+    },
+    {
+      "city": "Quetta",
+      "id": "4MFJ8",
+      "latitude": 30.183249,
+      "longitude": 66.995299,
+      "month": 9,
+      "url": "https://www.banuri.edu.pk/namaz-times?_chk=1&country=110-Pakistan&city=7495-Quetta+-+&month=9-%D8%B3%D8%AA%D9%85%D8%A8%D8%B1&method=1&time_method=1",
+      "tableDigest": "650afe729e582ab66c390c357052906d47c7e71c04472622cb31a85c58d7f609",
+      "days": 30,
+      "hits": [
+        [
+          28,
+          30,
+          30,
+          30
+        ],
+        [
+          27,
+          30,
+          30,
+          30
+        ],
+        null,
+        [
+          29,
+          30,
+          30,
+          30
+        ],
+        [
+          27,
+          30,
+          30,
+          30
+        ],
+        [
+          30,
+          30,
+          30,
+          30
+        ]
+      ],
+      "zawalVsNoon": [
+        29,
+        30,
+        30,
+        30
+      ],
+      "predictions": "5f08d80efa90d49e77482a08d918459ef76ff33f95b3bde0354a0d09a4531ee8"
+    }
+  ],
+  "academy": [
+    {
+      "city": "Karachi",
+      "url": "https://islamicacademy.org/images/Times/Karachi_PK.gif",
+      "latitude": 24.866666666666667,
+      "longitude": 67.03333333333333,
+      "solar": {
+        "minSeconds": -19.929,
+        "maxSeconds": 75.66,
+        "before": 26,
+        "within60": 328
+      },
+      "alternateYears": {
+        "2025": [
+          166,
+          365,
+          365,
+          365
+        ],
+        "2027": [
+          170,
+          365,
+          365,
+          365
+        ],
+        "2028": [
+          162,
+          365,
+          365,
+          365
+        ]
+      },
+      "gifDigest": "1700b2869bfe408b9dbeca626d44c7b8c3bbc60cf835a0f39b0ebe249953cb0b",
+      "days": 365,
+      "hits": [
+        167,
+        365,
+        365,
+        365
+      ],
+      "difference": {
+        "0": 167,
+        "-1": 198
+      },
+      "months": [
+        {
+          "month": 1,
+          "days": 31,
+          "hits": [
+            15,
+            31,
+            31,
+            31
+          ]
+        },
+        {
+          "month": 2,
+          "days": 28,
+          "hits": [
+            7,
+            28,
+            28,
+            28
+          ]
+        },
+        {
+          "month": 3,
+          "days": 31,
+          "hits": [
+            7,
+            31,
+            31,
+            31
+          ]
+        },
+        {
+          "month": 4,
+          "days": 30,
+          "hits": [
+            10,
+            30,
+            30,
+            30
+          ]
+        },
+        {
+          "month": 5,
+          "days": 31,
+          "hits": [
+            14,
+            31,
+            31,
+            31
+          ]
+        },
+        {
+          "month": 6,
+          "days": 30,
+          "hits": [
+            27,
+            30,
+            30,
+            30
+          ]
+        },
+        {
+          "month": 7,
+          "days": 31,
+          "hits": [
+            18,
+            31,
+            31,
+            31
+          ]
+        },
+        {
+          "month": 8,
+          "days": 31,
+          "hits": [
+            16,
+            31,
+            31,
+            31
+          ]
+        },
+        {
+          "month": 9,
+          "days": 30,
+          "hits": [
+            8,
+            30,
+            30,
+            30
+          ]
+        },
+        {
+          "month": 10,
+          "days": 31,
+          "hits": [
+            12,
+            31,
+            31,
+            31
+          ]
+        },
+        {
+          "month": 11,
+          "days": 30,
+          "hits": [
+            15,
+            30,
+            30,
+            30
+          ]
+        },
+        {
+          "month": 12,
+          "days": 31,
+          "hits": [
+            18,
+            31,
+            31,
+            31
+          ]
+        }
+      ],
+      "predictions": "8ead7c692bac64e49974b5583c5f5f70aa775e147ba83215099acf7c4e304c1b"
+    },
+    {
+      "city": "Lahore",
+      "url": "https://islamicacademy.org/images/Times/Lahore_PK.gif",
+      "latitude": 31.533333333333335,
+      "longitude": 74.33333333333333,
+      "solar": {
+        "minSeconds": -20.638,
+        "maxSeconds": 79.047,
+        "before": 50,
+        "within60": 333
+      },
+      "alternateYears": {
+        "2025": [
+          193,
+          365,
+          365,
+          365
+        ],
+        "2027": [
+          193,
+          365,
+          365,
+          365
+        ],
+        "2028": [
+          181,
+          365,
+          365,
+          365
+        ]
+      },
+      "gifDigest": "f0991a0d85730502d63c788e86a95834c7de500e81705ccc0e0be24998782377",
+      "days": 365,
+      "hits": [
+        195,
+        365,
+        365,
+        365
+      ],
+      "difference": {
+        "0": 195,
+        "-1": 170
+      },
+      "months": [
+        {
+          "month": 1,
+          "days": 31,
+          "hits": [
+            20,
+            31,
+            31,
+            31
+          ]
+        },
+        {
+          "month": 2,
+          "days": 28,
+          "hits": [
+            12,
+            28,
+            28,
+            28
+          ]
+        },
+        {
+          "month": 3,
+          "days": 31,
+          "hits": [
+            4,
+            31,
+            31,
+            31
+          ]
+        },
+        {
+          "month": 4,
+          "days": 30,
+          "hits": [
+            13,
+            30,
+            30,
+            30
+          ]
+        },
+        {
+          "month": 5,
+          "days": 31,
+          "hits": [
+            19,
+            31,
+            31,
+            31
+          ]
+        },
+        {
+          "month": 6,
+          "days": 30,
+          "hits": [
+            29,
+            30,
+            30,
+            30
+          ]
+        },
+        {
+          "month": 7,
+          "days": 31,
+          "hits": [
+            26,
+            31,
+            31,
+            31
+          ]
+        },
+        {
+          "month": 8,
+          "days": 31,
+          "hits": [
+            16,
+            31,
+            31,
+            31
+          ]
+        },
+        {
+          "month": 9,
+          "days": 30,
+          "hits": [
+            10,
+            30,
+            30,
+            30
+          ]
+        },
+        {
+          "month": 10,
+          "days": 31,
+          "hits": [
+            8,
+            31,
+            31,
+            31
+          ]
+        },
+        {
+          "month": 11,
+          "days": 30,
+          "hits": [
+            13,
+            30,
+            30,
+            30
+          ]
+        },
+        {
+          "month": 12,
+          "days": 31,
+          "hits": [
+            25,
+            31,
+            31,
+            31
+          ]
+        }
+      ],
+      "predictions": "d088206d00bac19bf6e224b4bf5b3ef176e251633d4a0aa29ae9ecb43d62a9c4"
+    }
+  ],
+  "transcription": "745328c7ca03dc027ed7beca814158b8dedff3290bdb43bb839ac2ab5a5166b4"
+}

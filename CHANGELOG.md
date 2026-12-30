@@ -2,7 +2,13 @@
 
 ## Unreleased
 
-- Add an optional `elevation-sunrise` model for the Moroccan catalog trial. The default calendar replay and standard calculation are unchanged.
+- Apply the previous-night Moonsighting trial to Fajr after a restored polar sunset. Only the opt-in overnight calculation changes. Recalculate cached trial mornings and their reminders. The calculator now exposes the previous-night and local Asr trials separately.
+
+- Extend the optional London M25 timetable trial to 2025 for both Asr choices. Existing 2026–32 results and the general MWL method are unchanged.
+
+- Apply local rules when calculating by verified catalog ID for Doha (Qatar method, 2025–26), Gafsa (Tunisia horizon, 2025–27) and Kota Bharu (JAKIM Isha, 2022–27). Explicit profiles and GPS calls stay unchanged. Set `catalogProfile: "standard"` to keep point results. Refresh affected cached schedules. See [catalog coverage](docs/catalog.md#local-rules-by-id).
+
+- Add an optional `elevation-sunrise` model for the Moroccan catalog trial from 1 October 2026 through 9 January 2027. The default calendar replay and standard calculation are unchanged.
 
 - Extend the optional WLY02 historical and Labuan catalog calculations to 334 verified days in 2018. August remains unsupported because the published columns conflict.
 

@@ -215,9 +215,9 @@ We checked each of those 836 changes with PyEphem and [JPL DE421](https://ssd.jp
 
 `calculateMoroccoCatalogTrial({ date, location })` is an opt-in historical replay. Pass an unmodified Moroccan catalog record and a date from 1 October through 31 December 2026. The trial validates the ID, coordinates, country and time zone. The three ministry exports list 15 of 16 catalog cities by exact Arabic name. Salé (BKZ2V) has no separate row. Unsupported inputs raise a RangeError. Never substitute Rabat for Salé.
 
-With `model: "elevation-sunrise"`, the same 15 points and dates use [SRTM30m terrain elevations](https://www.opentopodata.org/datasets/srtm/). No calendar observations are required. The dip is arccos(R / (R + h)) for elevation h in metres and R = 6,371,000 m. Add it to the 50′ sunrise depression, apply the horizon model’s one-minute advance and retain the earlier of that result and standard Morocco sunrise. All other events keep their standard values. Terrain height cannot establish an unobstructed eastern horizon.
+With `model: "elevation-sunrise"`, the same 15 points from 1 October 2026 through 9 January 2027 use [SRTM30m terrain elevations](https://www.opentopodata.org/datasets/srtm/). No calendar observations are required. The dip is arccos(R / (R + h)) for elevation h in metres and R = 6,371,000 m. Add it to the 50′ sunrise depression, apply the horizon model’s one-minute advance and retain the earlier of that result and standard Morocco sunrise. All other events keep their standard values. Terrain height cannot establish an unobstructed eastern horizon.
 
-This choice matched 927/1,380 within one minute and 1,380/1,380 within three minutes against the [ministry timetable](https://www.habous.gov.ma/). It retained all 26 exact standard matches. We evaluated the choice on the same autumn sample that suggested it. Its performance in other seasons remains unknown.
+This choice matched 927/1,380 within one minute and 1,380/1,380 within three minutes against the [ministry timetable](https://www.habous.gov.ma/). It retained all 26 exact standard matches. We evaluated the choice on the same autumn sample that suggested it. In the [first nine days of January 2027](https://www.habous.gov.ma/data/horaires-2027-01.js), a separate comparison against the GMT export increased sunrise matches from 103 to 135 of 135 at three minutes and from 30 to 85 at one minute. No existing matches were lost. This limited check leaves spring and summer unconfirmed. The local events still use Africa/Casablanca.
 
 With the original `model: "calendar"` (default), the first date uses the unmodified calculation. On 2–7 October the model uses effective east and west angles fitted only on 1 October. From 8 October it uses angles fitted on 1–7 October. The same 60-second guard as the observation-based trial applies. No daily printed times are embedded. For new dates or locations use the ordinary method or supply your own checked observations to the separate weekly trial.
 
@@ -249,6 +249,10 @@ The dates were held out of the angular fit, but the same season had already been
 In an exploratory alternative, apply the fitted event only when its seven training errors all exceed one minute on the same side. Keep the original event otherwise. In the October replay this selected 23 eastern and three western horizons. Sunrise improved from 2,347 to 3,400 matches within three minutes, but only 2,838 were within one minute. No exact matches were lost across 85 overlapping starts. This requires local GMT observations and has no independent seasonal validation.
 
 ## Amman and Zarqa
+
+Use the local trial for recent comparisons only. The [1982 ministry calendar](https://astronomycenter.net/pdf/jordan.pdf#page=52) gives one reference point at 32° N, 36° E. On the first and fifteenth of each month, the trial missed all 24 sunrises and all 24 sunsets at ±3 minutes. At the printed point, sunset without the current five-minute margin agreed on 24 of 24 dates. The exact date when the rule changed is unknown.
+
+The local trial agreed within one minute with all 180 times on [Husna Radio in March 2025](https://husna.fm/محلي/إمساكية-رمضان-2025-الأردن). On March 3, the radio gives 06:55 for sunrise and the ministry index gives 06:05. We retained the discrepancy because the printed ministry page was unavailable.
 
 The [calendar committee](https://awqaf.gov.jo/EBV4.0/Root_Storage/AR/EB_Calendar/%D8%AA%D9%82%D9%88%D9%8A%D9%85_2025_%D8%A7%D9%84%D9%86%D8%B3%D8%AE%D8%A9_%D8%A7%D9%84%D8%A7%D8%AE%D9%8A%D8%B1%D8%A9.pdf#page=3) describes using [Marka](https://mapcarta.com/12842026) for Fajr and sunrise and [Sweileh](https://mapcarta.com/38918612) for the later prayers. These are locality proxies. The smallest integer changes placing the first three dates within one minute were −6 for sunrise and +1 for Maghrib relative to the two-point result. The library marks these two adjusted events estimated. The other clocks use the respective point's Jordan profile. The profile does not select this trial automatically. Of 39 additional dates, all but one dawn matched. [17 April](https://www.awqaf.gov.jo/ebv4.0/root_storage/ar/eb_list_page/%D8%A7%D9%84%D8%AA%D9%82%D9%88%D9%8A%D9%85_2026_%D9%83%D8%A7%D9%85%D9%84_-%D9%85%D8%B6%D8%BA%D9%88%D8%B7.pdf#page=112) reads 04:29 in indexed text, while both calculations give 04:40. The scan could not be visually verified. The discrepancy stays in the denominator.
 
@@ -656,6 +660,8 @@ Using the same rule in Ocean County would lose 125 previous matches. In the 2025
 
 ### Doha evening preview
 
+The explicit preview below still adds three minutes. The [ID-based calculation](catalog.md#local-rules-by-id) uses a separate rounding rule after three winter dates missed by two minutes with the fixed delay.
+
 ```js
 const times = calculatePrayerEvents({
   date: "2026-02-25", method: "qatar", regionalProfile: "doha-evening",
@@ -686,9 +692,11 @@ When the original solver is uncertain, the diagnostic and southern trial can use
 
 ## London inside the M25
 
-Use `calculateLondonTimetableTrial({date: "2027-01-01", madhab: "standard"})` only for the London area inside the M25. The optional Asr selector also accepts `hanafi`. The output is a local estimate for 2026–32. It uses Europe/London and the same ten-minute imsak reminder as the other trials. Check the [published local calendar](https://londonsalahtimes.com/downloads/) for actual observance.
+Use `calculateLondonTimetableTrial({date: "2027-01-01", madhab: "standard"})` only for the London area inside the M25. The optional Asr selector also accepts `hanafi`. The output is a local estimate for 2025–32. It uses Europe/London and the same ten-minute imsak reminder as the other trials. Check the [published local calendar](https://londonsalahtimes.com/downloads/) for actual observance.
 
 The [London Unified Prayer Timetable](https://londonsalahtimes.com/technical/) places the reference at Charing Cross (51.5073° N, 0.12755° W). From 2027 the trial uses the published solar equations with declination and equation of time at noon UTC. The allowances are −3 minutes at sunrise, +5 at Dhuhr, +2 at either Asr and +3 at sunset. For the earlier [East London Mosque timetable](https://www.eastlondonmosque.org.uk/prayer-times-and-calendar-explained) we model moving solar events and omit the extra Asr allowance. Both publishers attribute dawn and nightfall to UK observations. We approximate these intervals with 21 points fitted to 2026. February 29 uses the midpoint of the adjacent dates.
+
+The 2025 extension uses the 2026 rules without refitting. All 365 dates in the [Somers Town Mosque timetable](https://www.somerstownmosque.com/wp-content/uploads/2025/01/Somers-Town-Mosque-2025.pdf) agreed within two minutes for both Asr choices. Four dawns and five night prayers differed by two minutes. The [MWL London office](https://www.mwllo.org.uk/wp-content/uploads/Ramadan-2025-Updated-1.pdf) confirmed the same two-minute bound for its 31 overlapping dates and one Asr column. The two calendars share dates and may share sources.
 
 The 2026 sample is calibration data. The 2027–30 projections were reviewed during development. The 2031–32 workbooks were checked after selecting the model. Every event including both Asr options agreed within one minute over the 2,557 days. Annual projections share a publisher and twilight patterns. The agreement does not establish a general 18°/17° rule or approval by the Muslim World League. The default MWL policy and all catalog coordinates remain unchanged.
 
@@ -1013,3 +1021,13 @@ Of 973 observed mornings, 761 matched within a minute by default, 908 with this 
 For 2025–36 we rechecked all 3,060 catalog locations from 48° to 67° N. We compared the local date of each UTC minute with and without the optional moving-sun-first rule. Across 288 affected site-years, 31,782 location-days changed. Fajr moved to the previous evening 82 times at 18 sites. Isha never changed date. The shortest interval from the preceding Isha was 152 minutes.
 
 We solved the airless rising solar centre at −18° separately with [DE421](https://ssd.jpl.nasa.gov/planets/eph_export.html) and [PyEphem](https://rhodesmill.org/pyephem/rise-set.html). Both found 31 nights without a crossing. On the other 51 nights the estimate followed the crossing by 106–536 seconds. The separate solar minute from `inspectDiyanetDawn` was within 45 seconds of both models on every crossing. It reports 30 absences and one uncertain night at Nizhnekamsk on 7 August 2028. Keep the date offset with the clock. Only the two [Aihui](https://docs.azanair.com/research?lang=en#civilDates) dates in July 2027 have calendar comparisons in this sample. The other dates are solar checks only.
+
+## Gafsa catalog
+
+The ID-based calculation at 26TG9 uses the 314 m elevation in the [SAT yearbook](https://www.sat.tn/wp-content/uploads/2014/12/ezzij-Tn-2016.pdf). The dip applies to twilight and sunrise and sunset. This estimates a clear horizon. The ten-minute reminder follows Fajr. There is no change to midday or Asr. Across 32 dates in 2025–27 we paired [INM prayer times](https://www.meteo.tn/horaire_gouvernorat/2027-01-15/365/638) with the [INM solar table](https://www.meteo.tn/lever_coucher_gouvernorat/2027-01-15/365/638). All 192 readings were within a minute, including 170 exact matches. The point calculation matched 172 within three minutes. The 1,063 unsampled dates have no direct calendar check.
+
+### MWL historical clocks and local publications
+
+The [2010 calendars and calculation notes](https://astronomycenter.net/latitude.html?l=ar) describe a local night fraction and five-minute steps during twilight transitions. In 88 cities across five volumes, a historical 18°/18° reconstruction displaced 19 Fajr and 43 Isha matches at ±3 minutes. Isha stayed below 99% in every volume. Moving the test point about one kilometre in each cardinal direction, with height fixed, changed 2,149 of 64,106 twilight clocks by more than three minutes in at least one direction. The test did not identify the original coordinates.
+
+In 2026 the [MWL London office](https://www.mwllo.org.uk/prayer-times-2/) and [East London Mosque](https://www.eastlondonmosque.org.uk/prayer-times) agreed exactly on 2,179 of 2,190 clocks. The London trial used the mosque for development. It passes 99% per prayer at ±3 minutes at the office but falls short in [Southall](https://www.darussalamcentre.org/prayer-times). Neither comparison justifies a global change to the MWL method.

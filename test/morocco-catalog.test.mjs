@@ -58,7 +58,7 @@ test("SRTM trial changes only sunrise and preserves the original calendar replay
  for(const [id,{height}] of Object.entries(heights)){
   const location=point(id);
   const east=Math.acos(6371000/(6371000+height))*180/Math.PI;
-  for(let n=1;n<=92;n++){
+  for(let n=1;n<=101;n++){
    const date=new Date(Date.UTC(2026,9,n)).toISOString().slice(0,10);
    const options={...location,date,method:"morocco"};
    const raw=calculatePrayerEvents(options);
@@ -72,6 +72,7 @@ test("SRTM trial changes only sunrise and preserves the original calendar replay
  const args={location:point("SLED5"),date:"2026-10-10"};
  assert.deepEqual(trial(args),trial({...args,model:"calendar"}));
  assert.throws(()=>trial({...args,model:"invalid"}),RangeError);
- assert.throws(()=>trial({...args,model,date:"2027-01-01"}),RangeError);
+ assert.throws(()=>trial({...args,date:"2027-01-01"}),RangeError);
+ assert.throws(()=>trial({...args,model,date:"2027-01-10"}),RangeError);
  assert.throws(()=>trial({...args,model,location:{...args.location,latitude:0}}),RangeError);
 });

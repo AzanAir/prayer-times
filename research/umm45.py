@@ -1,4 +1,4 @@
-"""Read the King Fahd Complex 1448 Makkah sheets by glyph position. Local files only."""
+"""Read the King Fahd Complex 1448 city sheets by glyph position. Local files only."""
 from pathlib import Path
 import math
 import datetime as dt
@@ -9,9 +9,17 @@ import pymupdf
 import ephem
 
 assert ephem.__version__ == '4.2.1'
-pdf = Path('test-data/private/swarm/umm45/makkah.pdf')
+cities = {
+    'makkah': ('umm45','b6846d3d48c42fa400fe47b68ce75e149be6b573d74ebe11a17c470ce904cefa','21.399587','39.820917'),
+    'madinah': ('umm55','09312ec362ee96c8186ef3321ca8615ae51a15c9dc94efc9f1bcd989909ec2ce','24.473668','39.629912'),
+    'riyadh': ('umm55','0bedddf93b546ab4194ce1e4931fe2d06d9a9ced41b318d341849abfb7d12415','24.664126','46.814232'),
+    'dammam': ('umm55','27ba571cdec1c541a330d6e99882f8854eea67e11c84047dbeccb3167ff4ddcd','26.43442','50.10326'),
+}
+city = sys.argv[1] if len(sys.argv)>1 else 'makkah'
+folder, expected, latitude, longitude = cities[city]
+pdf = Path('test-data/private/swarm') / folder / (city+'.pdf')
 digest = sha256(pdf.read_bytes()).hexdigest()
-assert digest == 'b6846d3d48c42fa400fe47b68ce75e149be6b573d74ebe11a17c470ce904cefa'
+assert digest == expected
 doc = pymupdf.open(pdf)
 assert len(doc) == 12
 rows = []
@@ -34,12 +42,22 @@ for month, page in enumerate(doc, 1):
             assert len(value) in (3,4), (date,left,value)
             h,m = int(value[:-2]),int(value[-2:])
             assert 0 < h <= 12 and 0 <= m < 60
-            clocks.append((h % 12 + (12 if i >= 2 else 0))*60+m)
+            # Dammam and Riyadh can have a pre-noon Dhuhr. The page has no AM/PM column.
+            if i == 2:
+                assert h in (11, 12, 1)
+                hour = 13 if h == 1 else h
+            elif i < 2:
+                assert 2 <= h <= 8
+                hour = h
+            else:
+                assert 1 <= h <= 10
+                hour = h + 12
+            clocks.append(hour*60+m)
         assert all(a < b for a,b in zip(clocks,clocks[1:])),(date,clocks)
         rows.append(dict(date=date.isoformat(),month=month,clocks=clocks))
 assert len(rows) == 355
 observer = ephem.Observer()
-observer.lat, observer.lon, observer.pressure = '21.399587', '39.820917', 0
+observer.lat, observer.lon, observer.pressure = latitude, longitude, 0
 sun = ephem.Sun()
 for row in rows:
     midnight = dt.datetime.fromisoformat(row['date'])-dt.timedelta(hours=3)

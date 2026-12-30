@@ -1,0 +1,251 @@
+{
+  "source": "https://www.moonsighting.com/praytable.php?year=2027&tz=Europe/Oslo&lat=69.683661&lon=18.975338&method=2&both=false&time=0",
+  "selection": "First sunset with no sunrise on the solar date and a physical sunrise the next day. One per saved city-year, 21 locations in 2027 plus two in 2025, 2026 and 2028.",
+  "scoring": "Within arrays are cumulative 0/1/2/3 minute hits. Published includes rejected calculations. Available requires a strictly ordered checked local pair. Reference order uses shortest signed clock gaps from Maghrib through next sunrise. Both uses the larger of the two errors.",
+  "limitation": "The printed same-row seventh diagnostic uses Maghrib minus three minutes as sunset. Printed clocks omit day offsets. This is a transition diagnostic, excluded from method-wide coverage.",
+  "nights": 27,
+  "reference": {
+    "bothEveningHorizons": 9,
+    "sameRowIshaSeventhWithinOne": 9,
+    "tiedMaghribIsha": 2,
+    "missingFirstSunriseWithIsha": 11,
+    "delaysAfterMaghrib": {
+      "60": 3,
+      "71": 2,
+      "73": 1,
+      "74": 2,
+      "75": 1,
+      "77": 2
+    },
+    "missingIsha": 7,
+    "sameRowNextFajrSeventhWithinOne": 27,
+    "ordered": 8
+  },
+  "results": {
+    "method-2": {
+      "ordered": 25,
+      "failures": {
+        "local_prayer_unresolved": 2
+      },
+      "imsakAtFajr": 5,
+      "orderedLostVsDefault": 0,
+      "orderedGainedVsDefault": 0,
+      "isha": {
+        "published": 20,
+        "available": 20,
+        "within": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "fajr": {
+        "published": 27,
+        "available": 25,
+        "within": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "both": {
+        "published": 20,
+        "available": 20,
+        "within": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "bothWhenReferenceOrdered": {
+        "published": 8,
+        "available": 8,
+        "within": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "method-2-previous-night": {
+      "ordered": 25,
+      "failures": {
+        "local_prayer_unresolved": 2
+      },
+      "imsakAtFajr": 1,
+      "orderedLostVsDefault": 0,
+      "orderedGainedVsDefault": 0,
+      "isha": {
+        "published": 20,
+        "available": 20,
+        "within": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "fajr": {
+        "published": 27,
+        "available": 25,
+        "within": [
+          0,
+          5,
+          14,
+          19
+        ]
+      },
+      "both": {
+        "published": 20,
+        "available": 20,
+        "within": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "bothWhenReferenceOrdered": {
+        "published": 8,
+        "available": 8,
+        "within": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "method-2-seventh": {
+      "ordered": 21,
+      "failures": {
+        "local_prayer_unresolved": 6
+      },
+      "imsakAtFajr": 0,
+      "orderedLostVsDefault": 4,
+      "orderedGainedVsDefault": 0,
+      "isha": {
+        "published": 20,
+        "available": 19,
+        "within": [
+          3,
+          9,
+          9,
+          9
+        ]
+      },
+      "fajr": {
+        "published": 27,
+        "available": 21,
+        "within": [
+          0,
+          6,
+          14,
+          18
+        ]
+      },
+      "both": {
+        "published": 20,
+        "available": 19,
+        "within": [
+          0,
+          6,
+          9,
+          9
+        ]
+      },
+      "bothWhenReferenceOrdered": {
+        "published": 8,
+        "available": 8,
+        "within": [
+          0,
+          4,
+          7,
+          7
+        ]
+      }
+    },
+    "method-2-previous-night-seventh": {
+      "ordered": 21,
+      "failures": {
+        "local_prayer_unresolved": 6
+      },
+      "imsakAtFajr": 0,
+      "orderedLostVsDefault": 4,
+      "orderedGainedVsDefault": 0,
+      "isha": {
+        "published": 20,
+        "available": 19,
+        "within": [
+          3,
+          9,
+          9,
+          9
+        ]
+      },
+      "fajr": {
+        "published": 27,
+        "available": 21,
+        "within": [
+          0,
+          6,
+          14,
+          18
+        ]
+      },
+      "both": {
+        "published": 20,
+        "available": 19,
+        "within": [
+          0,
+          6,
+          9,
+          9
+        ]
+      },
+      "bothWhenReferenceOrdered": {
+        "published": 8,
+        "available": 8,
+        "within": [
+          0,
+          4,
+          7,
+          7
+        ]
+      }
+    }
+  },
+  "sha256": {
+    "39R3H-2027": "1e9aa5cdd2d39ba6e1f21f4d47a230c3f20b1a3ef14506948c976506b77ed0fe",
+    "3EBFT-2027": "b4132bb1d16573845e3252677afbcd31b6082cf23b2d644dffca420a5627f7a3",
+    "3Y334-2027": "f233b2d77bb4edd3cb369bade879037bb023d1fe076dfbb0534fc41e655f18fd",
+    "7QE3N-2027": "3cf11cff969dc715d60ef7fe6fccba80e4b72bc230c6f7d68f93014589d8d107",
+    "7TTAQ-2027": "f1d06dc3f8d10c61edb3af98a6f518c9390dfa6fca4a837001c42416e8e95c07",
+    "95T48-2027": "ddeb19311f0ca92aec84b3f4ecd6c0f72f296841a87300a12f8b7247debd8c08",
+    "9CKH9-2027": "d73186f768b3189dd927bb102c1a5782fe0c7b5a00b549412ed80390e77db54c",
+    "C8R66-2027": "8657bc8bb8078b46ae837fc45a03240ef4123b9f24af68516875a5a1d9cee39c",
+    "ERCVS-2027": "3d24fa57274c06f7f50d61b7da54aab627be7a12f6092f205cb38276a8464a2a",
+    "ETBMX-2027": "2cd3cad74d9a5c5fedf4a8b827f737a6d48ce421baaea7bf593c6500d2f0c62a",
+    "HNXRV-2027": "7d9b75a272a64ab1256cb8fd9346ddc2c6970a0225bafe18fc1c49b0acac2f53",
+    "MQ97H-2027": "a435023c3f41d0d3b0e800f55a3741e746a96b2654ab8b5aa9ef9fe04c5e800b",
+    "NJCPV-2027": "f26c0d8276fe1a3906763a770b612ccef43cf1450417fcb9fd00aa88039dbbe2",
+    "NMV5Q-2027": "978dd4e900484f0c6d8078aff00ba72c33eb6fabe6b191572a533c2adc895868",
+    "QRXES-2027": "966b19b9ba2b8e6ad0f40f14ae17051d10e28b5b8c875656b501748cffb01eb3",
+    "RXJ9F-2027": "c4941f4c0070a5cdb3af4a6b9dd7c302328d0055a632009aa07fe3ce8bf6f7d2",
+    "SYTL9-2027": "309f3d973a37ab66f4c4e3804425d0356a8d0ca7106b5a5c62ad271045602650",
+    "SYUH4-2027": "441f87b8b47803a1d9ef3c29a077cb89f17a3445a9084b3a432d67398ed0af57",
+    "VG6LA-2027": "bd1e6e59f39172ab6e5ada439f7c66401d10a1b2a6e4838923796bd105361b9b",
+    "WP2YG-2027": "3da6a0052c5c748ed2bfccf76a94090c480be918011a0f73b04687aec0ebc24e",
+    "X5PMH-2027": "3ac0b97e2c21e215a364fde0e177735e4ae3de128a5bccded4843b38e2c340fe",
+    "MQ97H-2025": "b0282bbb7a94244b7c2b2f052bb858d678f7103cced10c81058bcc136b6c1fc5",
+    "RXJ9F-2025": "195c191fb03dc1e9c80b47219aab916b7316ecd35522122c04fb56a1eaba7cd0",
+    "MQ97H-2026": "c2b2dad2f7d754dfe10e5d9d60c7ba5679a4ff313fd3f07ab137f320ecf249eb",
+    "RXJ9F-2026": "242b092cc316450feee26d0c51458192f03e6f1e643e0fa18c858610d9ee6dee",
+    "MQ97H-2028": "979a851f7f3ec5d6a8cd9a35b2506fb8fc95ba6ba14ee3f561f44e0cdda44a02",
+    "RXJ9F-2028": "ac59c383703fdc6a98a731f7e7e9f06bfb95830049bc5a473faa5fcee716e2e4"
+  }
+}

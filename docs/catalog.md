@@ -59,3 +59,19 @@ wins. For experimental Diyanet a missing code triggers the supplied lookup
 and an unresolved country raises an error. Other methods need no lookup.
 The location catalog's `country.mjs` supports exact coordinates and optional
 local GeoJSON polygons. Supply your own map for coordinates outside the catalog.
+
+## Local rules by ID
+
+In this development version, `createCatalogCalculator` defaults to `catalogProfile: "local"` when you supply an ID. The ID, coordinates, country and time zone must match the reviewed catalog record. This does not select a method or change GPS calculations.
+
+| ID and method | Dates | Local change |
+|---|---|---|
+| NPZJS · `qatar` | 2025–26 | Round theoretical sunset up to the whole minute, add two minutes for Maghrib, then 90 for Isha. Both events carry the estimated flag. |
+| PLL9H · `jakim` | 2022–27 | Use KTN01 only for Isha at Kota Bharu. |
+| 26TG9 · `tunisia` | 2025–27 | Estimate Fajr, sunrise, Maghrib and Isha using a 314 m horizon model. The ten-minute reminder follows Fajr. |
+
+At Gafsa all 192 times on [32 sampled dates](regional-controls.md#gafsa-catalog) were within one minute of INM. Other dates remain unverified.
+
+At Doha, both evening times matched the [Qatar Calendar House timetable](https://www.qatarch.com/) within one minute on 708 dates. The other 22 dates use the same estimate without direct verification. This is an empirical model. At Kota Bharu, all 2,191 Isha times matched [JAKIM KTN01](https://www.e-solat.gov.my/portalassets/www2/solat.php?kod=KTN01&lang=BM) within one minute.
+
+Use `calculate("NPZJS", {date:"2026-12-01", method:"qatar", catalogProfile:"standard"})` for the original point calculation. Explicit `regionalProfile` or `jakimRegion` selections take precedence. Calls with a geographic point, other IDs, other methods or dates outside these ranges retain their previous behavior. Include the ID and profile in schedule cache keys and refresh affected dates when upgrading.

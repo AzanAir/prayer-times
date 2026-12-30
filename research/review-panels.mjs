@@ -98,12 +98,28 @@ export function reviewPanel(s,lang,link,fmt){
  if(s==="jordan")html+='<p>'+link("../research.html?lang="+lang+"#ammanStudy",t("Amman · 42 dates","Amman · 42 tarih"))+'</p>';
  if(["mwl","russia","qatar","moonsighting","jakim","tunisia","morocco","jordan"].includes(s))
   html+='<p>'+link("../research.html?lang="+lang+"#"+s+"-targetAudit",t("Local alternatives and losses at ±3 minutes","±3 dakikada yerel seçenekler ve kayıplar"))+'</p>';
- if(s==="morocco")html+='<p>'+t("The optional elevation-sunrise trial matched all 1,380 sunrises within three minutes at 15 catalog points in October–December 2026. Other seasons remain unverified.","İsteğe bağlı elevation-sunrise denemesi Ekim–Aralık 2026’da 15 katalog noktasında 1.380 doğuşun tamamını üç dakika içinde karşıladı. Diğer mevsimler doğrulanmadı.")+' '+link("../calculator.html?lang="+lang+"&moroccoElevation=SLED5",t("Try Tétouan","Tetuan’da dene"))+'</p>';
+ if(s==="morocco")html+='<p>'+t("The optional elevation-sunrise trial matched all 1,380 sunrises within three minutes at 15 catalog points in October–December 2026. The same model matched 135 of 135 on 1–9 January 2027.","İsteğe bağlı elevation-sunrise denemesi Ekim–Aralık 2026’da 15 katalog noktasında 1.380 doğuşun tamamını üç dakika içinde karşıladı. Aynı model 1–9 Ocak 2027’de 135 doğuşun tamamında sınır içinde kaldı.")+' '+link("../calculator.html?lang="+lang+"&moroccoElevation=SLED5",t("Try Tétouan","Tetuan’da dene"))+'</p>';
  if(s==="morocco")html+='<p>'+link("../research.html?lang="+lang+"#moroccoStudy",t("Local horizon tests","Yerel ufuk denemeleri"))+'</p>';
  if(["jakim","isna","diyanet","portugal"].includes(s))html+='<p>'+link("../research.html?lang="+lang+"#validation",t("Regional controls and losses","Bölgesel kontroller ve kayıplar"))+'</p>';
  if(!s)return html+'<p>'+t("The Diyanet subset follows automatic selection in Türkiye and Germany. General conventions and local examples are labelled by sample. Missing observations, incomplete comparisons and software checks cannot establish official coverage. See the source types above.","Diyanet alt kümesi Türkiye ve Almanya’daki otomatik seçimi izliyor. Genel yöntemlerde ölçülen yerel örneği gösteriyoruz. Eksik gözlemler, kısmi takvimler ve yazılım kontrolleri resmî uyumu kanıtlamaz. Kaynak türleri üst tablodadır.")+'</p>'+overview(t,link,fmt);
  const c=samples[s],a=implementation[s],base="../calendar/review/";
  html+='<p>'+notes[s][t(0,1)]+'</p>';
+ const extraChecks={
+  "umm-al-qura":["saudi1448",t("Four cities · 1448 AH","Dört şehir · 1448")],egypt:["egyptOutside",t("Alexandria and Aswan","İskenderiye ve Asvan")],
+  dubai:["dubaiIndex",t("Dubai · 56 extra dates","Dubai · 56 ek tarih")],kuwait:["kuwaitWinter",t("Kuwait City · December","Kuveyt şehri · Aralık")],
+  russia:["moscowSpring",t("Moscow · 2023","Moskova · 2023")],qatar:["dohaCatalog",t("Doha · 708 days","Doha · 708 gün")],
+  tunisia:["gafsaCatalog","Gafsa · 26TG9"],morocco:["habousJanuary","Habous · 2027"],jakim:["jeliZone","Jeli · KTN02"],
+  jordan:["ammanCombined",t("Amman · 177 dates","Amman · 177 tarih")],mwl:["minhajLondon","Minhaj · Southall"],
+  moonsighting:["moonRounding",t("Isha · 5,112 days","Yatsı · 5.112 gün")],kemenag:["indonesiaCities","Semarang · Bandar Lampung"],
+  france:["franceMosques","Cachan · Saint-Geniès"],karachi:["karachiNoon",t("Dhuhr · Karachi and Lahore","Öğle · Karaçi ve Lahor")],
+  tehran:["iranControl",t("Iran · checks for 2028","İran · 2028 kontrolleri")],gulf:["gulfControl",t("Six separate calendars","Altı ayrı takvim")]
+ };
+ const additional={"umm-al-qura":[["saudi1444",t("Six cities · 1444 AH","Altı şehir · 1444")]],mwl:[["london2025",t("London · 2025","Londra · 2025")],["mwlHistory",t("Five calendars · 2010","Beş takvim · 2010")],["londonOffice",t("London · 365 days","Londra · 365 gün")]],jordan:[["ammanEditions",t("Amman · 1982 and 2025","Amman · 1982 ve 2025")],["ammanIftaa",t("Amman · two publishers","Amman · iki kurum")]],russia:[["moscow2022",t("Moscow · 2022","Moskova · 2022")],["moscowMay",t("May editions","Mayıs baskıları")],["moscow2024",t("Moscow · 2024","Moskova · 2024")]]};
+ for(const [id,title] of additional[s]||[])html+='<p>'+link("../research.html?lang="+lang+"#"+id,title)+'</p>';
+ if(extraChecks[s]){
+  const [id,title]=extraChecks[s];
+  html+='<p>'+link("../research.html?lang="+lang+"#"+id,title)+'</p>';
+ }
  const refs=[...(links[s]??[])];
  if(c){
   if(s!=="gulf")html+="<p>±1 · "+fmt(c.within)+"/"+fmt(c.compared)+" ("+fmt(c.within*100/c.compared,2)+"%). "+t("Required","Gereken")+" "+fmt(c.needed)+". "+t("All six within tolerance","Altı vakti de tutan günler")+" "+(c.complete?fmt(c.completeWithin)+"/"+fmt(c.complete):"—")+".</p>";

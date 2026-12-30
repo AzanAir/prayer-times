@@ -57,6 +57,8 @@ const events = calculatePrayerEvents({
 console.log(events.isha.time, events.isha.dayOffset, events.isha.utcMinute);
 ```
 
+This example uses evening dates. [Printed Ramadan rows](methods.md#ramadan) can differ by one day.
+
 Use `calculatePrayerEvents` for dated results. The opt-in
 `calculateOvernightEvents` policy can recover a physical sunset when the
 civil-day calculation fails. Check adjacent rows before scheduling alerts.

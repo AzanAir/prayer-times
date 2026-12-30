@@ -1,0 +1,88 @@
+{
+  "zones": [
+    "KTN01",
+    "KTN02"
+  ],
+  "pdf": {
+    "url": "https://www.islam.gov.my/images/ramadhan%20ALFALAH/jadual%20imsak%202025M/jadual%20imsak%202025M/JADUAL%20IMSAK%20DAN%20BERBUKA%20PUASA%20EDARAN%20MEDIA_KELANTAN.pdf",
+    "extractSha256": "1c27d16b09831ff36768860ac41c829fd13aae650ff761dcb290e9fdeec3268e",
+    "points": [
+      [
+        6.016666666666667,
+        101.98333333333333
+      ],
+      [
+        4.95,
+        101.5
+      ]
+    ],
+    "maghrib": [
+      [
+        29,
+        29,
+        29,
+        29
+      ],
+      [
+        29,
+        29,
+        29,
+        29
+      ]
+    ],
+    "swappedMaghrib": [
+      [
+        0,
+        2,
+        27,
+        29
+      ],
+      [
+        0,
+        2,
+        27,
+        29
+      ]
+    ]
+  },
+  "isha": {
+    "jeli18": [
+      0,
+      67,
+      981,
+      1482
+    ],
+    "jeli17": [
+      593,
+      1182,
+      1960,
+      2191
+    ],
+    "posDakoh17": [
+      2002,
+      2191,
+      2191,
+      2191
+    ],
+    "rantauPanjang17": [
+      519,
+      944,
+      1355,
+      1954
+    ],
+    "difference": [
+      1853,
+      2191,
+      2191,
+      2191
+    ],
+    "reversedDifference": [
+      501,
+      606,
+      949,
+      1033
+    ]
+  },
+  "days": 2191,
+  "predictions": "16b8ab2b2124f9b571b5973a26b63f4fdccde967de5cd42a76bb76f1bd48f4b3"
+}

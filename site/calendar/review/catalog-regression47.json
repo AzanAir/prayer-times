@@ -1,0 +1,163 @@
+{
+  "baseline": "eb59cae4f1a3822fd12e4bb948500ce8a775e378",
+  "locations": 8490,
+  "catalog": "85b40ea39300b062f72c531e8017c7801396caf292e833e5459de225aecb3620",
+  "dates": [
+    "2026-03-20",
+    "2026-06-21",
+    "2026-09-22",
+    "2026-12-21",
+    "2028-02-29"
+  ],
+  "methods": {
+    "mwl": {
+      "checked": 42450,
+      "unavailable": 0,
+      "changed": {}
+    },
+    "isna": {
+      "checked": 42450,
+      "unavailable": 0,
+      "changed": {}
+    },
+    "egypt": {
+      "checked": 42450,
+      "unavailable": 0,
+      "changed": {}
+    },
+    "umm-al-qura": {
+      "checked": 42450,
+      "unavailable": 0,
+      "changed": {}
+    },
+    "karachi": {
+      "checked": 42450,
+      "unavailable": 0,
+      "changed": {}
+    },
+    "tehran": {
+      "checked": 42450,
+      "unavailable": 0,
+      "changed": {}
+    },
+    "gulf": {
+      "checked": 42450,
+      "unavailable": 0,
+      "changed": {}
+    },
+    "kuwait": {
+      "checked": 42450,
+      "unavailable": 0,
+      "changed": {}
+    },
+    "qatar": {
+      "checked": 42450,
+      "unavailable": 0,
+      "changed": {
+        "NPZJS.maghrib": 4,
+        "NPZJS.isha": 4
+      }
+    },
+    "singapore": {
+      "checked": 42450,
+      "unavailable": 0,
+      "changed": {}
+    },
+    "france": {
+      "checked": 42450,
+      "unavailable": 0,
+      "changed": {}
+    },
+    "russia": {
+      "checked": 42450,
+      "unavailable": 0,
+      "changed": {}
+    },
+    "moonsighting": {
+      "checked": 42450,
+      "unavailable": 0,
+      "changed": {}
+    },
+    "dubai": {
+      "checked": 42450,
+      "unavailable": 0,
+      "changed": {}
+    },
+    "jakim": {
+      "checked": 42450,
+      "unavailable": 0,
+      "changed": {
+        "PLL9H.isha": 4
+      }
+    },
+    "tunisia": {
+      "checked": 42450,
+      "unavailable": 0,
+      "changed": {
+        "26TG9.imsak": 4,
+        "26TG9.fajr": 4,
+        "26TG9.sunrise": 4,
+        "26TG9.maghrib": 4,
+        "26TG9.isha": 4
+      }
+    },
+    "algeria": {
+      "checked": 42450,
+      "unavailable": 0,
+      "changed": {}
+    },
+    "kemenag": {
+      "checked": 42450,
+      "unavailable": 0,
+      "changed": {}
+    },
+    "morocco": {
+      "checked": 42450,
+      "unavailable": 0,
+      "changed": {}
+    },
+    "portugal": {
+      "checked": 42450,
+      "unavailable": 0,
+      "changed": {}
+    },
+    "jordan": {
+      "checked": 42450,
+      "unavailable": 0,
+      "changed": {}
+    },
+    "diyanet-experimental": {
+      "checked": 42450,
+      "unavailable": 3,
+      "changed": {}
+    }
+  },
+  "annual": {
+    "jakim": {
+      "checked": 11315,
+      "unavailable": 0,
+      "changed": {
+        "PLL9H.isha": 365
+      }
+    },
+    "qatar": {
+      "checked": 1095,
+      "unavailable": 0,
+      "changed": {
+        "NPZJS.maghrib": 365,
+        "NPZJS.isha": 365
+      }
+    },
+    "tunisia": {
+      "checked": 2920,
+      "unavailable": 0,
+      "changed": {
+        "26TG9.imsak": 365,
+        "26TG9.fajr": 365,
+        "26TG9.sunrise": 365,
+        "26TG9.maghrib": 365,
+        "26TG9.isha": 365
+      }
+    }
+  }
+}

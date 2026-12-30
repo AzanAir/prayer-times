@@ -1,3 +1,4 @@
+import {goalMatrix} from "./goal-matrix.mjs";
 import {targetProfiles} from "./target-profiles.mjs";
 import {readFileSync,writeFileSync} from "node:fs";
 import {caveats} from "./method-caveats.mjs";
@@ -330,7 +331,18 @@ export function eventReport(labels){
   karachiPosters:read("review/shadow45"),
   adrarYear:read("review/adrar-check"),
   gulfYears:read("review/gulf-years"),
-  targetAudit:targetProfiles(),
+  goalMatrix:goalMatrix(tolerance.methods),targetAudit:targetProfiles(),
+  moh55:read("review/moh55"),umm55:read("review/umm55"),kuwait55:read("review/kuwait55"),egypt55:read("review/egypt55"),dubai55:read("review/dubai55"),
+  scope54:read("review/scope54"),london54:read("review/london54"),moscow54:read("review/moscow54"),
+  jordan53:read("review/jordan53"),amman53:read("review/amman53"),moscow53:read("review/moscow53"),
+  mwl51:read("review/mwl51"),belgium51:read("review/belgium51"),france51:read("review/france51"),london51:read("review/london51"),russia51:read("review/russia51"),jordan51:read("review/jordan51"),
+  france48:read("review/france48"),indonesia48:read("review/indonesia48"),mwl48:read("review/mwl48"),
+  gafsa48:read("review/gafsa48"),kelantan48:read("review/kelantan48"),jordan48:read("review/jordan48"),
+  profileChecks:read("review/profile-checks48"),
+  qatar50:read("review/qatar50"),qatar49:read("review/qatar49"),qatar48:read("review/qatar48"),
+  russia48:read("review/russia48"),morocco48:read("review/morocco48"),karachiControl:read("review/karachi48"),
+  moonProfiles48:read("review/moon48"),iranControl:read("review/iran48"),gulfControl:read("review/gulf48"),
+  localCatalog:read("review/local47"),yearChecks:read("review/years47"),moroccoSeasons:read("review/morocco47"),
   cairoYear:read("review/season45"),
   regionalTransfer:read("review/regions45"),additionalSources:read("review/sources45"),
   moroccoStations:read("review/ma45"),moonTransfer:read("review/msc45"),singaporeShadow:read("review/sg45"),

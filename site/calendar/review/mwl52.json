@@ -1,0 +1,4940 @@
+{
+  "GB": {
+    "JFEZR": {
+      "fajr": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 364,
+        "missMarked": 1,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 1,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 1,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "W3UPS": {
+      "fajr": {
+        "n": 365,
+        "within": 364,
+        "missMarked": 1,
+        "missUnmarked": 0,
+        "sensitive": 1,
+        "sensitiveMiss": 0,
+        "maxChange": 6,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 1
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 364,
+        "missMarked": 0,
+        "missUnmarked": 1,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "Y2VKY": {
+      "fajr": {
+        "n": 365,
+        "within": 364,
+        "missMarked": 1,
+        "missUnmarked": 0,
+        "sensitive": 22,
+        "sensitiveMiss": 1,
+        "maxChange": 16,
+        "probes": {
+          "north": {
+            "gain": 1,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 21
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 364,
+        "missMarked": 0,
+        "missUnmarked": 1,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "CTMXX": {
+      "fajr": {
+        "n": 365,
+        "within": 364,
+        "missMarked": 1,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 1
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "H6W55": {
+      "fajr": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 363,
+        "missMarked": 1,
+        "missUnmarked": 1,
+        "sensitive": 2,
+        "sensitiveMiss": 1,
+        "maxChange": 6,
+        "probes": {
+          "north": {
+            "gain": 1,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 1
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "UZ2XS": {
+      "fajr": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 363,
+        "missMarked": 2,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "5ZFPR": {
+      "fajr": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "52TAX": {
+      "fajr": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 364,
+        "missMarked": 0,
+        "missUnmarked": 1,
+        "sensitive": 21,
+        "sensitiveMiss": 0,
+        "maxChange": 19,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 21
+          }
+        }
+      }
+    },
+    "QF45X": {
+      "fajr": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 1,
+        "sensitiveMiss": 0,
+        "maxChange": 5,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 1
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 364,
+        "missMarked": 0,
+        "missUnmarked": 1,
+        "sensitive": 1,
+        "sensitiveMiss": 0,
+        "maxChange": 5,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 1
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "FWNW2": {
+      "fajr": {
+        "n": 365,
+        "within": 343,
+        "missMarked": 21,
+        "missUnmarked": 1,
+        "sensitive": 22,
+        "sensitiveMiss": 22,
+        "maxChange": 16,
+        "probes": {
+          "north": {
+            "gain": 22,
+            "lost": 0
+          },
+          "south": {
+            "gain": 20,
+            "lost": 0
+          },
+          "east": {
+            "gain": 20,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 22,
+        "sensitiveMiss": 0,
+        "maxChange": 18,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 22
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "NQJB2": {
+      "fajr": {
+        "n": 365,
+        "within": 364,
+        "missMarked": 1,
+        "missUnmarked": 0,
+        "sensitive": 1,
+        "sensitiveMiss": 1,
+        "maxChange": 5,
+        "probes": {
+          "north": {
+            "gain": 1,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 1,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 21,
+        "sensitiveMiss": 0,
+        "maxChange": 18,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 21
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "9EK3D": {
+      "fajr": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 43,
+        "sensitiveMiss": 0,
+        "maxChange": 18,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 22
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 21
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 363,
+        "missMarked": 1,
+        "missUnmarked": 1,
+        "sensitive": 21,
+        "sensitiveMiss": 0,
+        "maxChange": 19,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 21
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "UFY42": {
+      "fajr": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 364,
+        "missMarked": 0,
+        "missUnmarked": 1,
+        "sensitive": 2,
+        "sensitiveMiss": 1,
+        "maxChange": 6,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 1,
+            "lost": 1
+          },
+          "east": {
+            "gain": 0,
+            "lost": 1
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "GP4W3": {
+      "fajr": {
+        "n": 334,
+        "within": 333,
+        "missMarked": 1,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 1,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 1,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 334,
+        "within": 332,
+        "missMarked": 1,
+        "missUnmarked": 1,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "PMZBR": {
+      "fajr": {
+        "n": 365,
+        "within": 323,
+        "missMarked": 40,
+        "missUnmarked": 2,
+        "sensitive": 21,
+        "sensitiveMiss": 21,
+        "maxChange": 18,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 21,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 323,
+        "missMarked": 39,
+        "missUnmarked": 3,
+        "sensitive": 20,
+        "sensitiveMiss": 20,
+        "maxChange": 16,
+        "probes": {
+          "north": {
+            "gain": 20,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "T8LSP": {
+      "fajr": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 21,
+        "sensitiveMiss": 0,
+        "maxChange": 16,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 1
+          },
+          "south": {
+            "gain": 0,
+            "lost": 22
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 21
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 343,
+        "missMarked": 22,
+        "missUnmarked": 0,
+        "sensitive": 43,
+        "sensitiveMiss": 21,
+        "maxChange": 20,
+        "probes": {
+          "north": {
+            "gain": 21,
+            "lost": 22
+          },
+          "south": {
+            "gain": 0,
+            "lost": 22
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    }
+  },
+  "DE": {
+    "D6XRT": {
+      "fajr": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 364,
+        "missMarked": 1,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "4PNP3": {
+      "fajr": {
+        "n": 365,
+        "within": 349,
+        "missMarked": 8,
+        "missUnmarked": 8,
+        "sensitive": 14,
+        "sensitiveMiss": 8,
+        "maxChange": 16,
+        "probes": {
+          "north": {
+            "gain": 2,
+            "lost": 8
+          },
+          "south": {
+            "gain": 0,
+            "lost": 8
+          },
+          "east": {
+            "gain": 1,
+            "lost": 0
+          },
+          "west": {
+            "gain": 8,
+            "lost": 1
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 350,
+        "missMarked": 9,
+        "missUnmarked": 6,
+        "sensitive": 14,
+        "sensitiveMiss": 8,
+        "maxChange": 17,
+        "probes": {
+          "north": {
+            "gain": 1,
+            "lost": 7
+          },
+          "south": {
+            "gain": 1,
+            "lost": 6
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "EKWN6": {
+      "fajr": {
+        "n": 365,
+        "within": 363,
+        "missMarked": 2,
+        "missUnmarked": 0,
+        "sensitive": 34,
+        "sensitiveMiss": 2,
+        "maxChange": 16,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 17
+          },
+          "south": {
+            "gain": 0,
+            "lost": 15
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 331,
+        "missMarked": 33,
+        "missUnmarked": 1,
+        "sensitive": 34,
+        "sensitiveMiss": 34,
+        "maxChange": 20,
+        "probes": {
+          "north": {
+            "gain": 15,
+            "lost": 0
+          },
+          "south": {
+            "gain": 1,
+            "lost": 0
+          },
+          "east": {
+            "gain": 15,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "3MXLP": {
+      "fajr": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 364,
+        "within": 364,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "LDG6U": {
+      "fajr": {
+        "n": 365,
+        "within": 363,
+        "missMarked": 2,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 1,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 363,
+        "missMarked": 2,
+        "missUnmarked": 0,
+        "sensitive": 17,
+        "sensitiveMiss": 0,
+        "maxChange": 6,
+        "probes": {
+          "north": {
+            "gain": 1,
+            "lost": 17
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 1,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "ZC8F3": {
+      "fajr": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 24,
+        "sensitiveMiss": 0,
+        "maxChange": 18,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 24
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 364,
+        "missMarked": 1,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 1,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 1,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "RBTZ5": {
+      "fajr": {
+        "n": 365,
+        "within": 364,
+        "missMarked": 1,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 1
+          },
+          "east": {
+            "gain": 0,
+            "lost": 1
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "SA4K3": {
+      "fajr": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 21,
+        "sensitiveMiss": 0,
+        "maxChange": 19,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 21
+          },
+          "south": {
+            "gain": 0,
+            "lost": 21
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 343,
+        "missMarked": 20,
+        "missUnmarked": 2,
+        "sensitive": 21,
+        "sensitiveMiss": 21,
+        "maxChange": 16,
+        "probes": {
+          "north": {
+            "gain": 21,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "QSL95": {
+      "fajr": {
+        "n": 365,
+        "within": 363,
+        "missMarked": 2,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 1,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 363,
+        "missMarked": 2,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "ZJ9NP": {
+      "fajr": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 1
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 1
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 364,
+        "missMarked": 1,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "7XY5F": {
+      "fajr": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 45,
+        "sensitiveMiss": 0,
+        "maxChange": 21,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 45
+          },
+          "south": {
+            "gain": 0,
+            "lost": 22
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 340,
+        "missMarked": 24,
+        "missUnmarked": 1,
+        "sensitive": 47,
+        "sensitiveMiss": 24,
+        "maxChange": 21,
+        "probes": {
+          "north": {
+            "gain": 1,
+            "lost": 1
+          },
+          "south": {
+            "gain": 2,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 22
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "VLZDY": {
+      "fajr": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 364,
+        "missMarked": 0,
+        "missUnmarked": 1,
+        "sensitive": 1,
+        "sensitiveMiss": 0,
+        "maxChange": 5,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 1,
+            "lost": 1
+          },
+          "east": {
+            "gain": 1,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "5XSHP": {
+      "fajr": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 364,
+        "missMarked": 1,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "WMAJ4": {
+      "fajr": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 24,
+        "sensitiveMiss": 0,
+        "maxChange": 16,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 24
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 364,
+        "missMarked": 0,
+        "missUnmarked": 1,
+        "sensitive": 2,
+        "sensitiveMiss": 1,
+        "maxChange": 5,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 1,
+            "lost": 1
+          },
+          "east": {
+            "gain": 1,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "R2B5K": {
+      "fajr": {
+        "n": 365,
+        "within": 364,
+        "missMarked": 1,
+        "missUnmarked": 0,
+        "sensitive": 23,
+        "sensitiveMiss": 0,
+        "maxChange": 17,
+        "probes": {
+          "north": {
+            "gain": 1,
+            "lost": 23
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 340,
+        "missMarked": 25,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "QWSSD": {
+      "fajr": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 363,
+        "missMarked": 1,
+        "missUnmarked": 1,
+        "sensitive": 21,
+        "sensitiveMiss": 0,
+        "maxChange": 15,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 22
+          }
+        }
+      }
+    },
+    "EUH4K": {
+      "fajr": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 1,
+        "sensitiveMiss": 0,
+        "maxChange": 6,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 1
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "3RLQY": {
+      "fajr": {
+        "n": 365,
+        "within": 363,
+        "missMarked": 2,
+        "missUnmarked": 0,
+        "sensitive": 22,
+        "sensitiveMiss": 0,
+        "maxChange": 16,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 22
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 22
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 47,
+        "sensitiveMiss": 0,
+        "maxChange": 21,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 47
+          },
+          "south": {
+            "gain": 0,
+            "lost": 24
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "V79TH": {
+      "fajr": {
+        "n": 365,
+        "within": 364,
+        "missMarked": 1,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 342,
+        "missMarked": 22,
+        "missUnmarked": 1,
+        "sensitive": 23,
+        "sensitiveMiss": 23,
+        "maxChange": 17,
+        "probes": {
+          "north": {
+            "gain": 23,
+            "lost": 0
+          },
+          "south": {
+            "gain": 22,
+            "lost": 0
+          },
+          "east": {
+            "gain": 23,
+            "lost": 0
+          },
+          "west": {
+            "gain": 23,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "7Z46E": {
+      "fajr": {
+        "n": 365,
+        "within": 364,
+        "missMarked": 1,
+        "missUnmarked": 0,
+        "sensitive": 23,
+        "sensitiveMiss": 0,
+        "maxChange": 16,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 1,
+            "lost": 23
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 21,
+        "sensitiveMiss": 0,
+        "maxChange": 16,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 21
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "98YE5": {
+      "fajr": {
+        "n": 365,
+        "within": 364,
+        "missMarked": 1,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 340,
+        "missMarked": 25,
+        "missUnmarked": 0,
+        "sensitive": 49,
+        "sensitiveMiss": 25,
+        "maxChange": 24,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 24
+          },
+          "south": {
+            "gain": 0,
+            "lost": 1
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 24,
+            "lost": 0
+          }
+        }
+      }
+    }
+  },
+  "FI": {
+    "VWYL9": {
+      "fajr": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 18,
+        "sensitiveMiss": 0,
+        "maxChange": 18,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 18
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 348,
+        "missMarked": 16,
+        "missUnmarked": 1,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "TA4ST": {
+      "fajr": {
+        "n": 365,
+        "within": 333,
+        "missMarked": 31,
+        "missUnmarked": 1,
+        "sensitive": 15,
+        "sensitiveMiss": 15,
+        "maxChange": 17,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 15,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "2TBEF": {
+      "fajr": {
+        "n": 365,
+        "within": 364,
+        "missMarked": 1,
+        "missUnmarked": 0,
+        "sensitive": 16,
+        "sensitiveMiss": 0,
+        "maxChange": 18,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 16
+          },
+          "south": {
+            "gain": 0,
+            "lost": 16
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 17,
+        "sensitiveMiss": 0,
+        "maxChange": 15,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 17
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "ZZ2CX": {
+      "fajr": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 1,
+        "sensitiveMiss": 0,
+        "maxChange": 4,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 1
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 363,
+        "missMarked": 1,
+        "missUnmarked": 1,
+        "sensitive": 18,
+        "sensitiveMiss": 2,
+        "maxChange": 19,
+        "probes": {
+          "north": {
+            "gain": 1,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 16
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 1,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "3TKXV": {
+      "fajr": {
+        "n": 365,
+        "within": 349,
+        "missMarked": 15,
+        "missUnmarked": 1,
+        "sensitive": 15,
+        "sensitiveMiss": 15,
+        "maxChange": 18,
+        "probes": {
+          "north": {
+            "gain": 15,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 15,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 364,
+        "missMarked": 0,
+        "missUnmarked": 1,
+        "sensitive": 16,
+        "sensitiveMiss": 0,
+        "maxChange": 16,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 16
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "D4QKV": {
+      "fajr": {
+        "n": 365,
+        "within": 347,
+        "missMarked": 18,
+        "missUnmarked": 0,
+        "sensitive": 34,
+        "sensitiveMiss": 18,
+        "maxChange": 20,
+        "probes": {
+          "north": {
+            "gain": 18,
+            "lost": 16
+          },
+          "south": {
+            "gain": 17,
+            "lost": 0
+          },
+          "east": {
+            "gain": 17,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "W8K6S": {
+      "fajr": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 34,
+        "sensitiveMiss": 0,
+        "maxChange": 20,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 16
+          },
+          "south": {
+            "gain": 0,
+            "lost": 18
+          },
+          "east": {
+            "gain": 0,
+            "lost": 17
+          },
+          "west": {
+            "gain": 0,
+            "lost": 16
+          }
+        }
+      }
+    },
+    "5AKRQ": {
+      "fajr": {
+        "n": 365,
+        "within": 333,
+        "missMarked": 31,
+        "missUnmarked": 1,
+        "sensitive": 32,
+        "sensitiveMiss": 32,
+        "maxChange": 18,
+        "probes": {
+          "north": {
+            "gain": 32,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 17,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 349,
+        "missMarked": 15,
+        "missUnmarked": 1,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "3A2X2": {
+      "fajr": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 35,
+        "sensitiveMiss": 0,
+        "maxChange": 18,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 17
+          },
+          "south": {
+            "gain": 0,
+            "lost": 19
+          },
+          "east": {
+            "gain": 0,
+            "lost": 17
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 1
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "HGM7K": {
+      "fajr": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 34,
+        "sensitiveMiss": 0,
+        "maxChange": 19,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 34
+          },
+          "south": {
+            "gain": 0,
+            "lost": 18
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 18
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 347,
+        "missMarked": 17,
+        "missUnmarked": 1,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 1,
+            "lost": 0
+          },
+          "south": {
+            "gain": 1,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 1,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "PUFR6": {
+      "fajr": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 33,
+        "sensitiveMiss": 0,
+        "maxChange": 20,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 17
+          },
+          "south": {
+            "gain": 0,
+            "lost": 17
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 16
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 363,
+        "missMarked": 1,
+        "missUnmarked": 1,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "94GVK": {
+      "fajr": {
+        "n": 365,
+        "within": 363,
+        "missMarked": 2,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 1
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 332,
+        "missMarked": 31,
+        "missUnmarked": 2,
+        "sensitive": 32,
+        "sensitiveMiss": 32,
+        "maxChange": 27,
+        "probes": {
+          "north": {
+            "gain": 17,
+            "lost": 0
+          },
+          "south": {
+            "gain": 31,
+            "lost": 0
+          },
+          "east": {
+            "gain": 14,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "XBRRA": {
+      "fajr": {
+        "n": 365,
+        "within": 348,
+        "missMarked": 16,
+        "missUnmarked": 1,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 347,
+        "missMarked": 16,
+        "missUnmarked": 2,
+        "sensitive": 33,
+        "sensitiveMiss": 17,
+        "maxChange": 18,
+        "probes": {
+          "north": {
+            "gain": 17,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 16
+          },
+          "east": {
+            "gain": 0,
+            "lost": 16
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "5WAMP": {
+      "fajr": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 15,
+        "sensitiveMiss": 0,
+        "maxChange": 16,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 15
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 15
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 364,
+        "missMarked": 1,
+        "missUnmarked": 0,
+        "sensitive": 31,
+        "sensitiveMiss": 1,
+        "maxChange": 20,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 31
+          },
+          "south": {
+            "gain": 0,
+            "lost": 14
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 15
+          }
+        }
+      }
+    },
+    "7YHA3": {
+      "fajr": {
+        "n": 365,
+        "within": 350,
+        "missMarked": 14,
+        "missUnmarked": 1,
+        "sensitive": 15,
+        "sensitiveMiss": 15,
+        "maxChange": 15,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 15,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 362,
+        "missMarked": 2,
+        "missUnmarked": 1,
+        "sensitive": 16,
+        "sensitiveMiss": 1,
+        "maxChange": 20,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 15
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "TSP2V": {
+      "fajr": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 1,
+        "sensitiveMiss": 0,
+        "maxChange": 5,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 1
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 333,
+        "missMarked": 32,
+        "missUnmarked": 0,
+        "sensitive": 34,
+        "sensitiveMiss": 31,
+        "maxChange": 19,
+        "probes": {
+          "north": {
+            "gain": 17,
+            "lost": 2
+          },
+          "south": {
+            "gain": 17,
+            "lost": 1
+          },
+          "east": {
+            "gain": 17,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 2
+          }
+        }
+      }
+    },
+    "5NJTF": {
+      "fajr": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 17,
+        "sensitiveMiss": 0,
+        "maxChange": 19,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 17
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 331,
+        "missMarked": 32,
+        "missUnmarked": 2,
+        "sensitive": 34,
+        "sensitiveMiss": 34,
+        "maxChange": 29,
+        "probes": {
+          "north": {
+            "gain": 15,
+            "lost": 0
+          },
+          "south": {
+            "gain": 34,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "D8F7Q": {
+      "fajr": {
+        "n": 365,
+        "within": 364,
+        "missMarked": 1,
+        "missUnmarked": 0,
+        "sensitive": 17,
+        "sensitiveMiss": 1,
+        "maxChange": 20,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 16
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 363,
+        "missMarked": 1,
+        "missUnmarked": 1,
+        "sensitive": 17,
+        "sensitiveMiss": 0,
+        "maxChange": 16,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 17
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "8Y8H3": {
+      "fajr": {
+        "n": 365,
+        "within": 364,
+        "missMarked": 1,
+        "missUnmarked": 0,
+        "sensitive": 17,
+        "sensitiveMiss": 0,
+        "maxChange": 17,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 17
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 364,
+        "missMarked": 1,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    }
+  },
+  "FR": {
+    "REWA7": {
+      "fajr": {
+        "n": 365,
+        "within": 359,
+        "missMarked": 6,
+        "missUnmarked": 0,
+        "sensitive": 4,
+        "sensitiveMiss": 4,
+        "maxChange": 15,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 359,
+        "missMarked": 6,
+        "missUnmarked": 0,
+        "sensitive": 3,
+        "sensitiveMiss": 3,
+        "maxChange": 15,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "ZKRR2": {
+      "fajr": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 364,
+        "within": 364,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "KWQ5S": {
+      "fajr": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 364,
+        "within": 364,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "2PBY5": {
+      "fajr": {
+        "n": 365,
+        "within": 348,
+        "missMarked": 16,
+        "missUnmarked": 1,
+        "sensitive": 30,
+        "sensitiveMiss": 17,
+        "maxChange": 15,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 16,
+            "lost": 13
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 13
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 348,
+        "missMarked": 16,
+        "missUnmarked": 1,
+        "sensitive": 30,
+        "sensitiveMiss": 17,
+        "maxChange": 22,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 16,
+            "lost": 13
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 2,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "6SLH7": {
+      "fajr": {
+        "n": 365,
+        "within": 345,
+        "missMarked": 18,
+        "missUnmarked": 2,
+        "sensitive": 20,
+        "sensitiveMiss": 20,
+        "maxChange": 13,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 20,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 345,
+        "missMarked": 18,
+        "missUnmarked": 2,
+        "sensitive": 20,
+        "sensitiveMiss": 20,
+        "maxChange": 18,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 11,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "55VP6": {
+      "fajr": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 364,
+        "within": 364,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "CM9AK": {
+      "fajr": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 364,
+        "within": 364,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "4W9H4": {
+      "fajr": {
+        "n": 365,
+        "within": 342,
+        "missMarked": 23,
+        "missUnmarked": 0,
+        "sensitive": 49,
+        "sensitiveMiss": 23,
+        "maxChange": 20,
+        "probes": {
+          "north": {
+            "gain": 23,
+            "lost": 25
+          },
+          "south": {
+            "gain": 22,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 1
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 316,
+        "missMarked": 49,
+        "missUnmarked": 0,
+        "sensitive": 49,
+        "sensitiveMiss": 49,
+        "maxChange": 23,
+        "probes": {
+          "north": {
+            "gain": 48,
+            "lost": 0
+          },
+          "south": {
+            "gain": 22,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 26,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "9VY29": {
+      "fajr": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 364,
+        "within": 364,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "NTSAG": {
+      "fajr": {
+        "n": 365,
+        "within": 364,
+        "missMarked": 1,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 1
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 347,
+        "missMarked": 18,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 3,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 1
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "T8BWZ": {
+      "fajr": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 364,
+        "within": 364,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "RZ5UE": {
+      "fajr": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 364,
+        "within": 364,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "LBL98": {
+      "fajr": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 364,
+        "within": 364,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "6KZ6Z": {
+      "fajr": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 364,
+        "within": 364,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    }
+  },
+  "BE": {
+    "3PQQR": {
+      "fajr": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 23,
+        "sensitiveMiss": 0,
+        "maxChange": 19,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 23
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 340,
+        "missMarked": 25,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "C9G3Z": {
+      "fajr": {
+        "n": 365,
+        "within": 364,
+        "missMarked": 1,
+        "missUnmarked": 0,
+        "sensitive": 23,
+        "sensitiveMiss": 0,
+        "maxChange": 18,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 23
+          },
+          "south": {
+            "gain": 0,
+            "lost": 23
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 364,
+        "missMarked": 1,
+        "missUnmarked": 0,
+        "sensitive": 48,
+        "sensitiveMiss": 1,
+        "maxChange": 25,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 47
+          },
+          "south": {
+            "gain": 0,
+            "lost": 25
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 24
+          }
+        }
+      }
+    },
+    "VN8SA": {
+      "fajr": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 1,
+        "sensitiveMiss": 0,
+        "maxChange": 5,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 1
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "LN3JE": {
+      "fajr": {
+        "n": 365,
+        "within": 363,
+        "missMarked": 2,
+        "missUnmarked": 0,
+        "sensitive": 49,
+        "sensitiveMiss": 1,
+        "maxChange": 19,
+        "probes": {
+          "north": {
+            "gain": 1,
+            "lost": 25
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 23
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 338,
+        "missMarked": 26,
+        "missUnmarked": 1,
+        "sensitive": 48,
+        "sensitiveMiss": 24,
+        "maxChange": 23,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 24
+          },
+          "south": {
+            "gain": 1,
+            "lost": 0
+          },
+          "east": {
+            "gain": 1,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "ZZBBF": {
+      "fajr": {
+        "n": 365,
+        "within": 362,
+        "missMarked": 3,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 363,
+        "missMarked": 2,
+        "missUnmarked": 0,
+        "sensitive": 24,
+        "sensitiveMiss": 1,
+        "maxChange": 10,
+        "probes": {
+          "north": {
+            "gain": 1,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "XLAHB": {
+      "fajr": {
+        "n": 334,
+        "within": 334,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 334,
+        "within": 334,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 1,
+        "sensitiveMiss": 0,
+        "maxChange": 5,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 1
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "LBQF3": {
+      "fajr": {
+        "n": 365,
+        "within": 364,
+        "missMarked": 1,
+        "missUnmarked": 0,
+        "sensitive": 26,
+        "sensitiveMiss": 1,
+        "maxChange": 16,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 25
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 1,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 342,
+        "missMarked": 23,
+        "missUnmarked": 0,
+        "sensitive": 49,
+        "sensitiveMiss": 23,
+        "maxChange": 23,
+        "probes": {
+          "north": {
+            "gain": 23,
+            "lost": 26
+          },
+          "south": {
+            "gain": 0,
+            "lost": 26
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 22,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "PK7XS": {
+      "fajr": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 1,
+        "sensitiveMiss": 0,
+        "maxChange": 5,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 1
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "L6HGZ": {
+      "fajr": {
+        "n": 365,
+        "within": 342,
+        "missMarked": 23,
+        "missUnmarked": 0,
+        "sensitive": 48,
+        "sensitiveMiss": 23,
+        "maxChange": 20,
+        "probes": {
+          "north": {
+            "gain": 23,
+            "lost": 25
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 22,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 317,
+        "missMarked": 48,
+        "missUnmarked": 0,
+        "sensitive": 25,
+        "sensitiveMiss": 25,
+        "maxChange": 23,
+        "probes": {
+          "north": {
+            "gain": 25,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "6DRW6": {
+      "fajr": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "Q8ZXQ": {
+      "fajr": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 23,
+        "sensitiveMiss": 0,
+        "maxChange": 17,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 23
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 340,
+        "missMarked": 25,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "8NPP3": {
+      "fajr": {
+        "n": 365,
+        "within": 364,
+        "missMarked": 1,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 364,
+        "missMarked": 1,
+        "missUnmarked": 0,
+        "sensitive": 1,
+        "sensitiveMiss": 1,
+        "maxChange": 5,
+        "probes": {
+          "north": {
+            "gain": 1,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "J3PD4": {
+      "fajr": {
+        "n": 365,
+        "within": 339,
+        "missMarked": 25,
+        "missUnmarked": 1,
+        "sensitive": 48,
+        "sensitiveMiss": 26,
+        "maxChange": 20,
+        "probes": {
+          "north": {
+            "gain": 25,
+            "lost": 0
+          },
+          "south": {
+            "gain": 24,
+            "lost": 22
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 341,
+        "missMarked": 24,
+        "missUnmarked": 0,
+        "sensitive": 48,
+        "sensitiveMiss": 24,
+        "maxChange": 25,
+        "probes": {
+          "north": {
+            "gain": 24,
+            "lost": 0
+          },
+          "south": {
+            "gain": 23,
+            "lost": 24
+          },
+          "east": {
+            "gain": 24,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "F9MXM": {
+      "fajr": {
+        "n": 365,
+        "within": 364,
+        "missMarked": 1,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 363,
+        "missMarked": 2,
+        "missUnmarked": 0,
+        "sensitive": 1,
+        "sensitiveMiss": 1,
+        "maxChange": 6,
+        "probes": {
+          "north": {
+            "gain": 1,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "5JME5": {
+      "fajr": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 364,
+        "missMarked": 1,
+        "missUnmarked": 0,
+        "sensitive": 1,
+        "sensitiveMiss": 0,
+        "maxChange": 5,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 1
+          },
+          "south": {
+            "gain": 0,
+            "lost": 1
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "JEZ8X": {
+      "fajr": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 364,
+        "missMarked": 1,
+        "missUnmarked": 0,
+        "sensitive": 1,
+        "sensitiveMiss": 1,
+        "maxChange": 5,
+        "probes": {
+          "north": {
+            "gain": 1,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "KXZLY": {
+      "fajr": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 0,
+        "sensitiveMiss": 0,
+        "maxChange": 1,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 0
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "7ZSXH": {
+      "fajr": {
+        "n": 365,
+        "within": 365,
+        "missMarked": 0,
+        "missUnmarked": 0,
+        "sensitive": 23,
+        "sensitiveMiss": 0,
+        "maxChange": 17,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 23
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      },
+      "isha": {
+        "n": 365,
+        "within": 340,
+        "missMarked": 25,
+        "missUnmarked": 0,
+        "sensitive": 22,
+        "sensitiveMiss": 0,
+        "maxChange": 16,
+        "probes": {
+          "north": {
+            "gain": 0,
+            "lost": 22
+          },
+          "south": {
+            "gain": 0,
+            "lost": 0
+          },
+          "east": {
+            "gain": 0,
+            "lost": 0
+          },
+          "west": {
+            "gain": 0,
+            "lost": 0
+          }
+        }
+      }
+    }
+  }
+}

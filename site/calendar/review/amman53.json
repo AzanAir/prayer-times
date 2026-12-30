@@ -1,0 +1,76 @@
+{
+  "keys": [
+    "fajr",
+    "sunrise",
+    "dhuhr",
+    "asr",
+    "maghrib",
+    "isha"
+  ],
+  "digest": "1e16cd33f3379e9b8487e6e03503492f3632b930eeb4ad6ca6cc5a2f3dbe090c",
+  "source": "https://husna.fm/محلي/إمساكية-رمضان-2025-الأردن",
+  "days": 30,
+  "trial": [
+    [
+      27,
+      30,
+      30,
+      30
+    ],
+    [
+      28,
+      30,
+      30,
+      30
+    ],
+    [
+      30,
+      30,
+      30,
+      30
+    ],
+    [
+      25,
+      30,
+      30,
+      30
+    ],
+    [
+      27,
+      30,
+      30,
+      30
+    ],
+    [
+      30,
+      30,
+      30,
+      30
+    ]
+  ],
+  "differences": [
+    {
+      "date": "2025-03-01",
+      "key": "fajr",
+      "radioMinusIndex": 1,
+      "trialMinusRadio": 0
+    },
+    {
+      "date": "2025-03-03",
+      "key": "sunrise",
+      "radioMinusIndex": 50,
+      "trialMinusRadio": 0
+    }
+  ],
+  "eastSunriseGaps": {
+    "5": 2,
+    "6": 28
+  },
+  "east": {
+    "latitude": 31.98333,
+    "longitude": 35.98333,
+    "timezone": "Asia/Amman",
+    "method": "jordan"
+  },
+  "engine": "8a61cb54d2670a74321e74048a25c668920107df918e02e1128abc1087bcd1af"
+}

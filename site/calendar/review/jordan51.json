@@ -1,0 +1,46 @@
+{
+  "digest": "ab12c98997c7a83adabb075a9afb67d6c266eafff8d61e16aa12d7d6678be278",
+  "keys": [
+    "fajr",
+    "sunrise",
+    "dhuhr",
+    "asr",
+    "maghrib",
+    "isha"
+  ],
+  "sharedDays": 4,
+  "same": 20,
+  "conflicts": [
+    {
+      "date": "2026-05-14",
+      "key": "maghrib",
+      "iftaaMinusAwqaf": 10,
+      "trialMinusIftaa": -1
+    },
+    {
+      "date": "2026-05-15",
+      "key": "sunrise",
+      "iftaaMinusAwqaf": 9,
+      "trialMinusIftaa": 1
+    },
+    {
+      "date": "2026-05-15",
+      "key": "maghrib",
+      "iftaaMinusAwqaf": 11,
+      "trialMinusIftaa": -1
+    },
+    {
+      "date": "2026-05-16",
+      "key": "sunrise",
+      "iftaaMinusAwqaf": 9,
+      "trialMinusIftaa": 0
+    }
+  ],
+  "trial": [
+    16,
+    24,
+    24,
+    24
+  ],
+  "predictions": "7372af4648899e3be7e0d2e203c1ecf169d0df8559767315231214bf4825410c"
+}

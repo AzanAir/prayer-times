@@ -128,8 +128,8 @@ function profile(row) {
   if (method === "umm-al-qura")
     extra.push(
       t(
-        "Set ramadanNight to true for a Ramadan evening to extend the interval to 120 minutes. The caller supplies the Ramadan dates.",
-        "Ramazan gecelerinde ramadanNight değerini true yaparsanız süre 120 dakikaya çıkar. Ramazan tarihlerini uygulama belirler.",
+        "Set ramadanNight to true when the local timetable uses 120 minutes after sunset. Check the first and last evenings separately. A printed Ramadan row can differ from the evening that starts the fast.",
+        "Yerel takvim gün batımından sonra 120 dakika kullanıyorsa ramadanNight değerini true yapın. İlk ve son akşamı ayrı doğrulayın. Basılı Ramazan satırı ile ilk oruçtan önceki akşam farklı tarihlere denk gelebilir.",
       ),
     );
   if (method === "moonsighting")

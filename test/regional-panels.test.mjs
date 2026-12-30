@@ -10,6 +10,7 @@ test("Regional panels keep the original controls and independently generated stu
   portugalYears:"west45",
   karachiPosters:"shadow45",
   adrarYear:"adrar-check",
+  localCatalog:"local47",yearChecks:"years47",moroccoSeasons:"morocco47",
   gulfYears:"gulf-years",cairoYear:"season45"};
  for(const [key,file] of Object.entries(studies)){
   assert.deepEqual(data[key],JSON.parse(read("calendar/review/"+file+".json")),file);

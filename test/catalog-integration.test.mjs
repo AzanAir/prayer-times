@@ -55,8 +55,14 @@ test("full catalog, generated angles, examples and ID lookup agree", {
     } else profiles.push(input);
     for (const options of profiles) {
       const expected = calculatePrayerEvents({ ...row, ...options });
-      assert.deepEqual(calculate(id, options), expected);
+      assert.deepEqual(calculate(id, {...options,catalogProfile:"standard"}), expected);
       assert.deepEqual(calculate(point, options), expected);
+      const automatic = calculate(id, options);
+      if (id === "PLL9H" && options.method === "jakim") {
+        const { calculateJakim2027CatalogTrial } = await import("@azanair/prayer-times");
+        const { events } = calculateJakim2027CatalogTrial({ date: options.date, location: row });
+        assert.deepEqual(automatic, { ...expected, isha: events.isha });
+      } else assert.deepEqual(automatic, expected);
     }
   }
 });

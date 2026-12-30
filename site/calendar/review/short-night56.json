@@ -1,0 +1,54 @@
+[
+  {
+    "year": 2025,
+    "sites": 29,
+    "days": 10585,
+    "nights": 26,
+    "both": 19,
+    "changed": 19,
+    "largestChange": 13,
+    "lost": 5,
+    "gained": 0,
+    "neither": 2,
+    "marginClash": 5
+  },
+  {
+    "year": 2026,
+    "sites": 29,
+    "days": 10585,
+    "nights": 26,
+    "both": 16,
+    "changed": 16,
+    "largestChange": 11,
+    "lost": 7,
+    "gained": 0,
+    "neither": 3,
+    "marginClash": 7
+  },
+  {
+    "year": 2027,
+    "sites": 29,
+    "days": 10585,
+    "nights": 26,
+    "both": 16,
+    "changed": 16,
+    "largestChange": 10,
+    "lost": 7,
+    "gained": 0,
+    "neither": 3,
+    "marginClash": 7
+  },
+  {
+    "year": 2028,
+    "sites": 29,
+    "days": 10614,
+    "nights": 26,
+    "both": 17,
+    "changed": 17,
+    "largestChange": 17,
+    "lost": 4,
+    "gained": 0,
+    "neither": 5,
+    "marginClash": 4
+  }
+]

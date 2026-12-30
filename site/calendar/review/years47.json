@@ -1,0 +1,1014 @@
+{
+  "keys": [
+    "fajr",
+    "sunrise",
+    "dhuhr",
+    "asr",
+    "maghrib",
+    "isha"
+  ],
+  "hashes": {
+    "london.json": "d9dd5b6e0d3eed645dae1c9d94ed53e48a07b5ad14dfe3c65cdf3b818891eb13",
+    "uk8.html": "33413c0e635eea30dded6258940b3d917f7d3b4ced1aa542fc62612682dc84dc",
+    "ru20.csv": "beb7ac0fdf1bfaff58f78f50cad308af7920eebb9b518f2c71d20b1b8c7d6f85",
+    "629V5.csv": "5b0e1fa702dc79e3ee1149b12fef3238a69ee7c14820e53345a63bfe5c064f6a",
+    "ruRegion.csv": "2e325e16b8db3c2d10e82b97af24a68d7dd08f6514dec995cb97d2a2d61b6343",
+    "ru2026.csv": "9a251decc48f0f29e7ecba87056a5ad9afb8fb3a11ea4f5ea8c1a47877a82465",
+    "jo25.csv": "785516c71b647994b95188c933ef2838eef7c9e619bb7a20043b13d744b266f8",
+    "D4TZU.csv": "ea3771568e093c39629a106ffde02d4073c61e27d1be7b36e88316ffdf069065",
+    "may.csv": "d7b2813aea00d47fddcb3ce52dcbbc5bfde1d2cb5e5e59ea0d8a4d5cc33eb59a"
+  },
+  "pages": [
+    46,
+    56,
+    64,
+    116,
+    122,
+    130,
+    144,
+    180
+  ],
+  "invalidJamaat": 12,
+  "rows": [
+    {
+      "id": "london2026",
+      "method": "mwl",
+      "start": "2026-01-01",
+      "end": "2026-12-31",
+      "days": 365,
+      "digest": "040170077f1cbc53457272220552ae222e96db32df330fd199abe82717abb473",
+      "scores": [
+        {
+          "before": 0,
+          "after": 365,
+          "gained": 365,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 0,
+          "oneAfter": 365
+        },
+        {
+          "before": 28,
+          "after": 365,
+          "gained": 337,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 0,
+          "oneAfter": 365
+        },
+        {
+          "before": 0,
+          "after": 365,
+          "gained": 365,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 0,
+          "oneAfter": 365
+        },
+        {
+          "before": 365,
+          "after": 365,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 114,
+          "oneLost": 0,
+          "oneBefore": 365,
+          "oneAfter": 365
+        },
+        {
+          "before": 365,
+          "after": 365,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 0,
+          "oneAfter": 365
+        },
+        {
+          "before": 0,
+          "after": 365,
+          "gained": 365,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 0,
+          "oneAfter": 365
+        }
+      ]
+    },
+    {
+      "id": "london2027",
+      "method": "mwl",
+      "start": "2027-01-01",
+      "end": "2027-12-31",
+      "days": 365,
+      "digest": "74c21f14a126bf05ebc749a512d5caf6caa28d0c332111d41243c8482ce107b9",
+      "scores": [
+        {
+          "before": 0,
+          "after": 365,
+          "gained": 365,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 0,
+          "oneAfter": 365
+        },
+        {
+          "before": 50,
+          "after": 365,
+          "gained": 315,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 0,
+          "oneAfter": 365
+        },
+        {
+          "before": 33,
+          "after": 365,
+          "gained": 332,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 0,
+          "oneAfter": 365
+        },
+        {
+          "before": 365,
+          "after": 365,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 338,
+          "oneAfter": 365
+        },
+        {
+          "before": 365,
+          "after": 365,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 80,
+          "oneAfter": 365
+        },
+        {
+          "before": 0,
+          "after": 365,
+          "gained": 365,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 0,
+          "oneAfter": 365
+        }
+      ]
+    },
+    {
+      "id": "london2028",
+      "method": "mwl",
+      "start": "2028-01-01",
+      "end": "2028-12-31",
+      "days": 366,
+      "digest": "6f415a5466ad77f069812298a0bdc07d8a867755f223e9c5f2e91e3aa84c2621",
+      "scores": [
+        {
+          "before": 0,
+          "after": 366,
+          "gained": 366,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 0,
+          "oneAfter": 366
+        },
+        {
+          "before": 53,
+          "after": 366,
+          "gained": 313,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 0,
+          "oneAfter": 366
+        },
+        {
+          "before": 27,
+          "after": 366,
+          "gained": 339,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 0,
+          "oneAfter": 366
+        },
+        {
+          "before": 366,
+          "after": 366,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 340,
+          "oneAfter": 366
+        },
+        {
+          "before": 366,
+          "after": 366,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 87,
+          "oneAfter": 366
+        },
+        {
+          "before": 0,
+          "after": 366,
+          "gained": 366,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 0,
+          "oneAfter": 366
+        }
+      ]
+    },
+    {
+      "id": "london2029",
+      "method": "mwl",
+      "start": "2029-01-01",
+      "end": "2029-12-31",
+      "days": 365,
+      "digest": "2836a8755e1b4c386e666c7c83a053ec03bc3caf2eea0a917563adc1c9e26fd4",
+      "scores": [
+        {
+          "before": 0,
+          "after": 365,
+          "gained": 365,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 0,
+          "oneAfter": 365
+        },
+        {
+          "before": 51,
+          "after": 365,
+          "gained": 314,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 0,
+          "oneAfter": 365
+        },
+        {
+          "before": 31,
+          "after": 365,
+          "gained": 334,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 0,
+          "oneAfter": 365
+        },
+        {
+          "before": 365,
+          "after": 365,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 336,
+          "oneAfter": 365
+        },
+        {
+          "before": 365,
+          "after": 365,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 96,
+          "oneAfter": 365
+        },
+        {
+          "before": 0,
+          "after": 365,
+          "gained": 365,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 0,
+          "oneAfter": 365
+        }
+      ]
+    },
+    {
+      "id": "london2030",
+      "method": "mwl",
+      "start": "2030-01-01",
+      "end": "2030-12-31",
+      "days": 365,
+      "digest": "21efacf61819a5867de197d811748a391cdf610ff2dcad9b9226ddd3ff79012f",
+      "scores": [
+        {
+          "before": 0,
+          "after": 365,
+          "gained": 365,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 0,
+          "oneAfter": 365
+        },
+        {
+          "before": 49,
+          "after": 365,
+          "gained": 316,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 0,
+          "oneAfter": 365
+        },
+        {
+          "before": 32,
+          "after": 365,
+          "gained": 333,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 0,
+          "oneAfter": 365
+        },
+        {
+          "before": 365,
+          "after": 365,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 337,
+          "oneAfter": 365
+        },
+        {
+          "before": 365,
+          "after": 365,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 87,
+          "oneAfter": 365
+        },
+        {
+          "before": 0,
+          "after": 365,
+          "gained": 365,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 0,
+          "oneAfter": 365
+        }
+      ]
+    },
+    {
+      "id": "london2031",
+      "method": "mwl",
+      "start": "2031-01-01",
+      "end": "2031-12-31",
+      "days": 365,
+      "digest": "35f1259b3f297d3d310104b99ca651ab1cfc13de3d5fc50bbceb1403c9020db2",
+      "scores": [
+        {
+          "before": 0,
+          "after": 365,
+          "gained": 365,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 0,
+          "oneAfter": 365
+        },
+        {
+          "before": 47,
+          "after": 365,
+          "gained": 318,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 0,
+          "oneAfter": 365
+        },
+        {
+          "before": 33,
+          "after": 365,
+          "gained": 332,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 0,
+          "oneAfter": 365
+        },
+        {
+          "before": 365,
+          "after": 365,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 339,
+          "oneAfter": 365
+        },
+        {
+          "before": 365,
+          "after": 365,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 84,
+          "oneAfter": 365
+        },
+        {
+          "before": 0,
+          "after": 365,
+          "gained": 365,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 0,
+          "oneAfter": 365
+        }
+      ]
+    },
+    {
+      "id": "london2032",
+      "method": "mwl",
+      "start": "2032-01-01",
+      "end": "2032-12-31",
+      "days": 366,
+      "digest": "255d7f2d4f6ae7088bf8ca55ff1b3d359fe43eb33dd769322d32a9cc492c51fb",
+      "scores": [
+        {
+          "before": 0,
+          "after": 366,
+          "gained": 366,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 0,
+          "oneAfter": 366
+        },
+        {
+          "before": 55,
+          "after": 366,
+          "gained": 311,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 0,
+          "oneAfter": 366
+        },
+        {
+          "before": 28,
+          "after": 366,
+          "gained": 338,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 0,
+          "oneAfter": 366
+        },
+        {
+          "before": 366,
+          "after": 366,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 335,
+          "oneAfter": 366
+        },
+        {
+          "before": 366,
+          "after": 366,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 83,
+          "oneAfter": 366
+        },
+        {
+          "before": 0,
+          "after": 366,
+          "gained": 366,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 0,
+          "oneAfter": 366
+        }
+      ]
+    },
+    {
+      "id": "southall2027",
+      "method": "mwl",
+      "start": "2027-08-01",
+      "end": "2027-08-31",
+      "days": 31,
+      "digest": "e0a37217c316ad8c64c56db7dc08d0c6d1e303ecd825998a87f245e22d0022ed",
+      "scores": [
+        {
+          "before": 2,
+          "after": 0,
+          "gained": 0,
+          "lost": 2,
+          "exactLost": 0,
+          "oneLost": 1,
+          "oneBefore": 1,
+          "oneAfter": 0
+        },
+        {
+          "before": 0,
+          "after": 0,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 0,
+          "oneAfter": 0
+        },
+        {
+          "before": 25,
+          "after": 6,
+          "gained": 0,
+          "lost": 19,
+          "exactLost": 3,
+          "oneLost": 11,
+          "oneBefore": 11,
+          "oneAfter": 0
+        },
+        {
+          "before": 6,
+          "after": 6,
+          "gained": 1,
+          "lost": 1,
+          "exactLost": 1,
+          "oneLost": 0,
+          "oneBefore": 2,
+          "oneAfter": 4
+        },
+        {
+          "before": 0,
+          "after": 0,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 0,
+          "oneAfter": 0
+        },
+        {
+          "before": 2,
+          "after": 0,
+          "gained": 0,
+          "lost": 2,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 0,
+          "oneAfter": 0
+        }
+      ]
+    },
+    {
+      "id": "moscow2020",
+      "method": "russia",
+      "start": "2020-04-24",
+      "end": "2020-05-23",
+      "days": 30,
+      "digest": "1150ed5590b47e16a1ace69e3c9e0e53a086d634288197d1bab6a45fbb9dede4",
+      "scores": [
+        {
+          "before": 10,
+          "after": 30,
+          "gained": 20,
+          "lost": 0,
+          "exactLost": 1,
+          "oneLost": 0,
+          "oneBefore": 4,
+          "oneAfter": 30
+        },
+        {
+          "before": 30,
+          "after": 30,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 30,
+          "oneAfter": 30
+        },
+        {
+          "before": 30,
+          "after": 30,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 20,
+          "oneAfter": 30
+        },
+        {
+          "before": 30,
+          "after": 30,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 30,
+          "oneAfter": 30
+        },
+        {
+          "before": 30,
+          "after": 30,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 30,
+          "oneAfter": 30
+        },
+        {
+          "before": 20,
+          "after": 30,
+          "gained": 10,
+          "lost": 0,
+          "exactLost": 1,
+          "oneLost": 0,
+          "oneBefore": 5,
+          "oneAfter": 30
+        }
+      ]
+    },
+    {
+      "id": "moscow2021",
+      "method": "russia",
+      "start": "2021-04-13",
+      "end": "2021-05-12",
+      "days": 30,
+      "digest": "22f24865cabdeb10057988d49ccd8b919f19c418139619712844fc4fb2129419",
+      "scores": [
+        {
+          "before": 14,
+          "after": 30,
+          "gained": 16,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 12,
+          "oneAfter": 30
+        },
+        {
+          "before": 30,
+          "after": 30,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 30,
+          "oneAfter": 30
+        },
+        {
+          "before": 30,
+          "after": 30,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 18,
+          "oneAfter": 30
+        },
+        {
+          "before": 30,
+          "after": 30,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 30,
+          "oneAfter": 30
+        },
+        {
+          "before": 30,
+          "after": 30,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 30,
+          "oneAfter": 30
+        },
+        {
+          "before": 30,
+          "after": 30,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 3,
+          "oneLost": 0,
+          "oneBefore": 13,
+          "oneAfter": 30
+        }
+      ]
+    },
+    {
+      "id": "moscow2025",
+      "method": "russia",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "days": 365,
+      "digest": "2406e9287f6432c6c13942dff59ccdec0be0d8333a48bcf1e128181ec915eeec",
+      "scores": [
+        {
+          "before": 0,
+          "after": 365,
+          "gained": 365,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 0,
+          "oneAfter": 365
+        },
+        {
+          "before": 0,
+          "after": 365,
+          "gained": 365,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 0,
+          "oneAfter": 365
+        },
+        {
+          "before": 0,
+          "after": 365,
+          "gained": 365,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 0,
+          "oneAfter": 365
+        },
+        {
+          "before": 365,
+          "after": 365,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 365,
+          "oneAfter": 365
+        },
+        {
+          "before": 0,
+          "after": 365,
+          "gained": 365,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 0,
+          "oneAfter": 365
+        },
+        {
+          "before": 285,
+          "after": 365,
+          "gained": 80,
+          "lost": 0,
+          "exactLost": 67,
+          "oneLost": 0,
+          "oneBefore": 280,
+          "oneAfter": 365
+        }
+      ]
+    },
+    {
+      "id": "moscow2026",
+      "method": "russia",
+      "start": "2026-01-01",
+      "end": "2026-12-31",
+      "days": 365,
+      "digest": "248bad4502743caf26f03f8671500d594b92e9bb5fbc29abc923d4613c5437a8",
+      "scores": [
+        {
+          "before": 0,
+          "after": 365,
+          "gained": 365,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 0,
+          "oneAfter": 365
+        },
+        {
+          "before": 0,
+          "after": 365,
+          "gained": 365,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 0,
+          "oneAfter": 365
+        },
+        {
+          "before": 0,
+          "after": 365,
+          "gained": 365,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 0,
+          "oneAfter": 365
+        },
+        {
+          "before": 365,
+          "after": 365,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 365,
+          "oneAfter": 365
+        },
+        {
+          "before": 0,
+          "after": 365,
+          "gained": 365,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 0,
+          "oneAfter": 365
+        },
+        {
+          "before": 277,
+          "after": 365,
+          "gained": 88,
+          "lost": 0,
+          "exactLost": 57,
+          "oneLost": 0,
+          "oneBefore": 269,
+          "oneAfter": 365
+        }
+      ]
+    },
+    {
+      "id": "amman2025",
+      "method": "jordan",
+      "start": "2025-01-13",
+      "end": "2025-03-21",
+      "days": 8,
+      "digest": "5918132812c0b1ab4661a4e2df725b38853ba0ee4f7cce2f6abf645d7ff3e486",
+      "scores": [
+        {
+          "before": 8,
+          "after": 8,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 8,
+          "oneAfter": 8
+        },
+        {
+          "before": 0,
+          "after": 7,
+          "gained": 7,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 0,
+          "oneAfter": 7
+        },
+        {
+          "before": 8,
+          "after": 8,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 8,
+          "oneAfter": 8
+        },
+        {
+          "before": 7,
+          "after": 7,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 7,
+          "oneAfter": 7
+        },
+        {
+          "before": 8,
+          "after": 8,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 3,
+          "oneAfter": 8
+        },
+        {
+          "before": 8,
+          "after": 8,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 8,
+          "oneAfter": 8
+        }
+      ]
+    },
+    {
+      "id": "amman2026",
+      "method": "jordan",
+      "start": "2026-01-02",
+      "end": "2026-05-31",
+      "days": 34,
+      "digest": "6b8d8d407dfd2a626d23b9a156c2e6975cfdd265318fb888e0d2cabb7a40c1ea",
+      "scores": [
+        {
+          "before": 34,
+          "after": 34,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 34,
+          "oneAfter": 34
+        },
+        {
+          "before": 0,
+          "after": 32,
+          "gained": 32,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 0,
+          "oneAfter": 32
+        },
+        {
+          "before": 34,
+          "after": 34,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 34,
+          "oneAfter": 34
+        },
+        {
+          "before": 34,
+          "after": 34,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 34,
+          "oneAfter": 34
+        },
+        {
+          "before": 32,
+          "after": 32,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 4,
+          "oneAfter": 32
+        },
+        {
+          "before": 34,
+          "after": 34,
+          "gained": 0,
+          "lost": 0,
+          "exactLost": 0,
+          "oneLost": 0,
+          "oneBefore": 34,
+          "oneAfter": 34
+        }
+      ]
+    }
+  ]
+}

@@ -872,3 +872,65 @@ Hiçbir satırda önceden ±3 içindeki bir vakit bu aralığın dışına çık
 [Denetim verileri](../site/calendar/review/target-audit.json) iki ayrı sınama içeriyor. İlkinde aynı örnekleme uyan en iyi tam dakika kaydırmasını aradık. Her hata için ±3 aralığının iki ucunu ve sıfırı denedik. Eşit puanda sıfıra en yakın kaydırmayı, eşit uzaklıkta küçük olanı aldık. İkincisinde her konumu sırayla ayırıp yalnız kalan konumlardan seçilen değeri ayrılan konumda sınadık. Tek konumda ayları, tek ayda yedi günlük blokları, üç günlük Amman örneğinde tarihleri sırayla ayırdık. Bu kontroller geçmiş tarihleri tahmin amacıyla kullanmaz. Aynı takvim içindeki aktarımı ölçer.
 
 Londra yatsısında bütün tarihlerden seçilen en iyi sabit kaydırma bile 208/365’te kalıyor. JAKIM’de bölgeyi sırayla dışarıda bırakınca 172 eski eşleşme kayboluyor. Bu düzeltmeler kütüphaneye eklenmedi. Yerel arşivle yeniden hesaplamak için derlemeden sonra `node research/target-audit.mjs`, `node research/north46.mjs`, `node research/east46.mjs`, `node research/atlas46.mjs` ve ardından `npm run build:site` çalıştırılır.
+
+## Yıllar arası kontrol ve katalog kararları
+
+- [Doha ve Kota Bharu](local47.md) için bölgeyi yalnız doğrulanmış kimlikle seçiyoruz. Nokta hesabı ana karşılaştırmada korunuyor. [Kapsam ve önceki hesaba dönüş](../docs/catalog.tr.md#kimliğe-bağlı-yerel-vakitler).
+- [Fas’ın dört mevsimi](morocco47.md) için yıllık arşivin kaynak yılı doğrulanamadı. Doğuş denemesi isteğe bağlı kaldı.
+- [Amman, Londra ve Moskova](years47.md) örneklerinde yıllar veya kurumlar arasında taşınamayan kurallar ve bozulan birebir eşleşmeler nedeniyle varsayılanlar değişmedi.
+
+### Katalog gerileme testi
+
+[Yayımlanan kaynak koduyla](https://github.com/AzanAir/prayer-times/commit/eb59cae4f1a3822fd12e4bb948500ce8a775e378) [yerel hesapları karşılaştırdık](../site/calendar/review/catalog-regression47.json). 8.490 kimlik, 22 yöntem ve beş tarih (20 Mart, 21 Haziran, 22 Eylül, 21 Aralık 2026 ve 29 Şubat 2028) toplam 933.900 hesap ediyor. Bu bir yazılım karşılaştırmasıdır. Resmî takvim uyum sayımına eklenmez.
+
+- NPZJS akşam ve yatsı, PLL9H yatsı ve 26TG9 imsak, hatırlatma, güneş, akşam ve yatsı dörder tarihte değişti. Diğer saat, gün devri ve tahmin işaretleri aynı.
+- Her iki sürümde 21 Aralık 2026’da Diyanet dünya profilinin mevsimsel hesabı Ushuaia, Punta Arenas ve Río Gallegos’ta sonuç üretmedi. [Güney yazı denemesi](../docs/regional-controls.md#southern-summer) ayrı kaldı.
+- Ek 2026 taraması Katar’da üç, Tunus’ta sekiz ve Malezya’da 31 konumun her gününü kapsadı. Toplam 15.330 karşılaştırmanın hiçbirinde yeni sonuç kaybı görülmedi.
+
+Tekrarlamak için karşılaştırılan commit’i ayrı bir dizinde derleyin. Güncel sürümü de derledikten sonra `node research/catalog-regression47.mjs /path/to/baseline/dist/index.js` komutuna eski derlemenin giriş dosyasını verin.
+
+## 22 yöntemde vakit başına hedef
+
+[132 satırlık döküm](../site/calendar/review/goal-matrix.csv) desteklenen bölgeyi temsil etme yeterliliğinden ayrı olarak mevcut referanslardaki eşleşmeyi gösterir. 123 çiftte saatler karşılaştırılabilir. Bunların 107’si ±3 dakika içinde %99’a ulaşıyor. 16 başarılı çift ikincil kaynaklı. 16 çift eşiğin altında. Üç ayrı saat eksik, Körfez için altı saatin karşılaştırıldığı takvimler başka kurallara dayanıyor. Yerel denemeleri, aynı tarihleri veya başka bir kurumu ekleyerek ana puanı yükseltmedik.
+
+- [Kafsa](gafsa48.md) için 32 tarihte altı vakit de ±1 dakika içinde. [Kelantan](kelantan48.md) için KTN02 bölge noktası doğrulandı. Jeli için katalog kimliği bulunmuyor.
+- [Southall ve Madrid](mwl48.md) ile [Minhaj](minhaj48.md) karşılaştırmaları yerel cami ve yöntem kaynağını ayırıyor. [Fransa’daki iki cami](france48.md) 12° beyanına rağmen farklı yatsı saatleri uyguluyor.
+- [Moonsighting](moon48.md) için takvimde seçili seçenekle 5.112 gün karşılaştırıldı. [Endonezya](indonesia48.md) için ek 119 şehir-günü Ramazan ile sınırlı.
+- [Pakistan](karachi48.md) öğle ve [İran](iran48.md) ikindi ve yatsı kontrolleri eksik kurum saatleri yerine kullanılamaz. [Altı Körfez ülkesinde](gulf48.md) yerel takvimlerin tek bir yazılım profiline uyması beklenemez.
+- [Amman ve Zerka](jordan48.md) için 177 ayrı günde yerel deneme doğuşu iyileştirdi. Kaynağın dizin metnindeki belirgin sapmaları koruduk.
+- [Doha’da 148 yeni gün](qatar48.md) ile 532 kesintisiz güne ulaştık. [Moskova’da 2023 takvimi](russia48.md) aynı geçişi başka yıllara taşımanın imsak hatalarını gösterdi.
+- [Fas’ta 2027 ocak kontrolü](morocco48.md) ile yalnız rakım denemesini 9 Ocak’a kadar genişlettik. [Tahran için Farsça kaynaklar](tehran48.md) ayrı ikindi ve yatsı takvimlerini doğrulamaya yetmedi.
+
+### İlk günleri yeni profillerle yeniden hesaplama
+
+[16 açık satır](../site/research.html?lang=tr#openPairs) için yalnız aynı örneklemi kullandık. [Hesap denetimi](../site/calendar/review/profile-checks48.json) beş yöntemin altı vaktini de kapsıyor. Kaynak arşivin dosya özetlerini, her vaktin paydasını ve dört toleransta eski sonuçları `node research/profile-checks48.mjs` ile kontrol ediyoruz.
+
+- **Katalog kimliğiyle beş çift**. Doha’da NPZJS ile akşam ve yatsı 90/90. Tunus grubunda yalnız Kafsa’yı INM noktasından 26TG9 noktasına ve yerel ufuk hesabına taşıdık. İmsak ve yatsı 40/40, akşam 68/68. GPS ve açık bölge seçenekleri değişmedi.
+- **Açık seçimle beş çift**. Moonsighting seçeneği 2 ile öğle, akşam ve yatsı 365/365. Londra’da dört birebir yatsı bir dakika kaydığı için genel yöntemi değiştirmedik. KTN01 ve KTN02 için yalnız yatsıyı bölge hesabından alınca Malezya’da 4.380/4.380. Fas rakım denemesinde doğuş 1.380/1.380.
+- **Altı çift açık**. Southall’da dört vakit, Moskova’da imsak ve Ürdün’de doğuş. Kısa örnekleme uyan kuralların başka tarih veya kurumlara taşınması doğrulanamadı. Ayrıca eksik üç vakit ile altı uyumsuz takvim karşılaştırması bu 16 satırın dışında.
+
+Bu sonuçlar bağımsız yeni gözlemler değildir. İkincil kaynaklardan aktarılan takvimler ve sınırlı örneklemler bütün bölgeyi doğrulamaz.
+
+[Doha’nın iki ek ayı](qatar49.md) ile kesintisiz seri 590 güne çıktı. [Benûrî’nin öğle açıklamalarını](zuhr48.md) karşılaştırdık ve ihtiyat süresini eksik vakit yerine kullanmadık. [Hargeysa için bağımsız ilçe sınırları](africa48.md) bir derecelik boylam kaymasının gerçek şehirle bağdaşmadığını gösterdi.
+
+[Doha için 2025’in ilk 118 günü](qatar50.md) eklenince 1 Ocak 2025 ile 9 Aralık 2026 arasında 708 gün doğrulandı. Akşam ve yatsı 708/708 gün ±1, altı vakit de ayrı ayrı 708/708 gün ±2 dakika içinde kaldı. 2026’nın son 22 günü sayılmadı.
+
+### Tarihsel takvimler ve yerel yayınlar
+
+[MWL Avrupa 2010](mwl51.md) ile [Londra 2026](london51.md) ayrı incelemelerdir. [Moskova 2024](russia51.md) iki sonraki yılın kurallarını sınar. Amman’da [İftâ ve Bakanlık](jordan51.md) ile [aynı günlerin iki yıldaki farkları](jordan52.md) kaynak uyuşmazlıklarını gösterir. Bu kontroller başlangıç örneklemindeki tarihleri veya puanları değiştirmez.
+
+[Amman’ın 1982 basılı takvimi](jordan53.md) tek bir referans noktası kullanıyor. [Mart 2025 radyo çizelgesi](amman53.md) ve [Moskova’nın iki mayıs baskısı](moscow53.md) tarihli karşılaştırmalar sağlıyor. [Karaçi kurum incelemesi](pakistan53.md) Benûrî ile Darul Uloom’un ayrı kurumlar olduğunu belgeliyor.
+
+## Ana örneklemin tarih ve konum kapsamı
+
+[132 çiftin tarih sayıları](../site/calendar/review/scope54.csv) ile [konum ve çeyrek dönem sayımları](../site/calendar/review/scope54.json) aynı takvim kayıtlarından türetildi. [Yeniden hesaplama](scope54.mjs) özel arşivdeki dosya özetlerini, konum ve tarih tekilliğini, altı vakti ve her toleranstaki toplamları denetliyor. Konumlar ortak tarihleri paylaştığında o gün her konum için ayrı ölçüm, yöntem ve vakit için tek tarih sayılır. Çeyrekler ocak, nisan, temmuz ve ekimde başlar. Farklı yılların çeyrekleri ayrı tutulur. Dört çeyreğin her birinde bir ölçüm bulunması yılın tüm günlerini kapsamaz.
+
+±3 dakikada %99’a ulaşan 107 çiftin 58’inde 100’den az farklı tarih var. Bu sayı güven aralığı veya asgari örneklem kuralı olarak kullanılmadı. Her çiftin desteği ayrıca incelenmeli. Örneğin Mısır’ın ilk örnekleminde 38 konum-gün, 19 konum ve yalnız iki farklı tarih var. [Diyanet ve Moonsighting incelemesi](independence54.md) geliştirme ve sonradan açılan karşılaştırmaları ayırıyor.
+
+Türkiye ve Almanya grubunda 49 konumun her birinde 365 gün var. Toplamda %99’u geçtiği halde en az bir konumda veya bir konumun herhangi bir çeyreğinde %99’un altında kalan iki çift Diyanet imsak ve yatsı. [Marl-Hamm](../site/calendar/review/marl-hamm.json) noktasında nisandan hazirana 91 günde imsak 21, yatsı 34 kez ±3 dakikada eşleşti. Temmuzdan eylüle 92 günde bu sayılar 37 ve 44. Diğer iki çeyrekte bütün vakitler eşleşti. Noktayı veya ülke toplamını değiştirmedik.
+
+[Londra 2025](london54.md) sınaması, ayarları değiştirmeden isteğe bağlı M25 denemesinin bir yıl geriye genişletilmesini destekledi. [Moskova 2022](moscow54.md) aynı geçiş kuralının yıldan yıla kullanılamadığını gösterdi.
+
+### Kısa örneklemler için ek takvimler
+
+[Ümmü’l-Kurâ kontrolünde](umm55.md) basılı ay seçimiyle 1448’de 1.420 konum-günde 8.520 saat ±2 dakika içinde kaldı. Akşam öngörüsünün etkisi iki sınır tarihinde ayrıca gösterildi. 1444’teki diğer kurum yayını altı şehirde 90 dakika kullanıyor. [İskenderiye ve Asvan’da](egypt55.md) 732 yeni vakit ±1 dakikada eşleşti. [Kuveyt’te](kuwait55.md) iki tarihli kurum kaydı ile yılı doğrulanamayan çizelge ayrı tutuldu. [Dubai’de](dubai55.md) dizinden okunan 56 günde üç dakika dışına çıkan beş kayıt korundu. Ek sonuçlar ana örneklemle toplanmadı.

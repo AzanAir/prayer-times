@@ -1,0 +1,3587 @@
+{
+  "keys": [
+    "fajr",
+    "sunrise",
+    "dhuhr",
+    "asr",
+    "maghrib",
+    "isha"
+  ],
+  "hashes": {
+    "months.json": "94c2ed453197c835adddb6b95d6a73ece453f6ed8bbb094f500861e5185f9f18",
+    "london.json": "d9dd5b6e0d3eed645dae1c9d94ed53e48a07b5ad14dfe3c65cdf3b818891eb13",
+    "Southall%20UB2%205NS.csv": "cbadaf508f1b60702c5745b5e8d03ae792b9966b8d1be951bc817668f7e55dea",
+    "office1.json": "73d49e550297d46f7962fbac2427355c7fd261a76534c6798b4da97ba764768d",
+    "office2.json": "639a7ab089798d9d5a1ae137fe3c7b3cb3201fce4e51b5c275099cd324fe7950",
+    "south2.html": "5b255a02788e054f18d0364f7ac9a2d2c16185b0c70a5a1034cb87ce3952282e",
+    "office3.json": "d0f219051e0f40207c156b9ca85103fef27035e34f10742eb4721735e4e90450",
+    "south3.html": "c1f38d4a7f055b959c5a21279c4ab23e90b5d3ba0109adb1ae03c23abc3316b8",
+    "office4.json": "7ea09f89531ea6a0519baca5747db3b4578464e27b3073aa915d7d20107933f8",
+    "office5.json": "c12d09a65b43fda1984834ba14e20ecf15f14b12c7bc961cf5b87334000465d3",
+    "south5.html": "a24f5adf32328cd184dd4e74f792b4b84b2aeb25e65a9aef5727d1377ae50599",
+    "office6.json": "f7c02130e15d2b62ef5e4fe80cfbd6018651c24e96a9cc403342ff45216ab7de",
+    "south6.html": "1dbe0b2115a6c0735211d14e9f5f27dc0c2e3ff2d13e93e709e75fe5fc458a67",
+    "office7.json": "e5adc9fe38e9a9a63b09b187cced0b85c01b2e24f973de60e09f4f2c1be16aa0",
+    "office8.json": "b304f7b477d4164c5bd101dd101f8aeac4e143a9705720fc1baeba0c6d6671c1",
+    "south8.html": "494c632547b2860c961b3c1c77ea2f46761d1a576aa606ce2094ee8865ff507f",
+    "office9.json": "99fbea25340b649656225bebfe8bade9e6b5e44398556ddf35d582805c94cd34",
+    "south9.html": "5dc79a11555f74a7c68a85c92bd197dc1ac7268cb7edd60e7aa78636c86e180e",
+    "office10.json": "744e06b44b232e6d49df2683a336a4a8180bc817422bfc6d39345d155f7c6f04",
+    "office11.json": "1da0b513bd438882c17e3cad8690102d32e525b41acf5c6e55908eaf1521c98d",
+    "south11.html": "38b1e7afb34bcd2da6cfe7d0c0a88146bbb05847907003c480e3f485bfd4fc29",
+    "office12.json": "96519176bdbb54645a23b52610bcb10b1a42a9518308751290922c3d3bf936ce"
+  },
+  "point": {
+    "latitude": 51.497428,
+    "longitude": -0.399292,
+    "timezone": "Europe/London"
+  },
+  "officePoint": {
+    "latitude": 51.519439,
+    "longitude": -0.13607,
+    "timezone": "Europe/London"
+  },
+  "all": {
+    "days": 365,
+    "officeVsElm": [
+      362,
+      363,
+      361,
+      364,
+      364,
+      365
+    ],
+    "southallVsElm": [
+      350,
+      350,
+      352,
+      351,
+      350,
+      350
+    ],
+    "officeVsSouthall": [
+      347,
+      348,
+      348,
+      350,
+      349,
+      350
+    ],
+    "mwl": [
+      [
+        1,
+        2,
+        3,
+        3
+      ],
+      [
+        0,
+        0,
+        0,
+        27
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        111,
+        355,
+        356,
+        358
+      ],
+      [
+        1,
+        1,
+        324,
+        351
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "trial": [
+      [
+        232,
+        351,
+        352,
+        354
+      ],
+      [
+        298,
+        351,
+        352,
+        352
+      ],
+      [
+        305,
+        356,
+        359,
+        359
+      ],
+      [
+        207,
+        354,
+        357,
+        357
+      ],
+      [
+        295,
+        350,
+        352,
+        352
+      ],
+      [
+        205,
+        350,
+        351,
+        352
+      ]
+    ],
+    "officeMwl": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        40,
+        364
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        221,
+        365,
+        365,
+        365
+      ],
+      [
+        0,
+        0,
+        0,
+        326
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "officeTrial": [
+      [
+        238,
+        364,
+        364,
+        364
+      ],
+      [
+        309,
+        365,
+        365,
+        365
+      ],
+      [
+        313,
+        365,
+        365,
+        365
+      ],
+      [
+        216,
+        365,
+        365,
+        365
+      ],
+      [
+        308,
+        365,
+        365,
+        365
+      ],
+      [
+        214,
+        365,
+        365,
+        365
+      ]
+    ],
+    "differences": [
+      {
+        "date": "2026-01-23",
+        "key": "dhuhr",
+        "office": 1,
+        "southall": 0
+      },
+      {
+        "date": "2026-01-30",
+        "key": "maghrib",
+        "office": 1,
+        "southall": 0
+      },
+      {
+        "date": "2026-02-03",
+        "key": "sunrise",
+        "office": -1,
+        "southall": 0
+      },
+      {
+        "date": "2026-03-07",
+        "key": "fajr",
+        "office": -1,
+        "southall": 0
+      },
+      {
+        "date": "2026-04-07",
+        "key": "fajr",
+        "office": 10,
+        "southall": 0
+      },
+      {
+        "date": "2026-05-01",
+        "key": "dhuhr",
+        "office": -1,
+        "southall": 0
+      },
+      {
+        "date": "2026-05-02",
+        "key": "dhuhr",
+        "office": -1,
+        "southall": 0
+      },
+      {
+        "date": "2026-05-03",
+        "key": "dhuhr",
+        "office": -1,
+        "southall": 0
+      },
+      {
+        "date": "2026-05-22",
+        "key": "fajr",
+        "office": 0,
+        "southall": 64
+      },
+      {
+        "date": "2026-05-22",
+        "key": "sunrise",
+        "office": 0,
+        "southall": 51
+      },
+      {
+        "date": "2026-05-22",
+        "key": "dhuhr",
+        "office": 0,
+        "southall": 2
+      },
+      {
+        "date": "2026-05-22",
+        "key": "asr",
+        "office": 0,
+        "southall": 2
+      },
+      {
+        "date": "2026-05-22",
+        "key": "maghrib",
+        "office": 0,
+        "southall": -7
+      },
+      {
+        "date": "2026-05-22",
+        "key": "isha",
+        "office": 0,
+        "southall": 26
+      },
+      {
+        "date": "2026-05-23",
+        "key": "fajr",
+        "office": 0,
+        "southall": 66
+      },
+      {
+        "date": "2026-05-23",
+        "key": "sunrise",
+        "office": 0,
+        "southall": 52
+      },
+      {
+        "date": "2026-05-23",
+        "key": "dhuhr",
+        "office": 0,
+        "southall": 2
+      },
+      {
+        "date": "2026-05-23",
+        "key": "asr",
+        "office": 0,
+        "southall": 1
+      },
+      {
+        "date": "2026-05-23",
+        "key": "maghrib",
+        "office": 0,
+        "southall": -8
+      },
+      {
+        "date": "2026-05-23",
+        "key": "isha",
+        "office": 0,
+        "southall": 25
+      },
+      {
+        "date": "2026-05-24",
+        "key": "fajr",
+        "office": 0,
+        "southall": 68
+      },
+      {
+        "date": "2026-05-24",
+        "key": "sunrise",
+        "office": 0,
+        "southall": 53
+      },
+      {
+        "date": "2026-05-24",
+        "key": "dhuhr",
+        "office": 0,
+        "southall": 1
+      },
+      {
+        "date": "2026-05-24",
+        "key": "maghrib",
+        "office": 0,
+        "southall": -10
+      },
+      {
+        "date": "2026-05-24",
+        "key": "isha",
+        "office": 0,
+        "southall": 23
+      },
+      {
+        "date": "2026-05-26",
+        "key": "fajr",
+        "office": 0,
+        "southall": 71
+      },
+      {
+        "date": "2026-05-26",
+        "key": "sunrise",
+        "office": 0,
+        "southall": 55
+      },
+      {
+        "date": "2026-05-26",
+        "key": "dhuhr",
+        "office": 0,
+        "southall": 1
+      },
+      {
+        "date": "2026-05-26",
+        "key": "asr",
+        "office": 0,
+        "southall": -1
+      },
+      {
+        "date": "2026-05-26",
+        "key": "maghrib",
+        "office": 0,
+        "southall": -12
+      },
+      {
+        "date": "2026-05-26",
+        "key": "isha",
+        "office": 0,
+        "southall": 20
+      },
+      {
+        "date": "2026-05-29",
+        "key": "fajr",
+        "office": 0,
+        "southall": 76
+      },
+      {
+        "date": "2026-05-29",
+        "key": "sunrise",
+        "office": 0,
+        "southall": 58
+      },
+      {
+        "date": "2026-05-29",
+        "key": "dhuhr",
+        "office": 0,
+        "southall": 1
+      },
+      {
+        "date": "2026-05-29",
+        "key": "asr",
+        "office": 0,
+        "southall": -2
+      },
+      {
+        "date": "2026-05-29",
+        "key": "maghrib",
+        "office": 0,
+        "southall": -16
+      },
+      {
+        "date": "2026-05-29",
+        "key": "isha",
+        "office": 0,
+        "southall": 15
+      },
+      {
+        "date": "2026-06-03",
+        "key": "fajr",
+        "office": 0,
+        "southall": 2
+      },
+      {
+        "date": "2026-06-03",
+        "key": "sunrise",
+        "office": 0,
+        "southall": 1
+      },
+      {
+        "date": "2026-06-03",
+        "key": "asr",
+        "office": 0,
+        "southall": -1
+      },
+      {
+        "date": "2026-06-03",
+        "key": "maghrib",
+        "office": 0,
+        "southall": -2
+      },
+      {
+        "date": "2026-06-03",
+        "key": "isha",
+        "office": 0,
+        "southall": -3
+      },
+      {
+        "date": "2026-07-30",
+        "key": "fajr",
+        "office": 1,
+        "southall": 0
+      },
+      {
+        "date": "2026-08-17",
+        "key": "sunrise",
+        "office": 1,
+        "southall": 0
+      },
+      {
+        "date": "2026-09-19",
+        "key": "fajr",
+        "office": 0,
+        "southall": -21
+      },
+      {
+        "date": "2026-09-19",
+        "key": "sunrise",
+        "office": 0,
+        "southall": -19
+      },
+      {
+        "date": "2026-09-19",
+        "key": "dhuhr",
+        "office": 0,
+        "southall": 5
+      },
+      {
+        "date": "2026-09-19",
+        "key": "asr",
+        "office": 0,
+        "southall": 19
+      },
+      {
+        "date": "2026-09-19",
+        "key": "maghrib",
+        "office": 0,
+        "southall": 28
+      },
+      {
+        "date": "2026-09-19",
+        "key": "isha",
+        "office": 0,
+        "southall": 26
+      },
+      {
+        "date": "2026-10-02",
+        "key": "asr",
+        "office": -2,
+        "southall": 0
+      },
+      {
+        "date": "2026-10-04",
+        "key": "fajr",
+        "office": 0,
+        "southall": -2
+      },
+      {
+        "date": "2026-10-04",
+        "key": "sunrise",
+        "office": 0,
+        "southall": -2
+      },
+      {
+        "date": "2026-10-04",
+        "key": "dhuhr",
+        "office": 0,
+        "southall": 1
+      },
+      {
+        "date": "2026-10-04",
+        "key": "asr",
+        "office": 0,
+        "southall": 2
+      },
+      {
+        "date": "2026-10-04",
+        "key": "maghrib",
+        "office": 0,
+        "southall": 2
+      },
+      {
+        "date": "2026-10-04",
+        "key": "isha",
+        "office": 0,
+        "southall": 2
+      },
+      {
+        "date": "2026-10-05",
+        "key": "fajr",
+        "office": 0,
+        "southall": -3
+      },
+      {
+        "date": "2026-10-05",
+        "key": "sunrise",
+        "office": 0,
+        "southall": -4
+      },
+      {
+        "date": "2026-10-05",
+        "key": "dhuhr",
+        "office": 0,
+        "southall": 1
+      },
+      {
+        "date": "2026-10-05",
+        "key": "asr",
+        "office": 0,
+        "southall": 3
+      },
+      {
+        "date": "2026-10-05",
+        "key": "maghrib",
+        "office": 0,
+        "southall": 5
+      },
+      {
+        "date": "2026-10-05",
+        "key": "isha",
+        "office": 0,
+        "southall": 5
+      },
+      {
+        "date": "2026-10-10",
+        "key": "fajr",
+        "office": 0,
+        "southall": -4
+      },
+      {
+        "date": "2026-10-10",
+        "key": "sunrise",
+        "office": 0,
+        "southall": -5
+      },
+      {
+        "date": "2026-10-10",
+        "key": "asr",
+        "office": 0,
+        "southall": 5
+      },
+      {
+        "date": "2026-10-10",
+        "key": "maghrib",
+        "office": 0,
+        "southall": 7
+      },
+      {
+        "date": "2026-10-10",
+        "key": "isha",
+        "office": 0,
+        "southall": 7
+      },
+      {
+        "date": "2026-10-26",
+        "key": "fajr",
+        "office": 0,
+        "southall": 34
+      },
+      {
+        "date": "2026-10-26",
+        "key": "sunrise",
+        "office": 0,
+        "southall": 27
+      },
+      {
+        "date": "2026-10-26",
+        "key": "dhuhr",
+        "office": 0,
+        "southall": 63
+      },
+      {
+        "date": "2026-10-26",
+        "key": "asr",
+        "office": 0,
+        "southall": 91
+      },
+      {
+        "date": "2026-10-26",
+        "key": "maghrib",
+        "office": 0,
+        "southall": 100
+      },
+      {
+        "date": "2026-10-26",
+        "key": "isha",
+        "office": 0,
+        "southall": 94
+      },
+      {
+        "date": "2026-11-06",
+        "key": "fajr",
+        "office": 0,
+        "southall": 17
+      },
+      {
+        "date": "2026-11-06",
+        "key": "sunrise",
+        "office": 0,
+        "southall": 8
+      },
+      {
+        "date": "2026-11-06",
+        "key": "dhuhr",
+        "office": 0,
+        "southall": 64
+      },
+      {
+        "date": "2026-11-06",
+        "key": "asr",
+        "office": 0,
+        "southall": 106
+      },
+      {
+        "date": "2026-11-06",
+        "key": "maghrib",
+        "office": 0,
+        "southall": 120
+      },
+      {
+        "date": "2026-11-06",
+        "key": "isha",
+        "office": 0,
+        "southall": 111
+      },
+      {
+        "date": "2026-11-13",
+        "key": "fajr",
+        "office": 0,
+        "southall": 8
+      },
+      {
+        "date": "2026-11-13",
+        "key": "sunrise",
+        "office": 0,
+        "southall": -4
+      },
+      {
+        "date": "2026-11-13",
+        "key": "dhuhr",
+        "office": 0,
+        "southall": 63
+      },
+      {
+        "date": "2026-11-13",
+        "key": "asr",
+        "office": 0,
+        "southall": 115
+      },
+      {
+        "date": "2026-11-13",
+        "key": "maghrib",
+        "office": 0,
+        "southall": 131
+      },
+      {
+        "date": "2026-11-13",
+        "key": "isha",
+        "office": 0,
+        "southall": 119
+      },
+      {
+        "date": "2026-11-28",
+        "key": "fajr",
+        "office": 0,
+        "southall": -16
+      },
+      {
+        "date": "2026-11-28",
+        "key": "sunrise",
+        "office": 0,
+        "southall": -29
+      },
+      {
+        "date": "2026-11-28",
+        "key": "dhuhr",
+        "office": 0,
+        "southall": 59
+      },
+      {
+        "date": "2026-11-28",
+        "key": "asr",
+        "office": 0,
+        "southall": 127
+      },
+      {
+        "date": "2026-11-28",
+        "key": "maghrib",
+        "office": 0,
+        "southall": 148
+      },
+      {
+        "date": "2026-11-28",
+        "key": "isha",
+        "office": 0,
+        "southall": 133
+      },
+      {
+        "date": "2026-11-29",
+        "key": "fajr",
+        "office": 0,
+        "southall": -17
+      },
+      {
+        "date": "2026-11-29",
+        "key": "sunrise",
+        "office": 0,
+        "southall": -30
+      },
+      {
+        "date": "2026-11-29",
+        "key": "dhuhr",
+        "office": 0,
+        "southall": 59
+      },
+      {
+        "date": "2026-11-29",
+        "key": "asr",
+        "office": 0,
+        "southall": 128
+      },
+      {
+        "date": "2026-11-29",
+        "key": "maghrib",
+        "office": 0,
+        "southall": 148
+      },
+      {
+        "date": "2026-11-29",
+        "key": "isha",
+        "office": 0,
+        "southall": 133
+      }
+    ]
+  },
+  "months": [
+    {
+      "month": "2026-01",
+      "days": 31,
+      "officeVsElm": [
+        31,
+        31,
+        30,
+        31,
+        30,
+        31
+      ],
+      "southallVsElm": [
+        31,
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      "officeVsSouthall": [
+        31,
+        31,
+        30,
+        31,
+        30,
+        31
+      ],
+      "mwl": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          31,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "trial": [
+        [
+          27,
+          31,
+          31,
+          31
+        ],
+        [
+          27,
+          31,
+          31,
+          31
+        ],
+        [
+          27,
+          31,
+          31,
+          31
+        ],
+        [
+          14,
+          31,
+          31,
+          31
+        ],
+        [
+          27,
+          31,
+          31,
+          31
+        ],
+        [
+          24,
+          31,
+          31,
+          31
+        ]
+      ],
+      "officeMwl": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          31
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          13,
+          31,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          0,
+          26
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "officeTrial": [
+        [
+          27,
+          31,
+          31,
+          31
+        ],
+        [
+          27,
+          31,
+          31,
+          31
+        ],
+        [
+          26,
+          31,
+          31,
+          31
+        ],
+        [
+          14,
+          31,
+          31,
+          31
+        ],
+        [
+          26,
+          31,
+          31,
+          31
+        ],
+        [
+          24,
+          31,
+          31,
+          31
+        ]
+      ],
+      "differences": [
+        {
+          "date": "2026-01-23",
+          "key": "dhuhr",
+          "office": 1,
+          "southall": 0
+        },
+        {
+          "date": "2026-01-30",
+          "key": "maghrib",
+          "office": 1,
+          "southall": 0
+        }
+      ]
+    },
+    {
+      "month": "2026-02",
+      "days": 28,
+      "officeVsElm": [
+        28,
+        27,
+        28,
+        28,
+        28,
+        28
+      ],
+      "southallVsElm": [
+        28,
+        28,
+        28,
+        28,
+        28,
+        28
+      ],
+      "officeVsSouthall": [
+        28,
+        27,
+        28,
+        28,
+        28,
+        28
+      ],
+      "mwl": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          10,
+          28,
+          28,
+          28
+        ],
+        [
+          0,
+          0,
+          25,
+          28
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "trial": [
+        [
+          24,
+          28,
+          28,
+          28
+        ],
+        [
+          24,
+          28,
+          28,
+          28
+        ],
+        [
+          23,
+          28,
+          28,
+          28
+        ],
+        [
+          16,
+          28,
+          28,
+          28
+        ],
+        [
+          23,
+          28,
+          28,
+          28
+        ],
+        [
+          14,
+          28,
+          28,
+          28
+        ]
+      ],
+      "officeMwl": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          27
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          16,
+          28,
+          28,
+          28
+        ],
+        [
+          0,
+          0,
+          0,
+          23
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "officeTrial": [
+        [
+          24,
+          28,
+          28,
+          28
+        ],
+        [
+          23,
+          28,
+          28,
+          28
+        ],
+        [
+          23,
+          28,
+          28,
+          28
+        ],
+        [
+          16,
+          28,
+          28,
+          28
+        ],
+        [
+          23,
+          28,
+          28,
+          28
+        ],
+        [
+          14,
+          28,
+          28,
+          28
+        ]
+      ],
+      "differences": [
+        {
+          "date": "2026-02-03",
+          "key": "sunrise",
+          "office": -1,
+          "southall": 0
+        }
+      ]
+    },
+    {
+      "month": "2026-03",
+      "days": 31,
+      "officeVsElm": [
+        30,
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      "southallVsElm": [
+        31,
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      "officeVsSouthall": [
+        30,
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      "mwl": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          31,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          30,
+          31
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "trial": [
+        [
+          21,
+          31,
+          31,
+          31
+        ],
+        [
+          26,
+          31,
+          31,
+          31
+        ],
+        [
+          26,
+          31,
+          31,
+          31
+        ],
+        [
+          22,
+          31,
+          31,
+          31
+        ],
+        [
+          27,
+          31,
+          31,
+          31
+        ],
+        [
+          16,
+          31,
+          31,
+          31
+        ]
+      ],
+      "officeMwl": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          31
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          24,
+          31,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          0,
+          28
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "officeTrial": [
+        [
+          20,
+          31,
+          31,
+          31
+        ],
+        [
+          26,
+          31,
+          31,
+          31
+        ],
+        [
+          26,
+          31,
+          31,
+          31
+        ],
+        [
+          22,
+          31,
+          31,
+          31
+        ],
+        [
+          27,
+          31,
+          31,
+          31
+        ],
+        [
+          16,
+          31,
+          31,
+          31
+        ]
+      ],
+      "differences": [
+        {
+          "date": "2026-03-07",
+          "key": "fajr",
+          "office": -1,
+          "southall": 0
+        }
+      ]
+    },
+    {
+      "month": "2026-04",
+      "days": 30,
+      "officeVsElm": [
+        29,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "southallVsElm": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "officeVsSouthall": [
+        29,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "mwl": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          30,
+          30,
+          30
+        ],
+        [
+          0,
+          0,
+          30,
+          30
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "trial": [
+        [
+          19,
+          30,
+          30,
+          30
+        ],
+        [
+          27,
+          30,
+          30,
+          30
+        ],
+        [
+          26,
+          30,
+          30,
+          30
+        ],
+        [
+          21,
+          30,
+          30,
+          30
+        ],
+        [
+          25,
+          30,
+          30,
+          30
+        ],
+        [
+          16,
+          30,
+          30,
+          30
+        ]
+      ],
+      "officeMwl": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          3,
+          30
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          23,
+          30,
+          30,
+          30
+        ],
+        [
+          0,
+          0,
+          0,
+          29
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "officeTrial": [
+        [
+          18,
+          29,
+          29,
+          29
+        ],
+        [
+          27,
+          30,
+          30,
+          30
+        ],
+        [
+          26,
+          30,
+          30,
+          30
+        ],
+        [
+          21,
+          30,
+          30,
+          30
+        ],
+        [
+          25,
+          30,
+          30,
+          30
+        ],
+        [
+          16,
+          30,
+          30,
+          30
+        ]
+      ],
+      "differences": [
+        {
+          "date": "2026-04-07",
+          "key": "fajr",
+          "office": 10,
+          "southall": 0
+        }
+      ]
+    },
+    {
+      "month": "2026-05",
+      "days": 31,
+      "officeVsElm": [
+        31,
+        31,
+        28,
+        31,
+        31,
+        31
+      ],
+      "southallVsElm": [
+        26,
+        26,
+        26,
+        27,
+        26,
+        26
+      ],
+      "officeVsSouthall": [
+        26,
+        26,
+        23,
+        27,
+        26,
+        26
+      ],
+      "mwl": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          30,
+          30,
+          31
+        ],
+        [
+          0,
+          0,
+          23,
+          26
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "trial": [
+        [
+          13,
+          26,
+          26,
+          26
+        ],
+        [
+          22,
+          26,
+          26,
+          26
+        ],
+        [
+          24,
+          28,
+          31,
+          31
+        ],
+        [
+          18,
+          29,
+          31,
+          31
+        ],
+        [
+          23,
+          26,
+          26,
+          26
+        ],
+        [
+          14,
+          26,
+          26,
+          26
+        ]
+      ],
+      "officeMwl": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          5,
+          31
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          22,
+          31,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          0,
+          30
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "officeTrial": [
+        [
+          17,
+          31,
+          31,
+          31
+        ],
+        [
+          27,
+          31,
+          31,
+          31
+        ],
+        [
+          27,
+          31,
+          31,
+          31
+        ],
+        [
+          20,
+          31,
+          31,
+          31
+        ],
+        [
+          28,
+          31,
+          31,
+          31
+        ],
+        [
+          17,
+          31,
+          31,
+          31
+        ]
+      ],
+      "differences": [
+        {
+          "date": "2026-05-01",
+          "key": "dhuhr",
+          "office": -1,
+          "southall": 0
+        },
+        {
+          "date": "2026-05-02",
+          "key": "dhuhr",
+          "office": -1,
+          "southall": 0
+        },
+        {
+          "date": "2026-05-03",
+          "key": "dhuhr",
+          "office": -1,
+          "southall": 0
+        },
+        {
+          "date": "2026-05-22",
+          "key": "fajr",
+          "office": 0,
+          "southall": 64
+        },
+        {
+          "date": "2026-05-22",
+          "key": "sunrise",
+          "office": 0,
+          "southall": 51
+        },
+        {
+          "date": "2026-05-22",
+          "key": "dhuhr",
+          "office": 0,
+          "southall": 2
+        },
+        {
+          "date": "2026-05-22",
+          "key": "asr",
+          "office": 0,
+          "southall": 2
+        },
+        {
+          "date": "2026-05-22",
+          "key": "maghrib",
+          "office": 0,
+          "southall": -7
+        },
+        {
+          "date": "2026-05-22",
+          "key": "isha",
+          "office": 0,
+          "southall": 26
+        },
+        {
+          "date": "2026-05-23",
+          "key": "fajr",
+          "office": 0,
+          "southall": 66
+        },
+        {
+          "date": "2026-05-23",
+          "key": "sunrise",
+          "office": 0,
+          "southall": 52
+        },
+        {
+          "date": "2026-05-23",
+          "key": "dhuhr",
+          "office": 0,
+          "southall": 2
+        },
+        {
+          "date": "2026-05-23",
+          "key": "asr",
+          "office": 0,
+          "southall": 1
+        },
+        {
+          "date": "2026-05-23",
+          "key": "maghrib",
+          "office": 0,
+          "southall": -8
+        },
+        {
+          "date": "2026-05-23",
+          "key": "isha",
+          "office": 0,
+          "southall": 25
+        },
+        {
+          "date": "2026-05-24",
+          "key": "fajr",
+          "office": 0,
+          "southall": 68
+        },
+        {
+          "date": "2026-05-24",
+          "key": "sunrise",
+          "office": 0,
+          "southall": 53
+        },
+        {
+          "date": "2026-05-24",
+          "key": "dhuhr",
+          "office": 0,
+          "southall": 1
+        },
+        {
+          "date": "2026-05-24",
+          "key": "maghrib",
+          "office": 0,
+          "southall": -10
+        },
+        {
+          "date": "2026-05-24",
+          "key": "isha",
+          "office": 0,
+          "southall": 23
+        },
+        {
+          "date": "2026-05-26",
+          "key": "fajr",
+          "office": 0,
+          "southall": 71
+        },
+        {
+          "date": "2026-05-26",
+          "key": "sunrise",
+          "office": 0,
+          "southall": 55
+        },
+        {
+          "date": "2026-05-26",
+          "key": "dhuhr",
+          "office": 0,
+          "southall": 1
+        },
+        {
+          "date": "2026-05-26",
+          "key": "asr",
+          "office": 0,
+          "southall": -1
+        },
+        {
+          "date": "2026-05-26",
+          "key": "maghrib",
+          "office": 0,
+          "southall": -12
+        },
+        {
+          "date": "2026-05-26",
+          "key": "isha",
+          "office": 0,
+          "southall": 20
+        },
+        {
+          "date": "2026-05-29",
+          "key": "fajr",
+          "office": 0,
+          "southall": 76
+        },
+        {
+          "date": "2026-05-29",
+          "key": "sunrise",
+          "office": 0,
+          "southall": 58
+        },
+        {
+          "date": "2026-05-29",
+          "key": "dhuhr",
+          "office": 0,
+          "southall": 1
+        },
+        {
+          "date": "2026-05-29",
+          "key": "asr",
+          "office": 0,
+          "southall": -2
+        },
+        {
+          "date": "2026-05-29",
+          "key": "maghrib",
+          "office": 0,
+          "southall": -16
+        },
+        {
+          "date": "2026-05-29",
+          "key": "isha",
+          "office": 0,
+          "southall": 15
+        }
+      ]
+    },
+    {
+      "month": "2026-06",
+      "days": 30,
+      "officeVsElm": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "southallVsElm": [
+        29,
+        29,
+        30,
+        29,
+        29,
+        29
+      ],
+      "officeVsSouthall": [
+        29,
+        29,
+        30,
+        29,
+        29,
+        29
+      ],
+      "mwl": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          29,
+          30,
+          30
+        ],
+        [
+          1,
+          1,
+          27,
+          30
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "trial": [
+        [
+          21,
+          29,
+          30,
+          30
+        ],
+        [
+          26,
+          30,
+          30,
+          30
+        ],
+        [
+          25,
+          30,
+          30,
+          30
+        ],
+        [
+          21,
+          30,
+          30,
+          30
+        ],
+        [
+          25,
+          29,
+          30,
+          30
+        ],
+        [
+          18,
+          29,
+          29,
+          30
+        ]
+      ],
+      "officeMwl": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          3,
+          30
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          23,
+          30,
+          30,
+          30
+        ],
+        [
+          0,
+          0,
+          0,
+          30
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "officeTrial": [
+        [
+          22,
+          30,
+          30,
+          30
+        ],
+        [
+          27,
+          30,
+          30,
+          30
+        ],
+        [
+          25,
+          30,
+          30,
+          30
+        ],
+        [
+          22,
+          30,
+          30,
+          30
+        ],
+        [
+          26,
+          30,
+          30,
+          30
+        ],
+        [
+          19,
+          30,
+          30,
+          30
+        ]
+      ],
+      "differences": [
+        {
+          "date": "2026-06-03",
+          "key": "fajr",
+          "office": 0,
+          "southall": 2
+        },
+        {
+          "date": "2026-06-03",
+          "key": "sunrise",
+          "office": 0,
+          "southall": 1
+        },
+        {
+          "date": "2026-06-03",
+          "key": "asr",
+          "office": 0,
+          "southall": -1
+        },
+        {
+          "date": "2026-06-03",
+          "key": "maghrib",
+          "office": 0,
+          "southall": -2
+        },
+        {
+          "date": "2026-06-03",
+          "key": "isha",
+          "office": 0,
+          "southall": -3
+        }
+      ]
+    },
+    {
+      "month": "2026-07",
+      "days": 31,
+      "officeVsElm": [
+        30,
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      "southallVsElm": [
+        31,
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      "officeVsSouthall": [
+        30,
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      "mwl": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          10,
+          31,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          26,
+          31
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "trial": [
+        [
+          17,
+          31,
+          31,
+          31
+        ],
+        [
+          23,
+          31,
+          31,
+          31
+        ],
+        [
+          28,
+          31,
+          31,
+          31
+        ],
+        [
+          21,
+          31,
+          31,
+          31
+        ],
+        [
+          26,
+          31,
+          31,
+          31
+        ],
+        [
+          8,
+          31,
+          31,
+          31
+        ]
+      ],
+      "officeMwl": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          9,
+          31
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          21,
+          31,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          0,
+          30
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "officeTrial": [
+        [
+          16,
+          31,
+          31,
+          31
+        ],
+        [
+          23,
+          31,
+          31,
+          31
+        ],
+        [
+          28,
+          31,
+          31,
+          31
+        ],
+        [
+          21,
+          31,
+          31,
+          31
+        ],
+        [
+          26,
+          31,
+          31,
+          31
+        ],
+        [
+          8,
+          31,
+          31,
+          31
+        ]
+      ],
+      "differences": [
+        {
+          "date": "2026-07-30",
+          "key": "fajr",
+          "office": 1,
+          "southall": 0
+        }
+      ]
+    },
+    {
+      "month": "2026-08",
+      "days": 31,
+      "officeVsElm": [
+        31,
+        30,
+        31,
+        31,
+        31,
+        31
+      ],
+      "southallVsElm": [
+        31,
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      "officeVsSouthall": [
+        31,
+        30,
+        31,
+        31,
+        31,
+        31
+      ],
+      "mwl": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          31,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          29,
+          31
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "trial": [
+        [
+          19,
+          31,
+          31,
+          31
+        ],
+        [
+          26,
+          31,
+          31,
+          31
+        ],
+        [
+          25,
+          31,
+          31,
+          31
+        ],
+        [
+          25,
+          31,
+          31,
+          31
+        ],
+        [
+          28,
+          31,
+          31,
+          31
+        ],
+        [
+          19,
+          31,
+          31,
+          31
+        ]
+      ],
+      "officeMwl": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          6,
+          31
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          25,
+          31,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          0,
+          30
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "officeTrial": [
+        [
+          19,
+          31,
+          31,
+          31
+        ],
+        [
+          25,
+          31,
+          31,
+          31
+        ],
+        [
+          25,
+          31,
+          31,
+          31
+        ],
+        [
+          25,
+          31,
+          31,
+          31
+        ],
+        [
+          28,
+          31,
+          31,
+          31
+        ],
+        [
+          19,
+          31,
+          31,
+          31
+        ]
+      ],
+      "differences": [
+        {
+          "date": "2026-08-17",
+          "key": "sunrise",
+          "office": 1,
+          "southall": 0
+        }
+      ]
+    },
+    {
+      "month": "2026-09",
+      "days": 30,
+      "officeVsElm": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "southallVsElm": [
+        29,
+        29,
+        29,
+        29,
+        29,
+        29
+      ],
+      "officeVsSouthall": [
+        29,
+        29,
+        29,
+        29,
+        29,
+        29
+      ],
+      "mwl": [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          7,
+          29,
+          29,
+          29
+        ],
+        [
+          0,
+          0,
+          27,
+          29
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "trial": [
+        [
+          19,
+          29,
+          29,
+          29
+        ],
+        [
+          24,
+          29,
+          29,
+          29
+        ],
+        [
+          24,
+          29,
+          29,
+          29
+        ],
+        [
+          18,
+          29,
+          29,
+          29
+        ],
+        [
+          24,
+          29,
+          29,
+          29
+        ],
+        [
+          21,
+          29,
+          29,
+          29
+        ]
+      ],
+      "officeMwl": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          30
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          19,
+          30,
+          30,
+          30
+        ],
+        [
+          0,
+          0,
+          0,
+          27
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "officeTrial": [
+        [
+          20,
+          30,
+          30,
+          30
+        ],
+        [
+          25,
+          30,
+          30,
+          30
+        ],
+        [
+          25,
+          30,
+          30,
+          30
+        ],
+        [
+          19,
+          30,
+          30,
+          30
+        ],
+        [
+          25,
+          30,
+          30,
+          30
+        ],
+        [
+          22,
+          30,
+          30,
+          30
+        ]
+      ],
+      "differences": [
+        {
+          "date": "2026-09-19",
+          "key": "fajr",
+          "office": 0,
+          "southall": -21
+        },
+        {
+          "date": "2026-09-19",
+          "key": "sunrise",
+          "office": 0,
+          "southall": -19
+        },
+        {
+          "date": "2026-09-19",
+          "key": "dhuhr",
+          "office": 0,
+          "southall": 5
+        },
+        {
+          "date": "2026-09-19",
+          "key": "asr",
+          "office": 0,
+          "southall": 19
+        },
+        {
+          "date": "2026-09-19",
+          "key": "maghrib",
+          "office": 0,
+          "southall": 28
+        },
+        {
+          "date": "2026-09-19",
+          "key": "isha",
+          "office": 0,
+          "southall": 26
+        }
+      ]
+    },
+    {
+      "month": "2026-10",
+      "days": 31,
+      "officeVsElm": [
+        31,
+        31,
+        31,
+        30,
+        31,
+        31
+      ],
+      "southallVsElm": [
+        27,
+        27,
+        28,
+        27,
+        27,
+        27
+      ],
+      "officeVsSouthall": [
+        27,
+        27,
+        28,
+        26,
+        27,
+        27
+      ],
+      "mwl": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          11,
+          28,
+          28,
+          29
+        ],
+        [
+          0,
+          0,
+          23,
+          27
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "trial": [
+        [
+          18,
+          28,
+          28,
+          30
+        ],
+        [
+          23,
+          27,
+          28,
+          28
+        ],
+        [
+          26,
+          30,
+          30,
+          30
+        ],
+        [
+          13,
+          27,
+          28,
+          28
+        ],
+        [
+          22,
+          27,
+          28,
+          28
+        ],
+        [
+          12,
+          27,
+          28,
+          28
+        ]
+      ],
+      "officeMwl": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          31
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          16,
+          31,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          0,
+          27
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "officeTrial": [
+        [
+          20,
+          31,
+          31,
+          31
+        ],
+        [
+          26,
+          31,
+          31,
+          31
+        ],
+        [
+          28,
+          31,
+          31,
+          31
+        ],
+        [
+          16,
+          31,
+          31,
+          31
+        ],
+        [
+          26,
+          31,
+          31,
+          31
+        ],
+        [
+          13,
+          31,
+          31,
+          31
+        ]
+      ],
+      "differences": [
+        {
+          "date": "2026-10-02",
+          "key": "asr",
+          "office": -2,
+          "southall": 0
+        },
+        {
+          "date": "2026-10-04",
+          "key": "fajr",
+          "office": 0,
+          "southall": -2
+        },
+        {
+          "date": "2026-10-04",
+          "key": "sunrise",
+          "office": 0,
+          "southall": -2
+        },
+        {
+          "date": "2026-10-04",
+          "key": "dhuhr",
+          "office": 0,
+          "southall": 1
+        },
+        {
+          "date": "2026-10-04",
+          "key": "asr",
+          "office": 0,
+          "southall": 2
+        },
+        {
+          "date": "2026-10-04",
+          "key": "maghrib",
+          "office": 0,
+          "southall": 2
+        },
+        {
+          "date": "2026-10-04",
+          "key": "isha",
+          "office": 0,
+          "southall": 2
+        },
+        {
+          "date": "2026-10-05",
+          "key": "fajr",
+          "office": 0,
+          "southall": -3
+        },
+        {
+          "date": "2026-10-05",
+          "key": "sunrise",
+          "office": 0,
+          "southall": -4
+        },
+        {
+          "date": "2026-10-05",
+          "key": "dhuhr",
+          "office": 0,
+          "southall": 1
+        },
+        {
+          "date": "2026-10-05",
+          "key": "asr",
+          "office": 0,
+          "southall": 3
+        },
+        {
+          "date": "2026-10-05",
+          "key": "maghrib",
+          "office": 0,
+          "southall": 5
+        },
+        {
+          "date": "2026-10-05",
+          "key": "isha",
+          "office": 0,
+          "southall": 5
+        },
+        {
+          "date": "2026-10-10",
+          "key": "fajr",
+          "office": 0,
+          "southall": -4
+        },
+        {
+          "date": "2026-10-10",
+          "key": "sunrise",
+          "office": 0,
+          "southall": -5
+        },
+        {
+          "date": "2026-10-10",
+          "key": "asr",
+          "office": 0,
+          "southall": 5
+        },
+        {
+          "date": "2026-10-10",
+          "key": "maghrib",
+          "office": 0,
+          "southall": 7
+        },
+        {
+          "date": "2026-10-10",
+          "key": "isha",
+          "office": 0,
+          "southall": 7
+        },
+        {
+          "date": "2026-10-26",
+          "key": "fajr",
+          "office": 0,
+          "southall": 34
+        },
+        {
+          "date": "2026-10-26",
+          "key": "sunrise",
+          "office": 0,
+          "southall": 27
+        },
+        {
+          "date": "2026-10-26",
+          "key": "dhuhr",
+          "office": 0,
+          "southall": 63
+        },
+        {
+          "date": "2026-10-26",
+          "key": "asr",
+          "office": 0,
+          "southall": 91
+        },
+        {
+          "date": "2026-10-26",
+          "key": "maghrib",
+          "office": 0,
+          "southall": 100
+        },
+        {
+          "date": "2026-10-26",
+          "key": "isha",
+          "office": 0,
+          "southall": 94
+        }
+      ]
+    },
+    {
+      "month": "2026-11",
+      "days": 30,
+      "officeVsElm": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "southallVsElm": [
+        26,
+        26,
+        26,
+        26,
+        26,
+        26
+      ],
+      "officeVsSouthall": [
+        26,
+        26,
+        26,
+        26,
+        26,
+        26
+      ],
+      "mwl": [
+        [
+          0,
+          1,
+          2,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          11,
+          26,
+          26,
+          26
+        ],
+        [
+          0,
+          0,
+          26,
+          26
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "trial": [
+        [
+          13,
+          26,
+          26,
+          26
+        ],
+        [
+          22,
+          26,
+          26,
+          26
+        ],
+        [
+          22,
+          26,
+          26,
+          26
+        ],
+        [
+          10,
+          26,
+          26,
+          26
+        ],
+        [
+          24,
+          26,
+          26,
+          26
+        ],
+        [
+          22,
+          26,
+          26,
+          26
+        ]
+      ],
+      "officeMwl": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          30
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          30,
+          30,
+          30
+        ],
+        [
+          0,
+          0,
+          0,
+          27
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "officeTrial": [
+        [
+          14,
+          30,
+          30,
+          30
+        ],
+        [
+          25,
+          30,
+          30,
+          30
+        ],
+        [
+          25,
+          30,
+          30,
+          30
+        ],
+        [
+          12,
+          30,
+          30,
+          30
+        ],
+        [
+          27,
+          30,
+          30,
+          30
+        ],
+        [
+          25,
+          30,
+          30,
+          30
+        ]
+      ],
+      "differences": [
+        {
+          "date": "2026-11-06",
+          "key": "fajr",
+          "office": 0,
+          "southall": 17
+        },
+        {
+          "date": "2026-11-06",
+          "key": "sunrise",
+          "office": 0,
+          "southall": 8
+        },
+        {
+          "date": "2026-11-06",
+          "key": "dhuhr",
+          "office": 0,
+          "southall": 64
+        },
+        {
+          "date": "2026-11-06",
+          "key": "asr",
+          "office": 0,
+          "southall": 106
+        },
+        {
+          "date": "2026-11-06",
+          "key": "maghrib",
+          "office": 0,
+          "southall": 120
+        },
+        {
+          "date": "2026-11-06",
+          "key": "isha",
+          "office": 0,
+          "southall": 111
+        },
+        {
+          "date": "2026-11-13",
+          "key": "fajr",
+          "office": 0,
+          "southall": 8
+        },
+        {
+          "date": "2026-11-13",
+          "key": "sunrise",
+          "office": 0,
+          "southall": -4
+        },
+        {
+          "date": "2026-11-13",
+          "key": "dhuhr",
+          "office": 0,
+          "southall": 63
+        },
+        {
+          "date": "2026-11-13",
+          "key": "asr",
+          "office": 0,
+          "southall": 115
+        },
+        {
+          "date": "2026-11-13",
+          "key": "maghrib",
+          "office": 0,
+          "southall": 131
+        },
+        {
+          "date": "2026-11-13",
+          "key": "isha",
+          "office": 0,
+          "southall": 119
+        },
+        {
+          "date": "2026-11-28",
+          "key": "fajr",
+          "office": 0,
+          "southall": -16
+        },
+        {
+          "date": "2026-11-28",
+          "key": "sunrise",
+          "office": 0,
+          "southall": -29
+        },
+        {
+          "date": "2026-11-28",
+          "key": "dhuhr",
+          "office": 0,
+          "southall": 59
+        },
+        {
+          "date": "2026-11-28",
+          "key": "asr",
+          "office": 0,
+          "southall": 127
+        },
+        {
+          "date": "2026-11-28",
+          "key": "maghrib",
+          "office": 0,
+          "southall": 148
+        },
+        {
+          "date": "2026-11-28",
+          "key": "isha",
+          "office": 0,
+          "southall": 133
+        },
+        {
+          "date": "2026-11-29",
+          "key": "fajr",
+          "office": 0,
+          "southall": -17
+        },
+        {
+          "date": "2026-11-29",
+          "key": "sunrise",
+          "office": 0,
+          "southall": -30
+        },
+        {
+          "date": "2026-11-29",
+          "key": "dhuhr",
+          "office": 0,
+          "southall": 59
+        },
+        {
+          "date": "2026-11-29",
+          "key": "asr",
+          "office": 0,
+          "southall": 128
+        },
+        {
+          "date": "2026-11-29",
+          "key": "maghrib",
+          "office": 0,
+          "southall": 148
+        },
+        {
+          "date": "2026-11-29",
+          "key": "isha",
+          "office": 0,
+          "southall": 133
+        }
+      ]
+    },
+    {
+      "month": "2026-12",
+      "days": 31,
+      "officeVsElm": [
+        31,
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      "southallVsElm": [
+        31,
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      "officeVsSouthall": [
+        31,
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      "mwl": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          20,
+          31,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          27,
+          31
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "trial": [
+        [
+          21,
+          31,
+          31,
+          31
+        ],
+        [
+          28,
+          31,
+          31,
+          31
+        ],
+        [
+          29,
+          31,
+          31,
+          31
+        ],
+        [
+          8,
+          31,
+          31,
+          31
+        ],
+        [
+          21,
+          31,
+          31,
+          31
+        ],
+        [
+          21,
+          31,
+          31,
+          31
+        ]
+      ],
+      "officeMwl": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          31
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          7,
+          31,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          0,
+          19
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "officeTrial": [
+        [
+          21,
+          31,
+          31,
+          31
+        ],
+        [
+          28,
+          31,
+          31,
+          31
+        ],
+        [
+          29,
+          31,
+          31,
+          31
+        ],
+        [
+          8,
+          31,
+          31,
+          31
+        ],
+        [
+          21,
+          31,
+          31,
+          31
+        ],
+        [
+          21,
+          31,
+          31,
+          31
+        ]
+      ],
+      "differences": []
+    }
+  ],
+  "engine": "cd4414bb52061fbd3095c44f78e9ccf3e9ee912c8df0306a73d7f0c52320ef8b"
+}

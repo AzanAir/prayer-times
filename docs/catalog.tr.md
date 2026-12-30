@@ -39,3 +39,19 @@ Katalog tam koordinat eşleşmelerini ve isteğe bağlı yerel GeoJSON sınırla
 ## Bildirimler
 
 Bildirimleri tarihli UTC dakikalarına göre sıralayın. Ekranda göstermek için yerel gün farkını saklayın. Yatsı gece yarısını aşarsa ertesi günün ilk vaktini de kontrol edin. Sabit bir aralık sonraki sabahı aşabilir. Kısa gecelerde erken hatırlatmaya yer kalmayabilir. Vakitler çakışırsa ilgili takvimi reddedin ve nedeni gösterin. Süreleri kısaltmayın, gerçek gün batımını taşımayın veya kendiliğinizden yöntem değiştirmeyin. Koordinat, saat dilimi, yöntem veya Ramazan tarihlerindeki değişiklikler yeni bir kontrol gerektirebilir.
+
+## Kimliğe bağlı yerel vakitler
+
+Bu geliştirme sürümünde `createCatalogCalculator` kimlik ile çağrıldığında varsayılan seçenek `catalogProfile: "local"` olur. Kimlik, koordinatlar, ülke ve saat dilimi doğrulanmış kayıtla eşleşmelidir. Yöntem seçimi ve GPS ile yapılan hesaplar değişmez.
+
+| Kimlik ve yöntem | Tarihler | Yerel kural |
+|---|---|---|
+| NPZJS · `qatar` | 2025–26 | Gün batımı gerektiğinde üst dakikaya yuvarlanır. Akşam için iki dakika, ardından yatsı için 90 dakika eklenir. İkisi de tahmini olarak işaretlenir. |
+| PLL9H · `jakim` | 2022–27 | Kota Bharu’da yalnızca yatsı KTN01 takvimine göre belirlenir. |
+| 26TG9 · `tunisia` | 2025–27 | 314 m yükseklikle imsak, güneş, akşam ve yatsı tahmini yapılır. On dakikalık hatırlatma imsakla birlikte değişir. |
+
+Kafsa’da 32 ayrı günde 192 vaktin tamamı bir dakika içindeydi. [Kaynaklar ve denetim](regional-controls.md#gafsa-catalog). Diğer günler doğrudan doğrulanmadı.
+
+Doha’da [Katar Takvim Evi](https://www.qatarch.com/) ile karşılaştırılan 708 günde her iki vakit bir dakika içinde kaldı. Kalan 22 güne de aynı tahmin uygulanır. Bu tarihler doğrudan doğrulanmadı. Kota Bharu’da [JAKIM KTN01](https://www.e-solat.gov.my/portalassets/www2/solat.php?kod=KTN01&lang=BM) ile karşılaştırılan 2.191 yatsının tamamı bir dakika içindeydi.
+
+Önceki nokta hesabı için `calculate("NPZJS", {date:"2026-12-01", method:"qatar", catalogProfile:"standard"})` kullanın. Açıkça seçilen `regionalProfile` veya `jakimRegion` korunur. Koordinatla yapılan çağrılar, diğer kimlikler, yöntemler ve kapsam dışı tarihler aynı kalır. Önbellek anahtarına kimliği ve profili ekleyin. Sürüm yükseltirken etkilenen tarihleri yenileyin.

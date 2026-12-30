@@ -1,0 +1,375 @@
+{
+  "keys": [
+    "fajr",
+    "sunrise",
+    "dhuhr",
+    "asr",
+    "maghrib",
+    "isha"
+  ],
+  "date": "2026-12-30",
+  "site": "https://portal.themwl.org/ar/applications",
+  "portal": [
+    {
+      "id": "STK4J",
+      "latitude": 40.43489,
+      "longitude": -3.678245,
+      "timezone": "Europe/Madrid",
+      "digest": "cfd5d440961ffa149be78835ddf3c7917549e1fd3e8186841b992c25c8cf90a3",
+      "delta": [
+        0,
+        0,
+        -1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "5ZFPR",
+      "latitude": 51.521648,
+      "longitude": -0.1067255,
+      "timezone": "Europe/London",
+      "digest": "42401e2063e1df854088cb3b8d8176638d416e10e75a9aafab8d8be8eea51869",
+      "delta": [
+        0,
+        0,
+        -1,
+        -1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "7Z46E",
+      "latitude": 52.519932,
+      "longitude": 13.3746841,
+      "timezone": "Europe/Berlin",
+      "digest": "2eee5f4840d1e485a5906edbf4eac1b10f77f74cabe3e47e41df3dc9f5139deb",
+      "delta": [
+        0,
+        0,
+        -1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "25W9J",
+      "latitude": -33.92584,
+      "longitude": 18.42322,
+      "timezone": "Africa/Johannesburg",
+      "digest": "13a6535f9d4baeef748c1f5b11c3b4ff71823786c0c552c8a2e0a80b2ca11364",
+      "delta": [
+        0,
+        0,
+        -1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "35Z5Y",
+      "latitude": 30.079694,
+      "longitude": 31.323437,
+      "timezone": "Africa/Cairo",
+      "digest": "01120f1897638b1c4e8f52b0e8f4a84e98b5e59465bee19ece18b5f8796cd3a0",
+      "delta": [
+        0,
+        0,
+        -1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "southall",
+      "latitude": 51.497428,
+      "longitude": -0.399292,
+      "timezone": "Europe/London",
+      "digest": "470269b5a602342a7d372be7c0166ee92ee30b34b3ab999dd79c30a63263bc00",
+      "delta": [
+        0,
+        0,
+        -1,
+        0,
+        0,
+        0
+      ],
+      "portalMinusMosque": [
+        -22,
+        4,
+        -3,
+        1,
+        -2,
+        18
+      ]
+    },
+    {
+      "id": "mwllo",
+      "latitude": 51.519439,
+      "longitude": -0.13607,
+      "timezone": "Europe/London",
+      "digest": "744b8755f487a4449e3e9a2e37600bfcdbdb75e28db8a00cfd8a901477f5bdd6",
+      "delta": [
+        0,
+        0,
+        -1,
+        0,
+        0,
+        0
+      ],
+      "portalMinusMosque": [
+        -24,
+        3,
+        -4,
+        0,
+        -3,
+        17
+      ]
+    },
+    {
+      "id": "9TBAN",
+      "latitude": 21.399587,
+      "longitude": 39.820917,
+      "timezone": "Asia/Riyadh",
+      "digest": "17dc595b1f672741b50bcd454a2f58244eae8336151abf9c3f17679abaa930d1",
+      "delta": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -16
+      ],
+      "umm": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "rejected": [
+    {
+      "id": "5U7J7",
+      "reason": "location-unconfirmed",
+      "digest": "0662e400de6c611ed24b0653c4ff4289f43b60fd2f7b50d011aaed236ed5949c"
+    }
+  ],
+  "madrid": [
+    {
+      "month": 3,
+      "source": "https://centro-islamico.com/Doc/Horario/2026/Marzo-2026.pdf",
+      "days": 31,
+      "hash": "f0b6d81f7303d62a2d91e197c9752e9cf99ec244ba1fc9349478a01a7438346d",
+      "counts": [
+        [
+          12,
+          31,
+          31,
+          31
+        ],
+        [
+          0,
+          20,
+          31,
+          31
+        ],
+        [
+          0,
+          12,
+          31,
+          31
+        ],
+        [
+          0,
+          21,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          29,
+          31
+        ],
+        [
+          0,
+          29,
+          31,
+          31
+        ]
+      ],
+      "misses": [],
+      "engine": "d145bd4b163b75bfa6775b52a62fcf4e77db83eff07fe88883758c4f0ff05ae8"
+    },
+    {
+      "month": 6,
+      "source": "https://centro-islamico.com/Doc/Horario/2026/Junio-2026.pdf",
+      "days": 30,
+      "hash": "2d3cb8d37ba9ab2a6f0fc1bb7bd061445a240bc96d973e5defec762ae0ee688d",
+      "counts": [
+        [
+          21,
+          30,
+          30,
+          30
+        ],
+        [
+          0,
+          22,
+          30,
+          30
+        ],
+        [
+          0,
+          18,
+          30,
+          30
+        ],
+        [
+          0,
+          22,
+          30,
+          30
+        ],
+        [
+          0,
+          0,
+          23,
+          30
+        ],
+        [
+          0,
+          26,
+          30,
+          30
+        ]
+      ],
+      "misses": [],
+      "engine": "02b15128e58408d5991a34afea14cb28b0525a491cf86bd8a0a8cec86414d647"
+    },
+    {
+      "month": 9,
+      "source": "https://centro-islamico.com/Doc/Horario/2026/Septiembre-2026.pdf",
+      "days": 30,
+      "hash": "b634ad3f2419f53aa19e36945febd7c1bb3864afa6d0806ac58feab8ba728a56",
+      "counts": [
+        [
+          27,
+          30,
+          30,
+          30
+        ],
+        [
+          2,
+          30,
+          30,
+          30
+        ],
+        [
+          0,
+          13,
+          30,
+          30
+        ],
+        [
+          0,
+          2,
+          30,
+          30
+        ],
+        [
+          0,
+          0,
+          1,
+          27
+        ],
+        [
+          0,
+          0,
+          23,
+          30
+        ]
+      ],
+      "misses": [
+        {
+          "date": "2026-09-08",
+          "event": "maghrib",
+          "minutes": -4
+        },
+        {
+          "date": "2026-09-11",
+          "event": "maghrib",
+          "minutes": -4
+        },
+        {
+          "date": "2026-09-14",
+          "event": "maghrib",
+          "minutes": -4
+        }
+      ],
+      "engine": "aea9d7b36a6be42ee283a571801f8e7d1ca415db8e321afd9e7c12a5cbb7af37"
+    },
+    {
+      "month": 12,
+      "source": "https://centro-islamico.com/Doc/Horario/2026/Diciembre-2026.pdf",
+      "days": 31,
+      "hash": "88a3a4bc424bb5095d90454dcb00d433c8c82c3377a257ece96df6c9d2d6cf6d",
+      "counts": [
+        [
+          26,
+          31,
+          31,
+          31
+        ],
+        [
+          0,
+          29,
+          31,
+          31
+        ],
+        [
+          0,
+          9,
+          31,
+          31
+        ],
+        [
+          0,
+          7,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          8,
+          31
+        ],
+        [
+          0,
+          9,
+          31,
+          31
+        ]
+      ],
+      "misses": [],
+      "engine": "5046a9e6b7de8eb2053326d25b2a985b7631f8b57f3875bfc26adb35218cdf99"
+    }
+  ],
+  "portalMinusMadrid": [
+    0,
+    2,
+    0,
+    -1,
+    -2,
+    -1
+  ]
+}

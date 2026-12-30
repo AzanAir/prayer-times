@@ -39,6 +39,8 @@ const events = calculatePrayerEvents({
 console.log(events.isha.time, events.isha.dayOffset, events.isha.utcMinute);
 ```
 
+Bu örnek akşam tarihini kullanır. [Basılı takvimdeki Ramazan satırları](methods.tr.md#ramazan) bir gün farklı olabilir.
+
 `calculatePrayerEvents` gün farkını korur. `calculateOvernightEvents` normal hesap başarısız olduğunda gerçek gün batımını geri kazanmayı dener. Bildirim kurmadan önce ardışık günleri ve [yüksek enlem kurallarını](methods.tr.md) kontrol edin.
 
 ## Deneysel Diyanet hesabı

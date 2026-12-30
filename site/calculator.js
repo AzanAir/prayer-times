@@ -48,6 +48,21 @@ function select(id, entries) {
   );
   if (entries.some(([key]) => key === prior)) ui(id).value = prior;
 }
+const moonProfiles = new Map([
+  ["moonsighting-general-standard", {key:"general-standard", twilight:["General", "genel"]}],
+  ["moonsighting-0", {key:"method-0", number:0, twilight:["General", "genel"], hanafi:true}],
+  ["moonsighting-1", {key:"method-1", number:1, twilight:["white", "beyaz"], hanafi:true}],
+  ["moonsighting-2", {key:"method-2", number:2, twilight:["red", "kırmızı"]}],
+  ["moonsighting-2-previous-night", {key:"method-2-previous-night", number:2, twilight:["red", "kırmızı"], trial:["previous night ≥55° N", "önceki gece ≥55° K"]}],
+  ["moonsighting-2-local-asr", {key:"method-2-local-asr", number:2, twilight:["red", "kırmızı"], trial:["local Asr ≥55° N", "yerel ikindi ≥55° K"]}],
+]);
+function moonLabel(profile) {
+  const title = "Moonsighting" + (profile.number === undefined ? "" : " " + profile.number);
+  const trial = profile.trial ? " · " + t(...profile.trial) : "";
+  const asr = profile.hanafi ? t("Hanafi Asr","Hanefî ikindi") : t("standard Asr","standart ikindi");
+  return title + trial + " · " + t(...profile.twilight) + t(" twilight, ", " şafak, ") + asr +
+    t(", +5/+3 (preview)", ", +5/+3 (önizleme)");
+}
 function translate() {
   navigation(tr);
   for (const [value,name,delay] of [["algeria-3",t("Algeria","Cezayir"),3],["tunisia-2",t("Tunisia","Tunus"),2]]) {
@@ -78,17 +93,10 @@ function translate() {
   if (sgIftar) sgIftar.textContent = t("Singapore · Ramadan fasting day only (preview)", "Singapur · yalnız Ramazan oruç günleri (önizleme)");
   const sgOption = Array.from(ui("method").options).find(o => o.value === "singapore-upward");
   if (sgOption) sgOption.textContent = t("Singapore · round up (preview)", "Singapur · yukarı yuvarla (önizleme)");
-  for(const [id,en,tr] of [
-    ["0","General twilight, Hanafi Asr","genel şafak, Hanefî ikindi"],
-    ["1","white twilight, Hanafi Asr","beyaz şafak, Hanefî ikindi"]
-  ]){
-    const option=Array.from(ui("method").options).find(o=>o.value==="moonsighting-"+id);
-    if(option)option.textContent="Moonsighting "+id+" · "+t(en+" (preview)",tr+" (önizleme)");
+  for (const option of ui("method").options) {
+    const profile = moonProfiles.get(option.value);
+    if (profile) option.textContent = moonLabel(profile);
   }
-  const generalMoon = Array.from(ui("method").options).find(o => o.value === "moonsighting-general-standard");
-  if (generalMoon) generalMoon.textContent = t("Moonsighting · General twilight, standard Asr, +5/+3 (preview)", "Moonsighting · genel şafak, standart ikindi, +5/+3 (önizleme)");
-  const moonOption = Array.from(ui("method").options).find(o => o.value === "moonsighting-2");
-  if (moonOption) moonOption.textContent = t("Moonsighting 2 · red twilight, standard Asr (preview)", "Moonsighting 2 · kırmızı şafak, standart ikindi (önizleme)");
   ui("method").options[ui("method").options.length-1].textContent =
     t("Diyanet · Experimental", "Diyanet · Deneysel");
   const text = {
@@ -174,8 +182,10 @@ function draw() {
   ui("country").closest("label").hidden = !experimental;
   for (const id of ["rule","polar","limit"]) ui(id).closest("label").hidden = elevation || experimental || malaysia;
   ui("traceLabel").closest("details").hidden = elevation || experimental || malaysia;
-  const moonProfile = /^moonsighting-([012]|general-standard)$/.exec(ui("method").value);
-  ui("rule").closest("label").hidden = elevation || experimental || malaysia || moonProfile || ["qatar-doha","tunisia-tunis"].includes(ui("method").value);
+  const moonProfile = moonProfiles.get(ui("method").value);
+  const moon = ui("method").value === "moonsighting" || !!moonProfile;
+  if (moon) ui("limit").closest("label").hidden = true;
+  ui("rule").closest("label").hidden = elevation || experimental || malaysia || !!moonProfile || ["qatar-doha","tunisia-tunis"].includes(ui("method").value);
   if (!ui("settings").checkValidity()) return;
   if (!history && ui("city").value && !points.has(ui("city").value)) {
     ui("error").textContent = t(
@@ -193,7 +203,7 @@ function draw() {
     method: ui("method").value,
     madhab: ui("rule").value,
     polar: ui("polar").value,
-    highLatitude: ui("limit").value,
+    ...(!moon && { highLatitude: ui("limit").value }),
   };
   if (options.method === "tunisia-tunis") {
     if (options.timezone !== "Africa/Tunis") {
@@ -228,8 +238,8 @@ function draw() {
   }
   if (moonProfile) {
     options.method = "moonsighting";
-    options.moonsightingProfile = moonProfile[1]==="general-standard" ? moonProfile[1] : "method-"+moonProfile[1];
-    options.madhab = ["0","1"].includes(moonProfile[1]) ? "hanafi" : "standard";
+    options.moonsightingProfile = moonProfile.key;
+    options.madhab = moonProfile.hanafi ? "hanafi" : "standard";
   }
   if (options.method === "jakim-kelantan") {
     options.method = "jakim";
@@ -287,8 +297,11 @@ function draw() {
       options.date;
     ui("caption").textContent += " · " + options.timezone;
     if (history) ui("caption").textContent = zone + " · " + options.date + " · UTC+08:00";
-    ui("status").textContent =
-      ui("method").value.toUpperCase() + (moonProfile || options.regionalProfile || options.singaporeProfile || ["jakim","kemenag","dubai","morocco","algeria"].includes(options.method) ? t(" · Preview"," · Önizleme") : "") + " · " + t("Local times", "Yerel saatler");
+    const preview = options.regionalProfile || options.singaporeProfile ||
+      ["jakim","kemenag","dubai","morocco","algeria"].includes(options.method);
+    const methodLabel = moonProfile ? moonLabel(moonProfile) :
+      ui("method").value.toUpperCase() + (preview ? t(" · Preview"," · Önizleme") : "");
+    ui("status").textContent = methodLabel + " · " + t("Local times", "Yerel saatler");
     ui("times").innerHTML = ordered
       .map(
         (e, i) =>
@@ -304,6 +317,14 @@ function draw() {
         "İmsak alanı sabah vaktinden 10 dakika önceki hatırlatmadır. Gece yarısını aşan vakitler için alarm kurmadan önce ertesi günü de kontrol edin.",
       );
     if (options.method === "moonsighting") {
+      ui("warning").textContent += t(
+        " Moonsighting applies seasonal twilight limits. From 55° N it uses one seventh of the night subject to these limits.",
+        " Moonsighting mevsimsel şafak sınırları uygular. 55° kuzeyden itibaren bu sınırlar içinde gecenin yedide birini kullanır.",
+      );
+      if (moonProfile) ui("warning").textContent += t(
+        " This profile adds 5 minutes to Dhuhr and 3 to Maghrib.",
+        " Bu profil öğleye 5, akşama 3 dakika ekler.",
+      );
       // Check the actual clocks on display, without substituting a different policy.
       const adjacent = direction => {
         const date = new Date(Date.parse(options.date) + direction * 86400000).toISOString().slice(0,10);
@@ -470,7 +491,7 @@ function draw() {
     ui("answer").hidden = false;
   } catch (e) {
     if (elevation) {
-      ui("error").textContent = t("Choose a reviewed Moroccan catalog city such as Tétouan (SLED5) and a date from October through December 2026.","Tetuan (SLED5) gibi incelenmiş bir Fas katalog şehri ve Ekim–Aralık 2026 içinde bir tarih seçin.");
+      ui("error").textContent = t("Choose a reviewed Moroccan catalog city such as Tétouan (SLED5) and a date from 1 October 2026 through 9 January 2027.","Tetuan (SLED5) gibi incelenmiş bir Fas katalog şehri ve 1 Ekim 2026 ile 9 Ocak 2027 arasında bir tarih seçin.");
       return;
     }
     if (malaysia && !malaysia27 && options.date.startsWith("2018-08-") &&
@@ -514,7 +535,7 @@ ui("date").value = "2027-03-15";
 select(
   "method",
   [...AzanAir.methods.flatMap(m => m === "moonsighting"
-    ? [[m,"MOONSIGHTING"],["moonsighting-general-standard","Moonsighting · General"],...[0,1,2].map(n=>["moonsighting-"+n,"Moonsighting "+n])]
+    ? [[m,"MOONSIGHTING"],...[...moonProfiles].map(([value, profile]) => [value, moonLabel(profile)])]
     : m === "qatar" ? [[m,"QATAR"],["qatar-doha","Qatar · Doha"],["qatar-doha-evening","Doha · Evening"]]
     : m === "algeria" ? [[m,"ALGERIA"],["algeria-3","Algeria · +3"],["algeria-sunset","Algeria · sunset"]]
     : m === "tunisia" ? [[m,"TUNISIA"],["tunisia-solar","Tunisia · solar"],["tunisia-2","Tunisia · +2"],["tunisia-tunis","Tunis"]]

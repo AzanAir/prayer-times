@@ -1,0 +1,3055 @@
+{
+  "url": "https://astronomycenter.net/Finland.pdf",
+  "digest": "f169cd89812da282c2e2aaa5ccb3c5c1d2717b50a7a986366869415b9614c898",
+  "keys": [
+    "fajr",
+    "sunrise",
+    "dhuhr",
+    "asr",
+    "maghrib",
+    "isha"
+  ],
+  "cities": {
+    "VWYL9": {
+      "city": "Vantaa",
+      "latitude": 60.31648,
+      "longitude": 24.854328,
+      "timezone": "Europe/Helsinki",
+      "base": [
+        {
+          "days": 365,
+          "hits": [
+            80,
+            219,
+            221,
+            223
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            0,
+            0,
+            29,
+            234
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            82,
+            365,
+            365,
+            365
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            164,
+            289,
+            306,
+            324
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            0,
+            123,
+            317,
+            365
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            0,
+            1,
+            1,
+            3
+          ],
+          "missing": 0
+        }
+      ],
+      "original": {
+        "fajr18": {
+          "days": 237,
+          "hits": [
+            91,
+            237,
+            237,
+            237
+          ],
+          "missing": 0
+        },
+        "isha17": {
+          "days": 237,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        },
+        "isha18": {
+          "days": 237,
+          "hits": [
+            41,
+            229,
+            230,
+            230
+          ],
+          "missing": 0
+        }
+      },
+      "ratio": [
+        {
+          "days": 96,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        },
+        {
+          "days": 96,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        }
+      ],
+      "adjusted": [
+        {
+          "days": 32,
+          "hits": [
+            0,
+            0,
+            2,
+            2
+          ],
+          "missing": 0
+        },
+        {
+          "days": 32,
+          "hits": [
+            0,
+            1,
+            1,
+            3
+          ],
+          "missing": 0
+        }
+      ],
+      "annualIshaFraction": 0.18947
+    },
+    "TA4ST": {
+      "city": "Vaasa",
+      "latitude": 63.097908,
+      "longitude": 21.639103,
+      "timezone": "Europe/Helsinki",
+      "base": [
+        {
+          "days": 365,
+          "hits": [
+            187,
+            205,
+            206,
+            208
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            0,
+            0,
+            135,
+            259
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            330,
+            365,
+            365,
+            365
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            114,
+            250,
+            274,
+            289
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            0,
+            0,
+            99,
+            228
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            0,
+            1,
+            2,
+            2
+          ],
+          "missing": 0
+        }
+      ],
+      "original": {
+        "fajr18": {
+          "days": 220,
+          "hits": [
+            198,
+            220,
+            220,
+            220
+          ],
+          "missing": 0
+        },
+        "isha17": {
+          "days": 220,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        },
+        "isha18": {
+          "days": 220,
+          "hits": [
+            195,
+            212,
+            213,
+            213
+          ],
+          "missing": 0
+        }
+      },
+      "ratio": [
+        {
+          "days": 115,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        },
+        {
+          "days": 116,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        }
+      ],
+      "adjusted": [
+        {
+          "days": 30,
+          "hits": [
+            0,
+            0,
+            1,
+            3
+          ],
+          "missing": 0
+        },
+        {
+          "days": 29,
+          "hits": [
+            0,
+            1,
+            2,
+            2
+          ],
+          "missing": 0
+        }
+      ],
+      "annualIshaFraction": 0.19678
+    },
+    "2TBEF": {
+      "city": "Turku",
+      "latitude": 60.448454,
+      "longitude": 22.2439633,
+      "timezone": "Europe/Helsinki",
+      "base": [
+        {
+          "days": 365,
+          "hits": [
+            195,
+            220,
+            221,
+            221
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            0,
+            0,
+            151,
+            324
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            317,
+            365,
+            365,
+            365
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            166,
+            270,
+            298,
+            318
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            0,
+            7,
+            203,
+            344
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            0,
+            0,
+            1,
+            2
+          ],
+          "missing": 0
+        }
+      ],
+      "original": {
+        "fajr18": {
+          "days": 236,
+          "hits": [
+            209,
+            236,
+            236,
+            236
+          ],
+          "missing": 0
+        },
+        "isha17": {
+          "days": 236,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        },
+        "isha18": {
+          "days": 236,
+          "hits": [
+            207,
+            227,
+            227,
+            227
+          ],
+          "missing": 0
+        }
+      },
+      "ratio": [
+        {
+          "days": 97,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        },
+        {
+          "days": 97,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        }
+      ],
+      "adjusted": [
+        {
+          "days": 32,
+          "hits": [
+            0,
+            1,
+            2,
+            2
+          ],
+          "missing": 0
+        },
+        {
+          "days": 32,
+          "hits": [
+            0,
+            0,
+            1,
+            2
+          ],
+          "missing": 0
+        }
+      ],
+      "annualIshaFraction": 0.18971
+    },
+    "ZZ2CX": {
+      "city": "Tampere",
+      "latitude": 61.49911,
+      "longitude": 23.78712,
+      "timezone": "Europe/Helsinki",
+      "base": [
+        {
+          "days": 365,
+          "hits": [
+            194,
+            213,
+            215,
+            216
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            0,
+            0,
+            9,
+            170
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            337,
+            365,
+            365,
+            365
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            137,
+            251,
+            287,
+            302
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            0,
+            0,
+            0,
+            139
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            0,
+            1,
+            1,
+            3
+          ],
+          "missing": 0
+        }
+      ],
+      "original": {
+        "fajr18": {
+          "days": 229,
+          "hits": [
+            209,
+            229,
+            229,
+            229
+          ],
+          "missing": 0
+        },
+        "isha17": {
+          "days": 229,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        },
+        "isha18": {
+          "days": 229,
+          "hits": [
+            213,
+            223,
+            223,
+            223
+          ],
+          "missing": 0
+        }
+      },
+      "ratio": [
+        {
+          "days": 106,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        },
+        {
+          "days": 106,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        }
+      ],
+      "adjusted": [
+        {
+          "days": 30,
+          "hits": [
+            0,
+            0,
+            2,
+            2
+          ],
+          "missing": 0
+        },
+        {
+          "days": 30,
+          "hits": [
+            0,
+            1,
+            1,
+            3
+          ],
+          "missing": 0
+        }
+      ],
+      "annualIshaFraction": 0.19105
+    },
+    "3TKXV": {
+      "city": "Seinajoki",
+      "latitude": 62.779841,
+      "longitude": 22.847782,
+      "timezone": "Europe/Helsinki",
+      "base": [
+        {
+          "days": 365,
+          "hits": [
+            196,
+            208,
+            209,
+            209
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            0,
+            0,
+            127,
+            264
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            361,
+            365,
+            365,
+            365
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            139,
+            252,
+            279,
+            295
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            0,
+            0,
+            106,
+            254
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            1,
+            2,
+            2,
+            2
+          ],
+          "missing": 0
+        }
+      ],
+      "original": {
+        "fajr18": {
+          "days": 222,
+          "hits": [
+            208,
+            222,
+            222,
+            222
+          ],
+          "missing": 0
+        },
+        "isha17": {
+          "days": 222,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        },
+        "isha18": {
+          "days": 222,
+          "hits": [
+            207,
+            215,
+            215,
+            215
+          ],
+          "missing": 0
+        }
+      },
+      "ratio": [
+        {
+          "days": 113,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        },
+        {
+          "days": 113,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        }
+      ],
+      "adjusted": [
+        {
+          "days": 30,
+          "hits": [
+            0,
+            2,
+            2,
+            2
+          ],
+          "missing": 0
+        },
+        {
+          "days": 30,
+          "hits": [
+            1,
+            2,
+            2,
+            2
+          ],
+          "missing": 0
+        }
+      ],
+      "annualIshaFraction": 0.196
+    },
+    "D4QKV": {
+      "city": "Porvoo",
+      "latitude": 60.399938,
+      "longitude": 25.673681,
+      "timezone": "Europe/Helsinki",
+      "base": [
+        {
+          "days": 365,
+          "hits": [
+            212,
+            220,
+            220,
+            222
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            0,
+            0,
+            185,
+            340
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            358,
+            365,
+            365,
+            365
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            144,
+            267,
+            292,
+            312
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            0,
+            0,
+            172,
+            333
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            0,
+            1,
+            2,
+            2
+          ],
+          "missing": 0
+        }
+      ],
+      "original": {
+        "fajr18": {
+          "days": 236,
+          "hits": [
+            225,
+            236,
+            236,
+            236
+          ],
+          "missing": 0
+        },
+        "isha17": {
+          "days": 236,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        },
+        "isha18": {
+          "days": 236,
+          "hits": [
+            226,
+            231,
+            231,
+            231
+          ],
+          "missing": 0
+        }
+      },
+      "ratio": [
+        {
+          "days": 97,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        },
+        {
+          "days": 98,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        }
+      ],
+      "adjusted": [
+        {
+          "days": 32,
+          "hits": [
+            1,
+            1,
+            1,
+            2
+          ],
+          "missing": 0
+        },
+        {
+          "days": 31,
+          "hits": [
+            0,
+            1,
+            2,
+            2
+          ],
+          "missing": 0
+        }
+      ],
+      "annualIshaFraction": 0.18934
+    },
+    "W8K6S": {
+      "city": "Pori",
+      "latitude": 61.477527,
+      "longitude": 21.811598,
+      "timezone": "Europe/Helsinki",
+      "base": [
+        {
+          "days": 365,
+          "hits": [
+            208,
+            213,
+            215,
+            216
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            0,
+            0,
+            165,
+            306
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            344,
+            365,
+            365,
+            365
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            132,
+            254,
+            290,
+            302
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            0,
+            0,
+            140,
+            296
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            0,
+            0,
+            1,
+            3
+          ],
+          "missing": 0
+        }
+      ],
+      "original": {
+        "fajr18": {
+          "days": 229,
+          "hits": [
+            223,
+            229,
+            229,
+            229
+          ],
+          "missing": 0
+        },
+        "isha17": {
+          "days": 230,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        },
+        "isha18": {
+          "days": 230,
+          "hits": [
+            204,
+            221,
+            221,
+            221
+          ],
+          "missing": 0
+        }
+      },
+      "ratio": [
+        {
+          "days": 106,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        },
+        {
+          "days": 104,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        }
+      ],
+      "adjusted": [
+        {
+          "days": 30,
+          "hits": [
+            0,
+            0,
+            2,
+            2
+          ],
+          "missing": 0
+        },
+        {
+          "days": 31,
+          "hits": [
+            0,
+            0,
+            1,
+            3
+          ],
+          "missing": 0
+        }
+      ],
+      "annualIshaFraction": 0.19255
+    },
+    "5AKRQ": {
+      "city": "Mikkeli",
+      "latitude": 61.685263,
+      "longitude": 27.249004,
+      "timezone": "Europe/Helsinki",
+      "base": [
+        {
+          "days": 365,
+          "hits": [
+            183,
+            212,
+            215,
+            215
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            0,
+            0,
+            0,
+            141
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            318,
+            365,
+            365,
+            365
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            152,
+            262,
+            289,
+            303
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            0,
+            0,
+            5,
+            159
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            0,
+            0,
+            2,
+            2
+          ],
+          "missing": 0
+        }
+      ],
+      "original": {
+        "fajr18": {
+          "days": 228,
+          "hits": [
+            198,
+            228,
+            228,
+            228
+          ],
+          "missing": 0
+        },
+        "isha17": {
+          "days": 227,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        },
+        "isha18": {
+          "days": 227,
+          "hits": [
+            206,
+            225,
+            225,
+            225
+          ],
+          "missing": 0
+        }
+      },
+      "ratio": [
+        {
+          "days": 106,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        },
+        {
+          "days": 111,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        }
+      ],
+      "adjusted": [
+        {
+          "days": 31,
+          "hits": [
+            0,
+            0,
+            2,
+            2
+          ],
+          "missing": 0
+        },
+        {
+          "days": 27,
+          "hits": [
+            0,
+            0,
+            2,
+            2
+          ],
+          "missing": 0
+        }
+      ],
+      "annualIshaFraction": 0.1908
+    },
+    "3A2X2": {
+      "city": "Mariehamn",
+      "latitude": 60.09726,
+      "longitude": 19.93481,
+      "timezone": "Europe/Mariehamn",
+      "base": [
+        {
+          "days": 365,
+          "hits": [
+            218,
+            222,
+            223,
+            223
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            0,
+            0,
+            183,
+            346
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            359,
+            365,
+            365,
+            365
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            153,
+            269,
+            299,
+            316
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            0,
+            0,
+            190,
+            346
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            0,
+            0,
+            0,
+            4
+          ],
+          "missing": 0
+        }
+      ],
+      "original": {
+        "fajr18": {
+          "days": 238,
+          "hits": [
+            235,
+            238,
+            238,
+            238
+          ],
+          "missing": 0
+        },
+        "isha17": {
+          "days": 238,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        },
+        "isha18": {
+          "days": 238,
+          "hits": [
+            224,
+            225,
+            225,
+            226
+          ],
+          "missing": 0
+        }
+      },
+      "ratio": [
+        {
+          "days": 95,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        },
+        {
+          "days": 95,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        }
+      ],
+      "adjusted": [
+        {
+          "days": 32,
+          "hits": [
+            0,
+            1,
+            2,
+            2
+          ],
+          "missing": 0
+        },
+        {
+          "days": 32,
+          "hits": [
+            0,
+            0,
+            0,
+            4
+          ],
+          "missing": 0
+        }
+      ],
+      "annualIshaFraction": 0.18882
+    },
+    "HGM7K": {
+      "city": "Lappeenranta",
+      "latitude": 61.052855,
+      "longitude": 28.208116,
+      "timezone": "Europe/Helsinki",
+      "base": [
+        {
+          "days": 365,
+          "hits": [
+            199,
+            216,
+            217,
+            219
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            0,
+            0,
+            11,
+            177
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            344,
+            365,
+            365,
+            365
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            124,
+            258,
+            288,
+            306
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            0,
+            0,
+            0,
+            143
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            1,
+            1,
+            1,
+            3
+          ],
+          "missing": 0
+        }
+      ],
+      "original": {
+        "fajr18": {
+          "days": 232,
+          "hits": [
+            215,
+            232,
+            232,
+            232
+          ],
+          "missing": 0
+        },
+        "isha17": {
+          "days": 231,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        },
+        "isha18": {
+          "days": 231,
+          "hits": [
+            215,
+            229,
+            229,
+            229
+          ],
+          "missing": 0
+        }
+      },
+      "ratio": [
+        {
+          "days": 102,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        },
+        {
+          "days": 105,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        }
+      ],
+      "adjusted": [
+        {
+          "days": 31,
+          "hits": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "missing": 0
+        },
+        {
+          "days": 29,
+          "hits": [
+            1,
+            1,
+            1,
+            3
+          ],
+          "missing": 0
+        }
+      ],
+      "annualIshaFraction": 0.18935
+    },
+    "PUFR6": {
+      "city": "Lahti",
+      "latitude": 60.980831,
+      "longitude": 25.67325,
+      "timezone": "Europe/Helsinki",
+      "base": [
+        {
+          "days": 365,
+          "hits": [
+            208,
+            216,
+            219,
+            219
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            0,
+            0,
+            0,
+            55
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            355,
+            365,
+            365,
+            365
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            131,
+            267,
+            291,
+            312
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            0,
+            0,
+            0,
+            30
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            0,
+            1,
+            2,
+            2
+          ],
+          "missing": 0
+        }
+      ],
+      "original": {
+        "fajr18": {
+          "days": 232,
+          "hits": [
+            224,
+            232,
+            232,
+            232
+          ],
+          "missing": 0
+        },
+        "isha17": {
+          "days": 232,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        },
+        "isha18": {
+          "days": 232,
+          "hits": [
+            216,
+            227,
+            227,
+            227
+          ],
+          "missing": 0
+        }
+      },
+      "ratio": [
+        {
+          "days": 103,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        },
+        {
+          "days": 103,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        }
+      ],
+      "adjusted": [
+        {
+          "days": 30,
+          "hits": [
+            0,
+            1,
+            2,
+            2
+          ],
+          "missing": 0
+        },
+        {
+          "days": 30,
+          "hits": [
+            0,
+            1,
+            2,
+            2
+          ],
+          "missing": 0
+        }
+      ],
+      "annualIshaFraction": 0.18912
+    },
+    "94GVK": {
+      "city": "Kuopio",
+      "latitude": 62.856937,
+      "longitude": 27.648468,
+      "timezone": "Europe/Helsinki",
+      "base": [
+        {
+          "days": 365,
+          "hits": [
+            173,
+            205,
+            205,
+            208
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            0,
+            0,
+            0,
+            4
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            338,
+            365,
+            365,
+            365
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            157,
+            259,
+            281,
+            295
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            0,
+            0,
+            0,
+            19
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            0,
+            0,
+            2,
+            2
+          ],
+          "missing": 0
+        }
+      ],
+      "original": {
+        "fajr18": {
+          "days": 221,
+          "hits": [
+            176,
+            220,
+            221,
+            221
+          ],
+          "missing": 0
+        },
+        "isha17": {
+          "days": 221,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        },
+        "isha18": {
+          "days": 221,
+          "hits": [
+            189,
+            219,
+            219,
+            219
+          ],
+          "missing": 0
+        }
+      },
+      "ratio": [
+        {
+          "days": 114,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        },
+        {
+          "days": 116,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        }
+      ],
+      "adjusted": [
+        {
+          "days": 30,
+          "hits": [
+            0,
+            1,
+            1,
+            3
+          ],
+          "missing": 0
+        },
+        {
+          "days": 28,
+          "hits": [
+            0,
+            0,
+            2,
+            2
+          ],
+          "missing": 0
+        }
+      ],
+      "annualIshaFraction": 0.19462
+    },
+    "XBRRA": {
+      "city": "Kotka",
+      "latitude": 60.5225,
+      "longitude": 26.909494,
+      "timezone": "Europe/Helsinki",
+      "base": [
+        {
+          "days": 365,
+          "hits": [
+            171,
+            220,
+            220,
+            222
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            0,
+            0,
+            161,
+            313
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            325,
+            365,
+            365,
+            365
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            181,
+            264,
+            290,
+            310
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            0,
+            7,
+            225,
+            337
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            0,
+            0,
+            0,
+            4
+          ],
+          "missing": 0
+        }
+      ],
+      "original": {
+        "fajr18": {
+          "days": 236,
+          "hits": [
+            172,
+            233,
+            236,
+            236
+          ],
+          "missing": 0
+        },
+        "isha17": {
+          "days": 236,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        },
+        "isha18": {
+          "days": 236,
+          "hits": [
+            159,
+            231,
+            231,
+            231
+          ],
+          "missing": 0
+        }
+      },
+      "ratio": [
+        {
+          "days": 97,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        },
+        {
+          "days": 97,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        }
+      ],
+      "adjusted": [
+        {
+          "days": 32,
+          "hits": [
+            0,
+            1,
+            1,
+            3
+          ],
+          "missing": 0
+        },
+        {
+          "days": 32,
+          "hits": [
+            0,
+            0,
+            0,
+            4
+          ],
+          "missing": 0
+        }
+      ],
+      "annualIshaFraction": 0.18991
+    },
+    "5WAMP": {
+      "city": "Kokkola",
+      "latitude": 63.838403,
+      "longitude": 23.121252,
+      "timezone": "Europe/Helsinki",
+      "base": [
+        {
+          "days": 365,
+          "hits": [
+            194,
+            201,
+            202,
+            202
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            0,
+            0,
+            103,
+            228
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            359,
+            365,
+            365,
+            365
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            127,
+            243,
+            270,
+            284
+          ],
+          "missing": 0
+        },
+        {
+          "days": 363,
+          "hits": [
+            0,
+            0,
+            89,
+            231
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            0,
+            2,
+            2,
+            2
+          ],
+          "missing": 0
+        }
+      ],
+      "original": {
+        "fajr18": {
+          "days": 215,
+          "hits": [
+            209,
+            215,
+            215,
+            215
+          ],
+          "missing": 0
+        },
+        "isha17": {
+          "days": 215,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        },
+        "isha18": {
+          "days": 215,
+          "hits": [
+            205,
+            210,
+            210,
+            211
+          ],
+          "missing": 0
+        }
+      },
+      "ratio": [
+        {
+          "days": 122,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        },
+        {
+          "days": 122,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        }
+      ],
+      "adjusted": [
+        {
+          "days": 28,
+          "hits": [
+            0,
+            1,
+            2,
+            2
+          ],
+          "missing": 0
+        },
+        {
+          "days": 28,
+          "hits": [
+            0,
+            2,
+            2,
+            2
+          ],
+          "missing": 0
+        }
+      ],
+      "annualIshaFraction": 0.19864
+    },
+    "7YHA3": {
+      "city": "Kajaani",
+      "latitude": 64.22728,
+      "longitude": 27.72846,
+      "timezone": "Europe/Helsinki",
+      "base": [
+        {
+          "days": 365,
+          "hits": [
+            197,
+            200,
+            200,
+            200
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            362,
+            365,
+            365,
+            365
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            119,
+            244,
+            267,
+            280
+          ],
+          "missing": 0
+        },
+        {
+          "days": 363,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            0,
+            0,
+            1,
+            2
+          ],
+          "missing": 0
+        }
+      ],
+      "original": {
+        "fajr18": {
+          "days": 214,
+          "hits": [
+            212,
+            214,
+            214,
+            214
+          ],
+          "missing": 0
+        },
+        "isha17": {
+          "days": 214,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        },
+        "isha18": {
+          "days": 214,
+          "hits": [
+            208,
+            212,
+            212,
+            212
+          ],
+          "missing": 0
+        }
+      },
+      "ratio": [
+        {
+          "days": 122,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        },
+        {
+          "days": 123,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        }
+      ],
+      "adjusted": [
+        {
+          "days": 29,
+          "hits": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "missing": 0
+        },
+        {
+          "days": 28,
+          "hits": [
+            0,
+            0,
+            1,
+            2
+          ],
+          "missing": 0
+        }
+      ],
+      "annualIshaFraction": 0.1996
+    },
+    "TSP2V": {
+      "city": "Jyvaskyla",
+      "latitude": 62.24147,
+      "longitude": 25.72088,
+      "timezone": "Europe/Helsinki",
+      "base": [
+        {
+          "days": 365,
+          "hits": [
+            185,
+            209,
+            210,
+            211
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            0,
+            0,
+            0,
+            115
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            329,
+            365,
+            365,
+            365
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            153,
+            258,
+            285,
+            299
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            0,
+            0,
+            4,
+            147
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "missing": 0
+        }
+      ],
+      "original": {
+        "fajr18": {
+          "days": 225,
+          "hits": [
+            200,
+            225,
+            225,
+            225
+          ],
+          "missing": 0
+        },
+        "isha17": {
+          "days": 223,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        },
+        "isha18": {
+          "days": 223,
+          "hits": [
+            198,
+            221,
+            221,
+            221
+          ],
+          "missing": 0
+        }
+      },
+      "ratio": [
+        {
+          "days": 110,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        },
+        {
+          "days": 115,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        }
+      ],
+      "adjusted": [
+        {
+          "days": 30,
+          "hits": [
+            0,
+            0,
+            1,
+            2
+          ],
+          "missing": 0
+        },
+        {
+          "days": 27,
+          "hits": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "missing": 0
+        }
+      ],
+      "annualIshaFraction": 0.19173
+    },
+    "5NJTF": {
+      "city": "Joensuu",
+      "latitude": 62.60307,
+      "longitude": 29.786187,
+      "timezone": "Europe/Helsinki",
+      "base": [
+        {
+          "days": 365,
+          "hits": [
+            165,
+            206,
+            208,
+            209
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            0,
+            0,
+            3,
+            156
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            286,
+            365,
+            365,
+            365
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            93,
+            246,
+            277,
+            290
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            0,
+            0,
+            0,
+            80
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            0,
+            1,
+            2,
+            2
+          ],
+          "missing": 0
+        }
+      ],
+      "original": {
+        "fajr18": {
+          "days": 223,
+          "hits": [
+            178,
+            223,
+            223,
+            223
+          ],
+          "missing": 0
+        },
+        "isha17": {
+          "days": 223,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        },
+        "isha18": {
+          "days": 223,
+          "hits": [
+            178,
+            221,
+            221,
+            221
+          ],
+          "missing": 0
+        }
+      },
+      "ratio": [
+        {
+          "days": 112,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        },
+        {
+          "days": 113,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        }
+      ],
+      "adjusted": [
+        {
+          "days": 30,
+          "hits": [
+            0,
+            0,
+            2,
+            2
+          ],
+          "missing": 0
+        },
+        {
+          "days": 29,
+          "hits": [
+            0,
+            1,
+            2,
+            2
+          ],
+          "missing": 0
+        }
+      ],
+      "annualIshaFraction": 0.19467
+    },
+    "D8F7Q": {
+      "city": "Helsinki",
+      "latitude": 60.16952,
+      "longitude": 24.9411049,
+      "timezone": "Europe/Helsinki",
+      "base": [
+        {
+          "days": 365,
+          "hits": [
+            206,
+            221,
+            223,
+            224
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            0,
+            1,
+            201,
+            353
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            341,
+            365,
+            365,
+            365
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            137,
+            265,
+            297,
+            315
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            0,
+            0,
+            158,
+            335
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            0,
+            1,
+            2,
+            2
+          ],
+          "missing": 0
+        }
+      ],
+      "original": {
+        "fajr18": {
+          "days": 237,
+          "hits": [
+            222,
+            237,
+            237,
+            237
+          ],
+          "missing": 0
+        },
+        "isha17": {
+          "days": 237,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        },
+        "isha18": {
+          "days": 237,
+          "hits": [
+            215,
+            231,
+            231,
+            231
+          ],
+          "missing": 0
+        }
+      },
+      "ratio": [
+        {
+          "days": 97,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        },
+        {
+          "days": 97,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        }
+      ],
+      "adjusted": [
+        {
+          "days": 31,
+          "hits": [
+            0,
+            0,
+            2,
+            3
+          ],
+          "missing": 0
+        },
+        {
+          "days": 31,
+          "hits": [
+            0,
+            1,
+            2,
+            2
+          ],
+          "missing": 0
+        }
+      ],
+      "annualIshaFraction": 0.18847
+    },
+    "8Y8H3": {
+      "city": "Hameenlinna",
+      "latitude": 60.996779,
+      "longitude": 24.446749,
+      "timezone": "Europe/Helsinki",
+      "base": [
+        {
+          "days": 365,
+          "hits": [
+            196,
+            216,
+            219,
+            219
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            0,
+            0,
+            1,
+            158
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            336,
+            365,
+            365,
+            365
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            170,
+            270,
+            292,
+            309
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            0,
+            0,
+            9,
+            181
+          ],
+          "missing": 0
+        },
+        {
+          "days": 365,
+          "hits": [
+            0,
+            2,
+            2,
+            2
+          ],
+          "missing": 0
+        }
+      ],
+      "original": {
+        "fajr18": {
+          "days": 233,
+          "hits": [
+            214,
+            233,
+            233,
+            233
+          ],
+          "missing": 0
+        },
+        "isha17": {
+          "days": 232,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        },
+        "isha18": {
+          "days": 232,
+          "hits": [
+            205,
+            225,
+            226,
+            226
+          ],
+          "missing": 0
+        }
+      },
+      "ratio": [
+        {
+          "days": 100,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        },
+        {
+          "days": 102,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 0
+        }
+      ],
+      "adjusted": [
+        {
+          "days": 32,
+          "hits": [
+            0,
+            1,
+            2,
+            2
+          ],
+          "missing": 0
+        },
+        {
+          "days": 31,
+          "hits": [
+            0,
+            2,
+            2,
+            2
+          ],
+          "missing": 0
+        }
+      ],
+      "annualIshaFraction": 0.1898
+    }
+  },
+  "overall": {
+    "base": [
+      {
+        "days": 6935,
+        "hits": [
+          3567,
+          4042,
+          4068,
+          4086
+        ],
+        "missing": 0
+      },
+      {
+        "days": 6935,
+        "hits": [
+          0,
+          1,
+          1464,
+          3943
+        ],
+        "missing": 0
+      },
+      {
+        "days": 6935,
+        "hits": [
+          6181,
+          6935,
+          6935,
+          6935
+        ],
+        "missing": 0
+      },
+      {
+        "days": 6935,
+        "hits": [
+          2693,
+          4938,
+          5452,
+          5761
+        ],
+        "missing": 0
+      },
+      {
+        "days": 6931,
+        "hits": [
+          0,
+          137,
+          1717,
+          3967
+        ],
+        "missing": 0
+      },
+      {
+        "days": 6935,
+        "hits": [
+          3,
+          15,
+          28,
+          46
+        ],
+        "missing": 0
+      }
+    ],
+    "original": {
+      "fajr18": {
+        "days": 4343,
+        "hits": [
+          3818,
+          4339,
+          4343,
+          4343
+        ],
+        "missing": 0
+      },
+      "isha17": {
+        "days": 4339,
+        "hits": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "missing": 0
+      },
+      "isha18": {
+        "days": 4339,
+        "hits": [
+          3711,
+          4234,
+          4237,
+          4239
+        ],
+        "missing": 0
+      }
+    },
+    "ratio": [
+      {
+        "days": 2010,
+        "hits": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "missing": 0
+      },
+      {
+        "days": 2029,
+        "hits": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "missing": 0
+      }
+    ],
+    "adjusted": [
+      {
+        "days": 582,
+        "hits": [
+          4,
+          13,
+          33,
+          42
+        ],
+        "missing": 0
+      },
+      {
+        "days": 567,
+        "hits": [
+          3,
+          15,
+          28,
+          46
+        ],
+        "missing": 0
+      }
+    ]
+  },
+  "unprinted": [
+    {
+      "city": "Kokkola",
+      "date": "2010-06-16",
+      "key": "maghrib",
+      "marker": "######"
+    },
+    {
+      "city": "Kokkola",
+      "date": "2010-06-17",
+      "key": "maghrib",
+      "marker": "----"
+    },
+    {
+      "city": "Kajaani",
+      "date": "2010-06-19",
+      "key": "maghrib",
+      "marker": "######"
+    },
+    {
+      "city": "Kajaani",
+      "date": "2010-06-20",
+      "key": "maghrib",
+      "marker": "----"
+    }
+  ],
+  "internal": {
+    "ratio": [
+      {
+        "days": 2006,
+        "hits": [
+          556,
+          1704,
+          2003,
+          2006
+        ],
+        "missing": 0
+      },
+      {
+        "days": 2025,
+        "hits": [
+          555,
+          1731,
+          2023,
+          2025
+        ],
+        "missing": 0
+      }
+    ],
+    "adjustment": [
+      {
+        "days": 582,
+        "hits": [
+          582,
+          582,
+          582,
+          582
+        ],
+        "missing": 0
+      },
+      {
+        "days": 567,
+        "hits": [
+          567,
+          567,
+          567,
+          567
+        ],
+        "missing": 0
+      }
+    ],
+    "unavailable": 8
+  },
+  "diagnostic": {
+    "ishaAfterMidnight": {
+      "days": 110,
+      "hits": [
+        4,
+        5,
+        8,
+        10
+      ],
+      "missing": 0
+    },
+    "ishaBeforeMidnight": {
+      "days": 4229,
+      "hits": [
+        3707,
+        4229,
+        4229,
+        4229
+      ],
+      "missing": 0
+    },
+    "previousSolarDate": {
+      "days": 110,
+      "hits": [
+        73,
+        87,
+        96,
+        99
+      ],
+      "missing": 0
+    },
+    "rise66": {
+      "days": 6935,
+      "hits": [
+        2916,
+        5905,
+        6697,
+        6851
+      ],
+      "missing": 0
+    },
+    "set66": {
+      "days": 6931,
+      "hits": [
+        2916,
+        5829,
+        6691,
+        6847
+      ],
+      "missing": 0
+    },
+    "asrRefraction": {
+      "days": 6935,
+      "hits": [
+        2338,
+        5309,
+        6693,
+        6926
+      ],
+      "missing": 0
+    },
+    "asrBoth": {
+      "days": 6935,
+      "hits": [
+        2413,
+        5135,
+        5641,
+        5932
+      ],
+      "missing": 0
+    }
+  },
+  "predictions": "2cff8013cf88381617e66969a07fa9582440c5d3f20ac4b3be24042bd4ea7006"
+}

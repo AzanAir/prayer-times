@@ -3,12 +3,16 @@ import type { PrayerEvents, PrayerOptions } from "./index.js";
 type Point = Pick<PrayerOptions, "latitude" | "longitude" | "countryCode"> & { timezone: string };
 export type CatalogLocation = Point & { id: string; countryCode: string };
 export type CountryLookup = (latitude: number, longitude: number) => string | null;
-export type CatalogOptions = Omit<PrayerOptions, keyof Point>;
+export type CatalogOptions = Omit<PrayerOptions, keyof Point> & {
+  /** Use verified local times for exact catalog IDs. Select "standard" to retain all point calculations. */
+  catalogProfile?: "local" | "standard";
+};
 
 /** Build a reusable ID index. Never substitute a nearby city's coordinates. */
 export function catalogCalculator(
   calculate: (options: PrayerOptions) => PrayerEvents,
   locations: readonly CatalogLocation[],
+  localEvents: (id: string, options: PrayerOptions) => PrayerEvents,
   countryAt?: CountryLookup,
 ) {
   const index = new Map<string, Point>();
@@ -27,6 +31,11 @@ export function catalogCalculator(
       countryCode ??= countryAt?.(latitude, longitude) ?? undefined;
       if (!countryCode) throw new RangeError("Missing Diyanet country code");
     }
-    return calculate({ ...options, latitude, longitude, timezone, countryCode });
+    const { catalogProfile = "local", ...settings } = options;
+    if (catalogProfile !== "standard" && catalogProfile !== "local")
+      throw new RangeError("Invalid catalog profile");
+    const input = { ...settings, latitude, longitude, timezone, countryCode };
+    return typeof location === "string" && catalogProfile === "local"
+      ? localEvents(location, input) : calculate(input);
   };
 }

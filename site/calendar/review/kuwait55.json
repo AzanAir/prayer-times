@@ -1,0 +1,105 @@
+{
+  "keys": [
+    "fajr",
+    "sunrise",
+    "dhuhr",
+    "asr",
+    "maghrib",
+    "isha"
+  ],
+  "point": {
+    "id": "BEZZB",
+    "latitude": 29.329477,
+    "longitude": 47.945901,
+    "timezone": "Asia/Kuwait"
+  },
+  "digests": {
+    "rows.json": "06b4ece5fefd53de53681b3019cef20a21e2ddcc6fb12dc9f00f0b263e418f14",
+    "dec.jpg": "d8fb9e592808953f1d886a38f57caab82e3226c5999b241cb89d663d284201f5",
+    "forecast.pdf": "79926f575d7521bb342db546aad8c5631f050db923ee0004ab98eafd1d5c0bf0",
+    "centre.html": "1733b374caaacbe55adcff2a87fa4acf6f267a9a2f950c0bf44510ec777ea3a3",
+    "met.html": "b9bc5152c2d3e0e32163519d40a69184caffd386e93fc7cabd06b0f46adf9a3e"
+  },
+  "dated": [
+    {
+      "date": "2026-12-30",
+      "source": "https://alojeiri.com/ar/ojeiri-calendar",
+      "delta": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "source": "https://met.gov.kw/Forecasts/pdf/ID03PBLP010R12IA0.pdf",
+      "delta": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "indexOnly": {
+    "date": "2026-02-04",
+    "source": "https://met.gov.kw/Forecasts/pdf/ID03PBLP010R12IA0.pdf",
+    "delta": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1
+    ]
+  },
+  "unverifiedYear": {
+    "source": "https://awgatalsalat.com/calendar/12.jpg",
+    "days": 31,
+    "overlap": 2,
+    "counts": [
+      [
+        19,
+        31,
+        31,
+        31
+      ],
+      [
+        18,
+        31,
+        31,
+        31
+      ],
+      [
+        20,
+        31,
+        31,
+        31
+      ],
+      [
+        28,
+        31,
+        31,
+        31
+      ],
+      [
+        23,
+        31,
+        31,
+        31
+      ],
+      [
+        25,
+        31,
+        31,
+        31
+      ]
+    ]
+  },
+  "engine": "f07f86018fc2419b08473480d20c12994e3950c97951651eea827f8fc45ded06"
+}

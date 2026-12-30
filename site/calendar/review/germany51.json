@@ -1,0 +1,6206 @@
+{
+  "keys": [
+    "fajr",
+    "sunrise",
+    "dhuhr",
+    "asr",
+    "maghrib",
+    "isha"
+  ],
+  "source": "https://astronomycenter.net/Germany.pdf",
+  "pdfDigest": "c0c5da1a50339f3c9bda64a04f874e4dfc69e20376668c841d879676481a05e5",
+  "digest": "45f89500c7993939e60e12bb05fa0ca3edb98bd4b084a66d42581a8928913b77",
+  "all": {
+    "baseline": [
+      {
+        "n": 7665,
+        "missing": 0,
+        "counts": [
+          5214,
+          5855,
+          5888,
+          5908
+        ],
+        "sum": 16870
+      },
+      {
+        "n": 7665,
+        "missing": 0,
+        "counts": [
+          0,
+          262,
+          2241,
+          5171
+        ],
+        "sum": 24243
+      },
+      {
+        "n": 7665,
+        "missing": 0,
+        "counts": [
+          6953,
+          7665,
+          7665,
+          7665
+        ],
+        "sum": 202
+      },
+      {
+        "n": 7665,
+        "missing": 0,
+        "counts": [
+          4495,
+          7471,
+          7665,
+          7665
+        ],
+        "sum": -3220
+      },
+      {
+        "n": 7665,
+        "missing": 0,
+        "counts": [
+          0,
+          332,
+          2373,
+          5190
+        ],
+        "sum": -23808
+      },
+      {
+        "n": 7664,
+        "missing": 0,
+        "counts": [
+          12,
+          24,
+          37,
+          47
+        ],
+        "sum": -73830
+      }
+    ],
+    "physical": [
+      {
+        "n": 6541,
+        "missing": 0,
+        "counts": [
+          5749,
+          6487,
+          6523,
+          6533
+        ],
+        "sum": 157
+      },
+      {
+        "n": 7665,
+        "missing": 0,
+        "counts": [
+          0,
+          262,
+          2241,
+          5171
+        ],
+        "sum": 24243
+      },
+      {
+        "n": 7665,
+        "missing": 0,
+        "counts": [
+          6953,
+          7665,
+          7665,
+          7665
+        ],
+        "sum": 202
+      },
+      {
+        "n": 7665,
+        "missing": 0,
+        "counts": [
+          5189,
+          7658,
+          7665,
+          7665
+        ],
+        "sum": 539
+      },
+      {
+        "n": 7665,
+        "missing": 0,
+        "counts": [
+          0,
+          332,
+          2373,
+          5190
+        ],
+        "sum": -23808
+      },
+      {
+        "n": 6539,
+        "missing": 0,
+        "counts": [
+          5776,
+          6496,
+          6519,
+          6531
+        ],
+        "sum": 191
+      }
+    ],
+    "terrain": [
+      {
+        "n": 7665,
+        "missing": 0,
+        "counts": [
+          3486,
+          7038,
+          7579,
+          7665
+        ],
+        "sum": 4382
+      },
+      {
+        "n": 7665,
+        "missing": 0,
+        "counts": [
+          3588,
+          6950,
+          7541,
+          7665
+        ],
+        "sum": -3906
+      }
+    ],
+    "flags": {
+      "regular": 13080,
+      "adjusted": 1639,
+      "relative": 610,
+      "afterMidnight": 972
+    },
+    "comparison": {
+      "asrNearest": {
+        "n": 7665,
+        "missing": 0,
+        "counts": [
+          4495,
+          7471,
+          7665,
+          7665
+        ],
+        "sum": -3220
+      },
+      "raw17": {
+        "n": 6539,
+        "missing": 0,
+        "counts": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "sum": -57597
+      },
+      "raw18": {
+        "n": 6539,
+        "missing": 0,
+        "counts": [
+          5776,
+          6496,
+          6519,
+          6531
+        ],
+        "sum": 191
+      },
+      "literal18": {
+        "n": 6539,
+        "missing": 2,
+        "counts": [
+          5406,
+          6041,
+          6075,
+          6104
+        ],
+        "sum": 241
+      },
+      "afterSame": {
+        "n": 523,
+        "missing": 2,
+        "counts": [
+          9,
+          25,
+          59,
+          88
+        ],
+        "sum": -10
+      },
+      "afterPrevious": {
+        "n": 523,
+        "missing": 0,
+        "counts": [
+          379,
+          480,
+          503,
+          515
+        ],
+        "sum": -60
+      },
+      "literalDefault": {
+        "n": 7664,
+        "missing": 0,
+        "counts": [
+          12,
+          24,
+          37,
+          47
+        ],
+        "sum": -73797
+      },
+      "standardFajr": {
+        "n": 6541,
+        "missing": 0,
+        "counts": [
+          5209,
+          5836,
+          5851,
+          5860
+        ],
+        "sum": 23031
+      },
+      "standardIsha": {
+        "n": 6539,
+        "missing": 0,
+        "counts": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "sum": -71983
+      }
+    }
+  },
+  "cities": [
+    {
+      "name": "Wuppertal",
+      "id": "D6XRT",
+      "city": "Wuppertal · Nordrhein-Westfalen · Germany",
+      "latitude": 51.25627,
+      "longitude": 7.14816,
+      "timezone": "Europe/Berlin",
+      "elevation": 152,
+      "baseline": [
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            275,
+            277,
+            279,
+            280
+          ],
+          "sum": 697
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            51
+          ],
+          "sum": 1485
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            356,
+            365,
+            365,
+            365
+          ],
+          "sum": 9
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            223,
+            357,
+            365,
+            365
+          ],
+          "sum": -150
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            60
+          ],
+          "sum": -1467
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "sum": -3448
+        }
+      ],
+      "physical": [
+        {
+          "n": 307,
+          "missing": 0,
+          "counts": [
+            305,
+            307,
+            307,
+            307
+          ],
+          "sum": 2
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            51
+          ],
+          "sum": 1485
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            356,
+            365,
+            365,
+            365
+          ],
+          "sum": 9
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            252,
+            365,
+            365,
+            365
+          ],
+          "sum": 19
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            60
+          ],
+          "sum": -1467
+        },
+        {
+          "n": 307,
+          "missing": 0,
+          "counts": [
+            300,
+            306,
+            307,
+            307
+          ],
+          "sum": 4
+        }
+      ],
+      "terrain": [
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            41,
+            361,
+            365,
+            365
+          ],
+          "sum": 328
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            53,
+            364,
+            365,
+            365
+          ],
+          "sum": -313
+        }
+      ],
+      "flags": {
+        "regular": 614,
+        "adjusted": 89,
+        "relative": 27,
+        "afterMidnight": 52
+      },
+      "comparison": {
+        "asrNearest": {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            223,
+            357,
+            365,
+            365
+          ],
+          "sum": -150
+        },
+        "raw17": {
+          "n": 307,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": -2678
+        },
+        "raw18": {
+          "n": 307,
+          "missing": 0,
+          "counts": [
+            300,
+            306,
+            307,
+            307
+          ],
+          "sum": 4
+        },
+        "literal18": {
+          "n": 307,
+          "missing": 0,
+          "counts": [
+            275,
+            281,
+            281,
+            282
+          ],
+          "sum": 8
+        },
+        "afterSame": {
+          "n": 26,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "sum": 2
+        },
+        "afterPrevious": {
+          "n": 26,
+          "missing": 0,
+          "counts": [
+            25,
+            25,
+            26,
+            26
+          ],
+          "sum": -2
+        },
+        "literalDefault": {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "sum": -3448
+        },
+        "standardFajr": {
+          "n": 307,
+          "missing": 0,
+          "counts": [
+            274,
+            276,
+            277,
+            277
+          ],
+          "sum": 978
+        },
+        "standardIsha": {
+          "n": 307,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": -3294
+        }
+      },
+      "engine": "94e83fa615ddb4c86f23ccf24edca8e05f767b8eacd929f7b25441cc99ffc234"
+    },
+    {
+      "name": "Stuttgart",
+      "id": "4PNP3",
+      "city": "Stuttgart · Baden-Württemberg · Germany",
+      "latitude": 48.70631,
+      "longitude": 9.11924,
+      "timezone": "Europe/Berlin",
+      "elevation": 465,
+      "baseline": [
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            180,
+            295,
+            297,
+            297
+          ],
+          "sum": 3170
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "sum": 1613
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            265,
+            365,
+            365,
+            365
+          ],
+          "sum": 100
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            328,
+            365,
+            365,
+            365
+          ],
+          "sum": -21
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            91
+          ],
+          "sum": -1419
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": -5681
+        }
+      ],
+      "physical": [
+        {
+          "n": 349,
+          "missing": 0,
+          "counts": [
+            180,
+            300,
+            333,
+            341
+          ],
+          "sum": 253
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "sum": 1613
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            265,
+            365,
+            365,
+            365
+          ],
+          "sum": 100
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            214,
+            365,
+            365,
+            365
+          ],
+          "sum": 151
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            91
+          ],
+          "sum": -1419
+        },
+        {
+          "n": 349,
+          "missing": 0,
+          "counts": [
+            210,
+            324,
+            336,
+            343
+          ],
+          "sum": -67
+        }
+      ],
+      "terrain": [
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            112,
+            363,
+            365,
+            365
+          ],
+          "sum": -255
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            263,
+            365,
+            365
+          ],
+          "sum": 467
+        }
+      ],
+      "flags": {
+        "regular": 698,
+        "adjusted": 32,
+        "relative": 0,
+        "afterMidnight": 58
+      },
+      "comparison": {
+        "asrNearest": {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            328,
+            365,
+            365,
+            365
+          ],
+          "sum": -21
+        },
+        "raw17": {
+          "n": 349,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": -3354
+        },
+        "raw18": {
+          "n": 349,
+          "missing": 0,
+          "counts": [
+            210,
+            324,
+            336,
+            343
+          ],
+          "sum": -67
+        },
+        "literal18": {
+          "n": 349,
+          "missing": 0,
+          "counts": [
+            212,
+            316,
+            327,
+            327
+          ],
+          "sum": -64
+        },
+        "afterSame": {
+          "n": 42,
+          "missing": 0,
+          "counts": [
+            2,
+            9,
+            20,
+            20
+          ],
+          "sum": -91
+        },
+        "afterPrevious": {
+          "n": 42,
+          "missing": 0,
+          "counts": [
+            0,
+            17,
+            29,
+            36
+          ],
+          "sum": -94
+        },
+        "literalDefault": {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": -5672
+        },
+        "standardFajr": {
+          "n": 349,
+          "missing": 0,
+          "counts": [
+            180,
+            295,
+            297,
+            297
+          ],
+          "sum": 2178
+        },
+        "standardIsha": {
+          "n": 349,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": -4569
+        }
+      },
+      "engine": "3fe5871b2e8d06742a53c6dbe2968df66841638908572807850017db8811d475"
+    },
+    {
+      "name": "Nuernberg",
+      "id": "EKWN6",
+      "city": "Nürnberg · Bayern · Germany",
+      "latitude": 49.45421,
+      "longitude": 11.07752,
+      "timezone": "Europe/Berlin",
+      "elevation": 309,
+      "baseline": [
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            281,
+            292,
+            293,
+            294
+          ],
+          "sum": 2584
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": 1681
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            354,
+            365,
+            365,
+            365
+          ],
+          "sum": 11
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            238,
+            365,
+            365,
+            365
+          ],
+          "sum": -127
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": -1652
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "sum": -5279
+        }
+      ],
+      "physical": [
+        {
+          "n": 332,
+          "missing": 0,
+          "counts": [
+            324,
+            332,
+            332,
+            332
+          ],
+          "sum": 0
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": 1681
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            354,
+            365,
+            365,
+            365
+          ],
+          "sum": 11
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            258,
+            365,
+            365,
+            365
+          ],
+          "sum": 53
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": -1652
+        },
+        {
+          "n": 332,
+          "missing": 0,
+          "counts": [
+            320,
+            332,
+            332,
+            332
+          ],
+          "sum": 10
+        }
+      ],
+      "terrain": [
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            243,
+            365,
+            365,
+            365
+          ],
+          "sum": 122
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            282,
+            365,
+            365,
+            365
+          ],
+          "sum": -83
+        }
+      ],
+      "flags": {
+        "regular": 664,
+        "adjusted": 66,
+        "relative": 0,
+        "afterMidnight": 51
+      },
+      "comparison": {
+        "asrNearest": {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            238,
+            365,
+            365,
+            365
+          ],
+          "sum": -127
+        },
+        "raw17": {
+          "n": 332,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": -2988
+        },
+        "raw18": {
+          "n": 332,
+          "missing": 0,
+          "counts": [
+            320,
+            332,
+            332,
+            332
+          ],
+          "sum": 10
+        },
+        "literal18": {
+          "n": 332,
+          "missing": 0,
+          "counts": [
+            297,
+            305,
+            305,
+            308
+          ],
+          "sum": 2
+        },
+        "afterSame": {
+          "n": 27,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            3
+          ],
+          "sum": -6
+        },
+        "afterPrevious": {
+          "n": 27,
+          "missing": 0,
+          "counts": [
+            23,
+            27,
+            27,
+            27
+          ],
+          "sum": 2
+        },
+        "literalDefault": {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "sum": -5273
+        },
+        "standardFajr": {
+          "n": 332,
+          "missing": 0,
+          "counts": [
+            281,
+            290,
+            291,
+            292
+          ],
+          "sum": 1450
+        },
+        "standardIsha": {
+          "n": 332,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": -3898
+        }
+      },
+      "engine": "c10543e8fb517587c8e30b05f6b7a3a68ca26428abcb7a0dd08b873e373f2d52"
+    },
+    {
+      "name": "Munich",
+      "id": "3MXLP",
+      "city": "München · Bayern · Germany",
+      "latitude": 48.152126,
+      "longitude": 11.544467,
+      "timezone": "Europe/Berlin",
+      "elevation": 522,
+      "baseline": [
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            267,
+            302,
+            304,
+            305
+          ],
+          "sum": 2274
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": 2067
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            314,
+            365,
+            365,
+            365
+          ],
+          "sum": 51
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            280,
+            365,
+            365,
+            365
+          ],
+          "sum": -83
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": -1958
+        },
+        {
+          "n": 364,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": -4810
+        }
+      ],
+      "physical": [
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            324,
+            365,
+            365,
+            365
+          ],
+          "sum": 27
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": 2067
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            314,
+            365,
+            365,
+            365
+          ],
+          "sum": 51
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            244,
+            365,
+            365,
+            365
+          ],
+          "sum": 83
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": -1958
+        },
+        {
+          "n": 364,
+          "missing": 0,
+          "counts": [
+            276,
+            364,
+            364,
+            364
+          ],
+          "sum": 88
+        }
+      ],
+      "terrain": [
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            266,
+            365,
+            365,
+            365
+          ],
+          "sum": 99
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            351,
+            365,
+            365,
+            365
+          ],
+          "sum": 6
+        }
+      ],
+      "flags": {
+        "regular": 729,
+        "adjusted": 0,
+        "relative": 0,
+        "afterMidnight": 43
+      },
+      "comparison": {
+        "asrNearest": {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            280,
+            365,
+            365,
+            365
+          ],
+          "sum": -83
+        },
+        "raw17": {
+          "n": 364,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": -3388
+        },
+        "raw18": {
+          "n": 364,
+          "missing": 0,
+          "counts": [
+            276,
+            364,
+            364,
+            364
+          ],
+          "sum": 88
+        },
+        "literal18": {
+          "n": 364,
+          "missing": 0,
+          "counts": [
+            258,
+            333,
+            352,
+            363
+          ],
+          "sum": 86
+        },
+        "afterSame": {
+          "n": 43,
+          "missing": 0,
+          "counts": [
+            6,
+            12,
+            31,
+            42
+          ],
+          "sum": 17
+        },
+        "afterPrevious": {
+          "n": 43,
+          "missing": 0,
+          "counts": [
+            24,
+            43,
+            43,
+            43
+          ],
+          "sum": 19
+        },
+        "literalDefault": {
+          "n": 364,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": -4803
+        },
+        "standardFajr": {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            267,
+            302,
+            304,
+            305
+          ],
+          "sum": 2274
+        },
+        "standardIsha": {
+          "n": 364,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": -4810
+        }
+      },
+      "engine": "e9b77bf8b099e23b35e05138fd0178b67903d52d513eaf93114d0d0eec53f897"
+    },
+    {
+      "name": "Mannheim",
+      "id": "LDG6U",
+      "city": "Mannheim · Baden-Württemberg · Germany",
+      "latitude": 49.488789,
+      "longitude": 8.492765,
+      "timezone": "Europe/Berlin",
+      "elevation": 97,
+      "baseline": [
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            268,
+            291,
+            293,
+            295
+          ],
+          "sum": 2387
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            52,
+            335
+          ],
+          "sum": 1073
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            350,
+            365,
+            365,
+            365
+          ],
+          "sum": -15
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            202,
+            365,
+            365,
+            365
+          ],
+          "sum": -163
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            29,
+            318
+          ],
+          "sum": -1113
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            2,
+            2,
+            3,
+            4
+          ],
+          "sum": -5141
+        }
+      ],
+      "physical": [
+        {
+          "n": 331,
+          "missing": 0,
+          "counts": [
+            305,
+            331,
+            331,
+            331
+          ],
+          "sum": -26
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            52,
+            335
+          ],
+          "sum": 1073
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            350,
+            365,
+            365,
+            365
+          ],
+          "sum": -15
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            274,
+            365,
+            365,
+            365
+          ],
+          "sum": 19
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            29,
+            318
+          ],
+          "sum": -1113
+        },
+        {
+          "n": 331,
+          "missing": 0,
+          "counts": [
+            322,
+            331,
+            331,
+            331
+          ],
+          "sum": -9
+        }
+      ],
+      "terrain": [
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            165,
+            365,
+            365,
+            365
+          ],
+          "sum": 200
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            124,
+            365,
+            365,
+            365
+          ],
+          "sum": -241
+        }
+      ],
+      "flags": {
+        "regular": 662,
+        "adjusted": 68,
+        "relative": 0,
+        "afterMidnight": 60
+      },
+      "comparison": {
+        "asrNearest": {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            202,
+            365,
+            365,
+            365
+          ],
+          "sum": -163
+        },
+        "raw17": {
+          "n": 331,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": -2976
+        },
+        "raw18": {
+          "n": 331,
+          "missing": 0,
+          "counts": [
+            322,
+            331,
+            331,
+            331
+          ],
+          "sum": -9
+        },
+        "literal18": {
+          "n": 331,
+          "missing": 0,
+          "counts": [
+            290,
+            298,
+            298,
+            305
+          ],
+          "sum": -3
+        },
+        "afterSame": {
+          "n": 33,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            7
+          ],
+          "sum": 5
+        },
+        "afterPrevious": {
+          "n": 33,
+          "missing": 0,
+          "counts": [
+            32,
+            33,
+            33,
+            33
+          ],
+          "sum": -1
+        },
+        "literalDefault": {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            2,
+            2,
+            3,
+            4
+          ],
+          "sum": -5134
+        },
+        "standardFajr": {
+          "n": 331,
+          "missing": 0,
+          "counts": [
+            268,
+            290,
+            291,
+            292
+          ],
+          "sum": 1367
+        },
+        "standardIsha": {
+          "n": 331,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": -3856
+        }
+      },
+      "engine": "c80fceca2db8a4ceec11ca3a87bbba29ee30628e727b098ab10be4378b7b6c96"
+    },
+    {
+      "name": "Leipzig",
+      "id": "ZC8F3",
+      "city": "Leipzig · Sachsen · Germany",
+      "latitude": 51.341053,
+      "longitude": 12.404024,
+      "timezone": "Europe/Berlin",
+      "elevation": 116,
+      "baseline": [
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            248,
+            277,
+            279,
+            280
+          ],
+          "sum": 208
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            49,
+            314
+          ],
+          "sum": 1097
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            312,
+            365,
+            365,
+            365
+          ],
+          "sum": -53
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            172,
+            352,
+            365,
+            365
+          ],
+          "sum": -206
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            11,
+            260
+          ],
+          "sum": -1189
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "sum": -3045
+        }
+      ],
+      "physical": [
+        {
+          "n": 305,
+          "missing": 0,
+          "counts": [
+            274,
+            305,
+            305,
+            305
+          ],
+          "sum": -31
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            49,
+            314
+          ],
+          "sum": 1097
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            312,
+            365,
+            365,
+            365
+          ],
+          "sum": -53
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            281,
+            365,
+            365,
+            365
+          ],
+          "sum": -24
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            11,
+            260
+          ],
+          "sum": -1189
+        },
+        {
+          "n": 305,
+          "missing": 0,
+          "counts": [
+            275,
+            304,
+            304,
+            305
+          ],
+          "sum": -32
+        }
+      ],
+      "terrain": [
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            271,
+            365,
+            365,
+            365
+          ],
+          "sum": 94
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            180,
+            365,
+            365,
+            365
+          ],
+          "sum": -185
+        }
+      ],
+      "flags": {
+        "regular": 610,
+        "adjusted": 85,
+        "relative": 35,
+        "afterMidnight": 31
+      },
+      "comparison": {
+        "asrNearest": {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            172,
+            352,
+            365,
+            365
+          ],
+          "sum": -206
+        },
+        "raw17": {
+          "n": 305,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": -2673
+        },
+        "raw18": {
+          "n": 305,
+          "missing": 0,
+          "counts": [
+            275,
+            304,
+            304,
+            305
+          ],
+          "sum": -32
+        },
+        "literal18": {
+          "n": 305,
+          "missing": 0,
+          "counts": [
+            262,
+            290,
+            291,
+            291
+          ],
+          "sum": -30
+        },
+        "afterSame": {
+          "n": 15,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "sum": -2
+        },
+        "afterPrevious": {
+          "n": 15,
+          "missing": 0,
+          "counts": [
+            13,
+            14,
+            14,
+            15
+          ],
+          "sum": -4
+        },
+        "literalDefault": {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "sum": -3044
+        },
+        "standardFajr": {
+          "n": 305,
+          "missing": 0,
+          "counts": [
+            248,
+            276,
+            277,
+            277
+          ],
+          "sum": 853
+        },
+        "standardIsha": {
+          "n": 305,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": -3235
+        }
+      },
+      "engine": "951f280ec2f6cadf1614860c8b0d2317a6bff715f14c9b030be919a4028d89fa"
+    },
+    {
+      "name": "Hannover",
+      "id": "RBTZ5",
+      "city": "Hannover · Niedersachsen · Germany",
+      "latitude": 52.379952,
+      "longitude": 9.787455,
+      "timezone": "Europe/Berlin",
+      "elevation": 72,
+      "baseline": [
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            216,
+            270,
+            271,
+            271
+          ],
+          "sum": -467
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            196,
+            365
+          ],
+          "sum": 899
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            287,
+            365,
+            365,
+            365
+          ],
+          "sum": -78
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            128,
+            335,
+            365,
+            365
+          ],
+          "sum": -267
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            77,
+            348
+          ],
+          "sum": -1035
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            2,
+            2
+          ],
+          "sum": -2460
+        }
+      ],
+      "physical": [
+        {
+          "n": 295,
+          "missing": 0,
+          "counts": [
+            226,
+            295,
+            295,
+            295
+          ],
+          "sum": -69
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            196,
+            365
+          ],
+          "sum": 899
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            287,
+            365,
+            365,
+            365
+          ],
+          "sum": -78
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            254,
+            364,
+            365,
+            365
+          ],
+          "sum": -76
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            77,
+            348
+          ],
+          "sum": -1035
+        },
+        {
+          "n": 295,
+          "missing": 0,
+          "counts": [
+            247,
+            294,
+            295,
+            295
+          ],
+          "sum": -49
+        }
+      ],
+      "terrain": [
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            292,
+            365,
+            365,
+            365
+          ],
+          "sum": 73
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            159,
+            365,
+            365,
+            365
+          ],
+          "sum": -206
+        }
+      ],
+      "flags": {
+        "regular": 590,
+        "adjusted": 82,
+        "relative": 58,
+        "afterMidnight": 36
+      },
+      "comparison": {
+        "asrNearest": {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            128,
+            335,
+            365,
+            365
+          ],
+          "sum": -267
+        },
+        "raw17": {
+          "n": 295,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": -2611
+        },
+        "raw18": {
+          "n": 295,
+          "missing": 0,
+          "counts": [
+            247,
+            294,
+            295,
+            295
+          ],
+          "sum": -49
+        },
+        "literal18": {
+          "n": 295,
+          "missing": 0,
+          "counts": [
+            231,
+            278,
+            278,
+            279
+          ],
+          "sum": -47
+        },
+        "afterSame": {
+          "n": 17,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "sum": 0
+        },
+        "afterPrevious": {
+          "n": 17,
+          "missing": 0,
+          "counts": [
+            16,
+            16,
+            17,
+            17
+          ],
+          "sum": -2
+        },
+        "literalDefault": {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            2,
+            2
+          ],
+          "sum": -2461
+        },
+        "standardFajr": {
+          "n": 295,
+          "missing": 0,
+          "counts": [
+            215,
+            269,
+            269,
+            269
+          ],
+          "sum": 737
+        },
+        "standardIsha": {
+          "n": 295,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": -3119
+        }
+      },
+      "engine": "cde19d5d78ab4375308524d077adc8b767c6c506e198894994a5a7c4454a0ddf"
+    },
+    {
+      "name": "Hamburg",
+      "id": "SA4K3",
+      "city": "Hamburg · Germany",
+      "latitude": 53.576158,
+      "longitude": 10.007046,
+      "timezone": "Europe/Berlin",
+      "elevation": 3,
+      "baseline": [
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            227,
+            261,
+            263,
+            263
+          ],
+          "sum": -1263
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            119,
+            354
+          ],
+          "sum": 987
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            340,
+            365,
+            365,
+            365
+          ],
+          "sum": -25
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            181,
+            331,
+            365,
+            365
+          ],
+          "sum": -218
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            90,
+            350
+          ],
+          "sum": -1020
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            2,
+            3
+          ],
+          "sum": -1903
+        }
+      ],
+      "physical": [
+        {
+          "n": 284,
+          "missing": 0,
+          "counts": [
+            241,
+            284,
+            284,
+            284
+          ],
+          "sum": -43
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            119,
+            354
+          ],
+          "sum": 987
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            340,
+            365,
+            365,
+            365
+          ],
+          "sum": -25
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            232,
+            359,
+            365,
+            365
+          ],
+          "sum": -45
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            90,
+            350
+          ],
+          "sum": -1020
+        },
+        {
+          "n": 285,
+          "missing": 0,
+          "counts": [
+            254,
+            284,
+            285,
+            285
+          ],
+          "sum": 14
+        }
+      ],
+      "terrain": [
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            6,
+            279,
+            365
+          ],
+          "sum": 810
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            241,
+            365
+          ],
+          "sum": -854
+        }
+      ],
+      "flags": {
+        "regular": 569,
+        "adjusted": 78,
+        "relative": 83,
+        "afterMidnight": 33
+      },
+      "comparison": {
+        "asrNearest": {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            181,
+            331,
+            365,
+            365
+          ],
+          "sum": -218
+        },
+        "raw17": {
+          "n": 285,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": -2494
+        },
+        "raw18": {
+          "n": 285,
+          "missing": 0,
+          "counts": [
+            254,
+            284,
+            285,
+            285
+          ],
+          "sum": 14
+        },
+        "literal18": {
+          "n": 285,
+          "missing": 0,
+          "counts": [
+            249,
+            270,
+            270,
+            270
+          ],
+          "sum": 16
+        },
+        "afterSame": {
+          "n": 15,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": 9
+        },
+        "afterPrevious": {
+          "n": 15,
+          "missing": 0,
+          "counts": [
+            5,
+            14,
+            15,
+            15
+          ],
+          "sum": 7
+        },
+        "literalDefault": {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            2,
+            3
+          ],
+          "sum": -1906
+        },
+        "standardFajr": {
+          "n": 284,
+          "missing": 0,
+          "counts": [
+            227,
+            260,
+            261,
+            261
+          ],
+          "sum": 643
+        },
+        "standardIsha": {
+          "n": 285,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": -2975
+        }
+      },
+      "engine": "a47e3b79d563c02813502ae21c905a0b5e1b6fd5f6607e9ca19ccad93e1b1b15"
+    },
+    {
+      "name": "Frankfurt",
+      "id": "QSL95",
+      "city": "Frankfurt am Main · Hessen · Germany",
+      "latitude": 50.11552,
+      "longitude": 8.68417,
+      "timezone": "Europe/Berlin",
+      "elevation": 117,
+      "baseline": [
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            282,
+            285,
+            288,
+            290
+          ],
+          "sum": 1775
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            25,
+            318
+          ],
+          "sum": 1117
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            364,
+            365,
+            365,
+            365
+          ],
+          "sum": -1
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            226,
+            363,
+            365,
+            365
+          ],
+          "sum": -141
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            42,
+            311
+          ],
+          "sum": -1107
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            2,
+            2,
+            2
+          ],
+          "sum": -4513
+        }
+      ],
+      "physical": [
+        {
+          "n": 321,
+          "missing": 0,
+          "counts": [
+            314,
+            321,
+            321,
+            321
+          ],
+          "sum": -7
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            25,
+            318
+          ],
+          "sum": 1117
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            364,
+            365,
+            365,
+            365
+          ],
+          "sum": -1
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            261,
+            365,
+            365,
+            365
+          ],
+          "sum": 38
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            42,
+            311
+          ],
+          "sum": -1107
+        },
+        {
+          "n": 321,
+          "missing": 0,
+          "counts": [
+            314,
+            320,
+            321,
+            321
+          ],
+          "sum": 4
+        }
+      ],
+      "terrain": [
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            236,
+            365,
+            365,
+            365
+          ],
+          "sum": 129
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            241,
+            365,
+            365,
+            365
+          ],
+          "sum": -124
+        }
+      ],
+      "flags": {
+        "regular": 642,
+        "adjusted": 88,
+        "relative": 0,
+        "afterMidnight": 54
+      },
+      "comparison": {
+        "asrNearest": {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            226,
+            363,
+            365,
+            365
+          ],
+          "sum": -141
+        },
+        "raw17": {
+          "n": 321,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": -2828
+        },
+        "raw18": {
+          "n": 321,
+          "missing": 0,
+          "counts": [
+            314,
+            320,
+            321,
+            321
+          ],
+          "sum": 4
+        },
+        "literal18": {
+          "n": 321,
+          "missing": 0,
+          "counts": [
+            289,
+            293,
+            294,
+            295
+          ],
+          "sum": 9
+        },
+        "afterSame": {
+          "n": 28,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            1,
+            2
+          ],
+          "sum": 5
+        },
+        "afterPrevious": {
+          "n": 28,
+          "missing": 0,
+          "counts": [
+            25,
+            27,
+            28,
+            28
+          ],
+          "sum": 0
+        },
+        "literalDefault": {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            2,
+            2,
+            2
+          ],
+          "sum": -4508
+        },
+        "standardFajr": {
+          "n": 321,
+          "missing": 0,
+          "counts": [
+            282,
+            285,
+            286,
+            286
+          ],
+          "sum": 1180
+        },
+        "standardIsha": {
+          "n": 321,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": -3574
+        }
+      },
+      "engine": "fc2aa8930effb4be1bf8ab607bd323c33f93cabbfc68d6b2ffae63d769f4725c"
+    },
+    {
+      "name": "Essen",
+      "id": "ZJ9NP",
+      "city": "Essen · Nordrhein-Westfalen · Germany",
+      "latitude": 51.45657,
+      "longitude": 7.01228,
+      "timezone": "Europe/Berlin",
+      "elevation": 83,
+      "baseline": [
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            271,
+            276,
+            277,
+            279
+          ],
+          "sum": 600
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            159,
+            365
+          ],
+          "sum": 936
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            357,
+            365,
+            365,
+            365
+          ],
+          "sum": 8
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            221,
+            361,
+            365,
+            365
+          ],
+          "sum": -148
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            166,
+            365
+          ],
+          "sum": -929
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            1,
+            2,
+            2,
+            2
+          ],
+          "sum": -3333
+        }
+      ],
+      "physical": [
+        {
+          "n": 305,
+          "missing": 0,
+          "counts": [
+            300,
+            305,
+            305,
+            305
+          ],
+          "sum": 5
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            159,
+            365
+          ],
+          "sum": 936
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            357,
+            365,
+            365,
+            365
+          ],
+          "sum": 8
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            249,
+            365,
+            365,
+            365
+          ],
+          "sum": 34
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            166,
+            365
+          ],
+          "sum": -929
+        },
+        {
+          "n": 305,
+          "missing": 0,
+          "counts": [
+            297,
+            304,
+            305,
+            305
+          ],
+          "sum": 5
+        }
+      ],
+      "terrain": [
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            279,
+            365,
+            365,
+            365
+          ],
+          "sum": 86
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            295,
+            365,
+            365,
+            365
+          ],
+          "sum": -70
+        }
+      ],
+      "flags": {
+        "regular": 610,
+        "adjusted": 89,
+        "relative": 31,
+        "afterMidnight": 52
+      },
+      "comparison": {
+        "asrNearest": {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            221,
+            361,
+            365,
+            365
+          ],
+          "sum": -148
+        },
+        "raw17": {
+          "n": 305,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": -2674
+        },
+        "raw18": {
+          "n": 305,
+          "missing": 0,
+          "counts": [
+            297,
+            304,
+            305,
+            305
+          ],
+          "sum": 5
+        },
+        "literal18": {
+          "n": 305,
+          "missing": 0,
+          "counts": [
+            272,
+            279,
+            280,
+            280
+          ],
+          "sum": 9
+        },
+        "afterSame": {
+          "n": 26,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "sum": 2
+        },
+        "afterPrevious": {
+          "n": 26,
+          "missing": 0,
+          "counts": [
+            25,
+            25,
+            26,
+            26
+          ],
+          "sum": -2
+        },
+        "literalDefault": {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            1,
+            2,
+            2,
+            2
+          ],
+          "sum": -3333
+        },
+        "standardFajr": {
+          "n": 305,
+          "missing": 0,
+          "counts": [
+            270,
+            275,
+            275,
+            276
+          ],
+          "sum": 971
+        },
+        "standardIsha": {
+          "n": 305,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": -3279
+        }
+      },
+      "engine": "5a481fef45e4845ffdde9b5af522dcb16c4987b308eb9894796ae8850609ee92"
+    },
+    {
+      "name": "Duisburg",
+      "id": "7XY5F",
+      "city": "Duisburg · Nordrhein-Westfalen · Germany",
+      "latitude": 51.47994,
+      "longitude": 6.75966,
+      "timezone": "Europe/Berlin",
+      "elevation": 24,
+      "baseline": [
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            243,
+            276,
+            277,
+            278
+          ],
+          "sum": 446
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            82,
+            350,
+            365
+          ],
+          "sum": 663
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            357,
+            365,
+            365,
+            365
+          ],
+          "sum": 8
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            207,
+            348,
+            365,
+            365
+          ],
+          "sum": -175
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            99,
+            354,
+            365
+          ],
+          "sum": -642
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            1,
+            2,
+            2,
+            2
+          ],
+          "sum": -3221
+        }
+      ],
+      "physical": [
+        {
+          "n": 305,
+          "missing": 0,
+          "counts": [
+            245,
+            300,
+            303,
+            305
+          ],
+          "sum": -59
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            82,
+            350,
+            365
+          ],
+          "sum": 663
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            357,
+            365,
+            365,
+            365
+          ],
+          "sum": 8
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            227,
+            365,
+            365,
+            365
+          ],
+          "sum": 6
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            99,
+            354,
+            365
+          ],
+          "sum": -642
+        },
+        {
+          "n": 305,
+          "missing": 0,
+          "counts": [
+            234,
+            299,
+            304,
+            305
+          ],
+          "sum": 70
+        }
+      ],
+      "terrain": [
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            155,
+            365,
+            365,
+            365
+          ],
+          "sum": 210
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            178,
+            365,
+            365,
+            365
+          ],
+          "sum": -187
+        }
+      ],
+      "flags": {
+        "regular": 610,
+        "adjusted": 89,
+        "relative": 31,
+        "afterMidnight": 52
+      },
+      "comparison": {
+        "asrNearest": {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            207,
+            348,
+            365,
+            365
+          ],
+          "sum": -175
+        },
+        "raw17": {
+          "n": 305,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": -2608
+        },
+        "raw18": {
+          "n": 305,
+          "missing": 0,
+          "counts": [
+            234,
+            299,
+            304,
+            305
+          ],
+          "sum": 70
+        },
+        "literal18": {
+          "n": 305,
+          "missing": 0,
+          "counts": [
+            231,
+            279,
+            279,
+            280
+          ],
+          "sum": 78
+        },
+        "afterSame": {
+          "n": 26,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "sum": 36
+        },
+        "afterPrevious": {
+          "n": 26,
+          "missing": 0,
+          "counts": [
+            3,
+            20,
+            25,
+            26
+          ],
+          "sum": 28
+        },
+        "literalDefault": {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            1,
+            2,
+            2,
+            2
+          ],
+          "sum": -3221
+        },
+        "standardFajr": {
+          "n": 305,
+          "missing": 0,
+          "counts": [
+            243,
+            275,
+            275,
+            276
+          ],
+          "sum": 918
+        },
+        "standardIsha": {
+          "n": 305,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": -3226
+        }
+      },
+      "engine": "89b609d93ad0ca32cc702d6389c044577e26259cd95729616566a0bc4e490892"
+    },
+    {
+      "name": "Duesseldorf",
+      "id": "VLZDY",
+      "city": "Düsseldorf · Nordrhein-Westfalen · Germany",
+      "latitude": 51.226297,
+      "longitude": 6.801324,
+      "timezone": "Europe/Berlin",
+      "elevation": 43,
+      "baseline": [
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            244,
+            277,
+            279,
+            281
+          ],
+          "sum": 549
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            110,
+            365,
+            365
+          ],
+          "sum": 620
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            331,
+            365,
+            365,
+            365
+          ],
+          "sum": -34
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            179,
+            354,
+            365,
+            365
+          ],
+          "sum": -197
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            45,
+            350,
+            365
+          ],
+          "sum": -700
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            1,
+            2,
+            2
+          ],
+          "sum": -3364
+        }
+      ],
+      "physical": [
+        {
+          "n": 307,
+          "missing": 0,
+          "counts": [
+            268,
+            307,
+            307,
+            307
+          ],
+          "sum": -39
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            110,
+            365,
+            365
+          ],
+          "sum": 620
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            331,
+            365,
+            365,
+            365
+          ],
+          "sum": -34
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            267,
+            365,
+            365,
+            365
+          ],
+          "sum": -8
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            45,
+            350,
+            365
+          ],
+          "sum": -700
+        },
+        {
+          "n": 307,
+          "missing": 0,
+          "counts": [
+            283,
+            307,
+            307,
+            307
+          ],
+          "sum": -24
+        }
+      ],
+      "terrain": [
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            349,
+            365,
+            365,
+            365
+          ],
+          "sum": 16
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            274,
+            365,
+            365,
+            365
+          ],
+          "sum": -91
+        }
+      ],
+      "flags": {
+        "regular": 614,
+        "adjusted": 89,
+        "relative": 27,
+        "afterMidnight": 52
+      },
+      "comparison": {
+        "asrNearest": {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            179,
+            354,
+            365,
+            365
+          ],
+          "sum": -197
+        },
+        "raw17": {
+          "n": 307,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": -2704
+        },
+        "raw18": {
+          "n": 307,
+          "missing": 0,
+          "counts": [
+            283,
+            307,
+            307,
+            307
+          ],
+          "sum": -24
+        },
+        "literal18": {
+          "n": 307,
+          "missing": 0,
+          "counts": [
+            260,
+            281,
+            281,
+            281
+          ],
+          "sum": -22
+        },
+        "afterSame": {
+          "n": 26,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": -1
+        },
+        "afterPrevious": {
+          "n": 26,
+          "missing": 0,
+          "counts": [
+            23,
+            26,
+            26,
+            26
+          ],
+          "sum": -3
+        },
+        "literalDefault": {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            1,
+            2,
+            2
+          ],
+          "sum": -3363
+        },
+        "standardFajr": {
+          "n": 307,
+          "missing": 0,
+          "counts": [
+            244,
+            276,
+            277,
+            278
+          ],
+          "sum": 918
+        },
+        "standardIsha": {
+          "n": 307,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": -3307
+        }
+      },
+      "engine": "7c6fd7aed35071c09992a0c9098f7e13cb2f808b25b7e49d5f1f5e2b080e2d94"
+    },
+    {
+      "name": "Dresden",
+      "id": "5XSHP",
+      "city": "Dresden · Sachsen · Germany",
+      "latitude": 51.055604,
+      "longitude": 13.731021,
+      "timezone": "Europe/Berlin",
+      "elevation": 114,
+      "baseline": [
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            270,
+            278,
+            280,
+            281
+          ],
+          "sum": 783
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            5
+          ],
+          "sum": 1617
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            362,
+            365,
+            365,
+            365
+          ],
+          "sum": 3
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            200,
+            361,
+            365,
+            365
+          ],
+          "sum": -169
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            6
+          ],
+          "sum": -1604
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            1,
+            2,
+            2,
+            2
+          ],
+          "sum": -3508
+        }
+      ],
+      "physical": [
+        {
+          "n": 309,
+          "missing": 0,
+          "counts": [
+            299,
+            309,
+            309,
+            309
+          ],
+          "sum": 4
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            5
+          ],
+          "sum": 1617
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            362,
+            365,
+            365,
+            365
+          ],
+          "sum": 3
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            255,
+            365,
+            365,
+            365
+          ],
+          "sum": 24
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            6
+          ],
+          "sum": -1604
+        },
+        {
+          "n": 309,
+          "missing": 0,
+          "counts": [
+            296,
+            308,
+            308,
+            308
+          ],
+          "sum": 7
+        }
+      ],
+      "terrain": [
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            103,
+            365,
+            365
+          ],
+          "sum": 627
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            118,
+            365,
+            365
+          ],
+          "sum": -612
+        }
+      ],
+      "flags": {
+        "regular": 618,
+        "adjusted": 89,
+        "relative": 23,
+        "afterMidnight": 30
+      },
+      "comparison": {
+        "asrNearest": {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            200,
+            361,
+            365,
+            365
+          ],
+          "sum": -169
+        },
+        "raw17": {
+          "n": 309,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": -2694
+        },
+        "raw18": {
+          "n": 309,
+          "missing": 0,
+          "counts": [
+            296,
+            308,
+            308,
+            308
+          ],
+          "sum": 7
+        },
+        "literal18": {
+          "n": 309,
+          "missing": 0,
+          "counts": [
+            285,
+            295,
+            295,
+            295
+          ],
+          "sum": 11
+        },
+        "afterSame": {
+          "n": 15,
+          "missing": 0,
+          "counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "sum": 1
+        },
+        "afterPrevious": {
+          "n": 15,
+          "missing": 0,
+          "counts": [
+            12,
+            14,
+            14,
+            14
+          ],
+          "sum": -3
+        },
+        "literalDefault": {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            1,
+            2,
+            2,
+            2
+          ],
+          "sum": -3508
+        },
+        "standardFajr": {
+          "n": 309,
+          "missing": 0,
+          "counts": [
+            270,
+            277,
+            278,
+            279
+          ],
+          "sum": 995
+        },
+        "standardIsha": {
+          "n": 309,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": -3315
+        }
+      },
+      "engine": "aee4d6dd2c6ee5f17b96397ddbc5ac4497ec9276e2d92e6e73bf18a742289028"
+    },
+    {
+      "name": "Dortmund",
+      "id": "WMAJ4",
+      "city": "Dortmund · Nordrhein-Westfalen · Germany",
+      "latitude": 51.51494,
+      "longitude": 7.466,
+      "timezone": "Europe/Berlin",
+      "elevation": 94,
+      "baseline": [
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            270,
+            276,
+            277,
+            277
+          ],
+          "sum": 51
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            22,
+            290
+          ],
+          "sum": 1148
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            361,
+            365,
+            365,
+            365
+          ],
+          "sum": 0
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            206,
+            358,
+            365,
+            365
+          ],
+          "sum": -166
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            20,
+            281
+          ],
+          "sum": -1159
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            2,
+            2,
+            2
+          ],
+          "sum": -2830
+        }
+      ],
+      "physical": [
+        {
+          "n": 303,
+          "missing": 0,
+          "counts": [
+            296,
+            303,
+            303,
+            303
+          ],
+          "sum": -7
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            22,
+            290
+          ],
+          "sum": 1148
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            361,
+            365,
+            365,
+            365
+          ],
+          "sum": 0
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            262,
+            365,
+            365,
+            365
+          ],
+          "sum": 15
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            20,
+            281
+          ],
+          "sum": -1159
+        },
+        {
+          "n": 303,
+          "missing": 0,
+          "counts": [
+            301,
+            302,
+            302,
+            303
+          ],
+          "sum": -2
+        }
+      ],
+      "terrain": [
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            122,
+            365,
+            365,
+            365
+          ],
+          "sum": 243
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            109,
+            365,
+            365,
+            365
+          ],
+          "sum": -256
+        }
+      ],
+      "flags": {
+        "regular": 606,
+        "adjusted": 83,
+        "relative": 41,
+        "afterMidnight": 46
+      },
+      "comparison": {
+        "asrNearest": {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            206,
+            358,
+            365,
+            365
+          ],
+          "sum": -166
+        },
+        "raw17": {
+          "n": 303,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": -2617
+        },
+        "raw18": {
+          "n": 303,
+          "missing": 0,
+          "counts": [
+            301,
+            302,
+            302,
+            303
+          ],
+          "sum": -2
+        },
+        "literal18": {
+          "n": 303,
+          "missing": 0,
+          "counts": [
+            279,
+            281,
+            281,
+            281
+          ],
+          "sum": 0
+        },
+        "afterSame": {
+          "n": 23,
+          "missing": 0,
+          "counts": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "sum": -1
+        },
+        "afterPrevious": {
+          "n": 23,
+          "missing": 0,
+          "counts": [
+            22,
+            22,
+            22,
+            23
+          ],
+          "sum": -3
+        },
+        "literalDefault": {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            2,
+            2,
+            2
+          ],
+          "sum": -2829
+        },
+        "standardFajr": {
+          "n": 303,
+          "missing": 0,
+          "counts": [
+            269,
+            275,
+            275,
+            275
+          ],
+          "sum": 845
+        },
+        "standardIsha": {
+          "n": 303,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": -3154
+        }
+      },
+      "engine": "6abd757b74b1aae749708decbc2f006498b26d523811f37c732518cdeb8c0765"
+    },
+    {
+      "name": "Cologne",
+      "id": "R2B5K",
+      "city": "Köln · Nordrhein-Westfalen · Germany",
+      "latitude": 50.937356,
+      "longitude": 6.833847,
+      "timezone": "Europe/Berlin",
+      "elevation": 68,
+      "baseline": [
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            139,
+            279,
+            281,
+            282
+          ],
+          "sum": 1318
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            27,
+            315
+          ],
+          "sum": 1118
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            190,
+            365,
+            365,
+            365
+          ],
+          "sum": 175
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            263,
+            365,
+            365,
+            365
+          ],
+          "sum": 24
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            34,
+            315,
+            365
+          ],
+          "sum": -746
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "sum": -3673
+        }
+      ],
+      "physical": [
+        {
+          "n": 311,
+          "missing": 0,
+          "counts": [
+            154,
+            311,
+            311,
+            311
+          ],
+          "sum": 157
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            27,
+            315
+          ],
+          "sum": 1118
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            190,
+            365,
+            365,
+            365
+          ],
+          "sum": 175
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            150,
+            365,
+            365,
+            365
+          ],
+          "sum": 209
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            34,
+            315,
+            365
+          ],
+          "sum": -746
+        },
+        {
+          "n": 311,
+          "missing": 0,
+          "counts": [
+            149,
+            311,
+            311,
+            311
+          ],
+          "sum": 160
+        }
+      ],
+      "terrain": [
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            13,
+            365,
+            365,
+            365
+          ],
+          "sum": 352
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            337,
+            365,
+            365,
+            365
+          ],
+          "sum": 28
+        }
+      ],
+      "flags": {
+        "regular": 622,
+        "adjusted": 93,
+        "relative": 15,
+        "afterMidnight": 56
+      },
+      "comparison": {
+        "asrNearest": {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            263,
+            365,
+            365,
+            365
+          ],
+          "sum": 24
+        },
+        "raw17": {
+          "n": 311,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": -2566
+        },
+        "raw18": {
+          "n": 311,
+          "missing": 0,
+          "counts": [
+            149,
+            311,
+            311,
+            311
+          ],
+          "sum": 160
+        },
+        "literal18": {
+          "n": 311,
+          "missing": 1,
+          "counts": [
+            133,
+            283,
+            283,
+            284
+          ],
+          "sum": 148
+        },
+        "afterSame": {
+          "n": 28,
+          "missing": 1,
+          "counts": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "sum": -2
+        },
+        "afterPrevious": {
+          "n": 28,
+          "missing": 0,
+          "counts": [
+            16,
+            28,
+            28,
+            28
+          ],
+          "sum": 10
+        },
+        "literalDefault": {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "sum": -3671
+        },
+        "standardFajr": {
+          "n": 311,
+          "missing": 0,
+          "counts": [
+            139,
+            279,
+            279,
+            279
+          ],
+          "sum": 1211
+        },
+        "standardIsha": {
+          "n": 311,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": -3233
+        }
+      },
+      "engine": "bc5e2d7be9cacc17bc3d462b78dc0783e8014f3c7e168edc21e65599e1151330"
+    },
+    {
+      "name": "Bremen",
+      "id": "QWSSD",
+      "city": "Bremen · Germany",
+      "latitude": 53.07582,
+      "longitude": 8.80717,
+      "timezone": "Europe/Berlin",
+      "elevation": 20,
+      "baseline": [
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            260,
+            264,
+            266,
+            267
+          ],
+          "sum": -730
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            50,
+            343,
+            365
+          ],
+          "sum": 702
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            355,
+            365,
+            365,
+            365
+          ],
+          "sum": 10
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            191,
+            346,
+            365,
+            365
+          ],
+          "sum": -193
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            52,
+            345,
+            365
+          ],
+          "sum": -698
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "sum": -2079
+        }
+      ],
+      "physical": [
+        {
+          "n": 289,
+          "missing": 0,
+          "counts": [
+            286,
+            289,
+            289,
+            289
+          ],
+          "sum": 3
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            50,
+            343,
+            365
+          ],
+          "sum": 702
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            355,
+            365,
+            365,
+            365
+          ],
+          "sum": 10
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            249,
+            365,
+            365,
+            365
+          ],
+          "sum": -22
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            52,
+            345,
+            365
+          ],
+          "sum": -698
+        },
+        {
+          "n": 289,
+          "missing": 0,
+          "counts": [
+            284,
+            289,
+            289,
+            289
+          ],
+          "sum": 3
+        }
+      ],
+      "terrain": [
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            104,
+            365,
+            365,
+            365
+          ],
+          "sum": 261
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            109,
+            365,
+            365,
+            365
+          ],
+          "sum": -256
+        }
+      ],
+      "flags": {
+        "regular": 578,
+        "adjusted": 82,
+        "relative": 70,
+        "afterMidnight": 38
+      },
+      "comparison": {
+        "asrNearest": {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            191,
+            346,
+            365,
+            365
+          ],
+          "sum": -193
+        },
+        "raw17": {
+          "n": 289,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": -2528
+        },
+        "raw18": {
+          "n": 289,
+          "missing": 0,
+          "counts": [
+            284,
+            289,
+            289,
+            289
+          ],
+          "sum": 3
+        },
+        "literal18": {
+          "n": 289,
+          "missing": 0,
+          "counts": [
+            267,
+            271,
+            271,
+            271
+          ],
+          "sum": 1
+        },
+        "afterSame": {
+          "n": 18,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": -3
+        },
+        "afterPrevious": {
+          "n": 18,
+          "missing": 0,
+          "counts": [
+            17,
+            18,
+            18,
+            18
+          ],
+          "sum": -1
+        },
+        "literalDefault": {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "sum": -2082
+        },
+        "standardFajr": {
+          "n": 289,
+          "missing": 0,
+          "counts": [
+            260,
+            263,
+            264,
+            265
+          ],
+          "sum": 767
+        },
+        "standardIsha": {
+          "n": 289,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": -3017
+        }
+      },
+      "engine": "b858cf6e9ee29fd484e85209268c64e8bd2eedc07781aca3c02c02b9fe6480ee"
+    },
+    {
+      "name": "Bonn",
+      "id": "EUH4K",
+      "city": "Bonn · Nordrhein-Westfalen · Germany",
+      "latitude": 50.73438,
+      "longitude": 7.09549,
+      "timezone": "Europe/Berlin",
+      "elevation": 65,
+      "baseline": [
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            280,
+            282,
+            283,
+            283
+          ],
+          "sum": 1126
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            162,
+            365
+          ],
+          "sum": 933
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            359,
+            365,
+            365,
+            365
+          ],
+          "sum": 6
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            208,
+            361,
+            365,
+            365
+          ],
+          "sum": -161
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            170,
+            365
+          ],
+          "sum": -925
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            2,
+            4
+          ],
+          "sum": -3865
+        }
+      ],
+      "physical": [
+        {
+          "n": 313,
+          "missing": 0,
+          "counts": [
+            310,
+            313,
+            313,
+            313
+          ],
+          "sum": -1
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            162,
+            365
+          ],
+          "sum": 933
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            359,
+            365,
+            365,
+            365
+          ],
+          "sum": 6
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            266,
+            365,
+            365,
+            365
+          ],
+          "sum": 15
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            170,
+            365
+          ],
+          "sum": -925
+        },
+        {
+          "n": 313,
+          "missing": 0,
+          "counts": [
+            308,
+            313,
+            313,
+            313
+          ],
+          "sum": 3
+        }
+      ],
+      "terrain": [
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            170,
+            365,
+            365,
+            365
+          ],
+          "sum": 195
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            189,
+            365,
+            365,
+            365
+          ],
+          "sum": -176
+        }
+      ],
+      "flags": {
+        "regular": 626,
+        "adjusted": 92,
+        "relative": 12,
+        "afterMidnight": 54
+      },
+      "comparison": {
+        "asrNearest": {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            208,
+            361,
+            365,
+            365
+          ],
+          "sum": -161
+        },
+        "raw17": {
+          "n": 313,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": -2738
+        },
+        "raw18": {
+          "n": 313,
+          "missing": 0,
+          "counts": [
+            308,
+            313,
+            313,
+            313
+          ],
+          "sum": 3
+        },
+        "literal18": {
+          "n": 313,
+          "missing": 0,
+          "counts": [
+            282,
+            285,
+            285,
+            286
+          ],
+          "sum": 7
+        },
+        "afterSame": {
+          "n": 28,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "sum": 4
+        },
+        "afterPrevious": {
+          "n": 28,
+          "missing": 0,
+          "counts": [
+            26,
+            28,
+            28,
+            28
+          ],
+          "sum": 0
+        },
+        "literalDefault": {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            2,
+            4
+          ],
+          "sum": -3863
+        },
+        "standardFajr": {
+          "n": 313,
+          "missing": 0,
+          "counts": [
+            279,
+            280,
+            281,
+            281
+          ],
+          "sum": 1055
+        },
+        "standardIsha": {
+          "n": 313,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": -3404
+        }
+      },
+      "engine": "6f906654b426373ae71ca8871bb365523fe7be1947bfd2173f20ee68d5d7f828"
+    },
+    {
+      "name": "Bochum",
+      "id": "3RLQY",
+      "city": "Bochum · Nordrhein-Westfalen · Germany",
+      "latitude": 51.48165,
+      "longitude": 7.21648,
+      "timezone": "Europe/Berlin",
+      "elevation": 100,
+      "baseline": [
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            272,
+            277,
+            277,
+            277
+          ],
+          "sum": 670
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            22,
+            282
+          ],
+          "sum": 1156
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            358,
+            365,
+            365,
+            365
+          ],
+          "sum": 7
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            216,
+            359,
+            365,
+            365
+          ],
+          "sum": -155
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            24,
+            292
+          ],
+          "sum": -1144
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            2,
+            3
+          ],
+          "sum": -3062
+        }
+      ],
+      "physical": [
+        {
+          "n": 305,
+          "missing": 0,
+          "counts": [
+            303,
+            305,
+            305,
+            305
+          ],
+          "sum": 2
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            22,
+            282
+          ],
+          "sum": 1156
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            358,
+            365,
+            365,
+            365
+          ],
+          "sum": 7
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            257,
+            365,
+            365,
+            365
+          ],
+          "sum": 18
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            24,
+            292
+          ],
+          "sum": -1144
+        },
+        {
+          "n": 304,
+          "missing": 0,
+          "counts": [
+            297,
+            303,
+            304,
+            304
+          ],
+          "sum": 4
+        }
+      ],
+      "terrain": [
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            139,
+            365,
+            365,
+            365
+          ],
+          "sum": 226
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            151,
+            365,
+            365,
+            365
+          ],
+          "sum": -214
+        }
+      ],
+      "flags": {
+        "regular": 609,
+        "adjusted": 88,
+        "relative": 33,
+        "afterMidnight": 49
+      },
+      "comparison": {
+        "asrNearest": {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            216,
+            359,
+            365,
+            365
+          ],
+          "sum": -155
+        },
+        "raw17": {
+          "n": 304,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": -2632
+        },
+        "raw18": {
+          "n": 304,
+          "missing": 0,
+          "counts": [
+            297,
+            303,
+            304,
+            304
+          ],
+          "sum": 4
+        },
+        "literal18": {
+          "n": 304,
+          "missing": 0,
+          "counts": [
+            273,
+            279,
+            280,
+            280
+          ],
+          "sum": 23
+        },
+        "afterSame": {
+          "n": 25,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "sum": 17
+        },
+        "afterPrevious": {
+          "n": 25,
+          "missing": 0,
+          "counts": [
+            24,
+            24,
+            25,
+            25
+          ],
+          "sum": -2
+        },
+        "literalDefault": {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            2,
+            3
+          ],
+          "sum": -3062
+        },
+        "standardFajr": {
+          "n": 305,
+          "missing": 0,
+          "counts": [
+            272,
+            275,
+            275,
+            275
+          ],
+          "sum": 981
+        },
+        "standardIsha": {
+          "n": 304,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": -3207
+        }
+      },
+      "engine": "568e43c305587fafe52c68f4db6048d01dbddef5cb8d0875d122e9db963b0209"
+    },
+    {
+      "name": "Bielefeld",
+      "id": "V79TH",
+      "city": "Bielefeld · Nordrhein-Westfalen · Germany",
+      "latitude": 52.03333,
+      "longitude": 8.53333,
+      "timezone": "Europe/Berlin",
+      "elevation": 111,
+      "baseline": [
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            264,
+            272,
+            272,
+            274
+          ],
+          "sum": 92
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            18,
+            265
+          ],
+          "sum": 1177
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            364,
+            365,
+            365,
+            365
+          ],
+          "sum": 1
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            203,
+            350,
+            365,
+            365
+          ],
+          "sum": -177
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            15,
+            278
+          ],
+          "sum": -1167
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            1,
+            4
+          ],
+          "sum": -2840
+        }
+      ],
+      "physical": [
+        {
+          "n": 299,
+          "missing": 0,
+          "counts": [
+            290,
+            299,
+            299,
+            299
+          ],
+          "sum": -5
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            18,
+            265
+          ],
+          "sum": 1177
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            364,
+            365,
+            365,
+            365
+          ],
+          "sum": 1
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            243,
+            365,
+            365,
+            365
+          ],
+          "sum": 4
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            15,
+            278
+          ],
+          "sum": -1167
+        },
+        {
+          "n": 299,
+          "missing": 0,
+          "counts": [
+            287,
+            298,
+            298,
+            299
+          ],
+          "sum": 8
+        }
+      ],
+      "terrain": [
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            189,
+            365,
+            365,
+            365
+          ],
+          "sum": 176
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            208,
+            365,
+            365,
+            365
+          ],
+          "sum": -157
+        }
+      ],
+      "flags": {
+        "regular": 598,
+        "adjusted": 86,
+        "relative": 46,
+        "afterMidnight": 44
+      },
+      "comparison": {
+        "asrNearest": {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            203,
+            350,
+            365,
+            365
+          ],
+          "sum": -177
+        },
+        "raw17": {
+          "n": 299,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": -2593
+        },
+        "raw18": {
+          "n": 299,
+          "missing": 0,
+          "counts": [
+            287,
+            298,
+            298,
+            299
+          ],
+          "sum": 8
+        },
+        "literal18": {
+          "n": 299,
+          "missing": 0,
+          "counts": [
+            273,
+            279,
+            279,
+            279
+          ],
+          "sum": 13
+        },
+        "afterSame": {
+          "n": 21,
+          "missing": 0,
+          "counts": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "sum": 8
+        },
+        "afterPrevious": {
+          "n": 21,
+          "missing": 0,
+          "counts": [
+            14,
+            20,
+            20,
+            21
+          ],
+          "sum": 3
+        },
+        "literalDefault": {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            1,
+            4
+          ],
+          "sum": -2841
+        },
+        "standardFajr": {
+          "n": 299,
+          "missing": 0,
+          "counts": [
+            264,
+            271,
+            271,
+            271
+          ],
+          "sum": 881
+        },
+        "standardIsha": {
+          "n": 299,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": -3153
+        }
+      },
+      "engine": "1f7308cbfdadb15055eb28aa916a0de3c1182390291f735c666bcdd8500273d0"
+    },
+    {
+      "name": "Berlin",
+      "id": "7Z46E",
+      "city": "Berlin · Germany",
+      "latitude": 52.519932,
+      "longitude": 13.3746841,
+      "timezone": "Europe/Berlin",
+      "elevation": 29,
+      "baseline": [
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            226,
+            268,
+            269,
+            270
+          ],
+          "sum": -651
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            20,
+            332,
+            365
+          ],
+          "sum": 743
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            299,
+            365,
+            365,
+            365
+          ],
+          "sum": 66
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            247,
+            358,
+            365,
+            365
+          ],
+          "sum": -125
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            102,
+            365,
+            365
+          ],
+          "sum": -628
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            1,
+            2,
+            2,
+            2
+          ],
+          "sum": -2044
+        }
+      ],
+      "physical": [
+        {
+          "n": 293,
+          "missing": 0,
+          "counts": [
+            247,
+            293,
+            293,
+            293
+          ],
+          "sum": 46
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            20,
+            332,
+            365
+          ],
+          "sum": 743
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            299,
+            365,
+            365,
+            365
+          ],
+          "sum": 66
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            216,
+            365,
+            365,
+            365
+          ],
+          "sum": 55
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            102,
+            365,
+            365
+          ],
+          "sum": -628
+        },
+        {
+          "n": 293,
+          "missing": 0,
+          "counts": [
+            251,
+            292,
+            292,
+            293
+          ],
+          "sum": 38
+        }
+      ],
+      "terrain": [
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            148,
+            365,
+            365,
+            365
+          ],
+          "sum": 217
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            253,
+            365,
+            365,
+            365
+          ],
+          "sum": -112
+        }
+      ],
+      "flags": {
+        "regular": 586,
+        "adjusted": 80,
+        "relative": 64,
+        "afterMidnight": 23
+      },
+      "comparison": {
+        "asrNearest": {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            247,
+            358,
+            365,
+            365
+          ],
+          "sum": -125
+        },
+        "raw17": {
+          "n": 293,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": -2490
+        },
+        "raw18": {
+          "n": 293,
+          "missing": 0,
+          "counts": [
+            251,
+            292,
+            292,
+            293
+          ],
+          "sum": 38
+        },
+        "literal18": {
+          "n": 293,
+          "missing": 0,
+          "counts": [
+            241,
+            282,
+            282,
+            283
+          ],
+          "sum": 37
+        },
+        "afterSame": {
+          "n": 11,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "sum": -4
+        },
+        "afterPrevious": {
+          "n": 11,
+          "missing": 0,
+          "counts": [
+            10,
+            10,
+            10,
+            11
+          ],
+          "sum": -3
+        },
+        "literalDefault": {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            1,
+            2,
+            2,
+            2
+          ],
+          "sum": -2046
+        },
+        "standardFajr": {
+          "n": 293,
+          "missing": 0,
+          "counts": [
+            226,
+            267,
+            267,
+            268
+          ],
+          "sum": 791
+        },
+        "standardIsha": {
+          "n": 293,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": -2959
+        }
+      },
+      "engine": "23b3b73ec8875bc6e7a28f9e2ab49fd9be2e257f7ae498ea454d0885e3b536f2"
+    },
+    {
+      "name": "Aachen",
+      "id": "98YE5",
+      "city": "Aachen · Nordrhein-Westfalen · Germany",
+      "latitude": 50.77664,
+      "longitude": 6.08342,
+      "timezone": "Europe/Berlin",
+      "elevation": 178,
+      "baseline": [
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            231,
+            280,
+            283,
+            284
+          ],
+          "sum": 1251
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            85
+          ],
+          "sum": 1411
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            318,
+            365,
+            365,
+            365
+          ],
+          "sum": -47
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            176,
+            352,
+            365,
+            365
+          ],
+          "sum": -202
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            40
+          ],
+          "sum": -1506
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            1,
+            2,
+            2,
+            2
+          ],
+          "sum": -3731
+        }
+      ],
+      "physical": [
+        {
+          "n": 313,
+          "missing": 0,
+          "counts": [
+            258,
+            313,
+            313,
+            313
+          ],
+          "sum": -55
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            85
+          ],
+          "sum": 1411
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            318,
+            365,
+            365,
+            365
+          ],
+          "sum": -47
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            278,
+            365,
+            365,
+            365
+          ],
+          "sum": -29
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            40
+          ],
+          "sum": -1506
+        },
+        {
+          "n": 312,
+          "missing": 0,
+          "counts": [
+            271,
+            311,
+            311,
+            311
+          ],
+          "sum": -44
+        }
+      ],
+      "terrain": [
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            192,
+            365,
+            365,
+            365
+          ],
+          "sum": 173
+        },
+        {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            95,
+            365,
+            365,
+            365
+          ],
+          "sum": -270
+        }
+      ],
+      "flags": {
+        "regular": 625,
+        "adjusted": 91,
+        "relative": 14,
+        "afterMidnight": 58
+      },
+      "comparison": {
+        "asrNearest": {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            176,
+            352,
+            365,
+            365
+          ],
+          "sum": -202
+        },
+        "raw17": {
+          "n": 312,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": -2763
+        },
+        "raw18": {
+          "n": 312,
+          "missing": 0,
+          "counts": [
+            271,
+            311,
+            311,
+            311
+          ],
+          "sum": -44
+        },
+        "literal18": {
+          "n": 312,
+          "missing": 1,
+          "counts": [
+            247,
+            283,
+            283,
+            284
+          ],
+          "sum": -41
+        },
+        "afterSame": {
+          "n": 30,
+          "missing": 1,
+          "counts": [
+            0,
+            1,
+            1,
+            2
+          ],
+          "sum": -6
+        },
+        "afterPrevious": {
+          "n": 30,
+          "missing": 0,
+          "counts": [
+            24,
+            29,
+            29,
+            29
+          ],
+          "sum": -9
+        },
+        "literalDefault": {
+          "n": 365,
+          "missing": 0,
+          "counts": [
+            1,
+            2,
+            2,
+            2
+          ],
+          "sum": -3729
+        },
+        "standardFajr": {
+          "n": 313,
+          "missing": 0,
+          "counts": [
+            231,
+            280,
+            281,
+            281
+          ],
+          "sum": 1038
+        },
+        "standardIsha": {
+          "n": 312,
+          "missing": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sum": -3399
+        }
+      },
+      "engine": "5795e96d929936caafcdafc5ae0667fc4a06c4d3aee10c038105be63c3ac554f"
+    }
+  ],
+  "absent": [
+    {
+      "id": "3MXLP",
+      "date": "2010-06-01",
+      "event": "isha"
+    }
+  ],
+  "unmarkedMisses": [
+    {
+      "id": "4PNP3",
+      "date": "2010-06-08",
+      "event": "fajr",
+      "minutes": 4
+    },
+    {
+      "id": "4PNP3",
+      "date": "2010-06-10",
+      "event": "fajr",
+      "minutes": 4
+    },
+    {
+      "id": "4PNP3",
+      "date": "2010-06-11",
+      "event": "fajr",
+      "minutes": 5
+    },
+    {
+      "id": "4PNP3",
+      "date": "2010-06-11",
+      "event": "isha",
+      "minutes": -4
+    },
+    {
+      "id": "4PNP3",
+      "date": "2010-06-12",
+      "event": "fajr",
+      "minutes": 6
+    },
+    {
+      "id": "4PNP3",
+      "date": "2010-06-12",
+      "event": "isha",
+      "minutes": -5
+    },
+    {
+      "id": "4PNP3",
+      "date": "2010-06-13",
+      "event": "fajr",
+      "minutes": 8
+    },
+    {
+      "id": "4PNP3",
+      "date": "2010-06-13",
+      "event": "isha",
+      "minutes": -7
+    },
+    {
+      "id": "4PNP3",
+      "date": "2010-06-30",
+      "event": "fajr",
+      "minutes": 7
+    },
+    {
+      "id": "4PNP3",
+      "date": "2010-06-30",
+      "event": "isha",
+      "minutes": -7
+    },
+    {
+      "id": "4PNP3",
+      "date": "2010-07-01",
+      "event": "fajr",
+      "minutes": 5
+    },
+    {
+      "id": "4PNP3",
+      "date": "2010-07-01",
+      "event": "isha",
+      "minutes": -5
+    },
+    {
+      "id": "4PNP3",
+      "date": "2010-07-02",
+      "event": "fajr",
+      "minutes": 4
+    },
+    {
+      "id": "4PNP3",
+      "date": "2010-07-02",
+      "event": "isha",
+      "minutes": -4
+    },
+    {
+      "id": "5XSHP",
+      "date": "2010-05-18",
+      "event": "isha",
+      "minutes": -5
+    },
+    {
+      "id": "98YE5",
+      "date": "2010-05-12",
+      "event": "isha",
+      "minutes": -4
+    }
+  ]
+}

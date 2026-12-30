@@ -1,0 +1,67 @@
+{
+  "site": "https://portal.themwl.org/ar/applications",
+  "date": "2026-12-30",
+  "keys": [
+    "fajr",
+    "sunrise",
+    "dhuhr",
+    "asr",
+    "maghrib",
+    "isha"
+  ],
+  "prayerButtons": [
+    "تغيير المدينة",
+    "الموقع الحالي"
+  ],
+  "target": "https://portal.themwl.org/ar/media-center/events/list/2026-12-15",
+  "newPortalDays": 0,
+  "makkah": {
+    "digest": "b6846d3d48c42fa400fe47b68ce75e149be6b573d74ebe11a17c470ce904cefa",
+    "portalMinusPrint": [
+      -1,
+      1,
+      -1,
+      0,
+      0,
+      0
+    ],
+    "mwlMinusPrint": [
+      1,
+      1,
+      -1,
+      0,
+      0,
+      -16
+    ],
+    "ummMinusPrint": [
+      -1,
+      1,
+      -1,
+      0,
+      0,
+      0
+    ]
+  },
+  "southallEstimatedByEngine": {
+    "3": {
+      "days": 31,
+      "fajr": 0,
+      "isha": 0
+    },
+    "6": {
+      "days": 30,
+      "fajr": 30,
+      "isha": 30
+    },
+    "9": {
+      "days": 30,
+      "fajr": 0,
+      "isha": 0
+    },
+    "12": {
+      "days": 31,
+      "fajr": 0,
+      "isha": 0
+    }
+  }
+}

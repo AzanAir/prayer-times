@@ -1,0 +1,848 @@
+{
+  "kind": "contrast",
+  "keys": [
+    "fajr",
+    "sunrise",
+    "dhuhr",
+    "asr",
+    "maghrib",
+    "isha"
+  ],
+  "ephem": "4.2.1",
+  "inputs": {
+    "WBTPP.csv": "c98cb16e8f1e1ba00e2a8a6d22b73e4b5c6e07bfb93c1e17e4998aaed16da7b0",
+    "BEZZB.csv": "6e302ba7b6f16e4b138c9c23c0c39ccf742ee4d228c68f33226cde3963fd33b3",
+    "QLB6B.csv": "608ce206ab8732fa6d503f13127e97571f36609ca05741058327f6ccecc901b2",
+    "index.json": "2147c64f60656469d7ec863bb90c9260b6bc8fd7f49e7d1f0a2bb69bf9aa93ff",
+    "rows.json": "2e74c4b6e3ffbcb558b42c2f25b33cecc58ebd08a624f6e33ac6b1dbbcc700a0",
+    "qatar.csv": "a5753efcfff613ad7bb5dbdf716fe7459ef00c671f7ebabda3ca8ef150fc9eee",
+    "spring.csv": "d21270052a84aa56425fefa20a455f02190695c716fd6e12153ca4dc1edbba16",
+    "qwinter.csv": "8e4536227828f735d7229922eeb74d8670824d56fdc5b6a1df3f0acedd42c026",
+    "may.csv": "c07411c062ab2dad7a437b4cb7e5c06945c99dd57c7a2b1e940628682a8f02f3",
+    "jun.csv": "9eeacda5cb6bad38372d58a2bab73a414adc499ddf427a4426ee7a9c47be6839",
+    "jul.csv": "810fb8ce737e468093cd07ff3dc637a9efd541c5f75b5708ccbd862f1b3824ae",
+    "doha.json": "018f788fa3095d4eb35869b87cb6f0c8e09482d255963630c4270d9d5bc0cac5",
+    "extra.json": "1971c42c27d509bad20fc20a86c845d9f3d9ab2dae0d953871134fa17d67ec94",
+    "oman-2026-03-20.html": "ccde5ce86a033b582e129f0a6fb5d20efaafa138ea8e8ef6286765f617188aec",
+    "oman-2026-06-21.html": "f587e87a8f2c88f84942693399b0aca30063d83ef620b0b6189d6fe6f387c0c3",
+    "oman-2026-09-22.html": "a034715702d351409eaad7df22f2741c7171826e8db48df812cd7c66dc8bc3d3",
+    "oman-2026-12-30.html": "1a2f24be7577c3fe32e2efc0ff15e91440dcf8e50ba5b3aaf76037fdbc56339b"
+  },
+  "sites": [
+    {
+      "id": "WBTPP",
+      "countryCode": "BH",
+      "latitude": 26.219616,
+      "longitude": 50.581836,
+      "timezone": "Asia/Bahrain",
+      "days": 29,
+      "ranges": [
+        [
+          "2025-03-01",
+          "2025-03-29"
+        ]
+      ],
+      "counts": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          29,
+          29,
+          29
+        ],
+        [
+          0,
+          26,
+          29,
+          29
+        ],
+        [
+          26,
+          29,
+          29,
+          29
+        ],
+        [
+          9,
+          29,
+          29,
+          29
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "gaps": {
+        "75": 16,
+        "76": 13
+      },
+      "incompatible": 29,
+      "dawnPairIncompatible": 24,
+      "solarWithinOne": 29,
+      "dawnEarly": 29,
+      "digest": "f6b733014e56579a59ccad59fcadf1636e9785dc686fedecc0d51863c86e4ef5"
+    },
+    {
+      "id": "BEZZB",
+      "countryCode": "KW",
+      "latitude": 29.329477,
+      "longitude": 47.945901,
+      "timezone": "Asia/Kuwait",
+      "days": 60,
+      "ranges": [
+        [
+          "2020-04-24",
+          "2020-05-23"
+        ],
+        [
+          "2023-03-23",
+          "2023-04-21"
+        ]
+      ],
+      "counts": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          46,
+          60,
+          60,
+          60
+        ],
+        [
+          40,
+          60,
+          60,
+          60
+        ],
+        [
+          55,
+          60,
+          60,
+          60
+        ],
+        [
+          28,
+          60,
+          60,
+          60
+        ],
+        [
+          0,
+          0,
+          3,
+          7
+        ]
+      ],
+      "gaps": {
+        "77": 4,
+        "78": 11,
+        "79": 5,
+        "80": 6,
+        "81": 4,
+        "82": 3,
+        "83": 6,
+        "84": 2,
+        "85": 5,
+        "86": 3,
+        "87": 5,
+        "88": 3,
+        "89": 3
+      },
+      "incompatible": 39,
+      "dawnPairIncompatible": 60,
+      "solarWithinOne": 60,
+      "dawnEarly": 60,
+      "digest": "0ea61ae6e511f70df78e4e45d02f065e1e3aa10935e8080d81248a505ed3186c"
+    },
+    {
+      "id": "QLB6B",
+      "countryCode": "AE",
+      "latitude": 25.080209,
+      "longitude": 55.283596,
+      "timezone": "Asia/Dubai",
+      "days": 42,
+      "ranges": [
+        [
+          "2023-09-03",
+          "2023-09-03"
+        ],
+        [
+          "2023-09-05",
+          "2023-09-05"
+        ],
+        [
+          "2023-09-13",
+          "2023-09-14"
+        ],
+        [
+          "2023-09-16",
+          "2023-09-16"
+        ],
+        [
+          "2023-09-23",
+          "2023-09-23"
+        ],
+        [
+          "2024-01-02",
+          "2024-01-03"
+        ],
+        [
+          "2024-01-14",
+          "2024-01-15"
+        ],
+        [
+          "2024-01-21",
+          "2024-01-21"
+        ],
+        [
+          "2024-01-24",
+          "2024-01-24"
+        ],
+        [
+          "2026-02-18",
+          "2026-03-19"
+        ]
+      ],
+      "counts": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          26
+        ],
+        [
+          0,
+          0,
+          10,
+          42
+        ],
+        [
+          3,
+          39,
+          40,
+          40
+        ],
+        [
+          0,
+          0,
+          0,
+          26
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "gaps": {
+        "73": 8,
+        "74": 25,
+        "75": 2,
+        "76": 1,
+        "77": 2,
+        "78": 3,
+        "79": 1
+      },
+      "incompatible": 42,
+      "dawnPairIncompatible": 42,
+      "solarWithinOne": 42,
+      "dawnEarly": 42,
+      "digest": "b08d0031f513246e60e9c52fe2153a7e253a011ac2dcb3fd2a9600400c545deb"
+    },
+    {
+      "id": "9TBAN",
+      "countryCode": "SA",
+      "latitude": 21.399587,
+      "longitude": 39.820917,
+      "timezone": "Asia/Riyadh",
+      "days": 355,
+      "ranges": [
+        [
+          "2026-06-16",
+          "2027-06-05"
+        ]
+      ],
+      "counts": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          167,
+          355,
+          355,
+          355
+        ],
+        [
+          177,
+          355,
+          355,
+          355
+        ],
+        [
+          172,
+          355,
+          355,
+          355
+        ],
+        [
+          189,
+          354,
+          355,
+          355
+        ],
+        [
+          172,
+          325,
+          326,
+          326
+        ]
+      ],
+      "gaps": {
+        "90": 326,
+        "120": 29
+      },
+      "incompatible": 29,
+      "dawnPairIncompatible": 48,
+      "solarWithinOne": 355,
+      "dawnEarly": 355,
+      "digest": "5fbd4c210afe2d0284fc4006d029d80d14209d67d794a1371922e8d814d4d3c7"
+    },
+    {
+      "id": "NPZJS",
+      "countryCode": "QA",
+      "latitude": 25.251557,
+      "longitude": 51.564826,
+      "timezone": "Asia/Qatar",
+      "days": 384,
+      "ranges": [
+        [
+          "2025-06-26",
+          "2025-07-25"
+        ],
+        [
+          "2025-11-22",
+          "2026-03-19"
+        ],
+        [
+          "2026-04-18",
+          "2026-12-09"
+        ]
+      ],
+      "counts": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          336,
+          384,
+          384,
+          384
+        ],
+        [
+          0,
+          346,
+          384,
+          384
+        ],
+        [
+          2,
+          345,
+          384,
+          384
+        ],
+        [
+          0,
+          3,
+          311,
+          382
+        ],
+        [
+          0,
+          3,
+          311,
+          382
+        ]
+      ],
+      "gaps": {
+        "90": 384
+      },
+      "incompatible": 0,
+      "dawnPairIncompatible": 126,
+      "solarWithinOne": 384,
+      "dawnEarly": 384,
+      "digest": "521ba5b7f58e6f0461ff02a333a88984ccca94c8d96043af97878db0197777dc"
+    },
+    {
+      "id": "3K9CM",
+      "countryCode": "OM",
+      "latitude": 23.58413,
+      "longitude": 58.40778,
+      "timezone": "Asia/Muscat",
+      "days": 4,
+      "ranges": [
+        [
+          "2026-03-20",
+          "2026-03-20"
+        ],
+        [
+          "2026-06-21",
+          "2026-06-21"
+        ],
+        [
+          "2026-09-22",
+          "2026-09-22"
+        ],
+        [
+          "2026-12-30",
+          "2026-12-30"
+        ]
+      ],
+      "counts": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          4,
+          4,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ]
+      ],
+      "gaps": {
+        "70": 2,
+        "76": 1,
+        "83": 1
+      },
+      "incompatible": 4,
+      "dawnPairIncompatible": 4,
+      "solarWithinOne": 4,
+      "dawnEarly": 4,
+      "digest": "a0d1bb902344efe04061d3be8afb8ece8a9ca80ed0f99566800951973c33f536"
+    },
+    {
+      "id": "3QP2L",
+      "countryCode": "OM",
+      "latitude": 17.01505,
+      "longitude": 54.09237,
+      "timezone": "Asia/Muscat",
+      "days": 4,
+      "ranges": [
+        [
+          "2026-03-20",
+          "2026-03-20"
+        ],
+        [
+          "2026-06-21",
+          "2026-06-21"
+        ],
+        [
+          "2026-09-22",
+          "2026-09-22"
+        ],
+        [
+          "2026-12-30",
+          "2026-12-30"
+        ]
+      ],
+      "counts": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          4,
+          4,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "gaps": {
+        "66": 1,
+        "67": 1,
+        "72": 1,
+        "76": 1
+      },
+      "incompatible": 4,
+      "dawnPairIncompatible": 3,
+      "solarWithinOne": 4,
+      "dawnEarly": 4,
+      "digest": "56a12035ef703f8b132d4aaa9bff5acb204ac19d5cec837b806b1a3079431817"
+    },
+    {
+      "id": "587GW",
+      "countryCode": "OM",
+      "latitude": 16.992437,
+      "longitude": 54.691793,
+      "timezone": "Asia/Muscat",
+      "days": 4,
+      "ranges": [
+        [
+          "2026-03-20",
+          "2026-03-20"
+        ],
+        [
+          "2026-06-21",
+          "2026-06-21"
+        ],
+        [
+          "2026-09-22",
+          "2026-09-22"
+        ],
+        [
+          "2026-12-30",
+          "2026-12-30"
+        ]
+      ],
+      "counts": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          4,
+          4,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "gaps": {
+        "67": 2,
+        "73": 1,
+        "77": 1
+      },
+      "incompatible": 4,
+      "dawnPairIncompatible": 3,
+      "solarWithinOne": 4,
+      "dawnEarly": 4,
+      "digest": "8b8b92a9ebb2f8a84cbde4f69b06aa8ea54ef800bcc7a102259464c9fb13337b"
+    },
+    {
+      "id": "ATEF4",
+      "countryCode": "OM",
+      "latitude": 24.34745,
+      "longitude": 56.70937,
+      "timezone": "Asia/Muscat",
+      "days": 4,
+      "ranges": [
+        [
+          "2026-03-20",
+          "2026-03-20"
+        ],
+        [
+          "2026-06-21",
+          "2026-06-21"
+        ],
+        [
+          "2026-09-22",
+          "2026-09-22"
+        ],
+        [
+          "2026-12-30",
+          "2026-12-30"
+        ]
+      ],
+      "counts": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          4,
+          4,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "gaps": {
+        "71": 2,
+        "76": 1,
+        "84": 1
+      },
+      "incompatible": 3,
+      "dawnPairIncompatible": 4,
+      "solarWithinOne": 4,
+      "dawnEarly": 4,
+      "digest": "901a9f189f98d92228707e0d8ea30e98f1867dca90ea205e29dc3beb865111dc"
+    },
+    {
+      "id": "AWA6J",
+      "countryCode": "OM",
+      "latitude": 22.93333,
+      "longitude": 57.53333,
+      "timezone": "Asia/Muscat",
+      "days": 4,
+      "ranges": [
+        [
+          "2026-03-20",
+          "2026-03-20"
+        ],
+        [
+          "2026-06-21",
+          "2026-06-21"
+        ],
+        [
+          "2026-09-22",
+          "2026-09-22"
+        ],
+        [
+          "2026-12-30",
+          "2026-12-30"
+        ]
+      ],
+      "counts": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          4,
+          4,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "gaps": {
+        "69": 1,
+        "70": 1,
+        "76": 1,
+        "82": 1
+      },
+      "incompatible": 4,
+      "dawnPairIncompatible": 4,
+      "solarWithinOne": 4,
+      "dawnEarly": 4,
+      "digest": "28f95f03d7808041cf263c1d3e67bf16f2e60dfb61deaa5128744be86d53f402"
+    },
+    {
+      "id": "WLNC6",
+      "countryCode": "OM",
+      "latitude": 22.56667,
+      "longitude": 59.52889,
+      "timezone": "Asia/Muscat",
+      "days": 4,
+      "ranges": [
+        [
+          "2026-03-20",
+          "2026-03-20"
+        ],
+        [
+          "2026-06-21",
+          "2026-06-21"
+        ],
+        [
+          "2026-09-22",
+          "2026-09-22"
+        ],
+        [
+          "2026-12-30",
+          "2026-12-30"
+        ]
+      ],
+      "counts": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          4,
+          4,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "gaps": {
+        "69": 1,
+        "70": 1,
+        "75": 1,
+        "82": 1
+      },
+      "incompatible": 4,
+      "dawnPairIncompatible": 4,
+      "solarWithinOne": 4,
+      "dawnEarly": 4,
+      "digest": "e143de19d2104f2a7eb2d57abcfe29ae3a811aaf38530bd602eaa25c5c4b50a8"
+    }
+  ]
+}
