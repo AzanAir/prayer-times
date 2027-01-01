@@ -18,6 +18,8 @@ npm install @azanair/prayer-times
 
 Use Node.js 22.12 or later. This ESM package includes TypeScript declarations and has no runtime dependencies.
 
+**Upgrading to 0.6.0** — Refresh cached Moonsighting schedules and catalog calculations for Doha, Gafsa and Kota Bharu. Use `catalogProfile: "standard"` to keep point calculations. [Changelog](CHANGELOG.md)
+
 **Upgrading to 0.5.0** — Recalculate cached schedules for Algeria, Tunisia, Dubai, Morocco, JAKIM and Kemenag. Check alerts and local timetables before relying on the changes. See the [changelog](CHANGELOG.md) and [research by method](https://docs.azanair.com/research?lang=en) for the differences and experimental options.
 
 **Upgrading from before 0.4.0** — The experimental `seasonal-horizon` option has been removed. To use the daily model, set `diyanetProfile: "world"` and `polar: "seasonal"` explicitly. Review the new times before scheduling alerts. Existing seasonal results are unchanged. [Polar estimates and limits](docs/diyanet.md)

@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.6.0 (2027-01-01)
 
 - Apply the previous-night Moonsighting trial to Fajr after a restored polar sunset. Only the opt-in overnight calculation changes. Recalculate cached trial mornings and their reminders. The calculator now exposes the previous-night and local Asr trials separately.
 

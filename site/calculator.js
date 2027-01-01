@@ -102,8 +102,8 @@ function translate() {
   const text = {
     title: t("Prayer time calculator", "Namaz vakitlerini hesapla"),
     lead: t(
-      "Choose a city, date and method. Calculations and files stay in your browser. This preview includes changes since npm 0.5.0.",
-      "Şehir, tarih ve yöntem seçin. Hesaplamalar ve dosyalarınız tarayıcınızda kalır. Bu önizleme npm 0.5.0 sonrasındaki değişiklikleri de içerir.",
+      "Choose a city, date and method. Calculations and files stay in your browser. The calculator uses version 0.6.0.",
+      "Şehir, tarih ve yöntem seçin. Hesaplamalar ve dosyalarınız tarayıcınızda kalır. Hesaplayıcı 0.6.0 sürümünü kullanır.",
     ),
     advancedLabel: t("Advanced settings and coordinates", "Gelişmiş ayarlar ve koordinatlar"),
     zoneHint: t("For a custom location, enter coordinates and an IANA time zone such as Europe/Istanbul.", "Farklı bir konum için koordinatları ve IANA saat dilimini girin. İstanbul için Europe/Istanbul yazın."),

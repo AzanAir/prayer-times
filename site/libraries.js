@@ -76,19 +76,19 @@ function renderLibrary(){
     ["createCityLabeler(locale)",t("Distinguish places with the same name in search results.","Arama sonuçlarında aynı adlı konumları ayırt edin.")],
     ["createCountryLookup(rows, boundaries?)",t("Exact catalog points take priority. For other coordinates, supply your own GeoJSON or expect null.","Öncelik katalogla tam eşleşen koordinatlardadır. Diğer noktalar için kendi GeoJSON verinizi sağlayın. Aksi halde sonuç null olur.")]],
   ];
-  const name=packages[selected], version=["0.5.0","1.4.1"][selected];
+  const name=packages[selected], version=["0.6.0","1.4.2"][selected];
   const prayerSources = {"calculatePrayerEvents":"src/index.ts#L108","moonsightingProfile":"src/index.ts#L41","calculateOceanCountyTimetableTrial":"src/index.ts#L1544","calculateSingaporeTimetableTrial":"src/index.ts#L1572","calculateMoscowTimetableTrial":"src/index.ts#L1645","calculateKingstonTimetableTrial":"src/index.ts#L1774","calculateLisbonTimetableTrial":"src/index.ts#L1712","calculateLondonTimetableTrial":"src/index.ts#L1493","calculateAmmanTimetableTrial":"src/index.ts#L1528","regionalProfile":"src/index.ts#L49","calculateMoroccoCatalogTrial":"src/index.ts#L537","calculateMoroccoTimetableTrial":"src/index.ts#L520","fitMoroccoHorizon":"src/index.ts#L464","moroccoHorizon":"src/index.ts#L46","diyanetSouthernTwilight":"src/index.ts#L57","estimateAustinPrintedFajr":"src/index.ts#L1730","estimateKingstonPrintedFajr":"src/index.ts#L1752","calculateDiyanetSpringTrial":"src/index.ts#L230","inspectDiyanetIsha":"src/index.ts#L401","inspectDiyanetDawn":"src/index.ts#L391","diyanetDawnTransition":"src/index.ts#L55","calculateJakim2027CatalogTrial":"src/index.ts#L1470","calculateJakim2027Trial":"src/index.ts#L1852","calculateJakimCatalogTrial":"src/index.ts#L1446","calculateJakimHistoricalZone":"src/index.ts#L1337","calculateJakimZoneEvents":"src/index.ts#L1172","calculatePrayerTimes":"src/index.ts#L82","explainPrayerEvents":"src/index.ts#L444","calculateOvernightEvents":"src/index.ts#L928","calculateCheckedOvernightEvents":"src/index.ts#L1042","isRamadanNight":"src/ramadan.ts#L7","methods":"src/methods.ts#L44","createCatalogCalculator":"src/index.ts#L150","calculateDiyanetEstimate":"src/index.ts#L173"};
   const catalogSources = ["index.mjs#L1","localize.mjs#L8","localize.mjs#L21","localize.mjs#L32","search.mjs#L9","search.mjs#L37","country.mjs#L53"];
   const repo = `https://github.com/AzanAir/${name}`;
   const downloads = `${repo}/releases/download/v${version}`;
   const file = `azanair-${name}-${version}.tgz`;
   const sourceUrl = i => selected === 0
-    ? `${repo}/blob/main/${prayerSources[entries[0][i][0].split(/\W/)[0]]}`
+    ? `${repo}/blob/v${version}/${prayerSources[entries[0][i][0].split(/\W/)[0]]}`
     : `${repo}/blob/v${version}/${catalogSources[i]}`;
   main.innerHTML=heading("AzanAir · API",t("Library guide","Kütüphane rehberi"),t("Choose a package to see how to install it, what to pass in and what you get back.","Kurulumu, örnek kodu, gerekli bilgileri ve sonuçları görmek için bir paket seçin."))+
     `<div class="library"><aside>${titles.map((n,i)=>`<a href="#${packages[i]}" ${i===selected?'aria-current="page"':""}>${n}</a>`).join("")}</aside>
     <article><small>@azanair/${name} · ${version}</small><h2>${titles[selected]}</h2><a href="${urlFor("status.html")}#${name}">${t("Changelog","Sürüm geçmişi")} →</a><p>${descriptions[selected]}</p>
-    ${selected === 1 ? `<p><a href="${urlFor("catalog.html")}">${t("Preview 1.4.2 · changes since 1.1.0 and sources →","1.4.2 önizlemesi · 1.1.0 sonrası değişiklikler ve kaynaklar →")}</a></p>` : ""}
+    ${selected === 1 ? `<p><a href="${urlFor("catalog.html")}">${t("1.4.2 · changes since 1.1.0 and sources →","1.4.2 sürümü · 1.1.0 sonrası değişiklikler ve kaynaklar →")}</a></p>` : ""}
     <h3>${t("Install with npm","npm ile kurulum")}</h3>
     <p><a href="https://www.npmjs.com/package/@azanair/${name}/v/${version}">@azanair/${name} · npm v${version} ↗</a></p>
     <pre><code>npm install --save-exact @azanair/${name}@${version}</code></pre>
@@ -101,8 +101,8 @@ function renderLibrary(){
     <div class="tools"><button id="js" aria-pressed="${!ts}">JavaScript</button><button id="ts" aria-pressed="${ts}">TypeScript</button><button id="copy">${t("Copy","Kopyala")}</button></div>
     <pre><code id="snippet"></code></pre>
     <p>${t("Output","Çıktı")} · <code>${["16:34 0","Europe/Istanbul TR"][selected]}</code></p>
-    <h3>API${selected===0?t(" · main branch preview"," · main dalı önizlemesi"):""}</h3>
-    ${selected===0?`<p>${t("The calculator and API list include changes since npm 0.5.0. Check the installed version before using a new option.","Hesaplayıcı ve API listesi npm 0.5.0 sonrasındaki değişiklikleri de içerir. Yeni seçenekleri kullanmadan önce kurulu sürümü kontrol edin.")} <a href="${repo}/blob/v${version}/docs/api.md">npm ${version} · API ↗</a> · <a href="${repo}/blob/main/CHANGELOG.md">${t("Unreleased changes","Yayımlanmamış değişiklikler")} ↗</a></p>`:""}
+    <h3>API · v${version}</h3>
+    ${selected===0?`<p>${t("The calculator and API list use version 0.6.0. Check the installed version before using a new option.","Hesaplayıcı ve API listesi 0.6.0 sürümünü kullanır. Yeni seçenekleri kullanmadan önce kurulu sürümü kontrol edin.")} <a href="${repo}/blob/v${version}/docs/api.md">npm ${version} · API ↗</a> · <a href="${repo}/blob/main/CHANGELOG.md">${t("Unreleased changes","Yayımlanmamış değişiklikler")} ↗</a></p>`:""}
     ${entries[selected].map(([key,desc],i)=>`<div class="entry"><code>${key}</code><a class="source" href="${sourceUrl(i)}">${t("Source","Kaynak")} ↗</a><p>${desc}</p></div>`).join("")}
     <div class="actions"><a class="primary" href="${urlFor(selected?"map.html":"calculator.html")}">${t("Try it","Dene")} →</a><a href="${urlFor("status.html")}">${t("Versions and limits","Sürümler ve sınırlar")}</a></div></article></div>`;
   const snippet=byId("snippet");

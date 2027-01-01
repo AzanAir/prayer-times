@@ -162,7 +162,7 @@ location list to the calculator. This package contains no district database.
 Use Node.js 24 for development. Run `npm ci`, `npm test` and
 `node examples/london.mjs`. To install the built package in another project,
 run `npm pack` and install the archive with
-`npm install /path/to/azanair-prayer-times-0.5.0.tgz`.
+`npm install /path/to/azanair-prayer-times-0.6.0.tgz`.
 
 ## Research
 
