@@ -28,15 +28,38 @@ try {
   for (const file of files.filter(path => path.startsWith("dist/") && path.endsWith(".d.ts")))
     assert.ok(!readFileSync(join(temp,"node_modules",pkg.name,file), "utf8").includes("seasonal-horizon"), file);
   writeFileSync(join(temp,"check.mjs"), `import assert from "node:assert/strict";
-import { calculatePrayerEvents, calculateDiyanetEstimate, calculateKingstonTimetableTrial, estimateKingstonPrintedFajr, calculateJakimCatalogTrial, fitMoroccoHorizon, calculateMoroccoTimetableTrial, calculateMoroccoCatalogTrial, calculateLondonTimetableTrial, calculateTunisiaTimetableTrial, calculateDiyanetWeekTrial, methods } from "@azanair/prayer-times";
+import { calculateJakimHistoricalZone, calculateDawatDhuhrTrial, calculateDohaTimetableTrial, calculateAmmanTimetableTrial, calculatePrayerEvents, calculateDiyanetEstimate, calculateKingstonTimetableTrial, estimateKingstonPrintedFajr, calculateJakimCatalogTrial, fitMoroccoHorizon, calculateMoroccoTimetableTrial, calculateMoroccoCatalogTrial, calculateLondonTimetableTrial, calculateMunichTimetableTrial, calculateMoscowTimetableTrial, calculateTunisiaTimetableTrial, calculateDiyanetWeekTrial, methods } from "@azanair/prayer-times";
+assert.equal(calculatePrayerEvents({method:"moonsighting",moonsightingProfile:"red-hanafi-local-asr",madhab:"hanafi",date:"2027-02-19",latitude:78.2186,longitude:15.64007,timezone:"Arctic/Longyearbyen"}).asr.time,"12:21");
+assert.equal(calculateDawatDhuhrTrial({date:"2028-01-01",site:"karachi"}).time,"12:36");
+assert.equal(calculateAmmanTimetableTrial({date:"2026-01-03",madhab:"hanafi"}).asr.time,"16:07");
+assert.equal(calculateMoscowTimetableTrial({date:"2022-12-31",mode:"retain-close"}).fajr.time,"06:54");
+assert.equal(calculateMoscowTimetableTrial({date:"2024-11-30"}).fajr.time,"06:17");
+assert.equal(calculateDohaTimetableTrial({date:"2025-06-26"}).dhuhr.time,"11:38");
 assert.equal(methods.length,21);
+assert.equal(calculatePrayerEvents({method:"moonsighting",moonsightingProfile:"red-hanafi",madhab:"hanafi",date:"2026-06-21",latitude:69.683661,longitude:18.975338,timezone:"Europe/Oslo"}).asr.time,"19:30");
+assert.equal(calculateMunichTimetableTrial({date:"2028-02-29",madhab:"hanafi"}).fajr.time,"05:13");
+assert.equal(calculateMoscowTimetableTrial({date:"2023-07-28",mode:"retain-close"}).fajr.time,"02:26");
+assert.equal(calculateMoscowTimetableTrial({date:"2024-08-01",mode:"retain-close"}).isha.time,"22:36");
+assert.equal(calculateMoscowTimetableTrial({date:"2027-01-01",mode:"retain-close"}).fajr.time,"06:39");
+assert.equal(calculateMoscowTimetableTrial({date:"2024-09-01"}).isha.time,"21:17");
+assert.equal(calculateMoscowTimetableTrial({date:"2024-10-01",mode:"retain-close"}).fajr.time,"04:28");
+assert.equal(calculateMoscowTimetableTrial({date:"2024-12-01"}).fajr.time,"06:18");
+assert.equal(calculateMoscowTimetableTrial({date:"2023-01-01"}).fajr.time,"06:39");
+for(const date of ["2020-01-01","2020-02-29","2021-12-31","2022-01-01","2022-04-24","2022-05-31","2023-02-01","2023-04-21","2023-04-22","2023-04-30","2024-03-10","2023-05-31","2024-04-30","2024-05-31"])
+  assert.doesNotThrow(()=>calculateMoscowTimetableTrial({date,mode:"retain-close"}));
+for(const date of ["2019-12-31","2027-02-01"])
+  assert.throws(()=>calculateMoscowTimetableTrial({date,mode:"retain-close"}),RangeError);
 assert.equal(typeof calculateDiyanetWeekTrial,"function");
 assert.equal(calculateTunisiaTimetableTrial({date:"2026-06-21",site:"gafsa"}).fajr.time,"03:23");
+assert.equal(calculateJakimHistoricalZone({date:"2020-04-24",zone:"KTN02"}).fajr.time,"05:54");
+assert.equal(calculateJakimHistoricalZone({date:"2019-12-01",zone:"KTN02"}).fajr.time,"05:49");
+assert.equal(calculateLondonTimetableTrial({date:"2024-02-29"}).fajr.time,"05:07");
 assert.equal(calculateLondonTimetableTrial({date:"2027-01-01"}).dhuhr.time,"12:09");
 const qa = calculatePrayerEvents({date:"2026-02-25",latitude:25.251557,longitude:51.564826,timezone:"Asia/Qatar",method:"qatar",regionalProfile:"doha-evening"});
 assert.deepEqual([qa.maghrib.time,qa.isha.time],["17:36","19:06"]);
 assert.deepEqual(estimateKingstonPrintedFajr({date:"2026-07-27"}),{solarFajr:"04:08",printedEstimate:"04:10",delayMinutes:2});
 assert.ok(calculateMoroccoCatalogTrial({date:"2026-10-08",location:{id:"9QC9C",countryCode:"MA",latitude:33.590627,longitude:-7.603352,timezone:"Africa/Casablanca"}}).sunrise);
+assert.equal(calculateMoroccoCatalogTrial({date:"2027-01-01",model:"calibrated-sunrise",location:{id:"SLED5",countryCode:"MA",latitude:35.57845,longitude:-5.36837,timezone:"Africa/Casablanca"}}).sunrise.time,"07:25");
 assert.equal(typeof fitMoroccoHorizon,"function");
 assert.equal(typeof calculateMoroccoTimetableTrial,"function");
 assert.equal(calculateJakimCatalogTrial({date:"2026-01-01",location:{id:"5U7J7",countryCode:"MY",latitude:3.160318,longitude:101.691466,timezone:"Asia/Kuala_Lumpur"}}).zone,"WLY01");

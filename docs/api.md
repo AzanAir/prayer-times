@@ -113,6 +113,8 @@ In the experimental world profile, `polar: "seasonal"` with `diyanetDawnTransiti
 
 `diyanetDawnTransition: "autumn-dawn"` requires `diyanet-experimental`, `diyanetProfile: "world"` and `polar: "seasonal"`. It extends some northern autumn Fajr transitions on top of `moving-sun-first`. The default is unchanged. [2027 comparison](https://docs.azanair.com/research?lang=en#autumnStudy)
 
+Under the same conditions, the option `diyanetDawnTransition: "autumn-retain-close"` keeps `moving-sun-first` when rounded UTC dawn estimates differ by at most one minute. Otherwise it uses `autumn-dawn`. It retained 22 exact matches displaced by the earlier trial in 2027. Overall it matched 15 fewer dawns within one minute than `autumn-dawn`, with the same three-minute count. Defaults are unchanged.
+
 Use `inspectDiyanetIsha(options)` with the same world and seasonal settings for the evening. It returns the unchanged Isha estimate and the descending solar centre crossing at the regional depression (`angle` is 16 or 17 degrees). Add `solar.dayOffset` to the input date before displaying the local time. A crossing after midnight belongs to the next civil date. If absent or uncertain, `solar` is null. Neither inspection requires earlier timetables.
 
 `inspectDiyanetDawn` requires world mode and seasonal estimates. The pre-midnight trial is optional. The returned `estimate` is the unchanged Fajr event. `depth` is the modelled maximum solar depression in degrees near local solar midnight. When `status` is `"crossing"`, `solar` contains the separate geometric clock with its UTC minute and day offset. For `"absent"` or `"uncertain"` it is null. Within one arcminute of tangency, the inspection retries with interpolated DE421 declination when the entire search window fits in 2025–36. The retry withholds a clock within one arcsecond of tangency. Outside that coverage the original one-arcminute guard remains. Use the calendar date together with the day offset. Both readings below fall on 14 July.
@@ -162,7 +164,7 @@ location list to the calculator. This package contains no district database.
 Use Node.js 24 for development. Run `npm ci`, `npm test` and
 `node examples/london.mjs`. To install the built package in another project,
 run `npm pack` and install the archive with
-`npm install /path/to/azanair-prayer-times-0.6.0.tgz`.
+`npm install /path/to/azanair-prayer-times-0.7.0.tgz`.
 
 ## Research
 

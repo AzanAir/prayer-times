@@ -1,0 +1,20 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
+import {predictions} from "../research/amman129.mjs";
+import report from "../site/calendar/review/amman129.json" with {type:"json"};
+test("Amman university comparison retains all non-sunrise clocks in sunrise-only mode",()=>{
+ const rows=predictions();
+ assert.equal(rows.length,30);
+ assert.equal(rows.at(-1).date,"2026-03-20");
+ assert.equal(createHash("sha256").update(JSON.stringify(rows)).digest("hex"),report.digest);
+ for(const {city,sunrise,pair} of rows)assert.deepEqual(sunrise,city.with(1,pair[1]));
+ const r=report.results;
+ assert.equal(report.days*6-report.rechecked,140);
+ assert.deepEqual(r.city[1].hits,[0,0,0,0]);
+ assert.deepEqual(r.sunrise[1].hits,[0,10,30,30]);
+ assert.deepEqual(r.sunrise.map(t=>t.worse),[0,0,0,0,0,0]);
+ assert.deepEqual(r.pair.map(t=>t.worse),[4,0,10,8,30,13]);
+ assert.deepEqual(r.sunrise.map(t=>t.hits[1]),[30,10,30,30,30,30]);
+ assert.ok(r.pair.every(t=>t.hits[2]===30));
+});

@@ -56,7 +56,7 @@ export function missingModelDawn(day: number, lat: number, lon: number) {
 
 // Northern seasonal model, calibrated against the 2027 study. All values
 // remain fractional UTC minutes until the final event conversion.
-function seasonalYear(year: number, lat: number, lon: number, forceSeasonal: boolean, policy?: "seasonal", dawnClock?: OffsetResolver, movingSun = false, autumn = false) {
+function seasonalYear(year: number, lat: number, lon: number, forceSeasonal: boolean, policy?: "seasonal", dawnClock?: OffsetResolver, movingSun = false, autumn: boolean | "retain-close" = false) {
   const start = Date.UTC(year, 0, 1) / dayMs;
   const days = Date.UTC(year + 1, 0, 1) / dayMs - start;
   const raw = Array.from({ length: days }, (_, i) => solar(start + i, lat, lon, 16));
@@ -198,8 +198,20 @@ function seasonalYear(year: number, lat: number, lon: number, forceSeasonal: boo
         raw[end].times[1] < raw[end].times[2] - 150 &&
         raw[edge + 22].times[0] < anchor + 20;
       const span = polar && sign > 0 && !extend ? Math.min(20, distance) : distance;
-      for (let n = 1; n <= span; n++)
-        rows[edge + sign * n][slot] = anchor + direction * 20 * (n / span);
+      for (let n = 1; n <= span; n++) {
+        const index = edge + sign * n;
+        const extended = anchor + direction * 20 * (n / span);
+        if (extend && autumn === "retain-close") {
+          // Compare rounded UTC minutes before local clock conversion. After
+          // day 20 the original transition has returned to astronomical dawn.
+          const original = n <= 20 ? anchor + n : raw[index].times[0];
+          if (Math.abs(Math.round(original) - Math.round(extended)) <= 1) {
+            rows[index][slot] = original;
+            continue;
+          }
+        }
+        rows[index][slot] = extended;
+      }
     }
   }
   return result;
@@ -217,7 +229,7 @@ export function experimentalMinutes(
   dawnClock?: OffsetResolver,
   movingSun = false,
   sampleDay = day,
-  autumn = false,
+  autumn: boolean | "retain-close" = false,
 ) {
   let times: number[];
   let polar = false;

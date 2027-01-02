@@ -139,3 +139,5 @@ With `calculateDiyanetEstimate`, choose `diyanetProfile: "world"`, `polar: "seas
 `diyanetDawnTransition: "moving-sun-first"` · If the moving Sun changes the reference ratio, the trial uses that rule alone for the year. Otherwise it tries the pre-midnight rule. Keep the date offset on a dawn before midnight. A physical −18° crossing may be absent. [2027](regional-controls.md#moving-sun-first)
 
 `diyanetDawnTransition: "autumn-dawn"` requires `diyanet-experimental`, `diyanetProfile: "world"` and `polar: "seasonal"`. It extends some northern autumn Fajr transitions on top of `moving-sun-first`. The default is unchanged. [2027 comparison](https://docs.azanair.com/research?lang=en#autumnStudy)
+
+Under the same conditions, the option `diyanetDawnTransition: "autumn-retain-close"` keeps `moving-sun-first` when rounded UTC dawn estimates differ by at most one minute. Otherwise it uses `autumn-dawn`. It retained 22 exact matches displaced by the earlier trial in 2027. Overall it matched 15 fewer dawns within one minute than `autumn-dawn`, with the same three-minute count. Defaults are unchanged.

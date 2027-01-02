@@ -1,0 +1,4866 @@
+{
+  "year": 2027,
+  "keys": [
+    "fajr",
+    "sunrise",
+    "dhuhr",
+    "asr",
+    "maghrib",
+    "isha"
+  ],
+  "rows": [
+    {
+      "id": "3PTX2",
+      "label": "base",
+      "latitude": 54.74306,
+      "longitude": 55.96779,
+      "km": 0,
+      "firstMissing": "2027-05-10",
+      "northThreshold": 54.7589922,
+      "changed": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scores": [
+        {
+          "key": "fajr",
+          "worse": 0,
+          "counts": [
+            122,
+            221,
+            221,
+            223
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 8
+        },
+        {
+          "key": "sunrise",
+          "worse": 0,
+          "counts": [
+            217,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "dhuhr",
+          "worse": 0,
+          "counts": [
+            216,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "asr",
+          "worse": 0,
+          "counts": [
+            185,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "maghrib",
+          "worse": 0,
+          "counts": [
+            226,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "isha",
+          "worse": 0,
+          "counts": [
+            153,
+            229,
+            229,
+            232
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -6,
+          "max": 1
+        }
+      ],
+      "digest": "64e79efcf149f56a11dc2f6b34ee84a4a9de21a9faedc75e9083ba8603d1e789"
+    },
+    {
+      "id": "3PTX2",
+      "label": "autumn",
+      "latitude": 54.74306,
+      "longitude": 55.96779,
+      "url": null,
+      "km": 0,
+      "firstMissing": "2027-05-10",
+      "northThreshold": 54.7589922,
+      "changed": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scores": [
+        {
+          "key": "fajr",
+          "worse": 0,
+          "counts": [
+            122,
+            221,
+            221,
+            223
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 8
+        },
+        {
+          "key": "sunrise",
+          "worse": 0,
+          "counts": [
+            217,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "dhuhr",
+          "worse": 0,
+          "counts": [
+            216,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "asr",
+          "worse": 0,
+          "counts": [
+            185,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "maghrib",
+          "worse": 0,
+          "counts": [
+            226,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "isha",
+          "worse": 0,
+          "counts": [
+            153,
+            229,
+            229,
+            232
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -6,
+          "max": 1
+        }
+      ],
+      "digest": "64e79efcf149f56a11dc2f6b34ee84a4a9de21a9faedc75e9083ba8603d1e789"
+    },
+    {
+      "id": "3PTX2",
+      "label": "CityHall",
+      "latitude": 54.7716032,
+      "longitude": 56.027098,
+      "url": "https://prav.io/refs/addresses/categories/adm/bashkortostan/ufa/administraciya-ufa-prospekt-oktyabrya-120",
+      "km": 4.955,
+      "firstMissing": "2027-05-09",
+      "northThreshold": 55.0300451,
+      "changed": [
+        208,
+        98,
+        92,
+        109,
+        77,
+        189
+      ],
+      "scores": [
+        {
+          "key": "fajr",
+          "worse": 0,
+          "counts": [
+            271,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 142,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "sunrise",
+          "worse": 5,
+          "counts": [
+            305,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            5,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "dhuhr",
+          "worse": 0,
+          "counts": [
+            308,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "asr",
+          "worse": 0,
+          "counts": [
+            294,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "maghrib",
+          "worse": 4,
+          "counts": [
+            295,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            4,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "isha",
+          "worse": 2,
+          "counts": [
+            231,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "gained": 133,
+          "min": -1,
+          "max": 1
+        }
+      ],
+      "digest": "44c4c00a28f226e33c7c8498e4c6a6e0d63d4a50b7dcd3bcfbbf092a775646f3"
+    },
+    {
+      "id": "3PTX2",
+      "label": "SPbU",
+      "latitude": 54.74305555555556,
+      "longitude": 55.967777777777776,
+      "url": "https://pureportal.spbu.ru/files/84922254/Sbornik_XV_Bolshogo_geograficheskogo_festivalya_compressed.pdf#page=370",
+      "km": 0.001,
+      "firstMissing": "2027-05-10",
+      "northThreshold": 54.7589922,
+      "changed": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scores": [
+        {
+          "key": "fajr",
+          "worse": 0,
+          "counts": [
+            122,
+            221,
+            221,
+            223
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 8
+        },
+        {
+          "key": "sunrise",
+          "worse": 0,
+          "counts": [
+            217,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "dhuhr",
+          "worse": 0,
+          "counts": [
+            216,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "asr",
+          "worse": 0,
+          "counts": [
+            185,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "maghrib",
+          "worse": 0,
+          "counts": [
+            226,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "isha",
+          "worse": 0,
+          "counts": [
+            153,
+            229,
+            229,
+            232
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -6,
+          "max": 1
+        }
+      ],
+      "digest": "64e79efcf149f56a11dc2f6b34ee84a4a9de21a9faedc75e9083ba8603d1e789"
+    },
+    {
+      "id": "3PTX2",
+      "label": "LE",
+      "latitude": 54.733333333333334,
+      "longitude": 55.96666666666667,
+      "url": "https://www.en.herbariumle.ru/?id=909&t=toponyms",
+      "km": 1.084,
+      "firstMissing": "2027-05-10",
+      "northThreshold": 54.7589922,
+      "changed": [
+        81,
+        12,
+        4,
+        13,
+        11,
+        76
+      ],
+      "scores": [
+        {
+          "key": "fajr",
+          "worse": 3,
+          "counts": [
+            119,
+            221,
+            222,
+            223
+          ],
+          "lost": [
+            3,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 7
+        },
+        {
+          "key": "sunrise",
+          "worse": 11,
+          "counts": [
+            207,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            11,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "dhuhr",
+          "worse": 4,
+          "counts": [
+            212,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            4,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "asr",
+          "worse": 10,
+          "counts": [
+            178,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            10,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "maghrib",
+          "worse": 11,
+          "counts": [
+            215,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            11,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "isha",
+          "worse": 1,
+          "counts": [
+            156,
+            229,
+            229,
+            238
+          ],
+          "lost": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "gained": 6,
+          "min": -6,
+          "max": 1
+        }
+      ],
+      "digest": "47f776171cf255138cadcad1af3b84ac47f48201be5156147329dd65b671c8db"
+    },
+    {
+      "id": "3PTX2",
+      "label": "Air",
+      "latitude": 54.75,
+      "longitude": 55.96666666666667,
+      "url": "https://mgmtmo.ru/edumat/monitoring/zagr_atm_2020.pdf#page=216",
+      "km": 0.775,
+      "firstMissing": "2027-05-10",
+      "northThreshold": 54.7589922,
+      "changed": [
+        92,
+        7,
+        4,
+        5,
+        11,
+        78
+      ],
+      "scores": [
+        {
+          "key": "fajr",
+          "worse": 91,
+          "counts": [
+            122,
+            221,
+            221,
+            222
+          ],
+          "lost": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 9
+        },
+        {
+          "key": "sunrise",
+          "worse": 3,
+          "counts": [
+            218,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            3,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "dhuhr",
+          "worse": 4,
+          "counts": [
+            212,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            4,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "asr",
+          "worse": 2,
+          "counts": [
+            186,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "maghrib",
+          "worse": 5,
+          "counts": [
+            227,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            5,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "isha",
+          "worse": 76,
+          "counts": [
+            151,
+            227,
+            229,
+            229
+          ],
+          "lost": [
+            4,
+            2,
+            0,
+            3
+          ],
+          "gained": 0,
+          "min": -7,
+          "max": 1
+        }
+      ],
+      "digest": "4ce95e0da43b27113648dca6054d60fc05cac398fa5bc80a1bafd54bd081c484"
+    },
+    {
+      "id": "3PTX2",
+      "label": "seasonal",
+      "latitude": 54.7716032,
+      "longitude": 56.027098,
+      "url": "https://prav.io/refs/addresses/categories/adm/bashkortostan/ufa/administraciya-ufa-prospekt-oktyabrya-120",
+      "km": 4.955,
+      "firstMissing": "2027-05-09",
+      "northThreshold": 55.0300451,
+      "changed": [
+        144,
+        0,
+        0,
+        0,
+        0,
+        138
+      ],
+      "scores": [
+        {
+          "key": "fajr",
+          "worse": 0,
+          "counts": [
+            207,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 142,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "sunrise",
+          "worse": 0,
+          "counts": [
+            217,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "dhuhr",
+          "worse": 0,
+          "counts": [
+            216,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "asr",
+          "worse": 0,
+          "counts": [
+            185,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "maghrib",
+          "worse": 0,
+          "counts": [
+            226,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "isha",
+          "worse": 0,
+          "counts": [
+            184,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 133,
+          "min": -1,
+          "max": 1
+        }
+      ],
+      "digest": "3bca963cdb07041489ec0ac9f98541642d4425b575f8534f2d83e5d72c91df11"
+    },
+    {
+      "id": "3PTX2",
+      "label": "widen",
+      "latitude": 54.7716032,
+      "longitude": 56.027098,
+      "url": "https://prav.io/refs/addresses/categories/adm/bashkortostan/ufa/administraciya-ufa-prospekt-oktyabrya-120",
+      "km": 4.955,
+      "firstMissing": "2027-05-09",
+      "northThreshold": 55.0300451,
+      "changed": [
+        208,
+        0,
+        0,
+        0,
+        0,
+        138
+      ],
+      "scores": [
+        {
+          "key": "fajr",
+          "worse": 0,
+          "counts": [
+            271,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 142,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "sunrise",
+          "worse": 0,
+          "counts": [
+            217,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "dhuhr",
+          "worse": 0,
+          "counts": [
+            216,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "asr",
+          "worse": 0,
+          "counts": [
+            185,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "maghrib",
+          "worse": 0,
+          "counts": [
+            226,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "isha",
+          "worse": 0,
+          "counts": [
+            184,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 133,
+          "min": -1,
+          "max": 1
+        }
+      ],
+      "digest": "622d315cb9032766fda260b08bdc54d17c091909a9f6a092c8f6e5cd47a49356"
+    },
+    {
+      "id": "3PTX2",
+      "label": "paired",
+      "latitude": 54.7716032,
+      "longitude": 56.027098,
+      "url": "https://prav.io/refs/addresses/categories/adm/bashkortostan/ufa/administraciya-ufa-prospekt-oktyabrya-120",
+      "km": 4.955,
+      "firstMissing": "2027-05-09",
+      "northThreshold": 55.0300451,
+      "changed": [
+        138,
+        0,
+        0,
+        0,
+        0,
+        138
+      ],
+      "scores": [
+        {
+          "key": "fajr",
+          "worse": 0,
+          "counts": [
+            203,
+            359,
+            359,
+            360
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 137,
+          "min": -1,
+          "max": 7
+        },
+        {
+          "key": "sunrise",
+          "worse": 0,
+          "counts": [
+            217,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "dhuhr",
+          "worse": 0,
+          "counts": [
+            216,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "asr",
+          "worse": 0,
+          "counts": [
+            185,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "maghrib",
+          "worse": 0,
+          "counts": [
+            226,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "isha",
+          "worse": 0,
+          "counts": [
+            184,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 133,
+          "min": -1,
+          "max": 1
+        }
+      ],
+      "digest": "b2027029bf05c2d7cdf11e92ebb7d6bdb78fb989dd77af2707729122a3054eaa"
+    },
+    {
+      "id": "3PTX2",
+      "label": "twilight",
+      "latitude": 54.7716032,
+      "longitude": 56.027098,
+      "url": "https://prav.io/refs/addresses/categories/adm/bashkortostan/ufa/administraciya-ufa-prospekt-oktyabrya-120",
+      "km": 4.955,
+      "firstMissing": "2027-05-09",
+      "northThreshold": 55.0300451,
+      "changed": [
+        208,
+        0,
+        0,
+        0,
+        0,
+        189
+      ],
+      "scores": [
+        {
+          "key": "fajr",
+          "worse": 0,
+          "counts": [
+            271,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 142,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "sunrise",
+          "worse": 0,
+          "counts": [
+            217,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "dhuhr",
+          "worse": 0,
+          "counts": [
+            216,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "asr",
+          "worse": 0,
+          "counts": [
+            185,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "maghrib",
+          "worse": 0,
+          "counts": [
+            226,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "isha",
+          "worse": 2,
+          "counts": [
+            231,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "gained": 133,
+          "min": -1,
+          "max": 1
+        }
+      ],
+      "digest": "72df2d7ba0e26bb750f46d0a574a3d53595f261f27f65552e8728c5231eeb567"
+    },
+    {
+      "id": "3PTX2",
+      "label": "retain",
+      "latitude": 54.7716032,
+      "longitude": 56.027098,
+      "url": "https://prav.io/refs/addresses/categories/adm/bashkortostan/ufa/administraciya-ufa-prospekt-oktyabrya-120",
+      "km": 4.955,
+      "firstMissing": "2027-05-09",
+      "northThreshold": 55.0300451,
+      "changed": [
+        144,
+        0,
+        0,
+        0,
+        0,
+        136
+      ],
+      "scores": [
+        {
+          "key": "fajr",
+          "worse": 0,
+          "counts": [
+            207,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 142,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "sunrise",
+          "worse": 0,
+          "counts": [
+            217,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "dhuhr",
+          "worse": 0,
+          "counts": [
+            216,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "asr",
+          "worse": 0,
+          "counts": [
+            185,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "maghrib",
+          "worse": 0,
+          "counts": [
+            226,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "isha",
+          "worse": 0,
+          "counts": [
+            182,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 133,
+          "min": -1,
+          "max": 1
+        }
+      ],
+      "digest": "3549989c0a2bfa8eeaf245d31f2b01d2f0d9289168f18c8e7c9468909fa95397"
+    },
+    {
+      "id": "3PTX2",
+      "label": "latitude",
+      "latitude": 54.7716032,
+      "longitude": 55.96779,
+      "km": 3.174,
+      "firstMissing": "2027-05-09",
+      "northThreshold": 55.0300451,
+      "changed": [
+        156,
+        37,
+        0,
+        23,
+        32,
+        158
+      ],
+      "scores": [
+        {
+          "key": "fajr",
+          "worse": 3,
+          "counts": [
+            242,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            3,
+            0,
+            0,
+            0
+          ],
+          "gained": 142,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "sunrise",
+          "worse": 14,
+          "counts": [
+            226,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            14,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "dhuhr",
+          "worse": 0,
+          "counts": [
+            216,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "asr",
+          "worse": 7,
+          "counts": [
+            194,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            7,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "maghrib",
+          "worse": 16,
+          "counts": [
+            226,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            16,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "isha",
+          "worse": 10,
+          "counts": [
+            160,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            10,
+            0,
+            0,
+            0
+          ],
+          "gained": 133,
+          "min": 0,
+          "max": 1
+        }
+      ],
+      "digest": "0f94a377ba43f6dfc3d058f3afaa15715928b7c7cea4651178b999dc84423eb1"
+    },
+    {
+      "id": "3PTX2",
+      "label": "longitude",
+      "latitude": 54.74306,
+      "longitude": 56.027098,
+      "km": 3.807,
+      "firstMissing": "2027-05-10",
+      "northThreshold": 54.7589922,
+      "changed": [
+        78,
+        92,
+        92,
+        94,
+        84,
+        86
+      ],
+      "scores": [
+        {
+          "key": "fajr",
+          "worse": 0,
+          "counts": [
+            179,
+            221,
+            221,
+            223
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 8
+        },
+        {
+          "key": "sunrise",
+          "worse": 24,
+          "counts": [
+            261,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            24,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "dhuhr",
+          "worse": 0,
+          "counts": [
+            308,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "asr",
+          "worse": 0,
+          "counts": [
+            279,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "maghrib",
+          "worse": 25,
+          "counts": [
+            260,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            25,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "isha",
+          "worse": 41,
+          "counts": [
+            192,
+            229,
+            229,
+            230
+          ],
+          "lost": [
+            6,
+            0,
+            0,
+            2
+          ],
+          "gained": 0,
+          "min": -7,
+          "max": 1
+        }
+      ],
+      "digest": "6a52a83a6236ec040fb8fb729695bf92e959faeef7dd54988197a8deb7e24115"
+    },
+    {
+      "id": "3PTX2",
+      "label": "seasonal-SPbU",
+      "latitude": 54.74305555555556,
+      "longitude": 55.967777777777776,
+      "url": "https://pureportal.spbu.ru/files/84922254/Sbornik_XV_Bolshogo_geograficheskogo_festivalya_compressed.pdf#page=370",
+      "km": 0.001,
+      "firstMissing": "2027-05-10",
+      "northThreshold": 54.7589922,
+      "changed": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scores": [
+        {
+          "key": "fajr",
+          "worse": 0,
+          "counts": [
+            122,
+            221,
+            221,
+            223
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 8
+        },
+        {
+          "key": "sunrise",
+          "worse": 0,
+          "counts": [
+            217,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "dhuhr",
+          "worse": 0,
+          "counts": [
+            216,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "asr",
+          "worse": 0,
+          "counts": [
+            185,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "maghrib",
+          "worse": 0,
+          "counts": [
+            226,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "isha",
+          "worse": 0,
+          "counts": [
+            153,
+            229,
+            229,
+            232
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -6,
+          "max": 1
+        }
+      ],
+      "digest": "64e79efcf149f56a11dc2f6b34ee84a4a9de21a9faedc75e9083ba8603d1e789"
+    },
+    {
+      "id": "3PTX2",
+      "label": "seasonal-LE",
+      "latitude": 54.733333333333334,
+      "longitude": 55.96666666666667,
+      "url": "https://www.en.herbariumle.ru/?id=909&t=toponyms",
+      "km": 1.084,
+      "firstMissing": "2027-05-10",
+      "northThreshold": 54.7589922,
+      "changed": [
+        78,
+        0,
+        0,
+        0,
+        0,
+        71
+      ],
+      "scores": [
+        {
+          "key": "fajr",
+          "worse": 0,
+          "counts": [
+            122,
+            221,
+            222,
+            223
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 7
+        },
+        {
+          "key": "sunrise",
+          "worse": 0,
+          "counts": [
+            217,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "dhuhr",
+          "worse": 0,
+          "counts": [
+            216,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "asr",
+          "worse": 0,
+          "counts": [
+            185,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "maghrib",
+          "worse": 0,
+          "counts": [
+            226,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "isha",
+          "worse": 0,
+          "counts": [
+            153,
+            229,
+            229,
+            238
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 6,
+          "min": -6,
+          "max": 1
+        }
+      ],
+      "digest": "fd57920fb9ddfee70445cb15fe5f8226a3aaecd53a7f292bd49dff1b94920062"
+    },
+    {
+      "id": "3PTX2",
+      "label": "seasonal-Air",
+      "latitude": 54.75,
+      "longitude": 55.96666666666667,
+      "url": "https://mgmtmo.ru/edumat/monitoring/zagr_atm_2020.pdf#page=216",
+      "km": 0.775,
+      "firstMissing": "2027-05-10",
+      "northThreshold": 54.7589922,
+      "changed": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scores": [
+        {
+          "key": "fajr",
+          "worse": 0,
+          "counts": [
+            122,
+            221,
+            221,
+            223
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 8
+        },
+        {
+          "key": "sunrise",
+          "worse": 0,
+          "counts": [
+            217,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "dhuhr",
+          "worse": 0,
+          "counts": [
+            216,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "asr",
+          "worse": 0,
+          "counts": [
+            185,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "maghrib",
+          "worse": 0,
+          "counts": [
+            226,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "isha",
+          "worse": 0,
+          "counts": [
+            153,
+            229,
+            229,
+            232
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -6,
+          "max": 1
+        }
+      ],
+      "digest": "64e79efcf149f56a11dc2f6b34ee84a4a9de21a9faedc75e9083ba8603d1e789"
+    },
+    {
+      "id": "W4RQX",
+      "label": "base",
+      "latitude": 55.56341,
+      "longitude": 38.24152,
+      "km": 0,
+      "firstMissing": "2027-05-07",
+      "northThreshold": 55.5862267,
+      "changed": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scores": [
+        {
+          "key": "fajr",
+          "worse": 0,
+          "counts": [
+            149,
+            217,
+            220,
+            313
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 4
+        },
+        {
+          "key": "sunrise",
+          "worse": 0,
+          "counts": [
+            204,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "dhuhr",
+          "worse": 0,
+          "counts": [
+            205,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "asr",
+          "worse": 0,
+          "counts": [
+            257,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "maghrib",
+          "worse": 0,
+          "counts": [
+            170,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "isha",
+          "worse": 0,
+          "counts": [
+            97,
+            234,
+            347,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -3,
+          "max": 1
+        }
+      ],
+      "digest": "9d535900f59404de5a8357a9b906e96510289faeda79c5713cdfe95853564fa5"
+    },
+    {
+      "id": "W4RQX",
+      "label": "autumn",
+      "latitude": 55.56341,
+      "longitude": 38.24152,
+      "url": null,
+      "km": 0,
+      "firstMissing": "2027-05-07",
+      "northThreshold": 55.5862267,
+      "changed": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scores": [
+        {
+          "key": "fajr",
+          "worse": 0,
+          "counts": [
+            149,
+            217,
+            220,
+            313
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 4
+        },
+        {
+          "key": "sunrise",
+          "worse": 0,
+          "counts": [
+            204,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "dhuhr",
+          "worse": 0,
+          "counts": [
+            205,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "asr",
+          "worse": 0,
+          "counts": [
+            257,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "maghrib",
+          "worse": 0,
+          "counts": [
+            170,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "isha",
+          "worse": 0,
+          "counts": [
+            97,
+            234,
+            347,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -3,
+          "max": 1
+        }
+      ],
+      "digest": "9d535900f59404de5a8357a9b906e96510289faeda79c5713cdfe95853564fa5"
+    },
+    {
+      "id": "W4RQX",
+      "label": "MosRegData",
+      "latitude": 55.5495977,
+      "longitude": 38.2729613,
+      "url": "https://mosregdata.ru/card/settlement/one/28",
+      "km": 2.504,
+      "firstMissing": "2027-05-07",
+      "northThreshold": 55.5862267,
+      "changed": [
+        139,
+        46,
+        50,
+        36,
+        69,
+        120
+      ],
+      "scores": [
+        {
+          "key": "fajr",
+          "worse": 0,
+          "counts": [
+            167,
+            218,
+            288,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 52,
+          "min": -1,
+          "max": 3
+        },
+        {
+          "key": "sunrise",
+          "worse": 2,
+          "counts": [
+            246,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "dhuhr",
+          "worse": 0,
+          "counts": [
+            255,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "asr",
+          "worse": 3,
+          "counts": [
+            287,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            3,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "maghrib",
+          "worse": 2,
+          "counts": [
+            235,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "isha",
+          "worse": 0,
+          "counts": [
+            140,
+            293,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -2,
+          "max": 1
+        }
+      ],
+      "digest": "741896361626e475d3959eca94ac506660277414278b2e6b8b61cf63f011205c"
+    },
+    {
+      "id": "W4RQX",
+      "label": "MojGorod",
+      "latitude": 55.56666666666667,
+      "longitude": 38.233333333333334,
+      "url": "https://mojgorod.ru/moskovsk_obl/ramenskoje/index.html",
+      "km": 0.629,
+      "firstMissing": "2027-05-07",
+      "northThreshold": 55.5862267,
+      "changed": [
+        37,
+        10,
+        18,
+        11,
+        13,
+        24
+      ],
+      "scores": [
+        {
+          "key": "fajr",
+          "worse": 37,
+          "counts": [
+            135,
+            217,
+            220,
+            290
+          ],
+          "lost": [
+            14,
+            0,
+            0,
+            23
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 4
+        },
+        {
+          "key": "sunrise",
+          "worse": 9,
+          "counts": [
+            196,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            9,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "dhuhr",
+          "worse": 18,
+          "counts": [
+            187,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            18,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "asr",
+          "worse": 11,
+          "counts": [
+            246,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            11,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "maghrib",
+          "worse": 13,
+          "counts": [
+            164,
+            358,
+            365,
+            365
+          ],
+          "lost": [
+            6,
+            7,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 2
+        },
+        {
+          "key": "isha",
+          "worse": 24,
+          "counts": [
+            90,
+            229,
+            335,
+            365
+          ],
+          "lost": [
+            7,
+            5,
+            12,
+            0
+          ],
+          "gained": 0,
+          "min": -3,
+          "max": 1
+        }
+      ],
+      "digest": "52db45e17c51b5229f18be0340af49e9c0b615135c7fc236db569130b264256e"
+    },
+    {
+      "id": "W4RQX",
+      "label": "FotoPlaneta",
+      "latitude": 55.57027777777778,
+      "longitude": 38.23277777777778,
+      "url": "https://foto-planeta.com/np/7030/ramenskoe.html",
+      "km": 0.941,
+      "firstMissing": "2027-05-07",
+      "northThreshold": 55.5862267,
+      "changed": [
+        78,
+        11,
+        18,
+        10,
+        17,
+        54
+      ],
+      "scores": [
+        {
+          "key": "fajr",
+          "worse": 78,
+          "counts": [
+            137,
+            217,
+            218,
+            256
+          ],
+          "lost": [
+            12,
+            0,
+            2,
+            57
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 5
+        },
+        {
+          "key": "sunrise",
+          "worse": 11,
+          "counts": [
+            194,
+            364,
+            365,
+            365
+          ],
+          "lost": [
+            10,
+            1,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 2
+        },
+        {
+          "key": "dhuhr",
+          "worse": 18,
+          "counts": [
+            187,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            18,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "asr",
+          "worse": 10,
+          "counts": [
+            247,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            10,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "maghrib",
+          "worse": 17,
+          "counts": [
+            162,
+            356,
+            365,
+            365
+          ],
+          "lost": [
+            8,
+            9,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 2
+        },
+        {
+          "key": "isha",
+          "worse": 54,
+          "counts": [
+            89,
+            224,
+            311,
+            365
+          ],
+          "lost": [
+            8,
+            10,
+            36,
+            0
+          ],
+          "gained": 0,
+          "min": -3,
+          "max": 2
+        }
+      ],
+      "digest": "bf30b31a8e059de00307fb8efbcedf6a77af5cc2c984675d37b1d67e34708917"
+    },
+    {
+      "id": "W4RQX",
+      "label": "Time",
+      "latitude": 55.56688888888889,
+      "longitude": 38.23030555555556,
+      "url": "https://time-in.ru/coordinates/ramenskoye",
+      "km": 0.804,
+      "firstMissing": "2027-05-07",
+      "northThreshold": 55.5862267,
+      "changed": [
+        51,
+        14,
+        21,
+        12,
+        15,
+        24
+      ],
+      "scores": [
+        {
+          "key": "fajr",
+          "worse": 50,
+          "counts": [
+            135,
+            217,
+            218,
+            282
+          ],
+          "lost": [
+            15,
+            0,
+            2,
+            31
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 5
+        },
+        {
+          "key": "sunrise",
+          "worse": 12,
+          "counts": [
+            194,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            12,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "dhuhr",
+          "worse": 21,
+          "counts": [
+            184,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            21,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "asr",
+          "worse": 12,
+          "counts": [
+            245,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            12,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "maghrib",
+          "worse": 15,
+          "counts": [
+            162,
+            358,
+            365,
+            365
+          ],
+          "lost": [
+            8,
+            7,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 2
+        },
+        {
+          "key": "isha",
+          "worse": 24,
+          "counts": [
+            90,
+            229,
+            335,
+            365
+          ],
+          "lost": [
+            7,
+            5,
+            12,
+            0
+          ],
+          "gained": 0,
+          "min": -3,
+          "max": 1
+        }
+      ],
+      "digest": "5a5409ba5e0ed387929996027352321c2e2013b93c0c9414b651bfc335ebf461"
+    },
+    {
+      "id": "W4RQX",
+      "label": "seasonal",
+      "latitude": 55.5495977,
+      "longitude": 38.2729613,
+      "url": "https://mosregdata.ru/card/settlement/one/28",
+      "km": 2.504,
+      "firstMissing": "2027-05-07",
+      "northThreshold": 55.5862267,
+      "changed": [
+        121,
+        0,
+        0,
+        0,
+        0,
+        78
+      ],
+      "scores": [
+        {
+          "key": "fajr",
+          "worse": 0,
+          "counts": [
+            149,
+            218,
+            288,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 52,
+          "min": -1,
+          "max": 3
+        },
+        {
+          "key": "sunrise",
+          "worse": 0,
+          "counts": [
+            204,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "dhuhr",
+          "worse": 0,
+          "counts": [
+            205,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "asr",
+          "worse": 0,
+          "counts": [
+            257,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "maghrib",
+          "worse": 0,
+          "counts": [
+            170,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "isha",
+          "worse": 0,
+          "counts": [
+            98,
+            293,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -2,
+          "max": 1
+        }
+      ],
+      "digest": "d2e575f68801b832c836b3c16a4cd89ce6b01b596705d04c496f4a74747981b9"
+    },
+    {
+      "id": "W4RQX",
+      "label": "widen",
+      "latitude": 55.5495977,
+      "longitude": 38.2729613,
+      "url": "https://mosregdata.ru/card/settlement/one/28",
+      "km": 2.504,
+      "firstMissing": "2027-05-07",
+      "northThreshold": 55.5862267,
+      "changed": [
+        139,
+        0,
+        0,
+        0,
+        0,
+        78
+      ],
+      "scores": [
+        {
+          "key": "fajr",
+          "worse": 0,
+          "counts": [
+            167,
+            218,
+            288,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 52,
+          "min": -1,
+          "max": 3
+        },
+        {
+          "key": "sunrise",
+          "worse": 0,
+          "counts": [
+            204,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "dhuhr",
+          "worse": 0,
+          "counts": [
+            205,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "asr",
+          "worse": 0,
+          "counts": [
+            257,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "maghrib",
+          "worse": 0,
+          "counts": [
+            170,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "isha",
+          "worse": 0,
+          "counts": [
+            98,
+            293,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -2,
+          "max": 1
+        }
+      ],
+      "digest": "45db819baf1c283fea1245ac84c5489c3709f09cb66b74d040b7c96d2f1635c6"
+    },
+    {
+      "id": "W4RQX",
+      "label": "paired",
+      "latitude": 55.5495977,
+      "longitude": 38.2729613,
+      "url": "https://mosregdata.ru/card/settlement/one/28",
+      "km": 2.504,
+      "firstMissing": "2027-05-07",
+      "northThreshold": 55.5862267,
+      "changed": [
+        61,
+        0,
+        0,
+        0,
+        0,
+        61
+      ],
+      "scores": [
+        {
+          "key": "fajr",
+          "worse": 0,
+          "counts": [
+            149,
+            217,
+            254,
+            340
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 27,
+          "min": -1,
+          "max": 4
+        },
+        {
+          "key": "sunrise",
+          "worse": 0,
+          "counts": [
+            204,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "dhuhr",
+          "worse": 0,
+          "counts": [
+            205,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "asr",
+          "worse": 0,
+          "counts": [
+            257,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "maghrib",
+          "worse": 0,
+          "counts": [
+            170,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "isha",
+          "worse": 0,
+          "counts": [
+            97,
+            278,
+            364,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -3,
+          "max": 1
+        }
+      ],
+      "digest": "684bff363e372209652be5ad264ccd79cb63e672d53eaca3516876d1564e8c0b"
+    },
+    {
+      "id": "W4RQX",
+      "label": "twilight",
+      "latitude": 55.5495977,
+      "longitude": 38.2729613,
+      "url": "https://mosregdata.ru/card/settlement/one/28",
+      "km": 2.504,
+      "firstMissing": "2027-05-07",
+      "northThreshold": 55.5862267,
+      "changed": [
+        139,
+        0,
+        0,
+        0,
+        0,
+        120
+      ],
+      "scores": [
+        {
+          "key": "fajr",
+          "worse": 0,
+          "counts": [
+            167,
+            218,
+            288,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 52,
+          "min": -1,
+          "max": 3
+        },
+        {
+          "key": "sunrise",
+          "worse": 0,
+          "counts": [
+            204,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "dhuhr",
+          "worse": 0,
+          "counts": [
+            205,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "asr",
+          "worse": 0,
+          "counts": [
+            257,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "maghrib",
+          "worse": 0,
+          "counts": [
+            170,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "isha",
+          "worse": 0,
+          "counts": [
+            140,
+            293,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -2,
+          "max": 1
+        }
+      ],
+      "digest": "fe6a5349b407a6aea9f6d2fd95b4cafa98d639fd84c1e72c94cd146c717a8f5e"
+    },
+    {
+      "id": "W4RQX",
+      "label": "retain",
+      "latitude": 55.5495977,
+      "longitude": 38.2729613,
+      "url": "https://mosregdata.ru/card/settlement/one/28",
+      "km": 2.504,
+      "firstMissing": "2027-05-07",
+      "northThreshold": 55.5862267,
+      "changed": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scores": [
+        {
+          "key": "fajr",
+          "worse": 0,
+          "counts": [
+            149,
+            217,
+            220,
+            313
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 4
+        },
+        {
+          "key": "sunrise",
+          "worse": 0,
+          "counts": [
+            204,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "dhuhr",
+          "worse": 0,
+          "counts": [
+            205,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "asr",
+          "worse": 0,
+          "counts": [
+            257,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "maghrib",
+          "worse": 0,
+          "counts": [
+            170,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "isha",
+          "worse": 0,
+          "counts": [
+            97,
+            234,
+            347,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -3,
+          "max": 1
+        }
+      ],
+      "digest": "9d535900f59404de5a8357a9b906e96510289faeda79c5713cdfe95853564fa5"
+    },
+    {
+      "id": "W4RQX",
+      "label": "latitude",
+      "latitude": 55.5495977,
+      "longitude": 38.24152,
+      "km": 1.536,
+      "firstMissing": "2027-05-07",
+      "northThreshold": 55.5862267,
+      "changed": [
+        113,
+        21,
+        0,
+        10,
+        18,
+        106
+      ],
+      "scores": [
+        {
+          "key": "fajr",
+          "worse": 7,
+          "counts": [
+            147,
+            218,
+            268,
+            365
+          ],
+          "lost": [
+            7,
+            0,
+            0,
+            0
+          ],
+          "gained": 52,
+          "min": 0,
+          "max": 3
+        },
+        {
+          "key": "sunrise",
+          "worse": 1,
+          "counts": [
+            223,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "dhuhr",
+          "worse": 0,
+          "counts": [
+            205,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "asr",
+          "worse": 7,
+          "counts": [
+            253,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            7,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "maghrib",
+          "worse": 7,
+          "counts": [
+            174,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            7,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "isha",
+          "worse": 2,
+          "counts": [
+            101,
+            314,
+            365,
+            365
+          ],
+          "lost": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -2,
+          "max": 1
+        }
+      ],
+      "digest": "1fe446362e623d93e0fe97022d8b86aa255a116c422daf1996804d40a2d987d8"
+    },
+    {
+      "id": "W4RQX",
+      "label": "longitude",
+      "latitude": 55.56341,
+      "longitude": 38.2729613,
+      "km": 1.977,
+      "firstMissing": "2027-05-07",
+      "northThreshold": 55.5862267,
+      "changed": [
+        44,
+        47,
+        50,
+        43,
+        65,
+        54
+      ],
+      "scores": [
+        {
+          "key": "fajr",
+          "worse": 2,
+          "counts": [
+            165,
+            217,
+            228,
+            329
+          ],
+          "lost": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "gained": 16,
+          "min": -1,
+          "max": 4
+        },
+        {
+          "key": "sunrise",
+          "worse": 9,
+          "counts": [
+            233,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            9,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "dhuhr",
+          "worse": 0,
+          "counts": [
+            255,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "asr",
+          "worse": 9,
+          "counts": [
+            282,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            9,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "maghrib",
+          "worse": 8,
+          "counts": [
+            219,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            8,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "isha",
+          "worse": 15,
+          "counts": [
+            136,
+            229,
+            337,
+            365
+          ],
+          "lost": [
+            0,
+            5,
+            10,
+            0
+          ],
+          "gained": 0,
+          "min": -3,
+          "max": 1
+        }
+      ],
+      "digest": "fb7ad9a1c2c8ec832c506cf3b1bdbee30849aed68e49077f196c49ac1332391b"
+    },
+    {
+      "id": "W4RQX",
+      "label": "seasonal-MojGorod",
+      "latitude": 55.56666666666667,
+      "longitude": 38.233333333333334,
+      "url": "https://mojgorod.ru/moskovsk_obl/ramenskoje/index.html",
+      "km": 0.629,
+      "firstMissing": "2027-05-07",
+      "northThreshold": 55.5862267,
+      "changed": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scores": [
+        {
+          "key": "fajr",
+          "worse": 0,
+          "counts": [
+            149,
+            217,
+            220,
+            313
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 4
+        },
+        {
+          "key": "sunrise",
+          "worse": 0,
+          "counts": [
+            204,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "dhuhr",
+          "worse": 0,
+          "counts": [
+            205,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "asr",
+          "worse": 0,
+          "counts": [
+            257,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "maghrib",
+          "worse": 0,
+          "counts": [
+            170,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "isha",
+          "worse": 0,
+          "counts": [
+            97,
+            234,
+            347,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -3,
+          "max": 1
+        }
+      ],
+      "digest": "9d535900f59404de5a8357a9b906e96510289faeda79c5713cdfe95853564fa5"
+    },
+    {
+      "id": "W4RQX",
+      "label": "seasonal-FotoPlaneta",
+      "latitude": 55.57027777777778,
+      "longitude": 38.23277777777778,
+      "url": "https://foto-planeta.com/np/7030/ramenskoe.html",
+      "km": 0.941,
+      "firstMissing": "2027-05-07",
+      "northThreshold": 55.5862267,
+      "changed": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scores": [
+        {
+          "key": "fajr",
+          "worse": 0,
+          "counts": [
+            149,
+            217,
+            220,
+            313
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 4
+        },
+        {
+          "key": "sunrise",
+          "worse": 0,
+          "counts": [
+            204,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "dhuhr",
+          "worse": 0,
+          "counts": [
+            205,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "asr",
+          "worse": 0,
+          "counts": [
+            257,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "maghrib",
+          "worse": 0,
+          "counts": [
+            170,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "isha",
+          "worse": 0,
+          "counts": [
+            97,
+            234,
+            347,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -3,
+          "max": 1
+        }
+      ],
+      "digest": "9d535900f59404de5a8357a9b906e96510289faeda79c5713cdfe95853564fa5"
+    },
+    {
+      "id": "W4RQX",
+      "label": "seasonal-Time",
+      "latitude": 55.56688888888889,
+      "longitude": 38.23030555555556,
+      "url": "https://time-in.ru/coordinates/ramenskoye",
+      "km": 0.804,
+      "firstMissing": "2027-05-07",
+      "northThreshold": 55.5862267,
+      "changed": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scores": [
+        {
+          "key": "fajr",
+          "worse": 0,
+          "counts": [
+            149,
+            217,
+            220,
+            313
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 4
+        },
+        {
+          "key": "sunrise",
+          "worse": 0,
+          "counts": [
+            204,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "dhuhr",
+          "worse": 0,
+          "counts": [
+            205,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "asr",
+          "worse": 0,
+          "counts": [
+            257,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "maghrib",
+          "worse": 0,
+          "counts": [
+            170,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "isha",
+          "worse": 0,
+          "counts": [
+            97,
+            234,
+            347,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -3,
+          "max": 1
+        }
+      ],
+      "digest": "9d535900f59404de5a8357a9b906e96510289faeda79c5713cdfe95853564fa5"
+    },
+    {
+      "id": "VG6LA",
+      "label": "base",
+      "latitude": 66.08333,
+      "longitude": 76.63333,
+      "km": 0,
+      "firstMissing": "2027-04-06",
+      "northThreshold": 66.0942922,
+      "changed": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scores": [
+        {
+          "key": "fajr",
+          "worse": 0,
+          "counts": [
+            202,
+            349,
+            355,
+            360
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -16,
+          "max": 4
+        },
+        {
+          "key": "sunrise",
+          "worse": 0,
+          "counts": [
+            160,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 0
+        },
+        {
+          "key": "dhuhr",
+          "worse": 0,
+          "counts": [
+            178,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 0
+        },
+        {
+          "key": "asr",
+          "worse": 0,
+          "counts": [
+            177,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 0
+        },
+        {
+          "key": "maghrib",
+          "worse": 0,
+          "counts": [
+            161,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 0
+        },
+        {
+          "key": "isha",
+          "worse": 0,
+          "counts": [
+            130,
+            358,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -2,
+          "max": 0
+        }
+      ],
+      "digest": "9387d5cb52f4b75aaf6dbc759d2140f61c07b4810dcb9f9e30ee235971cebb5a"
+    },
+    {
+      "id": "VG6LA",
+      "label": "autumn",
+      "latitude": 66.08333,
+      "longitude": 76.63333,
+      "url": null,
+      "km": 0,
+      "firstMissing": "2027-04-06",
+      "northThreshold": 66.0942922,
+      "changed": [
+        19,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scores": [
+        {
+          "key": "fajr",
+          "worse": 0,
+          "counts": [
+            209,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 5,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "sunrise",
+          "worse": 0,
+          "counts": [
+            160,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 0
+        },
+        {
+          "key": "dhuhr",
+          "worse": 0,
+          "counts": [
+            178,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 0
+        },
+        {
+          "key": "asr",
+          "worse": 0,
+          "counts": [
+            177,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 0
+        },
+        {
+          "key": "maghrib",
+          "worse": 0,
+          "counts": [
+            161,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 0
+        },
+        {
+          "key": "isha",
+          "worse": 0,
+          "counts": [
+            130,
+            358,
+            365,
+            365
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -2,
+          "max": 0
+        }
+      ],
+      "digest": "43f1a5855bf7bb77c9e16ebbef1f22813a246d46e17de73956a333400ef4739f"
+    },
+    {
+      "id": "VG6LA",
+      "label": "MojGorod",
+      "latitude": 66.08333333333333,
+      "longitude": 76.68333333333334,
+      "url": "https://www.mojgorod.ru/janao/novyurengoj/index.html",
+      "km": 2.254,
+      "firstMissing": "2027-04-06",
+      "northThreshold": 66.0942922,
+      "changed": [
+        88,
+        66,
+        77,
+        72,
+        65,
+        60
+      ],
+      "scores": [
+        {
+          "key": "fajr",
+          "worse": 87,
+          "counts": [
+            117,
+            349,
+            355,
+            360
+          ],
+          "lost": [
+            86,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -16,
+          "max": 4
+        },
+        {
+          "key": "sunrise",
+          "worse": 66,
+          "counts": [
+            94,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            66,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 0
+        },
+        {
+          "key": "dhuhr",
+          "worse": 77,
+          "counts": [
+            101,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            77,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 0
+        },
+        {
+          "key": "asr",
+          "worse": 72,
+          "counts": [
+            105,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            72,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 0
+        },
+        {
+          "key": "maghrib",
+          "worse": 65,
+          "counts": [
+            96,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            65,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 0
+        },
+        {
+          "key": "isha",
+          "worse": 60,
+          "counts": [
+            76,
+            352,
+            365,
+            365
+          ],
+          "lost": [
+            54,
+            6,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -2,
+          "max": 0
+        }
+      ],
+      "digest": "aa931d520c97257cb6cbf9add76b2512419ebadbc2e7a462cc7ab5153f0e02ff"
+    },
+    {
+      "id": "VG6LA",
+      "label": "XRAS",
+      "latitude": 66.0739,
+      "longitude": 76.5,
+      "url": "https://xras.ru/weather/station/novyj_urengoj",
+      "km": 6.102,
+      "firstMissing": "2027-04-06",
+      "northThreshold": 66.0942922,
+      "changed": [
+        140,
+        215,
+        194,
+        215,
+        211,
+        293
+      ],
+      "scores": [
+        {
+          "key": "fajr",
+          "worse": 31,
+          "counts": [
+            266,
+            355,
+            360,
+            361
+          ],
+          "lost": [
+            31,
+            0,
+            0,
+            0
+          ],
+          "gained": 1,
+          "min": -15,
+          "max": 3
+        },
+        {
+          "key": "sunrise",
+          "worse": 18,
+          "counts": [
+            339,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            18,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "dhuhr",
+          "worse": 7,
+          "counts": [
+            358,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            7,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "asr",
+          "worse": 27,
+          "counts": [
+            338,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            27,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "maghrib",
+          "worse": 10,
+          "counts": [
+            352,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            10,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "key": "isha",
+          "worse": 59,
+          "counts": [
+            277,
+            365,
+            365,
+            365
+          ],
+          "lost": [
+            59,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "min": -1,
+          "max": 1
+        }
+      ],
+      "digest": "8efc7e5b8cd4771eb5110835d2d73ff0d1f4b41659606b7b414cce4e5624aba2"
+    }
+  ]
+}

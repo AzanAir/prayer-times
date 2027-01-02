@@ -1,0 +1,124 @@
+{
+  "rows": [
+    {
+      "year": 2018,
+      "days": 365,
+      "checks": 11315,
+      "changed": {
+        "PLL9H": 365
+      },
+      "minNight": 542
+    },
+    {
+      "year": 2019,
+      "days": 365,
+      "checks": 11315,
+      "changed": {
+        "PLL9H": 365
+      },
+      "minNight": 542
+    },
+    {
+      "year": 2020,
+      "days": 366,
+      "checks": 11346,
+      "changed": {
+        "PLL9H": 366
+      },
+      "minNight": 542
+    },
+    {
+      "year": 2021,
+      "days": 365,
+      "checks": 11315,
+      "changed": {
+        "PLL9H": 365
+      },
+      "minNight": 542
+    },
+    {
+      "year": 2022,
+      "days": 365,
+      "checks": 11315,
+      "changed": {
+        "PLL9H": 365
+      },
+      "minNight": 542
+    },
+    {
+      "year": 2023,
+      "days": 365,
+      "checks": 11315,
+      "changed": {
+        "PLL9H": 365
+      },
+      "minNight": 542
+    },
+    {
+      "year": 2024,
+      "days": 366,
+      "checks": 11346,
+      "changed": {
+        "PLL9H": 366
+      },
+      "minNight": 542
+    },
+    {
+      "year": 2025,
+      "days": 365,
+      "checks": 11315,
+      "changed": {
+        "PLL9H": 365
+      },
+      "minNight": 542
+    },
+    {
+      "year": 2026,
+      "days": 365,
+      "checks": 11315,
+      "changed": {
+        "PLL9H": 365
+      },
+      "minNight": 542
+    },
+    {
+      "year": 2027,
+      "days": 365,
+      "checks": 11315,
+      "changed": {
+        "PLL9H": 365
+      },
+      "minNight": 542
+    }
+  ],
+  "all": [
+    {
+      "date": "2018-01-01",
+      "checks": 8490,
+      "changed": [
+        "PLL9H"
+      ]
+    },
+    {
+      "date": "2019-06-21",
+      "checks": 8490,
+      "changed": [
+        "PLL9H"
+      ]
+    },
+    {
+      "date": "2020-02-29",
+      "checks": 8490,
+      "changed": [
+        "PLL9H"
+      ]
+    },
+    {
+      "date": "2021-04-18",
+      "checks": 8490,
+      "changed": [
+        "PLL9H"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,758 @@
+{
+  "pin": "9096ea5356f5abee410d2dd16babf948473a86de556818842a4e4fa2b7761881",
+  "digest": "ef3c0ad9ae5aca10521e4a925c622ad1586b13bcec03bb2f25f62cf84e9854a3",
+  "dates": [
+    {
+      "date": "2025-01-01",
+      "line": 670,
+      "added": [
+        "fajr",
+        "dhuhr",
+        "asr",
+        "maghrib",
+        "isha"
+      ]
+    },
+    {
+      "date": "2025-01-02",
+      "line": 832,
+      "added": [
+        "fajr",
+        "dhuhr",
+        "asr",
+        "maghrib",
+        "isha"
+      ]
+    },
+    {
+      "date": "2025-01-03",
+      "line": 934,
+      "added": [
+        "fajr",
+        "dhuhr",
+        "asr",
+        "maghrib",
+        "isha"
+      ]
+    },
+    {
+      "date": "2025-01-04",
+      "line": 1100,
+      "added": [
+        "fajr",
+        "dhuhr",
+        "asr",
+        "maghrib",
+        "isha"
+      ]
+    },
+    {
+      "date": "2025-01-05",
+      "line": 1206,
+      "added": [
+        "fajr",
+        "dhuhr",
+        "asr",
+        "maghrib",
+        "isha"
+      ]
+    },
+    {
+      "date": "2025-01-06",
+      "line": 1375,
+      "added": [
+        "fajr",
+        "dhuhr",
+        "asr",
+        "maghrib",
+        "isha"
+      ]
+    },
+    {
+      "date": "2025-01-07",
+      "line": 1542,
+      "added": [
+        "fajr",
+        "dhuhr",
+        "asr",
+        "maghrib",
+        "isha"
+      ]
+    },
+    {
+      "date": "2025-01-08",
+      "line": 1651,
+      "added": [
+        "fajr",
+        "dhuhr",
+        "asr",
+        "maghrib",
+        "isha"
+      ]
+    },
+    {
+      "date": "2025-01-09",
+      "line": 1819,
+      "added": [
+        "fajr",
+        "dhuhr",
+        "asr",
+        "maghrib",
+        "isha"
+      ]
+    },
+    {
+      "date": "2025-01-10",
+      "line": 1989,
+      "added": [
+        "fajr",
+        "dhuhr",
+        "asr",
+        "maghrib",
+        "isha"
+      ]
+    },
+    {
+      "date": "2025-01-11",
+      "line": 2092,
+      "added": [
+        "fajr",
+        "dhuhr",
+        "asr",
+        "maghrib",
+        "isha"
+      ]
+    },
+    {
+      "date": "2025-01-12",
+      "line": 2184,
+      "added": [
+        "fajr",
+        "dhuhr",
+        "asr",
+        "maghrib",
+        "isha"
+      ]
+    },
+    {
+      "date": "2025-01-14",
+      "line": 2388,
+      "added": [
+        "fajr",
+        "dhuhr",
+        "asr",
+        "maghrib",
+        "isha"
+      ]
+    },
+    {
+      "date": "2025-01-15",
+      "line": 2502,
+      "added": [
+        "fajr",
+        "dhuhr",
+        "asr",
+        "maghrib",
+        "isha"
+      ]
+    },
+    {
+      "date": "2025-01-16",
+      "line": 2665,
+      "added": [
+        "fajr",
+        "dhuhr",
+        "asr",
+        "maghrib",
+        "isha"
+      ]
+    },
+    {
+      "date": "2025-01-17",
+      "line": 2770,
+      "added": [
+        "fajr",
+        "dhuhr",
+        "asr",
+        "maghrib",
+        "isha"
+      ]
+    },
+    {
+      "date": "2025-01-19",
+      "line": 3054,
+      "added": [
+        "fajr",
+        "dhuhr",
+        "asr",
+        "maghrib",
+        "isha"
+      ]
+    },
+    {
+      "date": "2025-01-20",
+      "line": 3151,
+      "added": [
+        "fajr",
+        "dhuhr",
+        "asr",
+        "maghrib",
+        "isha"
+      ]
+    },
+    {
+      "date": "2025-01-21",
+      "line": 3253,
+      "added": [
+        "fajr",
+        "dhuhr",
+        "asr",
+        "maghrib",
+        "isha"
+      ]
+    },
+    {
+      "date": "2025-01-23",
+      "line": 3462,
+      "added": [
+        "fajr",
+        "dhuhr",
+        "asr",
+        "maghrib",
+        "isha"
+      ]
+    },
+    {
+      "date": "2025-01-24",
+      "line": 3568,
+      "added": [
+        "fajr",
+        "dhuhr",
+        "asr",
+        "maghrib",
+        "isha"
+      ]
+    },
+    {
+      "date": "2025-01-25",
+      "line": 3674,
+      "added": [
+        "fajr",
+        "dhuhr",
+        "asr",
+        "maghrib",
+        "isha"
+      ]
+    },
+    {
+      "date": "2025-01-26",
+      "line": 3841,
+      "added": [
+        "fajr",
+        "dhuhr",
+        "asr",
+        "maghrib",
+        "isha"
+      ]
+    },
+    {
+      "date": "2025-01-27",
+      "line": 4011,
+      "added": [
+        "fajr",
+        "dhuhr",
+        "asr",
+        "maghrib",
+        "isha"
+      ]
+    },
+    {
+      "date": "2025-01-28",
+      "line": 4178,
+      "added": [
+        "fajr",
+        "dhuhr",
+        "asr",
+        "maghrib",
+        "isha"
+      ]
+    },
+    {
+      "date": "2025-01-29",
+      "line": 4340,
+      "added": [
+        "fajr",
+        "dhuhr",
+        "asr",
+        "maghrib",
+        "isha"
+      ]
+    },
+    {
+      "date": "2025-01-30",
+      "line": 4370,
+      "added": [
+        "fajr",
+        "dhuhr",
+        "asr",
+        "maghrib",
+        "isha"
+      ]
+    },
+    {
+      "date": "2025-01-31",
+      "line": 4467,
+      "added": [
+        "fajr",
+        "dhuhr",
+        "asr",
+        "maghrib",
+        "isha"
+      ]
+    },
+    {
+      "date": "2025-02-02",
+      "line": 4748,
+      "added": [
+        "fajr",
+        "sunrise",
+        "dhuhr",
+        "asr",
+        "maghrib",
+        "isha"
+      ]
+    },
+    {
+      "date": "2025-02-03",
+      "line": 4914,
+      "added": [
+        "fajr",
+        "sunrise",
+        "dhuhr",
+        "asr",
+        "maghrib",
+        "isha"
+      ]
+    },
+    {
+      "date": "2025-02-04",
+      "line": 5085,
+      "added": [
+        "fajr",
+        "sunrise",
+        "dhuhr",
+        "asr",
+        "maghrib",
+        "isha"
+      ]
+    },
+    {
+      "date": "2025-02-08",
+      "line": 5669,
+      "added": [
+        "fajr",
+        "sunrise",
+        "dhuhr",
+        "asr",
+        "maghrib",
+        "isha"
+      ]
+    },
+    {
+      "date": "2025-02-09",
+      "line": 5777,
+      "added": [
+        "fajr",
+        "sunrise",
+        "dhuhr",
+        "asr",
+        "maghrib",
+        "isha"
+      ]
+    },
+    {
+      "date": "2025-02-10",
+      "line": 5945,
+      "added": [
+        "fajr",
+        "sunrise",
+        "dhuhr",
+        "asr",
+        "maghrib",
+        "isha"
+      ]
+    },
+    {
+      "date": "2025-02-11",
+      "line": 6109,
+      "added": [
+        "fajr",
+        "sunrise",
+        "dhuhr",
+        "asr",
+        "maghrib",
+        "isha"
+      ]
+    },
+    {
+      "date": "2025-02-12",
+      "line": 6202,
+      "added": [
+        "fajr",
+        "sunrise",
+        "dhuhr",
+        "asr",
+        "maghrib",
+        "isha"
+      ]
+    },
+    {
+      "date": "2025-02-14",
+      "line": 6482,
+      "added": [
+        "fajr",
+        "sunrise",
+        "dhuhr",
+        "asr",
+        "maghrib",
+        "isha"
+      ]
+    },
+    {
+      "date": "2025-02-15",
+      "line": 6638,
+      "added": [
+        "fajr",
+        "sunrise",
+        "dhuhr",
+        "asr",
+        "maghrib",
+        "isha"
+      ]
+    },
+    {
+      "date": "2025-02-16",
+      "line": 6752,
+      "added": [
+        "fajr",
+        "sunrise",
+        "dhuhr",
+        "asr",
+        "maghrib",
+        "isha"
+      ]
+    }
+  ],
+  "repeats": 52,
+  "ambiguous": [
+    "2025-02-01",
+    "2025-02-06",
+    "2025-02-07",
+    "2025-02-13"
+  ],
+  "fresh": [
+    {
+      "key": "fajr",
+      "n": 39,
+      "base": [
+        33,
+        39,
+        39,
+        39
+      ],
+      "trial": [
+        37,
+        39,
+        39,
+        39
+      ],
+      "worse": 0,
+      "lost": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "sunrise",
+      "n": 11,
+      "base": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "trial": [
+        10,
+        11,
+        11,
+        11
+      ],
+      "worse": 0,
+      "lost": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "dhuhr",
+      "n": 39,
+      "base": [
+        18,
+        39,
+        39,
+        39
+      ],
+      "trial": [
+        39,
+        39,
+        39,
+        39
+      ],
+      "worse": 0,
+      "lost": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "asr",
+      "n": 39,
+      "base": [
+        18,
+        38,
+        38,
+        38
+      ],
+      "trial": [
+        30,
+        38,
+        38,
+        38
+      ],
+      "worse": 0,
+      "lost": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "maghrib",
+      "n": 39,
+      "base": [
+        0,
+        13,
+        39,
+        39
+      ],
+      "trial": [
+        24,
+        39,
+        39,
+        39
+      ],
+      "worse": 0,
+      "lost": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "isha",
+      "n": 39,
+      "base": [
+        21,
+        39,
+        39,
+        39
+      ],
+      "trial": [
+        37,
+        39,
+        39,
+        39
+      ],
+      "worse": 0,
+      "lost": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "combined": [
+    {
+      "key": "fajr",
+      "n": 240,
+      "worse": 0,
+      "base": [
+        161,
+        239,
+        239,
+        239
+      ],
+      "trial": [
+        203,
+        239,
+        239,
+        239
+      ],
+      "lost": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "sunrise",
+      "n": 263,
+      "worse": 0,
+      "base": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "trial": [
+        175,
+        256,
+        256,
+        256
+      ],
+      "lost": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "dhuhr",
+      "n": 240,
+      "worse": 0,
+      "base": [
+        131,
+        239,
+        239,
+        239
+      ],
+      "trial": [
+        236,
+        239,
+        239,
+        239
+      ],
+      "lost": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "asr",
+      "n": 240,
+      "worse": 0,
+      "base": [
+        84,
+        237,
+        238,
+        238
+      ],
+      "trial": [
+        201,
+        238,
+        238,
+        238
+      ],
+      "lost": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "maghrib",
+      "n": 240,
+      "worse": 10,
+      "base": [
+        0,
+        85,
+        216,
+        230
+      ],
+      "trial": [
+        156,
+        230,
+        230,
+        230
+      ],
+      "lost": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "isha",
+      "n": 240,
+      "worse": 0,
+      "base": [
+        101,
+        240,
+        240,
+        240
+      ],
+      "trial": [
+        237,
+        240,
+        240,
+        240
+      ],
+      "lost": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "misses": [
+    {
+      "date": "2025-01-12",
+      "key": "asr",
+      "base": 9,
+      "trial": 9
+    }
+  ],
+  "audit": {
+    "date": "2025-01-12",
+    "key": "asr",
+    "issue": 7317,
+    "sha256": "f320be4c89fae20d33f69f2a1ba21fcdadf17a3cd3be0357cdb2d2a60454036d",
+    "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "trial": 0,
+    "ministry": -9,
+    "url": "https://legacy.alghad.com/static/newspaper/2025/2025-01/2025-01-12.pdf#page=1"
+  }
+}

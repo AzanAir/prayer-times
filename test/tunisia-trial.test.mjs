@@ -6,13 +6,17 @@ import { calculatePrayerEvents as calc, calculateTunisiaTimetableTrial as trial 
 
 const browser=runInNewContext(readFileSync(new URL("../site/engine.js",import.meta.url),"utf8")+"\nAzanAir");
 const sites={gafsa:[34.421,8.787],bizerte:[37.276,9.873],kairouan:[35.677,10.097]};
-test("Tunisia trial checks both years, leaves unaffected events alone and never changes the civil day",()=>{
+test("Tunisia trial checks the supported years, leaves unaffected events alone and never changes the civil day",()=>{
  for(const [site,[latitude,longitude]] of Object.entries(sites)){
   let previous=-Infinity;
-  for(let n=0;n<730;n++){
+  for(let n=0;n<(site==="gafsa"?1095:730);n++){
    const date=new Date(Date.UTC(2025,0,1+n)).toISOString().slice(0,10);
    const p=trial({date,site});
    assert.deepEqual(JSON.parse(JSON.stringify(browser.calculateTunisiaTimetableTrial({date,site}))),p);
+   const hanafi=trial({date,site,madhab:"hanafi"});
+   assert.deepEqual(hanafi.asr,calc({method:"tunisia",date,latitude,longitude,timezone:"Africa/Tunis",madhab:"hanafi"}).asr);
+   assert.ok(hanafi.asr.utcMinute>p.asr.utcMinute);
+   assert.deepEqual({...hanafi,asr:p.asr},p);
    const raw=calc({method:"tunisia",date,latitude,longitude,timezone:"Africa/Tunis"});
    for(const name of ["imsak","fajr","sunrise","dhuhr","asr","maghrib","isha"]){
     const e=p[name];
@@ -29,7 +33,11 @@ test("Tunisia trial checks both years, leaves unaffected events alone and never 
  }
  for(const site of [null,"Gafsa","__proto__","toString",["bizerte"],"tunis"])
   assert.throws(()=>trial({site,date:"2026-03-20"}),RangeError);
- for(const date of ["2024-12-31","2027-01-01","2025-02-29","2026-12-32"])
+ for(const site of ["kairouan","bizerte"])
+  assert.throws(()=>trial({site,date:"2027-01-01"}),RangeError);
+ for(const madhab of [null,"",false,"invalid"])
+  assert.throws(()=>trial({site:"gafsa",date:"2027-01-01",madhab}),RangeError);
+ for(const date of ["2024-12-31","2028-01-01","2025-02-29","2026-12-32"])
   assert.throws(()=>trial({site:"gafsa",date}),RangeError);
 });
 const review=name=>JSON.parse(readFileSync(new URL("../site/calendar/review/"+name+".json",import.meta.url)));
@@ -61,4 +69,30 @@ test("Eight-site replay retains partial Ramadan rows and checks exact-match loss
  assert.deepEqual(historical.margin,[2,2,2,2]);
  assert.equal(historical.evening.reduce((n,c)=>n+c[1],0),21);
  assert.equal(historical.trial.reduce((n,c)=>n+c[1],0),24);
+});
+
+import {calculator} from "./calculator-helper.mjs";
+test("INM calculator keeps the manual Asr choice and restores the original point on exit",()=>{
+ for(const lang of [false,true])for(const [site,point] of Object.entries(sites)){
+  const date=site==="gafsa"?"2027-01-15":"2026-06-21";
+  const {get}=calculator("?inmSite="+site+"&madhab=hanafi&date="+date,lang);
+  const city=get("city").value;
+  const change=id=>get("settings").oninput({target:{id,tagName:"SELECT"}});
+  for(const madhab of ["hanafi","standard"]){
+   assert.equal(get("rule").value,madhab);
+   assert.equal(get("answer").hidden,false);
+   assert.ok(get("city").disabled);
+   assert.ok(get("caption").textContent.includes(point.join(", ")));
+   assert.ok(get("source").textContent.includes("calculateTunisiaTimetableTrial"));
+   assert.ok(get("source").textContent.includes(site));
+   assert.ok(get("times").innerHTML.includes(trial({date,madhab,site}).asr.time));
+   get("rule").value="standard";change("rule");
+  }
+  get("date").value="2028-01-01";change("date");
+  assert.equal(get("answer").hidden,true);
+  assert.match(get("error").textContent,site==="gafsa"?/2025–27/:/2025–26/);
+  get("method").value="tunisia";change("method");
+  assert.equal(get("city").value,city);
+  assert.equal(get("city").disabled,false);
+ }
 });

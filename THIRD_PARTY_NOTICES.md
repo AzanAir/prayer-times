@@ -42,6 +42,8 @@ and PrayerTimesCalculation. These flags describe how each estimate was obtained.
 
 ## Malaysia GeoJSON
 
+The optional Kelantan Isha suggestion grid uses interior cells from the Kota Bharu and Jeli district maps, cross-checked against PLANMalaysia.
+
 The 2027 Malaysian trial uses east and west vertices from the
 [state and district maps](https://github.com/atifmustaffa/malaysia-geojson).
 
@@ -66,3 +68,7 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## Tunisia administrative boundaries
+
+The interior grid in `src/gafsa-grid.ts` was derived from the [Tunisia COD-AB dataset](https://data.humdata.org/dataset/cod-ab-tun), Institut National de la Statistique, Tunisie, distributed through OCHA HDX. AzanAir selected Oued Ailou (TUN.006.001.004.006), excluded boundary cells and restricted coverage to the vicinity of Gafsa. The resulting grid represents our own calculation area. The data providers do not endorse it.

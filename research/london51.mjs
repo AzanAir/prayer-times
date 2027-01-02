@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {calculatePrayerEvents,calculateLondonTimetableTrial} from "../dist/index.js";
 
+export function reviewLondon(visit=()=>{}){
 const dir="test-data/private/swarm/";
 const hashes={};
 const read=name=>{
@@ -43,6 +44,7 @@ for(let n=1;n<=12;n++){
    assert.equal(Number(south[i][1]),i+1);
   }else assert.ok(south[i].startsWith(date+","));
   const mosque=n===12?south[i].split(",").slice(1,7).map(minute):select(south[i]);
+  visit({date,ref,office,mosque,fields:n===12?null:south[i].slice(2),keys});
   const mwl=calculatePrayerEvents({...point,date,method:"mwl"});
   const officeMwl=calculatePrayerEvents({...officePoint,date,method:"mwl"});
   const trial=calculateLondonTimetableTrial({date});
@@ -64,5 +66,10 @@ for(let n=1;n<=12;n++){
  report.months.push(section);
 }
 report.engine=engine.digest("hex");
+return report;
+}
+if(import.meta.main){
+const report=reviewLondon();
 writeFileSync("site/calendar/review/london51.json",JSON.stringify(report,null,2)+"\n");
 console.log(report.all.officeVsElm,report.all.southallVsElm,report.all.officeVsSouthall,report.all.mwl,report.all.trial,report.all.differences.length,report.all.differences.slice(0,4));
+}

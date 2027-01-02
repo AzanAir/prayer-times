@@ -335,13 +335,64 @@ export function eventReport(labels){
   moh55:read("review/moh55"),umm55:read("review/umm55"),kuwait55:read("review/kuwait55"),egypt55:read("review/egypt55"),dubai55:read("review/dubai55"),
   scope54:read("review/scope54"),london54:read("review/london54"),moscow54:read("review/moscow54"),
   jordan53:read("review/jordan53"),amman53:read("review/amman53"),moscow53:read("review/moscow53"),
-  mwl51:read("review/mwl51"),belgium51:read("review/belgium51"),france51:read("review/france51"),london51:read("review/london51"),russia51:read("review/russia51"),jordan51:read("review/jordan51"),
-  france48:read("review/france48"),indonesia48:read("review/indonesia48"),mwl48:read("review/mwl48"),
+  mwl51:read("review/mwl51"),mwl114:read("review/mwl114"),mwl115:((r)=>({modes:r.modes,total:r.total}))(read("review/mwl115")),belgium51:read("review/belgium51"),france51:read("review/france51"),london51:read("review/london51"),russia51:read("review/russia51"),jordan51:read("review/jordan51"),
+  france48:read("review/france48"),indonesia48:read("review/indonesia48"),mwl96:read("review/mwl96"),mwl95:read("review/mwl95"),mwl48:read("review/mwl48"),
+  return63:read("review/return63"),
+  world62:[1,2,3].map(t=>{
+   const {groups,completePairs,exceptions,extended,keys}=read("review/world62"+(t===1?"":"-"+t));
+   const trial=read("review/return63");
+   const misses=exceptions.flatMap(site=>{
+    const polar=extended.find(x=>x.id===site.id);
+    return keys.flatMap((key,i)=>{
+     const days=polar?.days[i]??site.days;
+     const reviewed=(polar??site).reviewed[i],moving=(polar??site).moving[i];
+     if(days===365&&reviewed>=362&&moving>=362)return [];
+     const selected=i===0?(trial.changed.find(s=>s.id===site.id)?.selected[t]??moving):moving;
+     return [{city:site.city.split(" · ")[0],id:site.id,i,days,reviewed,moving,selected,region:site.region,code:site.code}];
+    });
+   });
+   assert.equal(misses.filter(r=>r.days===365&&r.reviewed<362).length,completePairs.world.reviewed);
+   assert.equal(misses.filter(r=>r.days===365&&r.moving<362).length,completePairs.world.moving);
+   const regions=Object.fromEntries(["world","EU","AS","OC","AF","NA","SA","DE"].map(region=>{
+    const g=groups[region];
+    const totals=completePairs[region]??{n:g.full*6,missing:0,...Object.fromEntries(["printed","reviewed","moving"].map(k=>[k,g[k].below.reduce((a,b)=>a+b)]))};
+    const selected=misses.filter(r=>r.days===365&&r.selected<362&&(region==="world"||r.region===region||region==="DE"&&r.code==="DE")).length;
+    if(region==="world")assert.equal(selected,trial.pairs[t][2]);
+    return [region,{...totals,selected}];
+   }));
+   return {regions,misses};
+  }),
+  munich62:((r)=>[r.months[0],r.annual,r.transfer].map(g=>({id:g.id,days:g.days,
+    standard:g.scores.standard.hits,candidate:g.scores.candidate.hits})))(read("review/mwl62")),
+  september72:read("review/september72").rows,aug71:read("review/aug71").rows,winter71:read("review/winter71").rows,southall71:read("review/southall71").rows,
+  moscow137:read("review/moscow137").years,
+  moscow136:read("review/moscow136").years,moscow135:read("review/moscow135"),moscow134:read("review/moscow134").years,moscow134Year:read("review/moscow134-year"),moscowYear:read("review/moscow127-year"),moscow127:read("review/moscow127"),moscow116:read("review/moscow116"),moscow110:read("review/moscow110"),moscow101:read("review/moscow101"),
+  moscow90:read("review/moscow90"),
+  moscow61:read("review/moscow61"),
   gafsa48:read("review/gafsa48"),kelantan48:read("review/kelantan48"),jordan48:read("review/jordan48"),
   profileChecks:read("review/profile-checks48"),
   qatar50:read("review/qatar50"),qatar49:read("review/qatar49"),qatar48:read("review/qatar48"),
-  russia48:read("review/russia48"),morocco48:read("review/morocco48"),karachiControl:read("review/karachi48"),
-  moonProfiles48:read("review/moon48"),iranControl:read("review/iran48"),gulfControl:read("review/gulf48"),
+  russia48:read("review/russia48"),morocco48:read("review/morocco48"),karachi131:read("review/karachi131"),karachi126:read("review/karachi126"),karachi146:read("review/karachi146"),karachi145:read("review/karachi145"),dawat126:read("review/karachi145-sweep"),karachi125:read("review/karachi125"),karachiPair:read("review/karachi125-pair"),karachi93:read("review/karachi93"),karachiControl:read("review/karachi48"),
+  points69:read("review/points69").data,
+  marl148:read("review/marl148"),
+  routes147:read("review/routes147").bySite,
+  routes67:((r)=>({passing:r.summary.passing,rows:r.results.flatMap(m=>m.events).filter(e=>e.mappedId.changed||e.mappedPoint.changed||e.localInput.changed)}))(read("review/routes67")),
+  atlanta67:((r)=>[r.declared.mosque,r.other.mosque].map(({days,base,plusFive})=>({days,base,plusFive})))(read("review/mwl67")),
+  gulf67:read("review/gulf67").samples,sunrise67:read("review/sunrise67"),
+  kelantan66:read("review/kelantan66"),dip66:read("review/dip66").blocks,
+  kelantan109:read("review/kelantan109"),kelantan102:read("review/kelantan102"),kelantanSwap:read("review/kelantan-swap102"),
+  kelantan98:read("review/kelantan98"),kelantan97:read("review/kelantan97"),kelantan91:read("review/kelantan91"),
+  moon121:read("review/moon121-sweep").rows.filter(r=>r.moonsightingProfile==="general-standard"),
+  moon120:read("review/moon120").filter(r=>r.madhab==="standard"&&r.changes.length),
+  moon119:read("review/moon119").filter(r=>r.madhab==="standard"&&r.changes.length),
+  moon118:read("review/moon118").filter(r=>r.madhab==="standard"&&r.changes.length),
+  moon108:read("review/moon108").rows.filter(r=>r.madhab==="standard"&&r.changes.length),moon107:read("review/moon107").rows.filter(r=>r.madhab==="standard"&&r.changed),moon106:read("review/moon106"),moon105:read("review/moon105"),moon104:read("review/moon104"),gafsa122:read("review/gafsa122"),gafsa103:read("review/gafsa103"),inm89:read("review/inm89"),moon112:read("review/moon112"),moon99:read("review/moon99"),moon88:read("review/moon88"),moon86:read("review/moon86"),moon85:read("review/moon85"),kelantan87:read("review/kelantan87"),kelantan84:read("review/kelantan84"),kelantan83:read("review/kelantan83"),london143:read("review/london143"),london82:read("review/london82"),atlas81:read("review/atlas81"),marl80:read("review/marl80"),doha79:read("review/doha79"),moscow77:read("review/moscow77"),moscow76:read("review/moscow76"),isna76:read("review/isna76"),
+  amman92:read("review/amman92"),
+  amman75:read("review/amman75"),amman113:read("review/amman113"),amman141:read("review/amman141"),amman142:read("review/amman142"),amman129:read("review/amman129"),amman124:read("review/amman124"),
+  winter74:read("review/winter74").rows.map(({misses,...row})=>row),moon70:read("review/moon70"),moon73:read("review/moon73").rows,
+  moon149:read("review/moon149"),
+  moon140:read("review/moon140"),moon130:read("review/moon130"),moon123:read("review/moon123"),moon65:read("review/moon65"),
+  moonProfiles48:read("review/moon48"),iran132:read("review/iran132").totals,iran94:read("review/iran94"),iranControl:read("review/iran48"),gulf144:read("review/gulf144"),gulf133:read("review/gulf133"),gulf117:read("review/gulf117"),gulf100:read("review/gulf100"),gulfControl:read("review/gulf48"),
   localCatalog:read("review/local47"),yearChecks:read("review/years47"),moroccoSeasons:read("review/morocco47"),
   cairoYear:read("review/season45"),
   regionalTransfer:read("review/regions45"),additionalSources:read("review/sources45"),

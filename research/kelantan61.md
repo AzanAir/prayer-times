@@ -1,0 +1,9 @@
+# Kelantan · Katalogdaki bölge kapsamı
+
+[PLANMalaysia eyalet katmanından](https://gisdev.planmalaysia.gov.my/server/rest/services/Hosted/SEMPADAN_MY/FeatureServer/0) ve [ilçe katmanından](https://gisdev.planmalaysia.gov.my/server/rest/services/Hosted/Data_Sempadan_Daerah/FeatureServer/0) eyalet kodu 03 olan sınırları aldık. İki katmanı 8.490 katalog koordinatında ayrı ayrı sınadık. Her ikisi de Kelantan’da yalnız Kota Bharu’yu (PLL9H, ilçe kodu 0302) buldu. Katalogdaki 31 Malezya noktasının tamamı, hesaplayıcıdaki aynı kimlik, koordinat ve saat dilimiyle eşleşti.
+
+Jeli deneme noktası (5,7025° K, 101,8432° D) Jeli ilçesinde. Pos Dakoh istasyonu ve köy kaydı Lojing ilçesinde. [2002 kararı](https://ciri.islam.gov.my/view/get_content.php?id=10773&ty=1) ve [Kelantan 2025 çizelgesi, s. 2](https://www.islam.gov.my/images/ramadhan%20ALFALAH/jadual%20imsak%202025M/jadual%20imsak%202025M/JADUAL%20IMSAK%20DAN%20BERBUKA%20PUASA%20EDARAN%20MEDIA_KELANTAN.pdf#page=2) bölge kapsamı ile istasyonun görevini ayırıyor. Gua Musang’ın tamamını bir bölgeye atamadık. Katalogda ikinci bölgeye bağlanabilecek bir kimlik yok.
+
+2022–27 döneminde 31 kimlik için 67.921 yerel ve standart takvim çifti karşılaştırıldı. Yalnız PLL9H’nin yatsısı değişti. [e-Solat](https://www.e-solat.gov.my/) KTN01 yatsılarıyla 2.191/2.191 tarih ±1 dakika içinde kaldı, 2.022 vakit birebir eşleşti. Aynı satırlara KTN02 yatsısı uygulansaydı yalnız 1.037 tarih ±1 dakika içinde kalacak, 591 vakit birebir eşleşecekti. Bu karşılaştırma mevcut yıllık verileri tekrar kullanıyor. Diğer 30 kimlikte hiçbir vakit değişmedi.
+
+Özel sınır arşivinde WGS84 GeoJSON, 0,0005° azami sadeleştirme ve beş ondalık basamak isteği kullanıldı. Bu çözünürlükteki ilçe ve eyalet denetimi genel amaçlı GPS bölge seçicisi olarak kullanılamaz. `node research/kelantan61.mjs` ile [karşılaştırma](../site/calendar/review/kelantan61.json) üretilebilir.

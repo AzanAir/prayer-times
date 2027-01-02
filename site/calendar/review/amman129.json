@@ -1,0 +1,231 @@
+{
+  "source": "df09102a4957c4ade985d75bf0bbbf15b77347c54b45ecd7299e692c9fedf88e",
+  "transcript": "d85683c3b86d67949517de399ba659f8f2dd817bd5b527e36e5030fa89a261c3",
+  "digest": "d44b9d5010956e4126fcc35d10d40db9b4941de097882c1fc867c6fcf1850d9f",
+  "days": 30,
+  "rechecked": 40,
+  "results": {
+    "city": [
+      {
+        "event": "fajr",
+        "hits": [
+          29,
+          30,
+          30,
+          30
+        ],
+        "min": -1,
+        "max": 0,
+        "worse": 0
+      },
+      {
+        "event": "sunrise",
+        "hits": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "min": 4,
+        "max": 5,
+        "worse": 0
+      },
+      {
+        "event": "dhuhr",
+        "hits": [
+          28,
+          30,
+          30,
+          30
+        ],
+        "min": -1,
+        "max": 0,
+        "worse": 0
+      },
+      {
+        "event": "asr",
+        "hits": [
+          25,
+          30,
+          30,
+          30
+        ],
+        "min": 0,
+        "max": 1,
+        "worse": 0
+      },
+      {
+        "event": "maghrib",
+        "hits": [
+          18,
+          30,
+          30,
+          30
+        ],
+        "min": 0,
+        "max": 1,
+        "worse": 0
+      },
+      {
+        "event": "isha",
+        "hits": [
+          29,
+          30,
+          30,
+          30
+        ],
+        "min": -1,
+        "max": 0,
+        "worse": 0
+      }
+    ],
+    "sunrise": [
+      {
+        "event": "fajr",
+        "hits": [
+          29,
+          30,
+          30,
+          30
+        ],
+        "min": -1,
+        "max": 0,
+        "worse": 0
+      },
+      {
+        "event": "sunrise",
+        "hits": [
+          0,
+          10,
+          30,
+          30
+        ],
+        "min": -2,
+        "max": -1,
+        "worse": 0
+      },
+      {
+        "event": "dhuhr",
+        "hits": [
+          28,
+          30,
+          30,
+          30
+        ],
+        "min": -1,
+        "max": 0,
+        "worse": 0
+      },
+      {
+        "event": "asr",
+        "hits": [
+          25,
+          30,
+          30,
+          30
+        ],
+        "min": 0,
+        "max": 1,
+        "worse": 0
+      },
+      {
+        "event": "maghrib",
+        "hits": [
+          18,
+          30,
+          30,
+          30
+        ],
+        "min": 0,
+        "max": 1,
+        "worse": 0
+      },
+      {
+        "event": "isha",
+        "hits": [
+          29,
+          30,
+          30,
+          30
+        ],
+        "min": -1,
+        "max": 0,
+        "worse": 0
+      }
+    ],
+    "pair": [
+      {
+        "event": "fajr",
+        "hits": [
+          25,
+          30,
+          30,
+          30
+        ],
+        "min": -1,
+        "max": 0,
+        "worse": 4
+      },
+      {
+        "event": "sunrise",
+        "hits": [
+          0,
+          10,
+          30,
+          30
+        ],
+        "min": -2,
+        "max": -1,
+        "worse": 0
+      },
+      {
+        "event": "dhuhr",
+        "hits": [
+          20,
+          30,
+          30,
+          30
+        ],
+        "min": 0,
+        "max": 1,
+        "worse": 10
+      },
+      {
+        "event": "asr",
+        "hits": [
+          17,
+          30,
+          30,
+          30
+        ],
+        "min": 0,
+        "max": 1,
+        "worse": 8
+      },
+      {
+        "event": "maghrib",
+        "hits": [
+          0,
+          9,
+          30,
+          30
+        ],
+        "min": 1,
+        "max": 2,
+        "worse": 30
+      },
+      {
+        "event": "isha",
+        "hits": [
+          17,
+          30,
+          30,
+          30
+        ],
+        "min": 0,
+        "max": 1,
+        "worse": 13
+      }
+    ]
+  }
+}

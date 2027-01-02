@@ -45,10 +45,82 @@
       "en": "Asked whether to use 15° or 18° tables for Fajr and Isha, the institution explicitly chose 18° for both. The answer documents a preference in 2020 without dating its origin.",
       "tr": "Kuruma sabah ve yatsı için 15° ve 18° takvimlerinden hangisine uyulacağı sorulmuş. Kurum iki vakit için de 18°’yi tercih etmiş. Yanıt 2020’deki tercihi gösteriyor, ilk kararın tarihini vermiyor.",
       "kind": "institution"
+    },
+    {
+      "by": "Dawat-e-Islami",
+      "title": "Karachi · Prayer Times",
+      "year": "2027",
+      "kind": "institution",
+      "url": "https://www.dawateislami.net/prayer-times/world/pakistan/karachi-prayer-times/",
+      "en": "The indexed Karachi page showed separate Zuhr times for all 31 days of December 2027. The live page changes with the date.",
+      "tr": "Karachi için dizindeki sayfada Aralık 2027’nin 31 günü için ayrı öğle saatleri vardı. Canlı sayfa tarihle birlikte değişir."
+    },
+    {
+      "by": "Dawat-e-Islami",
+      "title": "Gujranwala · Prayer Times",
+      "year": "2027",
+      "kind": "institution",
+      "url": "https://www.dawateislami.net/prayer-times/world/pakistan/gujranwala-prayer-times",
+      "en": "The indexed Gujranwala page showed separate Zuhr times for all 31 days of December 2027. The live page changes with the date.",
+      "tr": "Gujranwala için dizindeki sayfada Aralık 2027’nin 31 günü için ayrı öğle saatleri vardı. Canlı sayfa tarihle birlikte değişir."
+    },
+    {
+      "by": "جامعہ علوم اسلامیہ علامہ محمد یوسف بنوری ٹاؤن",
+      "title": "فتویٰ 144207200347",
+      "year": "2021",
+      "kind": "institution",
+      "url": "https://www.banuri.edu.pk/readquestion/144207200347/18-02-2021",
+      "en": "The ruling describes the start of Dhuhr after the Sun passes its highest point. It gives no separate daily Dhuhr minutes.",
+      "tr": "Fetva öğlenin başlangıcını Güneş’in en yüksek konumunu geçmesiyle açıklar. Günlük öğle dakikalarını ayrıca vermez."
+    },
+    {
+      "by": "Dawat-e-Islami",
+      "title": "Karachi · Prayer Times",
+      "year": "2026",
+      "kind": "institution",
+      "url": "https://www.dawateislami.net/prayer-times/world/pakistan/karachi-prayer-times",
+      "en": "December 2026 in the search index. The monthly table lists Zuhr to the second and separate Hanafi Asr and Isha columns.",
+      "tr": "Arama dizinindeki Aralık 2026 çizelgesi öğleyi saniyesiyle verir. Hanefî ikindi ve yatsı ayrı sütunlardadır."
+    },
+    {
+      "by": "Dawat-e-Islami",
+      "title": "Lahore · Prayer Times",
+      "year": "2027",
+      "kind": "institution",
+      "url": "https://www.dawateislami.net/prayer-times/world/pakistan/lahore-prayer-times",
+      "en": "December 2027 in the search index. The monthly table lists Zuhr to the second and separate Hanafi Asr and Isha columns.",
+      "tr": "Arama dizinindeki Aralık 2027 çizelgesi öğleyi saniyesiyle verir. Hanefî ikindi ve yatsı ayrı sütunlardadır."
+    },
+    {
+      "by": "Dawat-e-Islami",
+      "title": "Faisalabad · Prayer Times",
+      "year": "2027",
+      "kind": "institution",
+      "url": "https://www.dawateislami.net/prayer-times/world/pakistan/faisalabad-prayer-times",
+      "en": "December 2027 in the search index. The monthly table lists Zuhr to the second and separate Hanafi Asr and Isha columns.",
+      "tr": "Arama dizinindeki Aralık 2027 çizelgesi öğleyi saniyesiyle verir. Hanefî ikindi ve yatsı ayrı sütunlardadır."
+    },
+    {
+      "by": "Dawat-e-Islami",
+      "title": "Multan · Prayer Times",
+      "year": "2027",
+      "kind": "institution",
+      "url": "https://www.dawateislami.net/prayer-times/world/pakistan/multan-prayer-times",
+      "en": "December 2027 in the search index. The monthly table lists Zuhr to the second and separate Hanafi Asr and Isha columns.",
+      "tr": "Arama dizinindeki Aralık 2027 çizelgesi öğleyi saniyesiyle verir. Hanefî ikindi ve yatsı ayrı sütunlardadır."
+    },
+    {
+      "title": "Karachi · Faizan-e-Madina",
+      "by": "Dawat-e-Islami · Toqeet",
+      "year": "",
+      "url": "https://departments.dawateislami.net/toqeet/ppt/karachi.pdf#page=13",
+      "kind": "institution",
+      "en": "This perpetual timetable prints a separate Dhuhr column. Page 13 specifies 2008–2033 and a 28-second allowance for Dhuhr, Asr and Isha at the Karachi reference point. This allowance belongs to this publisher.",
+      "tr": "Daimî çizelgede öğle ayrı bir sütundur. 13. sayfa Karaçi referans noktası için 2008–2033 dönemini ve öğle, ikindi ve yatsı için 28 saniyelik payı belirtir. Bu pay söz konusu yayıncıya aittir."
     }
   ],
-  "en": "AzanAir’s Karachi and Muslim World League profiles both use 18° for Fajr. When Isha is calculated directly from the solar angle, Karachi places it later because the Sun must descend one degree farther, from 17° to 18° below the horizon. The difference in minutes varies with latitude and season.",
-  "tr": "AzanAir’in Karaçi ve Dünya İslam Birliği profilleri sabah vakti için 18° kullanır. Yatsı doğrudan Güneş’in konumuna göre hesaplandığında Karaçi profili daha geç bir saat verir. Güneş’in ufkun altında 17° yerine 18°’ye kadar inmesi gerekir. Aradaki dakika farkı enleme ve mevsime göre değişir.",
+  "en": "AzanAir’s Karachi and Muslim World League profiles both use 18° for Fajr. When Isha is calculated directly from the solar angle, Karachi places it later because the Sun must descend one degree farther, from 17° to 18° below the horizon. The difference in minutes varies with latitude and season. In a separate December 2027 comparison, the Karachi method matched all 62 Dhuhr times published by Dawat-e-Islami within 47 seconds. The Banuri timetable still lacks a distinct Dhuhr start column.",
+  "tr": "AzanAir’in Karaçi ve Dünya İslam Birliği profilleri sabah vakti için 18° kullanır. Yatsı doğrudan Güneş’in konumuna göre hesaplandığında Karaçi profili daha geç bir saat verir. Güneş’in ufkun altında 17° yerine 18°’ye kadar inmesi gerekir. Aradaki dakika farkı enleme ve mevsime göre değişir. Aralık 2027 için ayrı bir kontrolde Karaçi yöntemi Davet-i İslami’nin 62 öğle vaktinin tamamıyla 47 saniye içinde eşleşti. Benûrî takviminde ayrı bir öğle başlangıcı sütunu hâlâ yok.",
   "origin": {
     "authority": {
       "en": "PrayTimes attributes the method to the University of Islamic Sciences in Karachi. Shaukat recorded the 18° pair in 2001. The Banuri Town ruling confirms the practice, but these sources do not identify who first chose it.",

@@ -1,0 +1,150 @@
+{
+  "digests": [
+    "c453e5c713b397995b5c6013c0037d2414c9c9e16f2a1946f1a59c761f4e6d41",
+    "6bf0978eea0dc23304a54dc0b813ee0b578c325267dd4a4e8519edf4f1a8d131",
+    "1b42e5b65a2ec39c0a7e1ce724fa2dda9e826702c94960bf89d05928dc0d7537"
+  ],
+  "pages": [
+    16,
+    25,
+    35,
+    46,
+    57,
+    63,
+    67,
+    73,
+    76,
+    81,
+    82,
+    87,
+    99,
+    103,
+    104,
+    114,
+    118,
+    119,
+    182,
+    190,
+    200
+  ],
+  "groups": [
+    {
+      "sample": "initial",
+      "total": 209,
+      "outside": 42,
+      "wrong": 0,
+      "areas": [
+        {
+          "district": "Jeli",
+          "zone": "KTN02",
+          "total": 81,
+          "before": 79,
+          "after": 80,
+          "added": [
+            1669
+          ],
+          "worse": 0,
+          "station": [
+            329,
+            365,
+            365,
+            365
+          ],
+          "point": [
+            0,
+            40,
+            177,
+            253
+          ]
+        },
+        {
+          "district": "Kota Bharu",
+          "zone": "KTN01",
+          "total": 86,
+          "before": 76,
+          "after": 81,
+          "added": [
+            88,
+            94,
+            1912,
+            1914,
+            1916
+          ],
+          "worse": 0,
+          "station": [
+            1695,
+            1825,
+            1825,
+            1825
+          ],
+          "point": [
+            0,
+            0,
+            148,
+            1373
+          ]
+        }
+      ]
+    },
+    {
+      "sample": "new",
+      "total": 295,
+      "outside": 175,
+      "wrong": 0,
+      "areas": [
+        {
+          "district": "Jeli",
+          "zone": "KTN02",
+          "total": 28,
+          "before": 24,
+          "after": 25,
+          "added": [
+            472
+          ],
+          "worse": 0,
+          "station": [
+            329,
+            365,
+            365,
+            365
+          ],
+          "point": [
+            0,
+            40,
+            176,
+            252
+          ]
+        },
+        {
+          "district": "Kota Bharu",
+          "zone": "KTN01",
+          "total": 92,
+          "before": 79,
+          "after": 86,
+          "added": [
+            3773,
+            2144,
+            2150,
+            2157,
+            1827,
+            1852,
+            1858
+          ],
+          "worse": 0,
+          "station": [
+            2373,
+            2555,
+            2555,
+            2555
+          ],
+          "point": [
+            0,
+            0,
+            181,
+            2063
+          ]
+        }
+      ]
+    }
+  ]
+}

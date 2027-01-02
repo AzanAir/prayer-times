@@ -88,6 +88,11 @@ function panel(slug,labels,lang){
     ' '+link("../research.html?lang="+lang+"#canadaStudy",t("Five calendars by prayer time","Vakitlere göre beş takvim"))+'</p>';
   }
   if(slug==="moonsighting"){
+   const dual=JSON.parse(readFileSync(path("review/moon65.json")));
+   html+='<h3>'+t("General twilight with standard Asr","Genel şafak ve standart ikindi")+'</h3><p>'+
+    t("Printing both Asr columns in option 0 lets us check General twilight and standard Asr together. For London in 2026, the original General twilight calculation matches 365 of 365 Isha times within one minute here, compared with 102 against option 2. Both institutional tables agree for the other five events. With the general-standard margins, all six events match within one minute on all 365 days.",
+    "0 numaralı seçenekte iki ikindi sütununu yazdırarak genel şafak ile standart ikindiyi birlikte kontrol ettik. Londra 2026’da varsayılan genel şafak hesabı bu takvimde 365 yatsının tamamıyla, 2 numaralı takvimde ise 102’siyle bir dakika içinde eşleşiyor. Kurumun iki çizelgesinde diğer beş vakit aynı. general-standard paylarıyla altı vaktin tamamı 365 gün boyunca bir dakika içinde kalıyor.")+
+    ' '+link(dual.rows[0].url,t("London · both Asr columns","Londra · iki ikindi sütunu"))+' · '+link("../calendar/review/moon65.json",t("Ten cities","On şehir"))+'</p>';
    html+='<h3>'+t("Method 2 preview · same London calendar","2 numaralı seçenek · aynı Londra takvimiyle önizleme")+'</h3>'+
     '<p>'+t("The first table uses General twilight. This preview uses red twilight, standard Asr and margins of five minutes for Dhuhr and three for Maghrib. Both tables use the same 365 days. This comparison informed the option and is not an independent validation.",
     "İlk tablo genel şafak ayarını kullanıyor. Bu önizlemede kırmızı şafak, standart ikindi, öğle için beş ve akşam için üç dakika pay kullanıldı. Her iki tablo aynı 365 günü kapsıyor. Bu örneklem seçeneğin geliştirilmesinde kullanıldığı için bağımsız doğrulama sayılmaz.")+'</p>'+

@@ -4,7 +4,7 @@ type Point = Pick<PrayerOptions, "latitude" | "longitude" | "countryCode"> & { t
 export type CatalogLocation = Point & { id: string; countryCode: string };
 export type CountryLookup = (latitude: number, longitude: number) => string | null;
 export type CatalogOptions = Omit<PrayerOptions, keyof Point> & {
-  /** Use verified local times for exact catalog IDs. Select "standard" to retain all point calculations. */
+  /** IDs default to local. For coordinates, explicitly select "local" for reviewed JAKIM Isha and Gafsa areas. */
   catalogProfile?: "local" | "standard";
 };
 
@@ -12,7 +12,7 @@ export type CatalogOptions = Omit<PrayerOptions, keyof Point> & {
 export function catalogCalculator(
   calculate: (options: PrayerOptions) => PrayerEvents,
   locations: readonly CatalogLocation[],
-  localEvents: (id: string, options: PrayerOptions) => PrayerEvents,
+  localEvents: (id: string | undefined, options: PrayerOptions) => PrayerEvents,
   countryAt?: CountryLookup,
 ) {
   const index = new Map<string, Point>();
@@ -35,7 +35,9 @@ export function catalogCalculator(
     if (catalogProfile !== "standard" && catalogProfile !== "local")
       throw new RangeError("Invalid catalog profile");
     const input = { ...settings, latitude, longitude, timezone, countryCode };
-    return typeof location === "string" && catalogProfile === "local"
-      ? localEvents(location, input) : calculate(input);
+    if (catalogProfile === "standard") return calculate(input);
+    if (typeof location === "string") return localEvents(location, input);
+    // A coordinate object has no implicit local profile or trusted ID.
+    return options.catalogProfile === "local" ? localEvents(undefined, input) : calculate(input);
   };
 }

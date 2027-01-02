@@ -41,7 +41,7 @@ const extracted=[...html.matchAll(/<tr>(.*?)<\/tr>/g)].slice(2).map(([row])=>[..
 const readCompact=s=>s.trim().split("\n").map(line=>line.split(" ").map(t=>minute(t.slice(0,2)+":"+t.slice(2))));
 const poster24=readCompact(raw("russia51/2024.txt").toString().split("\n0501\n")[1].split("\n0701\n")[0]);
 // Read the corrected 2024 transcription directly, without patching individual cells.
-assert.equal(digests["russia51/2024.txt"],"e5008a88e340c68ad7776ec529f98f29486417ee4d1f7f8e1b083e1e5200e072");
+assert.equal(digests["russia51/2024.txt"],"0c6526e737b1d151a05df2bd4824b6414ba10eb6510e9529e145a46aace8da55");
 assert.deepEqual(poster24,extracted);
 const poster25=readCompact(raw("moscow53/printed.txt").toString());
 const rows=path=>raw(path).toString().trim().split(/\r?\n/).filter(s=>s.startsWith("20")).map(line=>{

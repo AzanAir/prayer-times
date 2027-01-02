@@ -44,6 +44,24 @@
       "en": "The calendar’s note designates Doha as a time reference along the eastern coast from Al Khor to Al Wakrah. Applying that timetable is a regional choice distinct from calculating at each town’s coordinates.",
       "tr": "Takvim notunda El Hor’dan El Vekre’ye kadar doğu kıyısı için Doha saatleri referans gösteriliyor. Bu bölgesel uygulama ile her şehrin kendi koordinatında hesap yapmak farklı sonuç verebilir.",
       "kind": "institution"
+    },
+    {
+      "by": "دار التقويم القطري",
+      "title": "ذو الحجة 1446",
+      "year": "2025",
+      "url": "https://mail.qatarch.com/public/uploads/orginal/documents/12%29%20Dhul%20Hijja%201446%20H.pdf#page=59",
+      "en": "The 25 June 2025 page gives Dhuhr at 11:36 in Doha.",
+      "tr": "25 Haziran 2025 sayfasında Doha öğlesi 11.36.",
+      "kind": "institution"
+    },
+    {
+      "by": "دار التقويم القطري",
+      "title": "المحرم 1447",
+      "year": "2025",
+      "url": "https://mail.qatarch.com/public/uploads/orginal/documents/1%29%20ALMOHARAM%20NEW%20BG%20AR%201447%20OK.pdf#page=5",
+      "en": "The 26 June 2025 page gives Dhuhr at 11:38. The time alone does not explain the reason for the change.",
+      "tr": "26 Haziran 2025 sayfası öğleyi 11.38 olarak veriyor. Bu saat tek başına değişikliğin gerekçesini açıklamıyor.",
+      "kind": "institution"
     }
   ],
   "en": "In AzanAir, selecting a Ramadan night extends the Umm al-Qura interval to 120 minutes while Qatar stays at 90 minutes. The Doha timetable supports the shorter interval for Ramadan 1447. To compare clock times, first check whether local Maghrib coincides with calculated sunset, since any difference carries through to Isha. The timetable alone cannot establish the exact Fajr angle.",
@@ -66,11 +84,13 @@
       ]
     },
     "scope": {
-      "en": "The calendar recommends Doha times along the east coast from Al Khor to Al Wakrah to keep schedules consistent. Outside that area, verify the local sunset and Isha practice before applying the same interval.",
-      "tr": "Takvim, vakitlerde birlik sağlamak için El Hor ile El Vekre arasındaki doğu kıyısında Doha saatlerini öneriyor. Bu bölgenin dışında aynı aralığı uygulamadan önce yerel gün batımını ve yatsı uygulamasını kontrol edin.",
+      "en": "The calendar recommends Doha times along the east coast from Al Khor to Al Wakrah to keep schedules consistent. Outside that area, verify the local sunset and Isha practice before applying the same interval. The printed noon time changes from 11:36 to 11:38 across the 1446–47 boundary. The separate Doha trial uses an empirical one-minute margin from 26 June 2025 through 9 December 2026.",
+      "tr": "Takvim, vakitlerde birlik sağlamak için El Hor ile El Vekre arasındaki doğu kıyısında Doha saatlerini öneriyor. Bu bölgenin dışında aynı aralığı uygulamadan önce yerel gün batımını ve yatsı uygulamasını kontrol edin. Basılı öğle vakti 1446’dan 1447’ye geçişte 11.36’dan 11.38’e çıkıyor. Ayrı Doha denemesinde 26 Haziran 2025 ile 9 Aralık 2026 arasında gözlenen saatlerden çıkarılan bir dakikalık pay kullanılıyor.",
       "refs": [
         2,
-        5
+        5,
+        6,
+        7
       ]
     }
   }

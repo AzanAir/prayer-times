@@ -1,0 +1,182 @@
+[
+  {
+    "sites": 29,
+    "dates": 1826,
+    "profile": "general-standard",
+    "changed": 1916,
+    "peak": 69,
+    "solar": [
+      1514,
+      1916,
+      1916,
+      1916
+    ],
+    "overlap": 0,
+    "issues": []
+  },
+  {
+    "sites": 29,
+    "dates": 1826,
+    "profile": "method-0",
+    "changed": 1615,
+    "peak": 69,
+    "solar": [
+      1261,
+      1615,
+      1615,
+      1615
+    ],
+    "overlap": 0,
+    "issues": []
+  },
+  {
+    "sites": 29,
+    "dates": 1826,
+    "profile": "white-standard",
+    "changed": 1916,
+    "peak": 70,
+    "solar": [
+      1514,
+      1916,
+      1916,
+      1916
+    ],
+    "overlap": 0,
+    "issues": []
+  },
+  {
+    "sites": 29,
+    "dates": 1826,
+    "profile": "method-1",
+    "changed": 1615,
+    "peak": 70,
+    "solar": [
+      1261,
+      1615,
+      1615,
+      1615
+    ],
+    "overlap": 0,
+    "issues": []
+  },
+  {
+    "sites": 29,
+    "dates": 1826,
+    "profile": "default",
+    "changed": 0,
+    "peak": 0,
+    "solar": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "overlap": 0,
+    "issues": []
+  },
+  {
+    "sites": 29,
+    "dates": 1826,
+    "profile": "method-2",
+    "changed": 0,
+    "peak": 0,
+    "solar": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "overlap": 0,
+    "issues": []
+  },
+  {
+    "sites": 8490,
+    "dates": 4,
+    "profile": "general-standard",
+    "changed": 8,
+    "peak": 65,
+    "solar": [
+      8,
+      8,
+      8,
+      8
+    ],
+    "overlap": 0,
+    "issues": []
+  },
+  {
+    "sites": 8490,
+    "dates": 4,
+    "profile": "method-0",
+    "changed": 6,
+    "peak": 65,
+    "solar": [
+      6,
+      6,
+      6,
+      6
+    ],
+    "overlap": 0,
+    "issues": []
+  },
+  {
+    "sites": 8490,
+    "dates": 4,
+    "profile": "white-standard",
+    "changed": 8,
+    "peak": 65,
+    "solar": [
+      8,
+      8,
+      8,
+      8
+    ],
+    "overlap": 0,
+    "issues": []
+  },
+  {
+    "sites": 8490,
+    "dates": 4,
+    "profile": "method-1",
+    "changed": 6,
+    "peak": 65,
+    "solar": [
+      6,
+      6,
+      6,
+      6
+    ],
+    "overlap": 0,
+    "issues": []
+  },
+  {
+    "sites": 8490,
+    "dates": 4,
+    "profile": "default",
+    "changed": 0,
+    "peak": 0,
+    "solar": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "overlap": 0,
+    "issues": []
+  },
+  {
+    "sites": 8490,
+    "dates": 4,
+    "profile": "method-2",
+    "changed": 0,
+    "peak": 0,
+    "solar": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "overlap": 0,
+    "issues": []
+  }
+]

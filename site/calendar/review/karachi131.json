@@ -1,0 +1,80 @@
+{
+  "rows": [
+    {
+      "site": "karachi",
+      "url": "https://departments.dawateislami.net/toqeet/ppt/karachi.pdf#page=2",
+      "source": "e7cf9401d4671b118b49092bd15be0ed6a23f1773fa6ce4254e97598db900a8e",
+      "table": "5f63f2378e00ef4a2ec2660e5b1bf5539a8a94cf93ae180af5129cc6985b8d79",
+      "duplicates": [],
+      "sameColumns": 1,
+      "noonDelta": -1,
+      "previousDayError": 7,
+      "trialError": 7
+    },
+    {
+      "site": "rawalpindi-islamabad",
+      "url": "https://departments.dawateislami.net/toqeet/ppt/rawalpindi-and-islamabad.pdf#page=2",
+      "source": "0dcd2581f4baa31295b86a79abd170e515facac1a0c2a8adc4db2b9f0a108d73",
+      "table": "4c558a771d2dfd33ade353bd7d631e8139edd84b0e89d7fda2ca9b1488bc8493",
+      "duplicates": [
+        "02-29"
+      ],
+      "sameColumns": 7,
+      "noonDelta": 0,
+      "previousDayError": 5,
+      "trialError": 5
+    },
+    {
+      "site": "faisalabad",
+      "url": "https://departments.dawateislami.net/toqeet/ppt/sardarabad%28faisalabad%29.pdf#page=2",
+      "source": "210e8dd12f6e7b3f7ec952084689c1cc66cde096a471612b5670e02eb13d8c0c",
+      "table": "f8d86b23f7f2cfb342d1509d584919f802acd1bfcb9929db015fa854f78f79a3",
+      "duplicates": [
+        "02-29"
+      ],
+      "sameColumns": 7,
+      "noonDelta": 0,
+      "previousDayError": 22,
+      "trialError": -38
+    },
+    {
+      "site": "gujranwala",
+      "url": "https://departments.dawateislami.net/toqeet/ppt/gujranwala.pdf#page=2",
+      "source": "c28c14657d29d68784bf76dbcd21d45672a16d6806690c7cb470e1e899121693",
+      "table": "1abaa27a6b84ce15bf34390a4a00d883c70a34cdcc3d68f3feb6b80d51ca1a81",
+      "duplicates": [
+        "02-29"
+      ],
+      "sameColumns": 7,
+      "noonDelta": 0,
+      "previousDayError": -14,
+      "trialError": -14
+    },
+    {
+      "site": "lahore",
+      "url": "https://departments.dawateislami.net/toqeet/ppt/lahore.pdf#page=2",
+      "source": "69dcaa7cd3b554e2389bd7a9d193ae868f72cf99b5b01bd69c310f70b54b9c1d",
+      "table": "151f3c54a42d3312d609c67ccb6a77bb7c1f388d6c8596245c21668fbf79e02a",
+      "duplicates": [
+        "02-29"
+      ],
+      "sameColumns": 7,
+      "noonDelta": 0,
+      "previousDayError": 17,
+      "trialError": 17
+    },
+    {
+      "site": "multan",
+      "url": "https://departments.dawateislami.net/toqeet/ppt/multan.pdf#page=2",
+      "source": "235d5c1cd6220d0d8ef578a46afed62eec16afbde92f81134d620a2016b56e44",
+      "table": "f2d21f5b6235c24970541fefd339864a90b0fe99bd250e463ca1d84827c6bfe5",
+      "duplicates": [
+        "02-29"
+      ],
+      "sameColumns": 7,
+      "noonDelta": 0,
+      "previousDayError": -6,
+      "trialError": -6
+    }
+  ]
+}

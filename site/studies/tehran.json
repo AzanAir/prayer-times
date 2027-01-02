@@ -1,6 +1,15 @@
 {
   "sources": [
     {
+      "title": "اوقات شرعی مراکز استان‌ها · 1404–1405",
+      "by": "مرکز تقویم دانشگاه تهران",
+      "year": "",
+      "url": "https://calendar.ut.ac.ir/اوقات-شرعي-مراکز-استانها",
+      "kind": "institution",
+      "en": "In Tehran, Mashhad and Isfahan the four comparable events matched within one minute on all 2,190 city-days. The university publishes sunset and religious midnight but no separate Asr or Isha starts.",
+      "tr": "Tahran, Meşhed ve İsfahan’da karşılaştırılabilen dört vakit 2.190 konum-günün tamamında bir dakika içinde kaldı. Üniversite gün batımı ve şerî gece yarısını yayımlıyor. Ayrı ikindi ve yatsı başlangıcı yok."
+    },
+    {
       "title": "01 Murdad 1391 · English translation by Hayder Shirazi, 30 December 2016, p. 2",
       "by": "Mohsen Qummi, Office of the Supreme Leadership, International Relations",
       "year": "2012",
@@ -26,10 +35,28 @@
       "kind": "institution",
       "en": "Ruling 722 requires waiting until the eastern redness passes overhead when sunset may be obscured. Without such doubt, it prescribes the same wait as an obligatory precaution. It specifies no angle and cannot establish the origin of the Tehran preset.",
       "tr": "722. hüküm, ufku kapatan bir engel nedeniyle gün batımı şüpheliyse doğudaki kızıllık başucunu geçene kadar beklemeyi öngörür. Şüphe yoksa aynı bekleyişi zorunlu ihtiyat olarak belirtir. Metin bir açı vermez ve Tahran profilinin kaynağını göstermez."
+    },
+    {
+      "by": "Imam Mahdi Islamic Centre",
+      "title": "Prayer Methods",
+      "year": "",
+      "kind": "institution",
+      "url": "https://www.imammahdi.ca/prayer-methods.html",
+      "en": "The Tehran 14° reference points back to the AlAdhan software profile. Counting it again would duplicate the same evidence.",
+      "tr": "Tahran için 14° atfı AlAdhan yazılım tanımına dönüyor. Bunu yeniden saymak aynı kanıtı iki kez kullanmak olur."
+    },
+    {
+      "by": "Rasoul Allah Centre",
+      "title": "اوقات شرعی",
+      "year": "",
+      "kind": "institution",
+      "url": "https://www.rasoulallah.ca/prayer-times?lang=fa",
+      "en": "The Persian calculation note attributes the 16°, 4° and 14° combination to the Leva Institute in Qom.",
+      "tr": "Farsça hesap notu 16°, 4° ve 14° değerlerini Kum’daki Leva Enstitüsüne bağlıyor."
     }
   ],
-  "en": "AzanAir uses the 4.5° evening crossing only if it falls strictly between sunset and Isha. Otherwise Maghrib stays at sunset. The 14° Isha setting is a software convention. Pray Times does not attribute it to the University of Tehran.",
-  "tr": "AzanAir, Güneş’in akşam ufkun 4,5° altına indiği anı yalnızca gün batımından sonra ve yatsıdan önceyse kullanır. Aksi durumda akşam vakti gün batımında kalır. Yatsı için 14° yazılımda benimsenen bir değerdir. Pray Times bu açıyı Tahran Üniversitesine atfetmez.",
+  "en": "AzanAir uses the 4.5° evening crossing only if it falls strictly between sunset and Isha. Otherwise Maghrib stays at sunset. The 14° Isha setting is a software convention. Pray Times does not attribute it to the University of Tehran. Two Canadian institutions mention 14°. Their citations do not establish an independent Tehran Isha time.",
+  "tr": "AzanAir, Güneş’in akşam ufkun 4,5° altına indiği anı yalnızca gün batımından sonra ve yatsıdan önceyse kullanır. Aksi durumda akşam vakti gün batımında kalır. Yatsı için 14° yazılımda benimsenen bir değerdir. Pray Times bu açıyı Tahran Üniversitesine atfetmez. Kanada’daki iki kurum 14° değerini anıyor. Kaynakları Tahran için bağımsız bir yatsı saati doğrulamıyor.",
   "origin": {
     "authority": {
       "en": "A 2012 letter from Mohsen Qummi reports observations by the University of Tehran Calendar Centre. It supports the 17.7° dawn threshold. The complete combination of angles is documented by Pray Times.",

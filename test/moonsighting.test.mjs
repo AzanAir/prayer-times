@@ -434,12 +434,12 @@ test("Chatham seasonal limits follow the civil day across the date line",()=>{
  const browser=runInNewContext(readFileSync(new URL("../site/engine.js",import.meta.url),"utf8")+"\nAzanAir");
  for(const date of ["2026-01-01","2028-01-01","2028-02-29","2028-12-31"]){
   const day=new Date(date),n=dayOfYear(day),year=day.getUTCFullYear();
-  for(const moonsightingProfile of [undefined,"method-0","method-1","method-2","method-2-previous-night","method-2-local-asr","general-standard"]){
+  for(const moonsightingProfile of [undefined,"method-0","method-1","method-2","method-2-previous-night","method-2-local-asr","general-standard","red-hanafi","red-hanafi-local-asr","white-standard"]){
    const p={date,method:"moonsighting",latitude:-43.95,longitude:-176.566667,timezone:"Pacific/Chatham",
-    moonsightingProfile,madhab:moonsightingProfile?.match(/-[01]$/)?"hanafi":"standard"};
+    moonsightingProfile,madhab:moonsightingProfile?.startsWith("red-hanafi")||moonsightingProfile?.match(/-[01]$/)?"hanafi":"standard"};
    const {events,details:d}=explainPrayerEvents(p);
    assert.equal(JSON.stringify(browser.calculatePrayerEvents(p)),JSON.stringify(events));
-   const colour=moonsightingProfile==="method-1"?"abyad":moonsightingProfile?.startsWith("method-2")?"ahmer":"general";
+   const colour=["method-1","white-standard"].includes(moonsightingProfile)?"abyad":moonsightingProfile?.startsWith("red-hanafi")||moonsightingProfile?.startsWith("method-2")?"ahmer":"general";
    if(d.isha.twilightLimited)assert.equal(d.isha.baseUtcMs,+solar.seasonAdjustedEveningTwilight(p.latitude,n,year,new Date(d.maghrib.baseUtcMs),colour));
    if(d.fajr.twilightLimited)assert.equal(d.fajr.baseUtcMs,+solar.seasonAdjustedMorningTwilight(p.latitude,n,year,new Date(d.sunrise.baseUtcMs)));
    if(date.endsWith("01-01"))assert.ok(d.fajr.twilightLimited&&d.isha.twilightLimited);

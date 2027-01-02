@@ -26,10 +26,55 @@
       "kind": "institution",
       "en": "Tunisia’s National Institute of Meteorology lists the start times of the morning prayer and Isha under الصبح and العشاء. These entries allow a direct time comparison with AzanAir for the same place and date. The displayed times alone cannot establish the angles used.",
       "tr": "Tunus Ulusal Meteoroloji Enstitüsü sabah ve yatsı namazlarının başlangıç saatlerini الصبح ve العشاء başlıkları altında yayımlar. Bu saatler aynı yer ve tarih için AzanAir sonuçlarıyla karşılaştırılabilir. Yalnızca yayımlanan saatlere bakarak kullanılan açıları kesin olarak belirlemek mümkün değildir."
+    },
+    {
+      "by": "المعهد الوطني للرصد الجوي",
+      "title": "إمساكية رمضان · مدينة قفصة وما جاورها",
+      "year": "2022",
+      "kind": "institution",
+      "url": "https://www.meteo.tn/sites/default/files/2022-03/imsakia%20gafsa%201443.pdf#page=2",
+      "en": "Gafsa’s fasting reminder and iftar times. The reminder is separate from the start of Fajr.",
+      "tr": "Kafsa için imsak hatırlatması ve iftar saatleri. Hatırlatma sabah vaktinden ayrıdır."
+    },
+    {
+      "by": "المعهد الوطني للرصد الجوي",
+      "title": "إمساكية رمضان · مدينة قفصة وما جاورها",
+      "year": "2023",
+      "kind": "institution",
+      "url": "https://www.meteo.tn/sites/default/files/2023-03/gafsa_2023.pdf#page=1",
+      "en": "Gafsa’s fasting reminder and iftar times. The reminder is separate from the start of Fajr.",
+      "tr": "Kafsa için imsak hatırlatması ve iftar saatleri. Hatırlatma sabah vaktinden ayrıdır."
+    },
+    {
+      "by": "المعهد الوطني للرصد الجوي",
+      "title": "إمساكية رمضان · مدينة قفصة وما جاورها",
+      "year": "2024",
+      "kind": "institution",
+      "url": "https://www.meteo.tn/sites/default/files/2024-03/gafsa_2024.pdf#page=1",
+      "en": "Gafsa’s fasting reminder and iftar times. The reminder is separate from the start of Fajr.",
+      "tr": "Kafsa için imsak hatırlatması ve iftar saatleri. Hatırlatma sabah vaktinden ayrıdır."
+    },
+    {
+      "by": "المعهد الوطني للرصد الجوي",
+      "title": "إمساكية رمضان · مدينة قفصة وما جاورها",
+      "year": "2025",
+      "kind": "institution",
+      "url": "https://www.meteo.tn/sites/default/files/2025-02/imsakia%20Gafsa.pdf#page=1",
+      "en": "Gafsa’s fasting reminder and iftar times. The reminder is separate from the start of Fajr.",
+      "tr": "Kafsa için imsak hatırlatması ve iftar saatleri. Hatırlatma sabah vaktinden ayrıdır."
+    },
+    {
+      "by": "المعهد الوطني للرصد الجوي",
+      "title": "إمساكية رمضان · مدينة قفصة وما جاورها",
+      "year": "2026",
+      "kind": "institution",
+      "url": "https://www.meteo.tn/sites/default/files/2026-02/imsakia%20Gafsa%201447.pdf#page=1",
+      "en": "Gafsa’s fasting reminder and iftar times. The reminder is separate from the start of Fajr.",
+      "tr": "Kafsa için imsak hatırlatması ve iftar saatleri. Hatırlatma sabah vaktinden ayrıdır."
     }
   ],
-  "en": "The local Tunisia method uses 18° for both twilight events. It adds seven minutes to solar noon and two to sunset in Africa/Tunis unless a different country is specified. We compare these margins against the institute’s own solar table separately from differences in horizon and rounding.",
-  "tr": "Yerel Tunus yöntemi sabah ve yatsı için 18° kullanıyor. Başka ülke belirtilmedikçe Africa/Tunis saat diliminde öğle için meridyen geçişine yedi, akşam için gün batımına iki dakika ekliyor. Ufuk ve yuvarlama farklarını ayırt etmek için payları enstitünün kendi Güneş tablosuyla da karşılaştırıyoruz.",
+  "en": "The local Tunisia method uses 18° for both twilight events. It adds seven minutes to solar noon and two to sunset in Africa/Tunis unless a different country is specified. We compare these margins against the institute’s own solar table separately from differences in horizon and rounding. For 2025–26 version 0.7.0 adjusts Maghrib alone at the exact catalog records for Kairouan (6B3BY) and Bizerte (JL2RS). It uses a horizon dip for 68 m and 3 m respectively. INM has not confirmed this formula.",
+  "tr": "Yerel Tunus yöntemi sabah ve yatsı için 18° kullanıyor. Başka ülke belirtilmedikçe Africa/Tunis saat diliminde öğle için meridyen geçişine yedi, akşam için gün batımına iki dakika ekliyor. Ufuk ve yuvarlama farklarını ayırt etmek için payları enstitünün kendi Güneş tablosuyla da karşılaştırıyoruz. 0.7.0 sürümünde 2025–26 için Kayrevan (6B3BY) ve Bizerte (JL2RS) katalog kayıtlarında yalnız akşam değişir. Ufuk alçalması için sırasıyla 68 m ve 3 m kullanılır. INM bu formülü doğrulamadı.",
   "origin": {
     "authority": {
       "en": "The Tunisian Astronomical Society describes 18° for both events in section 5 of its 2016 almanac. The National Institute of Meteorology publishes prayer times. The almanac alone cannot establish the institute’s current algorithm.",

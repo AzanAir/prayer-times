@@ -1,0 +1,140 @@
+{
+  "kind": "historical-contrast",
+  "eligible": false,
+  "point": {
+    "id": "WBTPP",
+    "latitude": 26.219616,
+    "longitude": 50.581836,
+    "timezone": "Asia/Bahrain",
+    "countryCode": "BH"
+  },
+  "keys": [
+    "fajr",
+    "sunrise",
+    "dhuhr",
+    "asr",
+    "maghrib",
+    "isha"
+  ],
+  "digest": "34493e4ef10a8f3a08e99669340eca4fb2bff1146cb86c6e44b94032da1b465c",
+  "engine": "0f5b61429a69d0ec0a651d5a5fc388226e0bfa9e5ff822d5e7fb1806228669ca",
+  "samples": [
+    {
+      "start": "2020-04-24",
+      "days": 30,
+      "url": "https://www.islam.gov.bh/files/emsakia2020e.pdf#page=3",
+      "hits": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          28,
+          30,
+          30,
+          30
+        ],
+        [
+          28,
+          30,
+          30,
+          30
+        ],
+        [
+          25,
+          30,
+          30,
+          30
+        ],
+        [
+          21,
+          30,
+          30,
+          30
+        ],
+        [
+          21,
+          30,
+          30,
+          30
+        ]
+      ],
+      "fajr18": [
+        28,
+        30,
+        30,
+        30
+      ],
+      "fajrDelta": {
+        "-7": 13,
+        "-8": 16,
+        "-9": 1
+      },
+      "spanDelta": {
+        "7": 12,
+        "8": 16,
+        "9": 2
+      }
+    },
+    {
+      "start": "2021-01-14",
+      "days": 15,
+      "url": "https://www.islam.gov.bh/wp-content/uploads/2020/09/1442pdf.pdf#page=62",
+      "hits": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          13,
+          15,
+          15,
+          15
+        ],
+        [
+          14,
+          15,
+          15,
+          15
+        ],
+        [
+          11,
+          15,
+          15,
+          15
+        ],
+        [
+          9,
+          15,
+          15,
+          15
+        ],
+        [
+          9,
+          15,
+          15,
+          15
+        ]
+      ],
+      "fajr18": [
+        14,
+        15,
+        15,
+        15
+      ],
+      "fajrDelta": {
+        "-7": 12,
+        "-6": 3
+      },
+      "spanDelta": {
+        "6": 3,
+        "7": 10,
+        "8": 2
+      }
+    }
+  ]
+}

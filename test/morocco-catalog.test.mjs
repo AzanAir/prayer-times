@@ -1,8 +1,9 @@
+import {calculator} from "./calculator-helper.mjs";
 import {test} from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {runInNewContext} from "node:vm";
-import {calculateMoroccoCatalogTrial as trial,calculatePrayerEvents} from "../dist/index.js";
+import {calculateMoroccoCatalogTrial as trial,explainPrayerEvents,calculatePrayerEvents} from "../dist/index.js";
 import {moroccoCatalog} from "../dist/morocco-catalog.js";
 const read=p=>JSON.parse(readFileSync(new URL("../site/calendar/review/"+p+".json",import.meta.url)));
 const sites=read("morocco-catalog");
@@ -75,4 +76,50 @@ test("SRTM trial changes only sunrise and preserves the original calendar replay
  assert.throws(()=>trial({...args,date:"2027-01-01"}),RangeError);
  assert.throws(()=>trial({...args,model,date:"2027-01-10"}),RangeError);
  assert.throws(()=>trial({...args,model,location:{...args.location,latitude:0}}),RangeError);
+});
+
+test("October calibration preserves terrain inside one minute and never alters the other events",()=>{
+ const browser=runInNewContext(readFileSync(new URL("../site/engine.js",import.meta.url),"utf8")+"\nAzanAir");
+ const model="calibrated-sunrise";
+ const stats=read("atlas81");
+ assert.deepEqual(stats.cities.map(r=>r.id).sort(),Object.keys(moroccoCatalog).sort());
+ for(const key of ["autumn","january"]){
+  const g=stats[key];
+  assert.deepEqual(g.guarded,[key==="autumn"?872:90,g.days,g.days,g.days]);
+  assert.equal(g.worse,0);
+  assert.deepEqual(g.lost,[0,0,0,0]);
+  for(const field of ["elevation","fixed","guarded","lost","fixedLost"])
+   assert.deepEqual(g[field],g[field].map((_,i)=>stats.cities.reduce((n,r)=>n+r[key][field][i],0)));
+ }
+ for(const id of Object.keys(moroccoCatalog)){
+  const location=point(id);
+  for(const date of ["2026-10-07","2027-01-10"])
+   assert.throws(()=>trial({date,location,model}),RangeError);
+  for(let i=0;i<94;i++){
+   const date=new Date(Date.UTC(2026,9,8+i)).toISOString().slice(0,10);
+   const options={date,location,model};
+   const actual=trial(options);
+   const terrain=trial({...options,model:"elevation-sunrise"});
+   const east=moroccoCatalog[id][4];
+   const fit=explainPrayerEvents({...location,date,method:"morocco",moroccoHorizon:{east,west:0}});
+   const d=fit.details.sunrise;
+   if(Math.abs((d.baseUtcMs+d.adjustmentMinutes*60000)-terrain.sunrise.utcMinute*60000)>60000)
+    terrain.sunrise=fit.events.sunrise;
+   assert.deepEqual(actual,terrain);
+   assert.equal(JSON.stringify(actual),JSON.stringify(browser.calculateMoroccoCatalogTrial(options)));
+  }
+ }
+});
+
+test("Morocco calculator shows the opt-in rule with the same date bounds in both languages",()=>{
+ for(const lang of [false,true]){
+  const {get}=calculator("?moroccoElevation=SLED5&calibrated=1&date=2027-01-01",lang);
+  assert.equal(get("method").value,"morocco-calibrated");
+  assert.match(get("times").innerHTML,/07:25/);
+  assert.match(get("source").textContent,/calibrated-sunrise/);
+  assert.match(get("warning").textContent,/60/);
+  get("date").value="2026-10-07";
+  get("settings").onsubmit({preventDefault(){}});
+  assert.match(get("error").textContent,/2026/);
+ }
 });

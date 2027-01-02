@@ -18,7 +18,7 @@ npm install @azanair/prayer-times
 
 Use Node.js 22.12 or later. This ESM package includes TypeScript declarations and has no runtime dependencies.
 
-**Upgrading to 0.6.0** — Refresh cached Moonsighting schedules and catalog calculations for Doha, Gafsa and Kota Bharu. Use `catalogProfile: "standard"` to keep point calculations. [Changelog](CHANGELOG.md)
+**Upgrading to 0.7.0** — Refresh Moonsighting and local catalog caches. Handle `local_prayer_night_collision` when the overnight check detects overlapping events. [Changelog](CHANGELOG.md)
 
 **Upgrading to 0.5.0** — Recalculate cached schedules for Algeria, Tunisia, Dubai, Morocco, JAKIM and Kemenag. Check alerts and local timetables before relying on the changes. See the [changelog](CHANGELOG.md) and [research by method](https://docs.azanair.com/research?lang=en) for the differences and experimental options.
 

@@ -1,5 +1,76 @@
 # Changelog
 
+## 0.7.0 (2027-01-02)
+
+- Extend the optional London M25 trial to 2023 for both Asr choices. Preserve the 2024–32 results and default MWL method.
+
+- Extend the optional Moscow timetable trial to all 2,588 dates from 1 January 2020 through 31 January 2027. Add `mode: "retain-close"` and a selectable Asr convention. January 2023 and August–December 2023–24 retain point Isha. Earlier supported dates, Russia defaults and automatic schedules are unchanged.
+
+- Add `calculateDawatDhuhrTrial` for eight Dawat-e-Islami timetable sites in Pakistan. It returns an estimated Dhuhr only. The Karachi method and catalog defaults stay unchanged.
+
+- Extend the opt-in Tunisia GPS profile to reviewed cells in Oued Ailou, Gafsa for 2025–27. Default point and ID results are unchanged.
+
+- Update the opt-in Moonsighting overnight check before midnight sun. Some physically impossible nights now throw `local_prayer_night_collision` even if an earlier version returned a schedule. Honor `imsakAtFajr` to avoid duplicate alerts. Daily calculations are unchanged by this check.
+
+- Preserve local sunrise on eligible Moonsighting polar transitions and keep estimated Fajr before it. The calculator warns when the substituted morning still falls after physical sunrise.
+
+- Keep estimated Moonsighting Isha and Fajr inside very short local nights when the seasonal fallback crosses the opposite horizon. This affects the General and white profiles under the default polar and high-latitude settings. Refresh cached schedules for these profiles.
+
+- When a coordinate caller explicitly requests the local catalog profile, select the JAKIM Isha station in verified parts of Kota Bharu and Jeli in 2022–27. Keep default point calls, ID routing and manual selections unchanged.
+
+- At the transition into or out of polar night, check morning and evening separately for explicit Moonsighting General and white profiles. Keep the opposite estimate when only one side qualifies.
+
+- Keep local horizons on eligible northern winter days when only Asr needs a substitute latitude in explicit General and white Moonsighting profiles.
+
+- In explicit General and white Moonsighting profiles, correct seasonal Isha at or beyond sunrise when the local night’s rounded seventh is five minutes. Expose the night duration and warn about the two-minute gap after Maghrib.
+
+- Use the preceding local night for Fajr during continuous civil twilight in explicit General and white Moonsighting profiles. Preserve the seasonal bound, close results and a five-minute gap before sunrise. Explanations include the preceding night's duration when this rule is used.
+
+- Use local 18° crossings on northern polar nights in explicit Moonsighting General and white profiles where both crossings enclose the estimated sunrise and Maghrib. Keep the existing nearest-latitude estimates at the seasonal boundary.
+
+- Add an optional Amman sunrise-only trial for 2025–27. Keep all other city times and the selected Asr rule.
+
+- Add `suggestJakimIshaZone` for selected interior areas of Kota Bharu and Jeli. The finer grid retains the same boundary margin on two district maps. It never changes a calculation or overrides a manual selection.
+
+- Refresh cached Tunisia Maghrib schedules for catalog IDs 6B3BY and JL2RS in 2025–26. Coordinate inputs and manual profiles remain unchanged.
+
+- Refresh cached Moonsighting catalog schedules for 25 reviewed points in 2026–30. Local ID calculations now add five minutes to Dhuhr and three to Maghrib. Explicit profiles, point inputs and `catalogProfile: "standard"` are unchanged.
+
+- Add 2021 to explicit Kelantan historical zone estimates. Keep the KTN02 Isha-only restriction and catalog choices unchanged.
+
+- Restore local polar Asr in the explicit Moonsighting General and white twilight profiles when the nearest-latitude estimate differs by more than one minute and prayer order is preserved.
+
+- Extend the historical Kelantan option to 2020 with the 24 April Fajr transition. KTN02 excludes 1–23 April because the archive conflicts with the announced date.
+
+- Support the 2018–19 Kelantan schedules in `calculateJakimHistoricalZone` with 19° Fajr and 17° Isha. Catalog behavior and manual choices are unchanged.
+
+- Extend the optional London M25 trial to 2024. The 2025–32 schedules and the default MWL method are unchanged.
+
+- Add the optional Morocco `calibrated-sunrise` trial for 15 catalog points from 8 October 2026 through 9 January 2027. It retains the elevation result within 60 seconds of the October fit. Automatic selection is unchanged.
+
+- Add an optional Doha timetable comparison for 1 January 2025 through 9 December 2026. It shifts only Dhuhr from the start of Muharram 1447. Catalog and Qatar defaults are unchanged.
+
+- Allow manual Hanafi Asr in the optional Amman timetable trial. Keep standard Asr by default and show separate ministry, Iftaa and newspaper comparisons in Research.
+
+- Add the optional `red-hanafi-local-asr` trial for local two-shadow events from 55° N. It preserves estimated polar Asr and other events.
+
+- Fix local Hanafi Asr during polar daylight in the development-only `red-hanafi` profile. The local shadow and its explanation now use the selected factor of two. Other prayer times and standard Asr are unchanged.
+
+- Support the alternate Asr column on Moonsighting white and red twilight timetables with the optional `white-standard` and `red-hanafi` profiles. Existing profiles keep their Asr requirements.
+
+- Extend the optional INM Gafsa trial to 2027. The three Tunisia trial sites now accept standard or Hanafi Asr. Existing defaults and catalog IDs are unchanged.
+
+- Extend the verified KTN01 Isha rule to 2018–21 at Kota Bharu (PLL9H). Explicit Isha selection also covers KTN02 in 2018–20. Refresh cached Kota Bharu schedules for those earlier years. Full zone schedules and explicit point settings are unchanged.
+
+- Add the optional `autumn-retain-close` Diyanet world trial and compare regional time and location uncertainties. Existing profiles and location IDs are unchanged.
+
+- Add an optional Munich timetable comparison for December 2026 through 2028 with explicit Asr selection. General MWL settings, catalog coordinates and automatic schedules are unchanged.
+
+- Add an explicit Kelantan Isha choice for 2022–27. The calculator also accepts 24 reviewed e-Solat codes directly for 2027. Selangor still requires the district. Existing GPS, catalog and manual region selections stay unchanged.
+
+- Use terrain elevation for Morocco sunrise at 15 verified catalog points from 1 October 2026 through 9 January 2027. Refresh cached sunrise times for these IDs only. Explicit horizons, point calls and `catalogProfile: "standard"` keep their previous results. [Coverage](docs/catalog.md#local-rules-by-id).
+- The calculator displays local and coordinate times together when they differ and generates code for the selected calculation.
+
 ## 0.6.0 (2027-01-01)
 
 - Apply the previous-night Moonsighting trial to Fajr after a restored polar sunset. Only the opt-in overnight calculation changes. Recalculate cached trial mornings and their reminders. The calculator now exposes the previous-night and local Asr trials separately.

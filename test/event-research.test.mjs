@@ -521,7 +521,7 @@ test("Additional 2026 zones use only their reference points and Kelantan convent
    assert.deepEqual(historical(options),expected);
    assert.deepEqual(JSON.parse(JSON.stringify(browser.calculateJakimHistoricalZone(options))),expected);
   }
-  for(const date of [code==="WLY02"?"2017-12-31":code.startsWith("KTN")?"2021-12-31":"2024-12-31","2026-02-29","2027-01-01"])
+  for(const date of [code==="WLY02"?"2017-12-31":code.startsWith("KTN")?"2017-12-31":"2024-12-31","2026-02-29","2027-01-01"])
    assert.throws(()=>historical({zone:code,date}),RangeError);
  }
  for(const zone of ["constructor","__proto__","KTN03","png01",["PNG01"]])
@@ -829,7 +829,7 @@ test("Moscow historical trial keeps held months separate and rejects extrapolati
    }
   }
  }
- for(const date of ["2020-04-23","2020-05-24","2021-04-12","2021-05-13","2024-12-31","2027-01-01","2026-02-29","toString"])
+ for(const date of ["2019-12-31","2027-02-01","2026-02-29","toString"])
   assert.throws(()=>trial({date}));
 });
 

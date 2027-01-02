@@ -54,10 +54,28 @@
       "en": "Bahrain’s calendar committee describes two reference sites, eastern Dilmunia for dawn and sunrise and western Salman City for the later prayers. It uses astronomical twilight for Isha and reports a minimum evening interval of 74 minutes on 21 March and 22 September.",
       "tr": "Bahreyn Takvim Komitesi sabah ve doğuş için Dilmunia’nın doğusunu, sonraki vakitler için Salman şehrinin batısını esas alıyor. Komite yatsıda astronomik alacakaranlığı kullanıyor. Akşam ile yatsı arasındaki en kısa sürenin 21 Mart ve 22 Eylül’de 74 dakika olduğunu bildiriyor.",
       "kind": "institution"
+    },
+    {
+      "by": "دار الإفتاء المصرية",
+      "title": "فتوى دار الإفتاء المصرية في توقيت الفجر",
+      "year": "2017",
+      "kind": "institution",
+      "url": "https://www.dar-alifta.org/ar/Fatwa/Details/13816/فتوى-دار-الإفتاء-المصرية-في-توقيت-الفجر",
+      "en": "The ruling describes a historical 90-minute practice and separately cites a Bahraini source for 19.5° Fajr. It does not establish a combined Gulf timetable.",
+      "tr": "Fetva geçmişteki 90 dakika uygulamasını anlatıyor. Ayrıca 19,5° imsak için Bahreyn’den bir kaynak aktarıyor. İkisinin birlikte kullanıldığı bir Körfez takvimini doğrulamıyor."
+    },
+    {
+      "by": "وهيب عيسى الناصر، نبيل شكري عوض الله",
+      "title": "الحساب الفلكي لمواقيت الصلاة وفترات الشفق",
+      "year": "",
+      "kind": "technical",
+      "url": "https://archive.org/download/book_tawqit/waq7.pdf#page=22",
+      "en": "Page 22 specifies 19.5° at dawn and 17.5° at night. The January and July 1990 Manama tables on pages 65 and 71 use varying evening intervals.",
+      "tr": "22. sayfada imsak 19,5°, yatsı 17,5°. 65 ve 71. sayfalardaki Ocak ve Temmuz 1990 Manama tablolarında akşam ile yatsı arası değişiyor."
     }
   ],
-  "en": "AzanAir’s Gulf and Qatar presets give the same Isha time for the same place and date. Where the Sun crosses both morning thresholds, Gulf gives an earlier Fajr because it uses 19.5° and Qatar uses 18°. Agreement at Isha alone therefore tells you little about which dawn rule a local timetable follows.",
-  "tr": "AzanAir’in Körfez ve Katar yöntemleri aynı yer ve tarih için aynı yatsı vaktini verir. Güneş’in sabah her iki açıdan da geçtiği günlerde Körfez yöntemi 19,5° kullandığı için sabah, 18° kullanan Katar yöntemine göre daha erken olur. Bu nedenle yalnızca yatsı vaktinin tutması, yerel takvimin sabah vakti için hangi açıyı kullandığını göstermez.",
+  "en": "AzanAir’s Gulf and Qatar presets give the same Isha time for the same place and date. Where the Sun crosses both morning thresholds, Gulf gives an earlier Fajr because it uses 19.5° and Qatar uses 18°. Agreement at Isha alone therefore tells you little about which dawn rule a local timetable follows. In a separate Egyptian comparison, each of the first five events matched within one minute on all 122 city-days. No Isha matched within three minutes. The comparison is excluded from the Gulf score. We also checked the Gulf rules with PyEphem for 12 cities in six countries. All 26,304 times agreed within one minute. This verifies the calculation under the chosen rules. It cannot establish local adoption.",
+  "tr": "AzanAir’in Körfez ve Katar yöntemleri aynı yer ve tarih için aynı yatsı vaktini verir. Güneş’in sabah her iki açıdan da geçtiği günlerde Körfez yöntemi 19,5° kullandığı için sabah, 18° kullanan Katar yöntemine göre daha erken olur. Bu nedenle yalnızca yatsı vaktinin tutması, yerel takvimin sabah vakti için hangi açıyı kullandığını göstermez. Ayrı Mısır karşılaştırmasında 122 şehir-günün tamamında ilk beş vaktin her biri bir dakika içinde kaldı. Hiçbir yatsı üç dakika içine girmedi. Mısır verileri Körfez puanına katılmadı. Ayrıca altı ülkede 12 şehir için Körfez kurallarını PyEphem ile kontrol ettik. 26.304 vaktin tamamı bir dakika içinde kaldı. Bu sonuç seçilen kurallarla yapılan hesabı doğruluyor. Yerel kurumların bu kuralları benimsediğini göstermiyor.",
   "origin": {
     "authority": {
       "en": "Gulf Region is the name of method 8 in AlAdhan. We found no joint decision by Gulf states establishing 19.5° and 90 minutes as a common standard.",
@@ -67,12 +85,14 @@
       ]
     },
     "rationale": {
-      "en": "A fixed interval keeps Isha at the same distance from sunset through the seasons. The method table gives no reason for selecting 90 minutes. Observations from Hail cannot establish why this software profile uses 19.5°.",
-      "tr": "Sabit süre, yatsıyla gün batımı arasındaki farkı mevsimler boyunca aynı tutar. Yöntem tablosu 90 dakikanın neden seçildiğini açıklamıyor. Hail gözlemlerinden yazılımın neden 19,5° kullandığı da çıkarılamaz.",
+      "en": "A fixed interval keeps Isha at the same distance from sunset through the seasons. The method table gives no reason for selecting 90 minutes. Observations from Hail cannot establish why this software profile uses 19.5°. The Bahraini book cited by the Egyptian ruling pairs 19.5° with 17.5°. Its Manama Isha times agree within three minutes on 9 of 62 dates with a fixed 90 minutes and on all 62 with 17.5°.",
+      "tr": "Sabit süre, yatsıyla gün batımı arasındaki farkı mevsimler boyunca aynı tutar. Yöntem tablosu 90 dakikanın neden seçildiğini açıklamıyor. Hail gözlemlerinden yazılımın neden 19,5° kullandığı da çıkarılamaz. Mısır fetvasında anılan Bahreyn kitabı 19,5° ve 17,5° açılarını birlikte veriyor. Kitaptaki Manama yatsılarıyla üç dakika içinde uyum sabit 90 dakikayla 62 günün 9’unda, 17,5° ile tamamında sağlandı.",
       "refs": [
         1,
         2,
-        3
+        3,
+        7,
+        8
       ]
     },
     "scope": {

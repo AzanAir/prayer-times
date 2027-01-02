@@ -38,17 +38,18 @@ test("full catalog, generated angles, examples and ID lookup agree", {
       profiles.push({ ...profiles[0], date:"2027-06-21", diyanetDawnTransition:"moving-sun" });
     if (["2BJ64","5QKY5","9QUML","Z9DYF","7JHLD"].includes(id))
       profiles.push({ ...profiles[0], date:"2027-07-14", diyanetDawnTransition:"moving-sun-first" });
-    if (row.countryCode === "MN") {
-      // Western Mongolia requires the world profile even at a verified catalog ID.
+    if (row.countryCode === "MN" || ["5ACS4","XPNZV","25W9J","P2VDL","65ZLG","Y6DE7","JK84T","6Y6XR"].includes(id)) {
+      // Western Mongolia and these calculator examples require the world profile.
       for (const location of [id, point])
         assert.throws(()=>calculate(location,input), /unsupported_profile/);
       assert.throws(()=>calculatePrayerEvents({...row,...input}), /unsupported_profile/);
-    } else if (id === "7AA3E" || ["MY","MA"].includes(row.countryCode)) {
-      // Tunis, Moroccan and Malaysian examples are outside the regional Diyanet profile.
+    } else if (["TN","QA","MY","MA"].includes(row.countryCode)) {
+      // Tunisian, Qatari, Moroccan and Malaysian examples are outside the regional Diyanet profile.
       for (const location of [id, point])
         assert.throws(() => calculate(location, input), /unsupported_profile/);
       assert.throws(() => calculatePrayerEvents({ ...row, ...input }), /unsupported_profile/);
-      profiles.push(row.countryCode === "MA" ? {date:input.date,method:"morocco"} : row.countryCode === "MY" ? {date:input.date,method:"jakim"} : { date: input.date, method: "tunisia", regionalProfile: "tunis" });
+      if (["NPZJS","26TG9"].includes(id)) profiles.push({date:"2028-03-21",method:id==="NPZJS"?"qatar":"tunisia"});
+      else profiles.push(row.countryCode === "MA" ? {date:input.date,method:"morocco"} : row.countryCode === "MY" ? {date:input.date,method:"jakim"} : { date: input.date, method: "tunisia", regionalProfile: "tunis" });
     } else if (row.latitude < -48) {
       assert.throws(() => calculate(id, input), /unsupported_profile/);
       profiles.push({ ...profiles[0], diyanetSouthernTwilight: "last-dawn" });

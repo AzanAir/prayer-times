@@ -1,0 +1,149 @@
+{
+  "ids": [
+    "PLL9H"
+  ],
+  "rows": [
+    {
+      "year": 2022,
+      "days": 730,
+      "suggested": 730,
+      "base": [
+        0,
+        12,
+        173,
+        527
+      ],
+      "selected": [
+        671,
+        730,
+        730,
+        730
+      ],
+      "worse": 0,
+      "hashes": [
+        "132f55a8afd847b1d4892f09baaa06abb8ae22c0c1b8a331261f727848e47efd",
+        "cf806345759e7f2fcfec804781d30295ad404fc38166b7b8166199ec40d85416"
+      ]
+    },
+    {
+      "year": 2023,
+      "days": 730,
+      "suggested": 730,
+      "base": [
+        0,
+        8,
+        174,
+        522
+      ],
+      "selected": [
+        670,
+        730,
+        730,
+        730
+      ],
+      "worse": 0,
+      "hashes": [
+        "b9a5810e60e70766dcfb4270df4320bb25b1c3ddc302b0aa8ebeb684c9dedc48",
+        "706e5f5684ee0eef9628ebd8501fff5a21b3dc2d2ac81fc4ce38a561ff511087"
+      ]
+    },
+    {
+      "year": 2024,
+      "days": 732,
+      "suggested": 732,
+      "base": [
+        0,
+        10,
+        170,
+        515
+      ],
+      "selected": [
+        678,
+        732,
+        732,
+        732
+      ],
+      "worse": 0,
+      "hashes": [
+        "66c9001659d42a5565dc5c27444dc7cb5934c81d056fd7b2776451f0770e6e60",
+        "b9d529a2939c0622159479eb0711091581f2a56cd8d8af42bc88a53beea9592a"
+      ]
+    },
+    {
+      "year": 2025,
+      "days": 730,
+      "suggested": 730,
+      "base": [
+        0,
+        16,
+        167,
+        516
+      ],
+      "selected": [
+        668,
+        730,
+        730,
+        730
+      ],
+      "worse": 0,
+      "hashes": [
+        "fb5e1b050ea5cdd949bcaf0f67e9ac846519a584905440306787cec21dfd40ad",
+        "2c9e0a3153e114636dc4f1d64faf9abf691902c656a69805c385ec526959c813"
+      ]
+    },
+    {
+      "year": 2026,
+      "days": 4380,
+      "suggested": 730,
+      "base": [
+        1124,
+        2970,
+        3648,
+        4177
+      ],
+      "selected": [
+        1792,
+        3687,
+        4208,
+        4380
+      ],
+      "worse": 0,
+      "hashes": [
+        "4ae843c48a7744d4b63d6b426eb74915d7064e6053238d434e0c2369f43a1fab",
+        "d3cfe1a055c77a8fe88b54a63fcc5d8895f3fcd1ec0635e34b9c023b8164bb25",
+        "0a659cd5a8bab9cf114aed0cd147782a6c973b10fd8b7dc695e150f38691845a",
+        "eab26a81ceee6c6cd8244bd97c7d1fa5595ff81867e098783a83e0d996ba4911",
+        "638e3633638f9a539a2b0d27317de9b9bdd3212f2eba99f5835ea2cda822f2dd",
+        "366026979ae7b9eab5f65c10cd284a97acd4e82bf19e04c817968630dcf7ab59",
+        "cda1f4ae0cf644aa0daf57d89201d00dee3bdc29a9e0e45d82506ce2d2894747",
+        "8856f6dc253dd88a7f374d0660764058383fb09fa9d3ec670a4be53097d86387",
+        "21f4b68544e5b1d94c503a56fde03b40245b9746df4f46e882d8c0e52d18aa09",
+        "e79ae4e999f939ddc4a22869e905963b33d171544b3a7ee8a2743ec27cccc7d9",
+        "12d9fe8f0eef45cc7bc3dafdb5e64141c121302a2bfc95d734fb2bfd24f5b8ee",
+        "64369624509e538e8c16f8d5cb4d87cc04c9e2e381b4361ba0755c51ea96e9c4"
+      ]
+    },
+    {
+      "year": 2027,
+      "days": 730,
+      "suggested": 730,
+      "base": [
+        0,
+        8,
+        175,
+        524
+      ],
+      "selected": [
+        669,
+        730,
+        730,
+        730
+      ],
+      "worse": 0,
+      "hashes": [
+        "6da107f1c64f24f709c87e2a85a768ace2f097bf35bb38fefda2977b33aecddc",
+        "1705eaf1c590babc45a4cd70e2a2519d121a6ebe1d00272c893ed20e24ce9e70"
+      ]
+    }
+  ]
+}

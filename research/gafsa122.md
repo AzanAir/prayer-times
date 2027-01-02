@@ -1,0 +1,7 @@
+# Kafsa’da yerel GPS profili
+
+[INM](https://www.meteo.tn/ar/heures-prieres) noktası ile 26TG9 birbirinden 514 m uzakta. İkisi de [INS / OCHA](https://data.humdata.org/dataset/cod-ab-tun) verisinde Oued Ailou içinde. İdari sınır takvim kuralını belirlemiyor. [SAT yıllığındaki](https://www.sat.tn/wp-content/uploads/2014/12/ezzij-Tn-2016.pdf#page=154) 314 m temsili yükseklik. [Önceki kontrol](tunisia75.md) ve [Ramazan karşılaştırması](gafsa103.md) bu tahmini destekliyor. INM formülü doğrulamadı.
+
+`gafsa122-grid.mjs` 1 km içinde kenarlara 0,00015° ek pay bırakıp 0,00025° hücreler seçer. `gafsa122.mjs` INM ve 855 hücre merkezinde 32 tam günün altı vaktini ve ayrıca 60 Ramazan gününün hatırlatma ve iftarını sınar. [Sonuçların](../site/calendar/review/gafsa122.json) tamamı ±1 içinde kaldı. Aynı günleri tekrar kullanmak örneklemi büyütmez. Ana karşılaştırmada Kafsa’nın dört gününden 21 Haziran 2026 imsak, akşam, yatsı ve 21 Aralık akşamı ±3 dışından birebir eşleşmeye geçti.
+
+`gafsa122-sweep.mjs` her onuncu hücrede [SRTM](https://www.opentopodata.org/datasets/srtm/) yüksekliklerini (293–312 m) 314 m ile karşılaştırır. 86 noktada 1.095 günün dört geçişinde fark en fazla bir dakika. Bu bir duyarlılık testi. [Dört mevsim taramasında](../site/calendar/review/gafsa122-sweep.json) 8.490 kimlik ve varsayılan koordinat çıktısı korundu. Açık yerel GPS seçiminde yalnız 26TG9 noktası değişti. Sınırda profil değişince birkaç dakika fark oluşabilir. GPS belirsizliğinde standart profili kullanın.

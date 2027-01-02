@@ -1,0 +1,256 @@
+{
+  "rows": [
+    {
+      "zone": "KTN01",
+      "year": 2022,
+      "sha256": "132f55a8afd847b1d4892f09baaa06abb8ae22c0c1b8a331261f727848e47efd",
+      "days": 365,
+      "correct": [
+        341,
+        365,
+        365,
+        365
+      ],
+      "swapped": [
+        101,
+        171,
+        236,
+        308
+      ],
+      "worse": 258,
+      "better": 8,
+      "peak": 4
+    },
+    {
+      "zone": "KTN01",
+      "year": 2023,
+      "sha256": "b9a5810e60e70766dcfb4270df4320bb25b1c3ddc302b0aa8ebeb684c9dedc48",
+      "days": 365,
+      "correct": [
+        337,
+        365,
+        365,
+        365
+      ],
+      "swapped": [
+        99,
+        173,
+        234,
+        311
+      ],
+      "worse": 254,
+      "better": 6,
+      "peak": 4
+    },
+    {
+      "zone": "KTN01",
+      "year": 2024,
+      "sha256": "66c9001659d42a5565dc5c27444dc7cb5934c81d056fd7b2776451f0770e6e60",
+      "days": 366,
+      "correct": [
+        336,
+        366,
+        366,
+        366
+      ],
+      "swapped": [
+        95,
+        175,
+        236,
+        313
+      ],
+      "worse": 258,
+      "better": 2,
+      "peak": 4
+    },
+    {
+      "zone": "KTN01",
+      "year": 2025,
+      "sha256": "fb5e1b050ea5cdd949bcaf0f67e9ac846519a584905440306787cec21dfd40ad",
+      "days": 365,
+      "correct": [
+        330,
+        365,
+        365,
+        365
+      ],
+      "swapped": [
+        100,
+        174,
+        233,
+        307
+      ],
+      "worse": 257,
+      "better": 14,
+      "peak": 4
+    },
+    {
+      "zone": "KTN01",
+      "year": 2026,
+      "sha256": "d52730880320d25aa37d878fe2abf6fde1a7c0f8636288e5c32e44f16c74be72",
+      "days": 365,
+      "correct": [
+        339,
+        365,
+        365,
+        365
+      ],
+      "swapped": [
+        98,
+        171,
+        236,
+        307
+      ],
+      "worse": 257,
+      "better": 7,
+      "peak": 4
+    },
+    {
+      "zone": "KTN01",
+      "year": 2027,
+      "sha256": "6da107f1c64f24f709c87e2a85a768ace2f097bf35bb38fefda2977b33aecddc",
+      "days": 365,
+      "correct": [
+        339,
+        365,
+        365,
+        365
+      ],
+      "swapped": [
+        98,
+        173,
+        235,
+        310
+      ],
+      "worse": 256,
+      "better": 5,
+      "peak": 4
+    },
+    {
+      "zone": "KTN02",
+      "year": 2022,
+      "sha256": "cf806345759e7f2fcfec804781d30295ad404fc38166b7b8166199ec40d85416",
+      "days": 365,
+      "correct": [
+        330,
+        365,
+        365,
+        365
+      ],
+      "swapped": [
+        86,
+        158,
+        224,
+        323
+      ],
+      "worse": 270,
+      "better": 2,
+      "peak": 4
+    },
+    {
+      "zone": "KTN02",
+      "year": 2023,
+      "sha256": "706e5f5684ee0eef9628ebd8501fff5a21b3dc2d2ac81fc4ce38a561ff511087",
+      "days": 365,
+      "correct": [
+        333,
+        365,
+        365,
+        365
+      ],
+      "swapped": [
+        89,
+        157,
+        225,
+        328
+      ],
+      "worse": 268,
+      "better": 2,
+      "peak": 4
+    },
+    {
+      "zone": "KTN02",
+      "year": 2024,
+      "sha256": "b9d529a2939c0622159479eb0711091581f2a56cd8d8af42bc88a53beea9592a",
+      "days": 366,
+      "correct": [
+        342,
+        366,
+        366,
+        366
+      ],
+      "swapped": [
+        89,
+        160,
+        225,
+        329
+      ],
+      "worse": 270,
+      "better": 0,
+      "peak": 4
+    },
+    {
+      "zone": "KTN02",
+      "year": 2025,
+      "sha256": "2c9e0a3153e114636dc4f1d64faf9abf691902c656a69805c385ec526959c813",
+      "days": 365,
+      "correct": [
+        338,
+        365,
+        365,
+        365
+      ],
+      "swapped": [
+        81,
+        155,
+        230,
+        324
+      ],
+      "worse": 277,
+      "better": 0,
+      "peak": 4
+    },
+    {
+      "zone": "KTN02",
+      "year": 2026,
+      "sha256": "035be6a6a8bbead967833f00b3f35149b540a710f2dfde8f8efb283741924498",
+      "days": 365,
+      "correct": [
+        329,
+        365,
+        365,
+        365
+      ],
+      "swapped": [
+        86,
+        156,
+        226,
+        322
+      ],
+      "worse": 269,
+      "better": 2,
+      "peak": 4
+    },
+    {
+      "zone": "KTN02",
+      "year": 2027,
+      "sha256": "1705eaf1c590babc45a4cd70e2a2519d121a6ebe1d00272c893ed20e24ce9e70",
+      "days": 365,
+      "correct": [
+        330,
+        365,
+        365,
+        365
+      ],
+      "swapped": [
+        88,
+        158,
+        225,
+        328
+      ],
+      "worse": 268,
+      "better": 2,
+      "peak": 4
+    }
+  ]
+}

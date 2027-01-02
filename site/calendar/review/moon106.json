@@ -1,0 +1,1382 @@
+{
+  "rows": [
+    {
+      "id": "9CKH9",
+      "city": "Rovaniemi · Finland",
+      "latitude": 66.507491,
+      "longitude": 25.696927,
+      "timezone": "Europe/Helsinki",
+      "year": 2027,
+      "option": 0,
+      "sha256": "6a30761ad433801c69f4b992aaa98344bac215fcdecaaacef656c04a0f9dc848",
+      "url": "https://www.moonsighting.com/praytable.php?year=2027&tz=Europe/Helsinki&lat=66.507491&lon=25.696927&method=0&both=true&time=0",
+      "days": 365,
+      "available": 335,
+      "before": [
+        229,
+        309,
+        311,
+        311
+      ],
+      "after": [
+        229,
+        309,
+        311,
+        311
+      ],
+      "changes": []
+    },
+    {
+      "id": "SYTL9",
+      "city": "Tromsø · Norway",
+      "latitude": 69.683661,
+      "longitude": 18.975338,
+      "timezone": "Europe/Oslo",
+      "year": 2026,
+      "option": 0,
+      "sha256": "8374270f9a8cb6c9b2e1ef78bea9d9d51236c01244541c2c98bdc24753078916",
+      "url": "https://www.moonsighting.com/praytable.php?year=2026&tz=Europe/Oslo&lat=69.683661&lon=18.975338&method=0&both=true&time=0",
+      "days": 365,
+      "available": 296,
+      "before": [
+        208,
+        277,
+        279,
+        279
+      ],
+      "after": [
+        208,
+        277,
+        279,
+        279
+      ],
+      "changes": []
+    },
+    {
+      "id": "MQ97H",
+      "city": "Longyearbyen · Svalbard & Jan Mayen",
+      "latitude": 78.2186,
+      "longitude": 15.64007,
+      "timezone": "Arctic/Longyearbyen",
+      "year": 2027,
+      "option": 0,
+      "sha256": "c1c0c57cf65e0528a5c6aecae8f955ae29743196fd0341149277408f1797880b",
+      "url": "https://www.moonsighting.com/praytable.php?year=2027&tz=Arctic/Longyearbyen&lat=78.2186&lon=15.64007&method=0&both=true&time=0",
+      "days": 365,
+      "available": 237,
+      "before": [
+        146,
+        190,
+        196,
+        196
+      ],
+      "after": [
+        146,
+        190,
+        196,
+        196
+      ],
+      "changes": []
+    },
+    {
+      "id": "7TTAQ",
+      "city": "Kiruna · Sweden",
+      "latitude": 67.8465,
+      "longitude": 20.259791,
+      "timezone": "Europe/Stockholm",
+      "year": 2028,
+      "option": 0,
+      "sha256": "3cb2ca8bfcac0b379018a229a5ab07d6c2ed22a05a7a594f318bb33a5eb374d2",
+      "url": "https://www.moonsighting.com/praytable.php?year=2028&tz=Europe/Stockholm&lat=67.8465&lon=20.259791&method=0&both=true&time=0",
+      "days": 366,
+      "available": 316,
+      "before": [
+        207,
+        290,
+        291,
+        291
+      ],
+      "after": [
+        207,
+        290,
+        291,
+        291
+      ],
+      "changes": []
+    },
+    {
+      "id": "NJCPV",
+      "city": "Harstad · Norway",
+      "latitude": 68.79833,
+      "longitude": 16.54165,
+      "timezone": "Europe/Oslo",
+      "year": 2025,
+      "option": 0,
+      "sha256": "02bb3775b77a97bbceb9ceb44ccda0b7925c1b43c165e7a59e77d610d28bb841",
+      "url": "https://www.moonsighting.com/praytable.php?year=2025&tz=Europe/Oslo&lat=68.79833&lon=16.54165&method=0&both=true&time=0",
+      "days": 365,
+      "available": 305,
+      "before": [
+        211,
+        285,
+        286,
+        286
+      ],
+      "after": [
+        211,
+        285,
+        286,
+        286
+      ],
+      "changes": []
+    },
+    {
+      "id": "WP2YG",
+      "city": "Bodø · Norway",
+      "latitude": 67.28267,
+      "longitude": 14.37513,
+      "timezone": "Europe/Oslo",
+      "year": 2029,
+      "option": 0,
+      "sha256": "3646e52a09c9ab87eed06fa9031a8d0d05df360ad30fb67183f0ac8081819789",
+      "url": "https://www.moonsighting.com/praytable.php?year=2029&tz=Europe/Oslo&lat=67.28267&lon=14.37513&method=0&both=true&time=0",
+      "days": 365,
+      "available": 323,
+      "before": [
+        210,
+        284,
+        285,
+        285
+      ],
+      "after": [
+        210,
+        284,
+        285,
+        285
+      ],
+      "changes": []
+    },
+    {
+      "id": "7QE3N",
+      "city": "Kirkenes · Norway",
+      "latitude": 69.724365,
+      "longitude": 30.055037,
+      "timezone": "Europe/Oslo",
+      "year": 2028,
+      "option": 0,
+      "sha256": "58842a8af68cddf002168a79ad4e80d7f072ea79fbb5cfac30c0348a4d0b35f9",
+      "url": "https://www.moonsighting.com/praytable.php?year=2028&tz=Europe/Oslo&lat=69.724365&lon=30.055037&method=0&both=true&time=0",
+      "days": 366,
+      "available": 297,
+      "before": [
+        193,
+        280,
+        281,
+        282
+      ],
+      "after": [
+        193,
+        280,
+        281,
+        282
+      ],
+      "changes": []
+    },
+    {
+      "id": "RXJ9F",
+      "city": "Sveagruva · Svalbard & Jan Mayen",
+      "latitude": 77.90029,
+      "longitude": 16.72006,
+      "timezone": "Arctic/Longyearbyen",
+      "year": 2028,
+      "option": 0,
+      "sha256": "b135549ccb78e475d3c50110cb771426ca66002e14eb750852c6b6d3d4aeac4e",
+      "url": "https://www.moonsighting.com/praytable.php?year=2028&tz=Arctic/Longyearbyen&lat=77.90029&lon=16.72006&method=0&both=true&time=0",
+      "days": 366,
+      "available": 240,
+      "before": [
+        142,
+        193,
+        202,
+        203
+      ],
+      "after": [
+        142,
+        193,
+        202,
+        203
+      ],
+      "changes": []
+    },
+    {
+      "id": "9CKH9",
+      "city": "Rovaniemi · Finland",
+      "latitude": 66.507491,
+      "longitude": 25.696927,
+      "timezone": "Europe/Helsinki",
+      "year": 2027,
+      "option": 1,
+      "sha256": "fe40657c551caa82933c5a6f679851a81f73071d21c0a194561c7943fc0d3b8a",
+      "url": "https://www.moonsighting.com/praytable.php?year=2027&tz=Europe/Helsinki&lat=66.507491&lon=25.696927&method=1&both=true&time=0",
+      "days": 365,
+      "available": 335,
+      "before": [
+        221,
+        309,
+        311,
+        311
+      ],
+      "after": [
+        221,
+        309,
+        311,
+        311
+      ],
+      "changes": []
+    },
+    {
+      "id": "SYTL9",
+      "city": "Tromsø · Norway",
+      "latitude": 69.683661,
+      "longitude": 18.975338,
+      "timezone": "Europe/Oslo",
+      "year": 2026,
+      "option": 1,
+      "sha256": "d0a9f0f6be078cf0f6d2762b8c335e0376de54529c74e6c8d4c8ab3afbab2ff9",
+      "url": "https://www.moonsighting.com/praytable.php?year=2026&tz=Europe/Oslo&lat=69.683661&lon=18.975338&method=1&both=true&time=0",
+      "days": 365,
+      "available": 296,
+      "before": [
+        207,
+        277,
+        279,
+        279
+      ],
+      "after": [
+        207,
+        277,
+        279,
+        279
+      ],
+      "changes": []
+    },
+    {
+      "id": "MQ97H",
+      "city": "Longyearbyen · Svalbard & Jan Mayen",
+      "latitude": 78.2186,
+      "longitude": 15.64007,
+      "timezone": "Arctic/Longyearbyen",
+      "year": 2027,
+      "option": 1,
+      "sha256": "9d9fd06089ddc4b9f433f96edf24cfa3eee49b6a4cccf6cb89b3087c8ae2d228",
+      "url": "https://www.moonsighting.com/praytable.php?year=2027&tz=Arctic/Longyearbyen&lat=78.2186&lon=15.64007&method=1&both=true&time=0",
+      "days": 365,
+      "available": 237,
+      "before": [
+        149,
+        194,
+        201,
+        202
+      ],
+      "after": [
+        149,
+        194,
+        201,
+        202
+      ],
+      "changes": []
+    },
+    {
+      "id": "7TTAQ",
+      "city": "Kiruna · Sweden",
+      "latitude": 67.8465,
+      "longitude": 20.259791,
+      "timezone": "Europe/Stockholm",
+      "year": 2028,
+      "option": 1,
+      "sha256": "8386e72183277a3c17f2986d044f3f87511cd0535e993cfafa856d6a1f49beae",
+      "url": "https://www.moonsighting.com/praytable.php?year=2028&tz=Europe/Stockholm&lat=67.8465&lon=20.259791&method=1&both=true&time=0",
+      "days": 366,
+      "available": 316,
+      "before": [
+        212,
+        290,
+        291,
+        291
+      ],
+      "after": [
+        212,
+        290,
+        291,
+        291
+      ],
+      "changes": []
+    },
+    {
+      "id": "NJCPV",
+      "city": "Harstad · Norway",
+      "latitude": 68.79833,
+      "longitude": 16.54165,
+      "timezone": "Europe/Oslo",
+      "year": 2025,
+      "option": 1,
+      "sha256": "2b1ed794fb78bee10d67a8311578af80de9063ba98458f0c284416abb03c5ff0",
+      "url": "https://www.moonsighting.com/praytable.php?year=2025&tz=Europe/Oslo&lat=68.79833&lon=16.54165&method=1&both=true&time=0",
+      "days": 365,
+      "available": 305,
+      "before": [
+        206,
+        285,
+        286,
+        286
+      ],
+      "after": [
+        206,
+        285,
+        286,
+        286
+      ],
+      "changes": []
+    },
+    {
+      "id": "WP2YG",
+      "city": "Bodø · Norway",
+      "latitude": 67.28267,
+      "longitude": 14.37513,
+      "timezone": "Europe/Oslo",
+      "year": 2029,
+      "option": 1,
+      "sha256": "4bd0576219d55a327d2c2834b4e255b07151ac56ef148aefa01a861fa28d27d5",
+      "url": "https://www.moonsighting.com/praytable.php?year=2029&tz=Europe/Oslo&lat=67.28267&lon=14.37513&method=1&both=true&time=0",
+      "days": 365,
+      "available": 323,
+      "before": [
+        201,
+        284,
+        285,
+        285
+      ],
+      "after": [
+        201,
+        284,
+        285,
+        285
+      ],
+      "changes": []
+    },
+    {
+      "id": "7QE3N",
+      "city": "Kirkenes · Norway",
+      "latitude": 69.724365,
+      "longitude": 30.055037,
+      "timezone": "Europe/Oslo",
+      "year": 2028,
+      "option": 1,
+      "sha256": "554cf192955c9182e42ad34046d3c2a5182b85a10cb139aaa6e7d9d3f451ef65",
+      "url": "https://www.moonsighting.com/praytable.php?year=2028&tz=Europe/Oslo&lat=69.724365&lon=30.055037&method=1&both=true&time=0",
+      "days": 366,
+      "available": 297,
+      "before": [
+        194,
+        278,
+        281,
+        282
+      ],
+      "after": [
+        194,
+        278,
+        281,
+        282
+      ],
+      "changes": []
+    },
+    {
+      "id": "RXJ9F",
+      "city": "Sveagruva · Svalbard & Jan Mayen",
+      "latitude": 77.90029,
+      "longitude": 16.72006,
+      "timezone": "Arctic/Longyearbyen",
+      "year": 2028,
+      "option": 1,
+      "sha256": "121b41633dc28bb42261c45367948e9cab0fc5d5d015d8e37520a4582690a810",
+      "url": "https://www.moonsighting.com/praytable.php?year=2028&tz=Arctic/Longyearbyen&lat=77.90029&lon=16.72006&method=1&both=true&time=0",
+      "days": 366,
+      "available": 240,
+      "before": [
+        142,
+        199,
+        206,
+        206
+      ],
+      "after": [
+        142,
+        199,
+        206,
+        206
+      ],
+      "changes": []
+    },
+    {
+      "id": "3EBFT",
+      "city": "Мурманск · Russia",
+      "latitude": 68.96778,
+      "longitude": 33.09922,
+      "timezone": "Europe/Moscow",
+      "year": 2029,
+      "option": 0,
+      "sha256": "25615e6202836ec6c8c4426c1b65d5cb6a3f71df825a81fb67853aaa2c62a82c",
+      "url": "https://www.moonsighting.com/praytable.php?year=2029&tz=Europe/Moscow&lat=68.96778&lon=33.09922&method=0&both=true&time=0",
+      "days": 365,
+      "available": 303,
+      "before": [
+        204,
+        283,
+        284,
+        284
+      ],
+      "after": [
+        204,
+        283,
+        284,
+        284
+      ],
+      "changes": []
+    },
+    {
+      "id": "ETBMX",
+      "city": "Inuvik · Northwest Territories · Canada",
+      "latitude": 68.36166,
+      "longitude": -133.72817,
+      "timezone": "America/Inuvik",
+      "year": 2026,
+      "option": 1,
+      "sha256": "1f093f7ac17a5359dcc8bc80b491c65b934a8d8e451ffe3bd284d8686354e9e3",
+      "url": "https://www.moonsighting.com/praytable.php?year=2026&tz=America/Inuvik&lat=68.36166&lon=-133.72817&method=1&both=true&time=0",
+      "days": 365,
+      "available": 309,
+      "before": [
+        210,
+        288,
+        288,
+        288
+      ],
+      "after": [
+        210,
+        288,
+        288,
+        288
+      ],
+      "changes": []
+    },
+    {
+      "id": "C8R66",
+      "city": "Норильск · Russia",
+      "latitude": 69.317885,
+      "longitude": 88.212264,
+      "timezone": "Asia/Krasnoyarsk",
+      "year": 2028,
+      "option": 0,
+      "sha256": "d9ff0f993c535b3a669ec2578891445c05ac991c699992f2a5b1cd5b7f7ba08c",
+      "url": "https://www.moonsighting.com/praytable.php?year=2028&tz=Asia/Krasnoyarsk&lat=69.317885&lon=88.212264&method=0&both=true&time=0",
+      "days": 366,
+      "available": 300,
+      "before": [
+        206,
+        284,
+        284,
+        285
+      ],
+      "after": [
+        206,
+        284,
+        284,
+        285
+      ],
+      "changes": []
+    },
+    {
+      "id": "39R3H",
+      "city": "Pajala · Sweden",
+      "latitude": 67.212628,
+      "longitude": 23.363697,
+      "timezone": "Europe/Stockholm",
+      "year": 2025,
+      "option": 1,
+      "sha256": "fbe9a95b695bec4e3b7f3b991f7509320d05cbe3b3107bc5a6244842dce432b3",
+      "url": "https://www.moonsighting.com/praytable.php?year=2025&tz=Europe/Stockholm&lat=67.212628&lon=23.363697&method=1&both=true&time=0",
+      "days": 365,
+      "available": 323,
+      "before": [
+        198,
+        285,
+        286,
+        286
+      ],
+      "after": [
+        198,
+        285,
+        286,
+        286
+      ],
+      "changes": []
+    },
+    {
+      "id": "DM5WD",
+      "city": "Kemi · Finland",
+      "latitude": 65.745001,
+      "longitude": 24.580835,
+      "timezone": "Europe/Helsinki",
+      "year": 2026,
+      "option": 0,
+      "sha256": "6d4d2cff8234e833a3c292a92cc24f62fe3ae17e7c2289806c31d5c190610450",
+      "url": "https://www.moonsighting.com/praytable.php?year=2026&tz=Europe/Helsinki&lat=65.745001&lon=24.580835&method=0&both=true&time=0",
+      "focus": "additional",
+      "days": 365,
+      "available": 361,
+      "before": [
+        278,
+        355,
+        355,
+        355
+      ],
+      "after": [
+        279,
+        356,
+        356,
+        356
+      ],
+      "changes": [
+        {
+          "date": "2026-06-25",
+          "next": "2026-06-26",
+          "minutes": 33,
+          "before": 76,
+          "trial": 0,
+          "after": 0,
+          "solar": 0,
+          "resolved": true,
+          "fajrGap": 22
+        }
+      ]
+    },
+    {
+      "id": "DM5WD",
+      "city": "Kemi · Finland",
+      "latitude": 65.745001,
+      "longitude": 24.580835,
+      "timezone": "Europe/Helsinki",
+      "year": 2027,
+      "option": 0,
+      "sha256": "792cd1e68dacd57f6f9ac480ab4823edf8091ed17de6b3fefe9d2035a5763292",
+      "url": "https://www.moonsighting.com/praytable.php?year=2027&tz=Europe/Helsinki&lat=65.745001&lon=24.580835&method=0&both=true&time=0",
+      "focus": "initial",
+      "days": 365,
+      "available": 361,
+      "before": [
+        272,
+        355,
+        355,
+        355
+      ],
+      "after": [
+        273,
+        356,
+        356,
+        356
+      ],
+      "changes": [
+        {
+          "date": "2027-06-16",
+          "next": "2027-06-17",
+          "minutes": 34,
+          "before": 75,
+          "trial": 0,
+          "after": 0,
+          "solar": 0,
+          "resolved": true,
+          "fajrGap": 24
+        }
+      ]
+    },
+    {
+      "id": "ETBMX",
+      "city": "Inuvik · Northwest Territories · Canada",
+      "latitude": 68.36166,
+      "longitude": -133.72817,
+      "timezone": "America/Inuvik",
+      "year": 2027,
+      "option": 0,
+      "sha256": "404e2b8da6aa5d62e21aececd041d4becc03719855ff2e5d6e84312c4ac7437b",
+      "url": "https://www.moonsighting.com/praytable.php?year=2027&tz=America/Inuvik&lat=68.36166&lon=-133.72817&method=0&both=true&time=0",
+      "focus": "additional",
+      "days": 365,
+      "available": 309,
+      "before": [
+        189,
+        287,
+        288,
+        288
+      ],
+      "after": [
+        189,
+        287,
+        288,
+        289
+      ],
+      "changes": [
+        {
+          "date": "2027-05-23",
+          "next": "2027-05-24",
+          "minutes": 33,
+          "before": 68,
+          "trial": 3,
+          "after": 3,
+          "solar": 1,
+          "resolved": true,
+          "fajrGap": 53
+        }
+      ]
+    },
+    {
+      "id": "NMV5Q",
+      "city": "Кировск · Russia",
+      "latitude": 67.615433,
+      "longitude": 33.67265,
+      "timezone": "Europe/Moscow",
+      "year": 2028,
+      "option": 0,
+      "sha256": "830c3fde010a712ecbd0412701b6c95a663d9394d4709c3daee41cb72d72a50e",
+      "url": "https://www.moonsighting.com/praytable.php?year=2028&tz=Europe/Moscow&lat=67.615433&lon=33.67265&method=0&both=true&time=0",
+      "focus": "additional",
+      "days": 366,
+      "available": 319,
+      "before": [
+        208,
+        289,
+        289,
+        289
+      ],
+      "after": [
+        208,
+        289,
+        290,
+        290
+      ],
+      "changes": [
+        {
+          "date": "2028-05-27",
+          "next": "2028-05-28",
+          "minutes": 34,
+          "before": 70,
+          "trial": 2,
+          "after": 2,
+          "solar": 0,
+          "resolved": true,
+          "fajrGap": 53
+        }
+      ]
+    },
+    {
+      "id": "QRXES",
+      "city": "Evenskjer · Norway",
+      "latitude": 68.58491,
+      "longitude": 16.57546,
+      "timezone": "Europe/Oslo",
+      "year": 2026,
+      "option": 0,
+      "sha256": "9e9995b001bf34918f6a8320b48bdae6928514b773c0fb99d6bc3ff3340ed4b5",
+      "url": "https://www.moonsighting.com/praytable.php?year=2026&tz=Europe/Oslo&lat=68.58491&lon=16.57546&method=0&both=true&time=0",
+      "focus": "additional",
+      "days": 365,
+      "available": 307,
+      "before": [
+        195,
+        285,
+        287,
+        287
+      ],
+      "after": [
+        195,
+        285,
+        287,
+        287
+      ],
+      "changes": [
+        {
+          "date": "2026-05-22",
+          "next": "2026-05-23",
+          "minutes": 32,
+          "before": 69,
+          "trial": 4,
+          "after": 4,
+          "solar": 1,
+          "resolved": true,
+          "fajrGap": 52
+        }
+      ]
+    },
+    {
+      "id": "SYUH4",
+      "city": "Narvik · Norway",
+      "latitude": 68.437705,
+      "longitude": 17.424586,
+      "timezone": "Europe/Oslo",
+      "year": 2027,
+      "option": 0,
+      "sha256": "403a766991f1e6eacd94c627dd242880f872c6a7206355aff42e5dd50724700e",
+      "url": "https://www.moonsighting.com/praytable.php?year=2027&tz=Europe/Oslo&lat=68.437705&lon=17.424586&method=0&both=true&time=0",
+      "focus": "additional",
+      "days": 365,
+      "available": 308,
+      "before": [
+        211,
+        288,
+        288,
+        288
+      ],
+      "after": [
+        211,
+        288,
+        288,
+        289
+      ],
+      "changes": [
+        {
+          "date": "2027-05-23",
+          "next": "2027-05-24",
+          "minutes": 34,
+          "before": 68,
+          "trial": 3,
+          "after": 3,
+          "solar": 1,
+          "resolved": true,
+          "fajrGap": 53
+        }
+      ]
+    },
+    {
+      "id": "TA6CG",
+      "city": "Mosjøen · Norway",
+      "latitude": 65.842388,
+      "longitude": 13.198994,
+      "timezone": "Europe/Oslo",
+      "year": 2025,
+      "option": 0,
+      "sha256": "1720039f0177e88db24a6051daebbbbbb9d6be2798eebea86400faac73850ca1",
+      "url": "https://www.moonsighting.com/praytable.php?year=2025&tz=Europe/Oslo&lat=65.842388&lon=13.198994&method=0&both=true&time=0",
+      "focus": "initial",
+      "days": 365,
+      "available": 353,
+      "before": [
+        265,
+        350,
+        350,
+        350
+      ],
+      "after": [
+        265,
+        351,
+        351,
+        351
+      ],
+      "changes": [
+        {
+          "date": "2025-06-13",
+          "next": "2025-06-14",
+          "minutes": 35,
+          "before": 75,
+          "trial": 1,
+          "after": 1,
+          "solar": 0,
+          "resolved": true,
+          "fajrGap": 25
+        }
+      ]
+    },
+    {
+      "id": "TA6CG",
+      "city": "Mosjøen · Norway",
+      "latitude": 65.842388,
+      "longitude": 13.198994,
+      "timezone": "Europe/Oslo",
+      "year": 2028,
+      "option": 0,
+      "sha256": "5d992de5190f988a2bb0e49e4a667177c9f2bcc9cfbbc2405e13316d3eb5d8f0",
+      "url": "https://www.moonsighting.com/praytable.php?year=2028&tz=Europe/Oslo&lat=65.842388&lon=13.198994&method=0&both=true&time=0",
+      "focus": "additional",
+      "days": 366,
+      "available": 355,
+      "before": [
+        274,
+        351,
+        351,
+        351
+      ],
+      "after": [
+        274,
+        352,
+        352,
+        352
+      ],
+      "changes": [
+        {
+          "date": "2028-06-27",
+          "next": "2028-06-28",
+          "minutes": 35,
+          "before": 74,
+          "trial": -1,
+          "after": -1,
+          "solar": 0,
+          "resolved": true,
+          "fajrGap": 25
+        }
+      ]
+    },
+    {
+      "id": "TA6CG",
+      "city": "Mosjøen · Norway",
+      "latitude": 65.842388,
+      "longitude": 13.198994,
+      "timezone": "Europe/Oslo",
+      "year": 2029,
+      "option": 0,
+      "sha256": "6bc554a625931f80c761916200b5518c01992e21c1f9398d11068b98928822aa",
+      "url": "https://www.moonsighting.com/praytable.php?year=2029&tz=Europe/Oslo&lat=65.842388&lon=13.198994&method=0&both=true&time=0",
+      "focus": "initial",
+      "days": 365,
+      "available": 353,
+      "before": [
+        269,
+        350,
+        350,
+        350
+      ],
+      "after": [
+        269,
+        351,
+        351,
+        351
+      ],
+      "changes": [
+        {
+          "date": "2029-06-13",
+          "next": "2029-06-14",
+          "minutes": 35,
+          "before": 75,
+          "trial": 1,
+          "after": 1,
+          "solar": 0,
+          "resolved": true,
+          "fajrGap": 25
+        }
+      ]
+    },
+    {
+      "id": "WMTCJ",
+      "city": "Boden · Sweden",
+      "latitude": 65.818187,
+      "longitude": 21.688699,
+      "timezone": "Europe/Stockholm",
+      "year": 2026,
+      "option": 0,
+      "sha256": "55b840fab2b74017cc7ded86d7c3a6eee18beb76fe26727199e6b7f26b2b994d",
+      "url": "https://www.moonsighting.com/praytable.php?year=2026&tz=Europe/Stockholm&lat=65.818187&lon=21.688699&method=0&both=true&time=0",
+      "focus": "additional",
+      "days": 365,
+      "available": 355,
+      "before": [
+        266,
+        351,
+        351,
+        351
+      ],
+      "after": [
+        266,
+        352,
+        352,
+        352
+      ],
+      "changes": [
+        {
+          "date": "2026-06-27",
+          "next": "2026-06-28",
+          "minutes": 35,
+          "before": 75,
+          "trial": -1,
+          "after": -1,
+          "solar": 0,
+          "resolved": true,
+          "fajrGap": 25
+        }
+      ]
+    },
+    {
+      "id": "WRPXG",
+      "city": "Tornio · Finland",
+      "latitude": 65.84811,
+      "longitude": 24.14662,
+      "timezone": "Europe/Helsinki",
+      "year": 2025,
+      "option": 0,
+      "sha256": "f3350deffdd66a4c6606032b67a871d5a8fb027efa61b0cfc79bfc3c45108130",
+      "url": "https://www.moonsighting.com/praytable.php?year=2025&tz=Europe/Helsinki&lat=65.84811&lon=24.14662&method=0&both=true&time=0",
+      "focus": "initial",
+      "days": 365,
+      "available": 353,
+      "before": [
+        272,
+        350,
+        350,
+        350
+      ],
+      "after": [
+        272,
+        351,
+        351,
+        351
+      ],
+      "changes": [
+        {
+          "date": "2025-06-13",
+          "next": "2025-06-14",
+          "minutes": 33,
+          "before": 75,
+          "trial": 1,
+          "after": 1,
+          "solar": 1,
+          "resolved": true,
+          "fajrGap": 23
+        }
+      ]
+    },
+    {
+      "id": "WRPXG",
+      "city": "Tornio · Finland",
+      "latitude": 65.84811,
+      "longitude": 24.14662,
+      "timezone": "Europe/Helsinki",
+      "year": 2028,
+      "option": 0,
+      "sha256": "add2ec7bb7a4917d8f7b45e56955c2f328a57a8edbdcf7277635f1fd336c99ee",
+      "url": "https://www.moonsighting.com/praytable.php?year=2028&tz=Europe/Helsinki&lat=65.84811&lon=24.14662&method=0&both=true&time=0",
+      "focus": "additional",
+      "days": 366,
+      "available": 355,
+      "before": [
+        281,
+        351,
+        351,
+        351
+      ],
+      "after": [
+        282,
+        352,
+        352,
+        352
+      ],
+      "changes": [
+        {
+          "date": "2028-06-27",
+          "next": "2028-06-28",
+          "minutes": 33,
+          "before": 75,
+          "trial": 0,
+          "after": 0,
+          "solar": 0,
+          "resolved": true,
+          "fajrGap": 22
+        }
+      ]
+    },
+    {
+      "id": "WRPXG",
+      "city": "Tornio · Finland",
+      "latitude": 65.84811,
+      "longitude": 24.14662,
+      "timezone": "Europe/Helsinki",
+      "year": 2029,
+      "option": 0,
+      "sha256": "b129104505833adbafd66cfc24d3b000bcbdf18c9d25a65df1091800a56a1ef5",
+      "url": "https://www.moonsighting.com/praytable.php?year=2029&tz=Europe/Helsinki&lat=65.84811&lon=24.14662&method=0&both=true&time=0",
+      "focus": "initial",
+      "days": 365,
+      "available": 353,
+      "before": [
+        269,
+        350,
+        350,
+        350
+      ],
+      "after": [
+        269,
+        351,
+        351,
+        351
+      ],
+      "changes": [
+        {
+          "date": "2029-06-13",
+          "next": "2029-06-14",
+          "minutes": 33,
+          "before": 74,
+          "trial": 1,
+          "after": 1,
+          "solar": 1,
+          "resolved": true,
+          "fajrGap": 23
+        }
+      ]
+    },
+    {
+      "id": "XJZAN",
+      "city": "Haparanda · Sweden",
+      "latitude": 65.831752,
+      "longitude": 24.134105,
+      "timezone": "Europe/Stockholm",
+      "year": 2025,
+      "option": 0,
+      "sha256": "7f4d6dcf016b84b3c5e691e7887a3c025e44590b8be6ac521027a1bf6f5a8dd6",
+      "url": "https://www.moonsighting.com/praytable.php?year=2025&tz=Europe/Stockholm&lat=65.831752&lon=24.134105&method=0&both=true&time=0",
+      "focus": "additional",
+      "days": 365,
+      "available": 355,
+      "before": [
+        275,
+        351,
+        351,
+        351
+      ],
+      "after": [
+        276,
+        352,
+        352,
+        352
+      ],
+      "changes": [
+        {
+          "date": "2025-06-27",
+          "next": "2025-06-28",
+          "minutes": 33,
+          "before": 76,
+          "trial": 0,
+          "after": 0,
+          "solar": 0,
+          "resolved": true,
+          "fajrGap": 22
+        }
+      ]
+    },
+    {
+      "id": "XJZAN",
+      "city": "Haparanda · Sweden",
+      "latitude": 65.831752,
+      "longitude": 24.134105,
+      "timezone": "Europe/Stockholm",
+      "year": 2028,
+      "option": 0,
+      "sha256": "9edf3bf30312bb028adcde431f3d06dcbfd5da19cb8751d30eb0daae7234f34c",
+      "url": "https://www.moonsighting.com/praytable.php?year=2028&tz=Europe/Stockholm&lat=65.831752&lon=24.134105&method=0&both=true&time=0",
+      "focus": "initial",
+      "days": 366,
+      "available": 355,
+      "before": [
+        274,
+        352,
+        352,
+        352
+      ],
+      "after": [
+        274,
+        353,
+        353,
+        353
+      ],
+      "changes": [
+        {
+          "date": "2028-06-13",
+          "next": "2028-06-14",
+          "minutes": 35,
+          "before": 75,
+          "trial": 1,
+          "after": 1,
+          "solar": 0,
+          "resolved": true,
+          "fajrGap": 25
+        }
+      ]
+    },
+    {
+      "id": "XJZAN",
+      "city": "Haparanda · Sweden",
+      "latitude": 65.831752,
+      "longitude": 24.134105,
+      "timezone": "Europe/Stockholm",
+      "year": 2029,
+      "option": 0,
+      "sha256": "2efbc367996ed3d2c8f10ebda2bebcf0408cc6a684f0c5377bb7fa17789f31a9",
+      "url": "https://www.moonsighting.com/praytable.php?year=2029&tz=Europe/Stockholm&lat=65.831752&lon=24.134105&method=0&both=true&time=0",
+      "focus": "additional",
+      "days": 365,
+      "available": 355,
+      "before": [
+        266,
+        351,
+        351,
+        351
+      ],
+      "after": [
+        267,
+        352,
+        352,
+        352
+      ],
+      "changes": [
+        {
+          "date": "2029-06-27",
+          "next": "2029-06-28",
+          "minutes": 34,
+          "before": 75,
+          "trial": 0,
+          "after": 0,
+          "solar": 1,
+          "resolved": true,
+          "fajrGap": 24
+        }
+      ]
+    },
+    {
+      "id": "DM5WD",
+      "city": "Kemi · Finland",
+      "latitude": 65.745001,
+      "longitude": 24.580835,
+      "timezone": "Europe/Helsinki",
+      "year": 2027,
+      "option": 1,
+      "sha256": "3185194c78436fc4583465723b1f6a5f50450bf7508534a4244b05b1ced378a3",
+      "url": "https://www.moonsighting.com/praytable.php?year=2027&tz=Europe/Helsinki&lat=65.745001&lon=24.580835&method=1&both=true&time=0",
+      "focus": "initial",
+      "days": 365,
+      "available": 361,
+      "before": [
+        273,
+        355,
+        355,
+        355
+      ],
+      "after": [
+        274,
+        356,
+        356,
+        356
+      ],
+      "changes": [
+        {
+          "date": "2027-06-16",
+          "next": "2027-06-17",
+          "minutes": 34,
+          "before": 161,
+          "trial": 0,
+          "after": 0,
+          "solar": 0,
+          "resolved": true,
+          "fajrGap": 24
+        }
+      ]
+    },
+    {
+      "id": "TA6CG",
+      "city": "Mosjøen · Norway",
+      "latitude": 65.842388,
+      "longitude": 13.198994,
+      "timezone": "Europe/Oslo",
+      "year": 2025,
+      "option": 1,
+      "sha256": "e6d40ca57604a440b7c490c4278831590e702dac4947741eec7b21e92a4283da",
+      "url": "https://www.moonsighting.com/praytable.php?year=2025&tz=Europe/Oslo&lat=65.842388&lon=13.198994&method=1&both=true&time=0",
+      "focus": "initial",
+      "days": 365,
+      "available": 353,
+      "before": [
+        266,
+        350,
+        350,
+        350
+      ],
+      "after": [
+        266,
+        351,
+        351,
+        351
+      ],
+      "changes": [
+        {
+          "date": "2025-06-13",
+          "next": "2025-06-14",
+          "minutes": 35,
+          "before": 158,
+          "trial": 1,
+          "after": 1,
+          "solar": 0,
+          "resolved": true,
+          "fajrGap": 25
+        }
+      ]
+    },
+    {
+      "id": "TA6CG",
+      "city": "Mosjøen · Norway",
+      "latitude": 65.842388,
+      "longitude": 13.198994,
+      "timezone": "Europe/Oslo",
+      "year": 2029,
+      "option": 1,
+      "sha256": "6596be95c68f9c126542dbfb139c246401e3922427ccb8be8a18027999120830",
+      "url": "https://www.moonsighting.com/praytable.php?year=2029&tz=Europe/Oslo&lat=65.842388&lon=13.198994&method=1&both=true&time=0",
+      "focus": "initial",
+      "days": 365,
+      "available": 353,
+      "before": [
+        267,
+        350,
+        350,
+        350
+      ],
+      "after": [
+        267,
+        351,
+        351,
+        351
+      ],
+      "changes": [
+        {
+          "date": "2029-06-13",
+          "next": "2029-06-14",
+          "minutes": 35,
+          "before": 158,
+          "trial": 1,
+          "after": 1,
+          "solar": 0,
+          "resolved": true,
+          "fajrGap": 25
+        }
+      ]
+    },
+    {
+      "id": "WRPXG",
+      "city": "Tornio · Finland",
+      "latitude": 65.84811,
+      "longitude": 24.14662,
+      "timezone": "Europe/Helsinki",
+      "year": 2025,
+      "option": 1,
+      "sha256": "6da85cde986bb853120eb8dd900af2412962314f743c4d1e5e27dea5fc97b698",
+      "url": "https://www.moonsighting.com/praytable.php?year=2025&tz=Europe/Helsinki&lat=65.84811&lon=24.14662&method=1&both=true&time=0",
+      "focus": "initial",
+      "days": 365,
+      "available": 353,
+      "before": [
+        268,
+        350,
+        350,
+        350
+      ],
+      "after": [
+        268,
+        351,
+        351,
+        351
+      ],
+      "changes": [
+        {
+          "date": "2025-06-13",
+          "next": "2025-06-14",
+          "minutes": 33,
+          "before": 158,
+          "trial": 1,
+          "after": 1,
+          "solar": 1,
+          "resolved": true,
+          "fajrGap": 23
+        }
+      ]
+    },
+    {
+      "id": "WRPXG",
+      "city": "Tornio · Finland",
+      "latitude": 65.84811,
+      "longitude": 24.14662,
+      "timezone": "Europe/Helsinki",
+      "year": 2029,
+      "option": 1,
+      "sha256": "eec920d4b644cf41ad91490aab5f3a495b96fa14d82033b5de90cf1abbb1141c",
+      "url": "https://www.moonsighting.com/praytable.php?year=2029&tz=Europe/Helsinki&lat=65.84811&lon=24.14662&method=1&both=true&time=0",
+      "focus": "initial",
+      "days": 365,
+      "available": 353,
+      "before": [
+        273,
+        350,
+        350,
+        350
+      ],
+      "after": [
+        273,
+        351,
+        351,
+        351
+      ],
+      "changes": [
+        {
+          "date": "2029-06-13",
+          "next": "2029-06-14",
+          "minutes": 33,
+          "before": 158,
+          "trial": 1,
+          "after": 1,
+          "solar": 1,
+          "resolved": true,
+          "fajrGap": 23
+        }
+      ]
+    },
+    {
+      "id": "XJZAN",
+      "city": "Haparanda · Sweden",
+      "latitude": 65.831752,
+      "longitude": 24.134105,
+      "timezone": "Europe/Stockholm",
+      "year": 2028,
+      "option": 1,
+      "sha256": "6a856fcb61dcc35c7447ec93d9ffc09d88eeb51e63928a493ac495ef5210f3ab",
+      "url": "https://www.moonsighting.com/praytable.php?year=2028&tz=Europe/Stockholm&lat=65.831752&lon=24.134105&method=1&both=true&time=0",
+      "focus": "initial",
+      "days": 366,
+      "available": 355,
+      "before": [
+        268,
+        352,
+        352,
+        352
+      ],
+      "after": [
+        268,
+        353,
+        353,
+        353
+      ],
+      "changes": [
+        {
+          "date": "2028-06-13",
+          "next": "2028-06-14",
+          "minutes": 35,
+          "before": 160,
+          "trial": 1,
+          "after": 1,
+          "solar": 0,
+          "resolved": true,
+          "fajrGap": 25
+        }
+      ]
+    }
+  ]
+}

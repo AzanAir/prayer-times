@@ -26,8 +26,8 @@ for(const point of [qa,my]){
    assert.deepEqual(calculate(point.id,{date,method:other}),calculatePrayerEvents({...point,date,method:other}));
  });
  test(point.id+" reviewed year boundaries and Asr conventions",()=>{
-  const [first,last]=doha?[2025,2026]:[2022,2027];
-  for(const year of [first-1,first,last,last+1])for(const md of ["01-01","12-31"])for(const madhab of ["hanafi","standard"]){
+  const [first,last]=doha?[2025,2026]:[2018,2027];
+  for(const year of [first-1,first,...(doha?[]:[2021,2022]),last,last+1])for(const md of ["01-01","12-31"])for(const madhab of ["hanafi","standard"]){
    const date=year+"-"+md;
    const o={date,method,madhab};
    const base=calculatePrayerEvents({...o,...point});
@@ -39,7 +39,8 @@ for(const point of [qa,my]){
     assert.ok(events.isha.estimated&&events.maghrib.estimated);
     continue;
    }
-   const expected=year<first||year>last?base:
+   const expected=year<first||year>last?base:year<2022?
+    {...base,isha:calculatePrayerEvents({...o,...point,latitude:6+1/60,longitude:101+59/60,jakimRegion:"kelantan"}).isha}:
     {...base,isha:(year===2027?calculateJakim2027CatalogTrial:calculateJakimCatalogTrial)({date,location:point}).events.isha};
    assert.deepEqual(calculate(point.id,o),expected);
   }

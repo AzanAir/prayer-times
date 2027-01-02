@@ -1,0 +1,707 @@
+{
+  "events": [
+    "fajr",
+    "sunrise",
+    "dhuhr",
+    "asr",
+    "maghrib",
+    "isha"
+  ],
+  "months": [
+    {
+      "month": 1,
+      "counts": [
+        {
+          "days": 31,
+          "otherDays": 1178,
+          "onlyFajr": 0,
+          "onlyIsha": 0,
+          "both": 0,
+          "daytime": 0,
+          "other": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "days": 31,
+          "otherDays": 1178,
+          "onlyFajr": 0,
+          "onlyIsha": 0,
+          "both": 0,
+          "daytime": 0,
+          "other": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "days": 31,
+          "otherDays": 1178,
+          "onlyFajr": 0,
+          "onlyIsha": 0,
+          "both": 0,
+          "daytime": 0,
+          "other": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "month": 2,
+      "counts": [
+        {
+          "days": 28,
+          "otherDays": 1064,
+          "onlyFajr": 0,
+          "onlyIsha": 0,
+          "both": 0,
+          "daytime": 0,
+          "other": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "days": 28,
+          "otherDays": 1064,
+          "onlyFajr": 0,
+          "onlyIsha": 0,
+          "both": 0,
+          "daytime": 0,
+          "other": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "days": 28,
+          "otherDays": 1064,
+          "onlyFajr": 0,
+          "onlyIsha": 0,
+          "both": 0,
+          "daytime": 0,
+          "other": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "month": 3,
+      "counts": [
+        {
+          "days": 31,
+          "otherDays": 1178,
+          "onlyFajr": 0,
+          "onlyIsha": 0,
+          "both": 0,
+          "daytime": 0,
+          "other": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "days": 31,
+          "otherDays": 1178,
+          "onlyFajr": 0,
+          "onlyIsha": 0,
+          "both": 0,
+          "daytime": 0,
+          "other": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "days": 31,
+          "otherDays": 1178,
+          "onlyFajr": 0,
+          "onlyIsha": 0,
+          "both": 0,
+          "daytime": 0,
+          "other": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "month": 4,
+      "counts": [
+        {
+          "days": 30,
+          "otherDays": 1140,
+          "onlyFajr": 2,
+          "onlyIsha": 0,
+          "both": 8,
+          "daytime": 0,
+          "other": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "days": 30,
+          "otherDays": 1140,
+          "onlyFajr": 3,
+          "onlyIsha": 0,
+          "both": 7,
+          "daytime": 0,
+          "other": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "days": 30,
+          "otherDays": 1140,
+          "onlyFajr": 8,
+          "onlyIsha": 0,
+          "both": 1,
+          "daytime": 0,
+          "other": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "month": 5,
+      "counts": [
+        {
+          "days": 31,
+          "otherDays": 1178,
+          "onlyFajr": 0,
+          "onlyIsha": 0,
+          "both": 31,
+          "daytime": 0,
+          "other": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "days": 31,
+          "otherDays": 1178,
+          "onlyFajr": 0,
+          "onlyIsha": 0,
+          "both": 31,
+          "daytime": 0,
+          "other": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "days": 31,
+          "otherDays": 1178,
+          "onlyFajr": 5,
+          "onlyIsha": 0,
+          "both": 26,
+          "daytime": 0,
+          "other": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "month": 6,
+      "counts": [
+        {
+          "days": 30,
+          "otherDays": 1140,
+          "onlyFajr": 0,
+          "onlyIsha": 0,
+          "both": 30,
+          "daytime": 0,
+          "other": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "days": 30,
+          "otherDays": 1140,
+          "onlyFajr": 0,
+          "onlyIsha": 0,
+          "both": 30,
+          "daytime": 0,
+          "other": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "days": 30,
+          "otherDays": 1140,
+          "onlyFajr": 0,
+          "onlyIsha": 0,
+          "both": 30,
+          "daytime": 0,
+          "other": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "month": 7,
+      "counts": [
+        {
+          "days": 31,
+          "otherDays": 1178,
+          "onlyFajr": 0,
+          "onlyIsha": 0,
+          "both": 31,
+          "daytime": 0,
+          "other": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "days": 31,
+          "otherDays": 1178,
+          "onlyFajr": 0,
+          "onlyIsha": 0,
+          "both": 31,
+          "daytime": 0,
+          "other": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "days": 31,
+          "otherDays": 1178,
+          "onlyFajr": 0,
+          "onlyIsha": 0,
+          "both": 31,
+          "daytime": 0,
+          "other": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "month": 8,
+      "counts": [
+        {
+          "days": 31,
+          "otherDays": 1178,
+          "onlyFajr": 6,
+          "onlyIsha": 0,
+          "both": 19,
+          "daytime": 0,
+          "other": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "days": 31,
+          "otherDays": 1178,
+          "onlyFajr": 6,
+          "onlyIsha": 0,
+          "both": 19,
+          "daytime": 0,
+          "other": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "days": 31,
+          "otherDays": 1178,
+          "onlyFajr": 7,
+          "onlyIsha": 0,
+          "both": 17,
+          "daytime": 0,
+          "other": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "month": 9,
+      "counts": [
+        {
+          "days": 30,
+          "otherDays": 1140,
+          "onlyFajr": 0,
+          "onlyIsha": 0,
+          "both": 0,
+          "daytime": 0,
+          "other": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "days": 30,
+          "otherDays": 1140,
+          "onlyFajr": 0,
+          "onlyIsha": 0,
+          "both": 0,
+          "daytime": 0,
+          "other": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "days": 30,
+          "otherDays": 1140,
+          "onlyFajr": 0,
+          "onlyIsha": 0,
+          "both": 0,
+          "daytime": 0,
+          "other": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "month": 10,
+      "counts": [
+        {
+          "days": 31,
+          "otherDays": 1178,
+          "onlyFajr": 0,
+          "onlyIsha": 0,
+          "both": 0,
+          "daytime": 0,
+          "other": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "days": 31,
+          "otherDays": 1178,
+          "onlyFajr": 0,
+          "onlyIsha": 0,
+          "both": 0,
+          "daytime": 0,
+          "other": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "days": 31,
+          "otherDays": 1178,
+          "onlyFajr": 0,
+          "onlyIsha": 0,
+          "both": 0,
+          "daytime": 0,
+          "other": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "month": 11,
+      "counts": [
+        {
+          "days": 30,
+          "otherDays": 1140,
+          "onlyFajr": 0,
+          "onlyIsha": 0,
+          "both": 0,
+          "daytime": 0,
+          "other": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "days": 30,
+          "otherDays": 1140,
+          "onlyFajr": 0,
+          "onlyIsha": 0,
+          "both": 0,
+          "daytime": 0,
+          "other": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "days": 30,
+          "otherDays": 1140,
+          "onlyFajr": 0,
+          "onlyIsha": 0,
+          "both": 0,
+          "daytime": 0,
+          "other": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "month": 12,
+      "counts": [
+        {
+          "days": 31,
+          "otherDays": 1178,
+          "onlyFajr": 0,
+          "onlyIsha": 0,
+          "both": 0,
+          "daytime": 0,
+          "other": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "days": 31,
+          "otherDays": 1178,
+          "onlyFajr": 0,
+          "onlyIsha": 0,
+          "both": 0,
+          "daytime": 0,
+          "other": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "days": 31,
+          "otherDays": 1178,
+          "onlyFajr": 0,
+          "onlyIsha": 0,
+          "both": 0,
+          "daytime": 0,
+          "other": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "spans": [
+    [
+      {
+        "start": "2027-04-22",
+        "end": "2027-08-24",
+        "days": 125,
+        "min": 4,
+        "max": 6
+      }
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+      {
+        "start": "2027-04-29",
+        "end": "2027-04-29",
+        "days": 1,
+        "min": -4,
+        "max": -4
+      },
+      {
+        "start": "2027-05-02",
+        "end": "2027-05-02",
+        "days": 1,
+        "min": -4,
+        "max": -4
+      },
+      {
+        "start": "2027-05-05",
+        "end": "2027-05-06",
+        "days": 2,
+        "min": -4,
+        "max": -4
+      },
+      {
+        "start": "2027-05-08",
+        "end": "2027-05-09",
+        "days": 2,
+        "min": -4,
+        "max": -4
+      },
+      {
+        "start": "2027-05-11",
+        "end": "2027-08-14",
+        "days": 96,
+        "min": -5,
+        "max": -4
+      },
+      {
+        "start": "2027-08-16",
+        "end": "2027-08-18",
+        "days": 3,
+        "min": -4,
+        "max": -4
+      }
+    ]
+  ]
+}

@@ -1,0 +1,495 @@
+[
+  {
+    "id": "39R3H",
+    "physical": 0,
+    "changed": 0,
+    "exact": [
+      0,
+      0
+    ],
+    "within1": [
+      0,
+      0
+    ],
+    "peak": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": "3EBFT",
+    "physical": 203,
+    "changed": 197,
+    "exact": [
+      188,
+      193
+    ],
+    "within1": [
+      197,
+      197
+    ],
+    "peak": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": "3Y334",
+    "physical": 66,
+    "changed": 61,
+    "exact": [
+      59,
+      60
+    ],
+    "within1": [
+      61,
+      61
+    ],
+    "peak": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": "7QE3N",
+    "physical": 247,
+    "changed": 242,
+    "exact": [
+      238,
+      238
+    ],
+    "within1": [
+      242,
+      242
+    ],
+    "peak": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": "7TTAQ",
+    "physical": 107,
+    "changed": 103,
+    "exact": [
+      102,
+      101
+    ],
+    "within1": [
+      103,
+      103
+    ],
+    "peak": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": "88SHG",
+    "physical": 0,
+    "changed": 0,
+    "exact": [
+      0,
+      0
+    ],
+    "within1": [
+      0,
+      0
+    ],
+    "peak": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": "95T48",
+    "physical": 0,
+    "changed": 0,
+    "exact": [
+      0,
+      0
+    ],
+    "within1": [
+      0,
+      0
+    ],
+    "peak": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": "9CKH9",
+    "physical": 0,
+    "changed": 0,
+    "exact": [
+      0,
+      0
+    ],
+    "within1": [
+      0,
+      0
+    ],
+    "peak": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": "C8R66",
+    "physical": 224,
+    "changed": 218,
+    "exact": [
+      213,
+      215
+    ],
+    "within1": [
+      218,
+      218
+    ],
+    "peak": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": "DM5WD",
+    "physical": 0,
+    "changed": 0,
+    "exact": [
+      0,
+      0
+    ],
+    "within1": [
+      0,
+      0
+    ],
+    "peak": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": "ERCVS",
+    "physical": 0,
+    "changed": 0,
+    "exact": [
+      0,
+      0
+    ],
+    "within1": [
+      0,
+      0
+    ],
+    "peak": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": "ETBMX",
+    "physical": 159,
+    "changed": 153,
+    "exact": [
+      150,
+      148
+    ],
+    "within1": [
+      153,
+      153
+    ],
+    "peak": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": "GEAQ2",
+    "physical": 0,
+    "changed": 0,
+    "exact": [
+      0,
+      0
+    ],
+    "within1": [
+      0,
+      0
+    ],
+    "peak": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": "HNXRV",
+    "physical": 0,
+    "changed": 0,
+    "exact": [
+      0,
+      0
+    ],
+    "within1": [
+      0,
+      0
+    ],
+    "peak": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": "JU8Y6",
+    "physical": 0,
+    "changed": 0,
+    "exact": [
+      0,
+      0
+    ],
+    "within1": [
+      0,
+      0
+    ],
+    "peak": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": "MQ97H",
+    "physical": 559,
+    "changed": 555,
+    "exact": [
+      524,
+      523
+    ],
+    "within1": [
+      555,
+      555
+    ],
+    "peak": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": "NJCPV",
+    "physical": 189,
+    "changed": 185,
+    "exact": [
+      179,
+      182
+    ],
+    "within1": [
+      185,
+      185
+    ],
+    "peak": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": "NMV5Q",
+    "physical": 75,
+    "changed": 70,
+    "exact": [
+      66,
+      66
+    ],
+    "within1": [
+      70,
+      70
+    ],
+    "peak": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": "QRXES",
+    "physical": 175,
+    "changed": 169,
+    "exact": [
+      161,
+      165
+    ],
+    "within1": [
+      169,
+      169
+    ],
+    "peak": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": "RXJ9F",
+    "physical": 551,
+    "changed": 545,
+    "exact": [
+      525,
+      512
+    ],
+    "within1": [
+      545,
+      545
+    ],
+    "peak": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": "SYTL9",
+    "physical": 245,
+    "changed": 239,
+    "exact": [
+      229,
+      236
+    ],
+    "within1": [
+      239,
+      239
+    ],
+    "peak": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": "SYUH4",
+    "physical": 165,
+    "changed": 159,
+    "exact": [
+      156,
+      156
+    ],
+    "within1": [
+      159,
+      159
+    ],
+    "peak": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": "TA6CG",
+    "physical": 0,
+    "changed": 0,
+    "exact": [
+      0,
+      0
+    ],
+    "within1": [
+      0,
+      0
+    ],
+    "peak": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": "VG6LA",
+    "physical": 0,
+    "changed": 0,
+    "exact": [
+      0,
+      0
+    ],
+    "within1": [
+      0,
+      0
+    ],
+    "peak": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": "WMTCJ",
+    "physical": 0,
+    "changed": 0,
+    "exact": [
+      0,
+      0
+    ],
+    "within1": [
+      0,
+      0
+    ],
+    "peak": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": "WP2YG",
+    "physical": 0,
+    "changed": 0,
+    "exact": [
+      0,
+      0
+    ],
+    "within1": [
+      0,
+      0
+    ],
+    "peak": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": "WRPXG",
+    "physical": 0,
+    "changed": 0,
+    "exact": [
+      0,
+      0
+    ],
+    "within1": [
+      0,
+      0
+    ],
+    "peak": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": "X5PMH",
+    "physical": 0,
+    "changed": 0,
+    "exact": [
+      0,
+      0
+    ],
+    "within1": [
+      0,
+      0
+    ],
+    "peak": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": "XJZAN",
+    "physical": 0,
+    "changed": 0,
+    "exact": [
+      0,
+      0
+    ],
+    "within1": [
+      0,
+      0
+    ],
+    "peak": [
+      0,
+      0
+    ]
+  }
+]

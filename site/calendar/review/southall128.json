@@ -1,0 +1,162 @@
+{
+  "days": 365,
+  "required": 362,
+  "rows": [
+    {
+      "event": "fajr",
+      "limits": [
+        {
+          "minutes": 1,
+          "conflicts": 14,
+          "sharedCeiling": 358,
+          "officeHits": 364,
+          "southallCeiling": 352
+        },
+        {
+          "minutes": 2,
+          "conflicts": 12,
+          "sharedCeiling": 359,
+          "officeHits": 364,
+          "southallCeiling": 354
+        },
+        {
+          "minutes": 3,
+          "conflicts": 12,
+          "sharedCeiling": 359,
+          "officeHits": 364,
+          "southallCeiling": 354
+        }
+      ]
+    },
+    {
+      "event": "sunrise",
+      "limits": [
+        {
+          "minutes": 1,
+          "conflicts": 13,
+          "sharedCeiling": 358,
+          "officeHits": 365,
+          "southallCeiling": 352
+        },
+        {
+          "minutes": 2,
+          "conflicts": 11,
+          "sharedCeiling": 359,
+          "officeHits": 365,
+          "southallCeiling": 354
+        },
+        {
+          "minutes": 3,
+          "conflicts": 10,
+          "sharedCeiling": 360,
+          "officeHits": 365,
+          "southallCeiling": 355
+        }
+      ]
+    },
+    {
+      "event": "dhuhr",
+      "limits": [
+        {
+          "minutes": 1,
+          "conflicts": 6,
+          "sharedCeiling": 362,
+          "officeHits": 365,
+          "southallCeiling": 359
+        },
+        {
+          "minutes": 2,
+          "conflicts": 6,
+          "sharedCeiling": 362,
+          "officeHits": 365,
+          "southallCeiling": 359
+        },
+        {
+          "minutes": 3,
+          "conflicts": 5,
+          "sharedCeiling": 362,
+          "officeHits": 365,
+          "southallCeiling": 360
+        }
+      ]
+    },
+    {
+      "event": "asr",
+      "limits": [
+        {
+          "minutes": 1,
+          "conflicts": 8,
+          "sharedCeiling": 361,
+          "officeHits": 365,
+          "southallCeiling": 357
+        },
+        {
+          "minutes": 2,
+          "conflicts": 7,
+          "sharedCeiling": 361,
+          "officeHits": 365,
+          "southallCeiling": 358
+        },
+        {
+          "minutes": 3,
+          "conflicts": 6,
+          "sharedCeiling": 362,
+          "officeHits": 365,
+          "southallCeiling": 359
+        }
+      ]
+    },
+    {
+      "event": "maghrib",
+      "limits": [
+        {
+          "minutes": 1,
+          "conflicts": 13,
+          "sharedCeiling": 358,
+          "officeHits": 365,
+          "southallCeiling": 352
+        },
+        {
+          "minutes": 2,
+          "conflicts": 13,
+          "sharedCeiling": 358,
+          "officeHits": 365,
+          "southallCeiling": 352
+        },
+        {
+          "minutes": 3,
+          "conflicts": 12,
+          "sharedCeiling": 359,
+          "officeHits": 365,
+          "southallCeiling": 353
+        }
+      ]
+    },
+    {
+      "event": "isha",
+      "limits": [
+        {
+          "minutes": 1,
+          "conflicts": 14,
+          "sharedCeiling": 358,
+          "officeHits": 365,
+          "southallCeiling": 351
+        },
+        {
+          "minutes": 2,
+          "conflicts": 13,
+          "sharedCeiling": 358,
+          "officeHits": 365,
+          "southallCeiling": 352
+        },
+        {
+          "minutes": 3,
+          "conflicts": 12,
+          "sharedCeiling": 359,
+          "officeHits": 365,
+          "southallCeiling": 353
+        }
+      ]
+    }
+  ]
+}

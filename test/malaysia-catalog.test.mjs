@@ -238,9 +238,11 @@ test("Kelantan annual clocks keep the transition and source outliers in the deno
   assert.deepEqual(years.map(v=>v.year),Array.from({length:8},(_,i)=>2020+i));
   assert.deepEqual(years[0].periods.map(v=>[v.days,v.old[1],v.current[1]]),
    [[91,91,0],zone==="KTN01"?[23,23,0]:[23,0,23],[252,0,252]]);
-  for(const date of ["2020-04-24","2021-12-31","2022-02-29","2027-01-01"])
+  for(const date of ["2017-12-31","2021-02-29","2022-02-29","2027-01-01"])
    assert.throws(()=>historical({zone,date}),RangeError);
   const points=review("zones")[zone].points.map(([latitude,longitude])=>({latitude,longitude}));
+  for(const date of ["2021-01-01","2021-12-31"])
+   assert.deepEqual(historical({zone,date}),calculateJakimZoneEvents({date,points,jakimRegion:"kelantan"}));
   for(const {days,year,geometry,events,misses} of years){
    assert.equal(days,year%4===0?366:365);
    assert.equal(events.length,6);

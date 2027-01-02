@@ -114,7 +114,7 @@ export function reviewPanel(s,lang,link,fmt){
   france:["franceMosques","Cachan · Saint-Geniès"],karachi:["karachiNoon",t("Dhuhr · Karachi and Lahore","Öğle · Karaçi ve Lahor")],
   tehran:["iranControl",t("Iran · checks for 2028","İran · 2028 kontrolleri")],gulf:["gulfControl",t("Six separate calendars","Altı ayrı takvim")]
  };
- const additional={"umm-al-qura":[["saudi1444",t("Six cities · 1444 AH","Altı şehir · 1444")]],mwl:[["london2025",t("London · 2025","Londra · 2025")],["mwlHistory",t("Five calendars · 2010","Beş takvim · 2010")],["londonOffice",t("London · 365 days","Londra · 365 gün")]],jordan:[["ammanEditions",t("Amman · 1982 and 2025","Amman · 1982 ve 2025")],["ammanIftaa",t("Amman · two publishers","Amman · iki kurum")]],russia:[["moscow2022",t("Moscow · 2022","Moskova · 2022")],["moscowMay",t("May editions","Mayıs baskıları")],["moscow2024",t("Moscow · 2024","Moskova · 2024")]]};
+ const additional={tehran:[["iran94",t("University calendars · 2,190 city-days","Üniversite takvimleri · 2.190 konum-gün")]],"umm-al-qura":[["saudi1444",t("Six cities · 1444 AH","Altı şehir · 1444")]],mwl:[["london2025",t("London · 2025","Londra · 2025")],["mwlHistory",t("Five calendars · 2010","Beş takvim · 2010")],["londonOffice",t("London · 365 days","Londra · 365 gün")]],jordan:[["ammanEditions",t("Amman · 1982 and 2025","Amman · 1982 ve 2025")],["ammanIftaa",t("Amman · two publishers","Amman · iki kurum")]],russia:[["moscow2022",t("Moscow · 2022","Moskova · 2022")],["moscowMay",t("May editions","Mayıs baskıları")],["moscow2024",t("Moscow · 2024","Moskova · 2024")]]};
  for(const [id,title] of additional[s]||[])html+='<p>'+link("../research.html?lang="+lang+"#"+id,title)+'</p>';
  if(extraChecks[s]){
   const [id,title]=extraChecks[s];

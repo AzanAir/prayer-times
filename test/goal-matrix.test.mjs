@@ -39,22 +39,23 @@ test("Research links have unique study and table targets",()=>{
 test("Profile checks retain each original denominator and distinguish catalog IDs from opt-ins",()=>{
  const checked=JSON.parse(read("calendar/review/profile-checks48.json"));
  assert.deepEqual(checked,data.profileChecks);
- const wins={catalog:[],explicit:[],open:[]};
+ const wins={catalog:[],explicit:[],trial:[]};
  for(const r of data.goalMatrix){
   const check=checked[r.id]?.find(c=>c.key===r.event);
   if(check){
    assert.deepEqual([check.n,...check.base],[r.n,r.exact,r.one,r.two,r.three]);
    assert.deepEqual(check.profile,check.base.map((n,i)=>n+check.gained[i]-check.lost[i]));
-   assert.deepEqual(check.lost,r.id==="moonsighting"&&r.event==="isha"?[4,0,0,0]:[0,0,0,0]);
+   assert.deepEqual(check.lost,r.id==="moonsighting"&&r.event==="isha"?[4,0,0,0]:r.id==="mwl"&&r.event==="asr"?[20,0,0,0]:[0,0,0,0]);
    assert.ok(100*check.profile[3]>=99*r.n);
   }
   if(r.status!=="below")continue;
-  const mode=!check?"open":["qatar","tunisia"].includes(r.id)?"catalog":"explicit";
+  assert.ok(check);
+  const mode=["mwl","jordan"].includes(r.id)?"trial":["qatar","tunisia","morocco"].includes(r.id)?"catalog":"explicit";
   wins[mode].push(r.id+"."+r.event);
  }
- assert.deepEqual(wins.catalog,["qatar.maghrib","qatar.isha","tunisia.fajr","tunisia.maghrib","tunisia.isha"]);
- assert.deepEqual(wins.explicit,["moonsighting.dhuhr","moonsighting.maghrib","moonsighting.isha","jakim.isha","morocco.sunrise"]);
- assert.deepEqual(wins.open,["mwl.fajr","mwl.sunrise","mwl.dhuhr","mwl.isha","russia.fajr","jordan.sunrise"]);
+ assert.deepEqual(wins.catalog,["qatar.maghrib","qatar.isha","tunisia.fajr","tunisia.maghrib","tunisia.isha","morocco.sunrise"]);
+ assert.deepEqual(wins.explicit,["russia.fajr","moonsighting.dhuhr","moonsighting.maghrib","moonsighting.isha","jakim.isha"]);
+ assert.deepEqual(wins.trial,["mwl.fajr","mwl.sunrise","mwl.dhuhr","mwl.isha","jordan.sunrise"]);
 });
 
 test("Historical and local controls keep separate sources, denominators and displacements",()=>{

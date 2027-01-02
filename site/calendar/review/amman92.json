@@ -1,0 +1,521 @@
+{
+  "pins": {
+    "jordan51/iftaa.json": "ab12c98997c7a83adabb075a9afb67d6c266eafff8d61e16aa12d7d6678be278",
+    "jordan75/records.json": "79d1e15f8eef7b65cd7ee45db1ec8134ce89c057d4f0720176a7bbf18c1286d9",
+    "amman92/spring.json": "2f1e4738c5d8dd473664d5e26d5314e926b43408ccd8199d7ceb611742075224",
+    "amman92/autumn.json": "6f0b72971b41ad207fa143ca32c8ca7837d71d5944af0708c43b530ed6b40de2"
+  },
+  "urls": {
+    "2026-05-13": "https://www.aliftaa.jo/Default.aspx/questions-new/content/56/content/80/SuspicionExtremism/News/7341325/theme/images/fatwa.journal/js/add-question",
+    "2026-05-14": "https://www.aliftaa.jo/Default.aspx/Article/5986/ShafiiChannelLibrary/Research/270/research-fatwas/4454/content/71/SuspicionExtremism/theme/images/subscriptions",
+    "2026-05-15": "https://www.aliftaa.jo/Default.aspx/photos/Research/267/content/80/SuspicionExtremism/research-fatwas/4192/Article/5982/News/7341325/%D8%A5%D8%AC%D8%B1%D8%A7%D8%A1-%D9%85%D9%82%D8%A7%D8%A8%D9%84%D8%A7%D8%AA-%D8%B4%D8%AE%D8%B5%D9%8A%D8%A9-%D9%84%D9%88%D8%B8%D9%8A%D9%81%D8%A9-%D9%85%D8%B5%D9%85%D9%85-%D9%81%D9%88%D8%AA%D9%88%D8%BA%D8%B1%D8%A7%D9%81%D9%8A-",
+    "2026-05-16": "https://www.aliftaa.jo/Default.aspx/questions-new/research-fatwas/4271/fatwa.journal/Article/5978/Research/271/News/7341320/ShafiiChannelLibrary/Decision/1746/%D9%82%D8%B1%D8%A7%D8%B1-%D8%B1%D9%82%D9%85-330-%D9%87%D9%84%D8%A7%D9%84-%D8%B1%D9%85%D8%B6%D8%A7%D9%86-1447%D9%87%D9%80",
+    "2026-03-20": "https://www.aliftaa.jo/Default.aspx/ShafiiChannelLibrary/SuspicionExtremism/questions-new/content/193/fatwa.journal/News/7341317/Article/5978/articles",
+    "2026-04-18": "https://www.aliftaa.jo/Default.aspx/News/7341291/SuspicionExtremism/fatwa.journal/Decision/1747/research-fatwas/4254/SuspicionExtremism.aspx?SuspicionsExtremismId=23",
+    "2026-06-01": "https://www.aliftaa.jo/Default.aspx/News/7341278/Decision/1725/Article/5860/News/7341292/zkah",
+    "2026-06-02": "https://www.aliftaa.jo/Default.aspx/research-fatwas/3902/Research/273/content/56/News/7341327/theme/js/articles",
+    "2026-06-04": "https://www.aliftaa.jo/Default.aspx/research-fatwas/3902/SuspicionExtremism/content/80/Decision/1750/theme/NewIftaaStyle/images/ShafiiChannelLibrary/js/add-question",
+    "2026-06-06": "https://www.aliftaa.jo/Default.aspx/Decision/1742/Decision/1744/SuspicionExtremism/23",
+    "2026-06-08": "https://www.aliftaa.jo/Default.aspx/photos/Research/267/questions-new/SuspicionExtremism/fatwa.journal/content/71/research-fatwas/4254/%D8%AD%D9%83%D9%85-%D8%B9%D9%85%D9%84-%D8%A7%D9%84%D9%85%D8%B1%D8%A3%D8%A9-%D9%88%D9%85%D9%85%D8%A7%D8%B1%D8%B3%D8%AA%D9%87%D8%A7-%D9%84%D9%84%D8%A3%D9%86%D8%B4%D8%B7%D8%A9-%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9",
+    "2026-06-21": "https://www.aliftaa.jo/Default.aspx/News/7341294/Decision/1744/Research/267/ShafiiChannelLibrary/content/71/Article/5956/اسم-الله-الأعظم",
+    "2026-06-29": "https://www.aliftaa.jo/Default.aspx/Decision/1738/content/56/Research/272/IftaaNews",
+    "2026-07-19": "https://www.aliftaa.jo/Default.aspx/Article/5973/KhutabList.aspx?SpeechId=16",
+    "2026-07-20": "https://www.aliftaa.jo/Default.aspx/questions-new/News/7341316/decisions",
+    "2026-08-03": "https://www.aliftaa.jo/Default.aspx/Decision/1739/News/7341311/Article/5954/publications",
+    "2026-08-11": "https://www.aliftaa.jo/Default.aspx/Research/259/Article/5985/questions-new/research-fatwas/4437/articles",
+    "2026-08-12": "https://www.aliftaa.jo/Default.aspx/Decision/1738/research-fatwas/4029/researches",
+    "2026-08-18": "https://www.aliftaa.jo/Default.aspx/photos/Article/5808/research-fatwas/4353/News/7341317/content/71/Decision/1750/%D9%82%D8%B1%D8%A7%D8%B1-%D8%B1%D9%82%D9%85-332-%D8%AD%D9%83%D9%85-%D8%AA%D8%A3%D8%AC%D9%8A%D8%B1-%D8%AC%D8%B2%D8%A1-%D9%85%D9%86-%D8%A3%D8%B1%D8%B6-%D9%85%D8%AE%D8%B5%D8%B5%D8%A9-%D9%84%D9%84%D8%AF%D9%81%D9%86",
+    "2026-08-24": "https://www.aliftaa.jo/Default.aspx/News/7341317/questions-new/questions-new/SuspicionExtremism/Article/6014/نماذج-من-التخيير-في-الهدي-النبوي-مقاصد-تربوية-إيمانية-",
+    "2026-09-30": "https://www.aliftaa.jo/Default.aspx/Decision/1733/Article/5924/content/193/content/193/calculatetime",
+    "2026-10-27": "https://www.aliftaa.jo/Default.aspx/questions-new/questions-new/News/7341336/KhutabList.aspx?SpeechId=16",
+    "2026-12-24": "https://www.aliftaa.jo/default",
+    "2026-12-27": "https://aliftaa.jo/default",
+    "2026-12-30": "https://aliftaa.jo/Default",
+    "2026-04-09": "https://www.aliftaa.jo/Default.aspx/photos/Decision/1732/Article/5893/fatwa.journal/subscriptions",
+    "2026-04-11": "https://www.aliftaa.jo/Default.aspx/content/71/Article/5908/calculatetime",
+    "2026-04-19": "https://www.aliftaa.jo/Default.aspx/Decision/1738/research-fatwas/3958/questions-new/Article/5884/News/7341287/content/80/%D8%AD%D9%82%D9%88%D9%82-%D8%A7%D9%84%D8%A5%D9%86%D8%B3%D8%A7%D9%86",
+    "2026-04-20": "https://www.aliftaa.jo/Default.aspx/Decision/1738/research-fatwas/3958/questions-new/Article/5884/News/7341287/content/80/zkah",
+    "2026-04-23": "https://www.aliftaa.jo/Default.aspx/Decision/1747/News/19/fatwa.journal/content/80/theme/images/articles",
+    "2026-05-07": "https://www.aliftaa.jo/Default.aspx/questions-new/Decision/1742/fatwa.journal/fatwa.journal/research-fatwas/4454/Article/5994/SuspicionsExtremism",
+    "2026-05-10": "https://www.aliftaa.jo/Default.aspx/questions-new/questions-new/SuspicionExtremism/%D8%AD%D9%82%D9%88%D9%82-%D8%A7%D9%84%D8%A5%D9%86%D8%B3%D8%A7%D9%86",
+    "2026-05-12": "https://www.aliftaa.jo/Default.aspx/Decision/1722/questions-new/Article/5984/fatwa.journal/research-fatwas/4446/add-question",
+    "2026-05-23": "https://www.aliftaa.jo/Default.aspx/photos/Decision/1747/zkah",
+    "2026-05-26": "https://www.aliftaa.jo/Default.aspx/News/7341290/ShafiiChannelLibrary/research-fatwas/4399/content/71/Article/5992/%D8%AD%D9%82%D9%88%D9%82-%D8%A7%D9%84%D8%A5%D9%86%D8%B3%D8%A7%D9%86",
+    "2026-06-22": "https://www.aliftaa.jo/Default.aspx/Article/5823/Decision/1742/fatwa.journal/SuspicionsExtremism",
+    "2026-07-02": "https://www.aliftaa.jo/Default.aspx/ShafiiChannelLibrary/content/56/Research/273/Article/5996/KhutabList.aspx?SpeechId=16",
+    "2026-09-03": "https://www.aliftaa.jo/Default.aspx/questions-new/SuspicionExtremism/research-fatwas/4509/يجب-الوفاء-بالنذر-الصريح",
+    "2026-09-10": "https://www.aliftaa.jo/Default.aspx/News/7341289/ShafiiChannelLibrary/Decision/1738/content/71/Article/5956/اسم-الله-الأعظم",
+    "2026-09-12": "https://www.aliftaa.jo/Default.aspx/fatwa.journal/content/80/ShafiiChannelLibrary/ShafiiChannelLibrary/fatwa.journal/zkah",
+    "2026-09-14": "https://www.aliftaa.jo/Default.aspx/Research/257/Research/256/content/193/feedback",
+    "2026-09-15": "https://www.aliftaa.jo/Default.aspx/ShafiiChannelLibrary/Research/270/zkah",
+    "2026-09-25": "https://www.aliftaa.jo/Default.aspx/Article/5836/research-fatwas/3986/Research/260/Decision/1738/News/7341335/إجراء-مقابلة-إداري-ثالث-",
+    "2026-09-28": "https://www.aliftaa.jo/Default.aspx/Decision/1738/questions-new/Decision/1732/IftaaNews",
+    "2026-09-29": "https://www.aliftaa.jo/Default.aspx/questions-new/News/7341323/Article/5996/questions-new/جديد-الفتاوى",
+    "2026-10-26": "https://www.aliftaa.jo/Default.aspx/Article/5973/content/56/research-fatwas/4509/Article/6026/Research/276/الشبهات-الاستشراقيـَّــة-حول-الوحي-",
+    "2026-11-01": "https://www.aliftaa.jo/Default.aspx/photos/content/80/Decision/1746/questions-new/theme/NewIftaaStyle/images/SuspicionExtremism/ShafiiChannelLibrary/fatwa.journal/researches"
+  },
+  "dates": [
+    "2026-03-20",
+    "2026-04-09",
+    "2026-04-11",
+    "2026-04-18",
+    "2026-04-19",
+    "2026-04-20",
+    "2026-04-23",
+    "2026-05-07",
+    "2026-05-10",
+    "2026-05-12",
+    "2026-05-13",
+    "2026-05-14",
+    "2026-05-15",
+    "2026-05-16",
+    "2026-05-23",
+    "2026-05-26",
+    "2026-06-01",
+    "2026-06-02",
+    "2026-06-04",
+    "2026-06-06",
+    "2026-06-08",
+    "2026-06-21",
+    "2026-06-22",
+    "2026-06-29",
+    "2026-07-02",
+    "2026-07-19",
+    "2026-07-20",
+    "2026-08-03",
+    "2026-08-11",
+    "2026-08-12",
+    "2026-08-18",
+    "2026-08-24",
+    "2026-09-03",
+    "2026-09-10",
+    "2026-09-12",
+    "2026-09-14",
+    "2026-09-15",
+    "2026-09-25",
+    "2026-09-28",
+    "2026-09-29",
+    "2026-09-30",
+    "2026-10-26",
+    "2026-10-27",
+    "2026-11-01",
+    "2026-12-24",
+    "2026-12-27",
+    "2026-12-30"
+  ],
+  "added": [
+    [
+      "2026-04-09",
+      0
+    ],
+    [
+      "2026-04-11",
+      0
+    ],
+    [
+      "2026-04-18",
+      4
+    ],
+    [
+      "2026-04-19",
+      0
+    ],
+    [
+      "2026-04-20",
+      0
+    ],
+    [
+      "2026-04-23",
+      0
+    ],
+    [
+      "2026-05-07",
+      0
+    ],
+    [
+      "2026-05-10",
+      0
+    ],
+    [
+      "2026-05-12",
+      0
+    ],
+    [
+      "2026-05-23",
+      0
+    ],
+    [
+      "2026-05-26",
+      0
+    ],
+    [
+      "2026-06-04",
+      5
+    ],
+    [
+      "2026-06-08",
+      4
+    ],
+    [
+      "2026-06-22",
+      0
+    ],
+    [
+      "2026-07-02",
+      0
+    ],
+    [
+      "2026-08-18",
+      5
+    ],
+    [
+      "2026-09-03",
+      0
+    ],
+    [
+      "2026-09-10",
+      0
+    ],
+    [
+      "2026-09-12",
+      0
+    ],
+    [
+      "2026-09-14",
+      0
+    ],
+    [
+      "2026-09-15",
+      0
+    ],
+    [
+      "2026-09-25",
+      0
+    ],
+    [
+      "2026-09-28",
+      0
+    ],
+    [
+      "2026-09-29",
+      0
+    ],
+    [
+      "2026-10-26",
+      0
+    ],
+    [
+      "2026-11-01",
+      0
+    ]
+  ],
+  "repeats": 72,
+  "all": [
+    {
+      "key": "fajr",
+      "n": 47,
+      "base": [
+        25,
+        47,
+        47,
+        47
+      ],
+      "trial": [
+        34,
+        47,
+        47,
+        47
+      ],
+      "worse": 0,
+      "lost": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "sunrise",
+      "n": 47,
+      "base": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "trial": [
+        23,
+        47,
+        47,
+        47
+      ],
+      "worse": 0,
+      "lost": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "dhuhr",
+      "n": 47,
+      "base": [
+        27,
+        47,
+        47,
+        47
+      ],
+      "trial": [
+        45,
+        47,
+        47,
+        47
+      ],
+      "worse": 0,
+      "lost": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "asr",
+      "n": 47,
+      "base": [
+        15,
+        47,
+        47,
+        47
+      ],
+      "trial": [
+        43,
+        47,
+        47,
+        47
+      ],
+      "worse": 0,
+      "lost": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "maghrib",
+      "n": 47,
+      "base": [
+        0,
+        16,
+        43,
+        47
+      ],
+      "trial": [
+        22,
+        47,
+        47,
+        47
+      ],
+      "worse": 0,
+      "lost": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "isha",
+      "n": 47,
+      "base": [
+        17,
+        47,
+        47,
+        47
+      ],
+      "trial": [
+        42,
+        47,
+        47,
+        47
+      ],
+      "worse": 3,
+      "lost": [
+        3,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "fresh": [
+    {
+      "key": "fajr",
+      "n": 22,
+      "base": [
+        9,
+        22,
+        22,
+        22
+      ],
+      "trial": [
+        16,
+        22,
+        22,
+        22
+      ],
+      "worse": 0,
+      "lost": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "sunrise",
+      "n": 22,
+      "base": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "trial": [
+        12,
+        22,
+        22,
+        22
+      ],
+      "worse": 0,
+      "lost": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "dhuhr",
+      "n": 22,
+      "base": [
+        13,
+        22,
+        22,
+        22
+      ],
+      "trial": [
+        22,
+        22,
+        22,
+        22
+      ],
+      "worse": 0,
+      "lost": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "asr",
+      "n": 22,
+      "base": [
+        9,
+        22,
+        22,
+        22
+      ],
+      "trial": [
+        22,
+        22,
+        22,
+        22
+      ],
+      "worse": 0,
+      "lost": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "maghrib",
+      "n": 24,
+      "base": [
+        0,
+        11,
+        24,
+        24
+      ],
+      "trial": [
+        10,
+        24,
+        24,
+        24
+      ],
+      "worse": 0,
+      "lost": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "isha",
+      "n": 26,
+      "base": [
+        10,
+        26,
+        26,
+        26
+      ],
+      "trial": [
+        23,
+        26,
+        26,
+        26
+      ],
+      "worse": 2,
+      "lost": [
+        2,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "misses": [],
+  "digest": "e6648f83bd37637177ea4ed7531b1b3da883eaacda3de7ad005ce2f2b5382c6e",
+  "shared": [
+    "2026-04-09",
+    "2026-04-11",
+    "2026-04-18",
+    "2026-04-19",
+    "2026-04-20",
+    "2026-04-23",
+    "2026-05-07",
+    "2026-05-10",
+    "2026-05-12",
+    "2026-05-13",
+    "2026-05-14",
+    "2026-05-15",
+    "2026-05-16",
+    "2026-05-23",
+    "2026-05-26",
+    "2026-06-01",
+    "2026-06-02",
+    "2026-06-04",
+    "2026-06-06",
+    "2026-06-08",
+    "2026-06-21",
+    "2026-06-22",
+    "2026-06-29",
+    "2026-07-02"
+  ]
+}

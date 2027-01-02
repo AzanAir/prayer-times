@@ -1,0 +1,607 @@
+{
+  "results": [
+    {
+      "site": "gafsa",
+      "year": 2025,
+      "start": "2025-03-01",
+      "latitude": 34.421,
+      "longitude": 8.787,
+      "url": "https://www.meteo.tn/sites/default/files/2025-02/imsakia%20Gafsa.pdf#page=1",
+      "id": "26TG9",
+      "height": 314,
+      "events": [
+        {
+          "key": "imsak",
+          "n": 30,
+          "base": [
+            0,
+            0,
+            5,
+            30
+          ],
+          "trial": [
+            29,
+            30,
+            30,
+            30
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "worse": 0,
+          "misses": []
+        },
+        {
+          "key": "maghrib",
+          "n": 30,
+          "base": [
+            0,
+            0,
+            7,
+            30
+          ],
+          "trial": [
+            29,
+            30,
+            30,
+            30
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "worse": 0,
+          "misses": []
+        }
+      ],
+      "weekdayIssues": [],
+      "overlap": [],
+      "reminderDip": [
+        29,
+        30,
+        30,
+        30
+      ],
+      "catalogLoss": [
+        0,
+        0
+      ],
+      "catalogHits": [
+        30,
+        30
+      ],
+      "fresh": [
+        29,
+        30,
+        30,
+        30
+      ],
+      "digest": "a2680bd6828e0ca46e2f329a374d9dbfecca44f0ecde9d6993a1e3ab2cc56b14"
+    },
+    {
+      "site": "gafsa",
+      "year": 2026,
+      "start": "2026-02-19",
+      "latitude": 34.421,
+      "longitude": 8.787,
+      "url": "https://www.meteo.tn/sites/default/files/2026-02/imsakia%20Gafsa%201447.pdf#page=1",
+      "id": "26TG9",
+      "height": 314,
+      "events": [
+        {
+          "key": "imsak",
+          "n": 30,
+          "base": [
+            0,
+            0,
+            6,
+            30
+          ],
+          "trial": [
+            30,
+            30,
+            30,
+            30
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "worse": 0,
+          "misses": []
+        },
+        {
+          "key": "maghrib",
+          "n": 30,
+          "base": [
+            0,
+            0,
+            8,
+            30
+          ],
+          "trial": [
+            29,
+            30,
+            30,
+            30
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "worse": 0,
+          "misses": []
+        }
+      ],
+      "weekdayIssues": [],
+      "overlap": [
+        "2026-03-20"
+      ],
+      "reminderDip": [
+        30,
+        30,
+        30,
+        30
+      ],
+      "catalogLoss": [
+        0,
+        0
+      ],
+      "catalogHits": [
+        30,
+        30
+      ],
+      "fresh": [
+        28,
+        29,
+        29,
+        29
+      ],
+      "digest": "217119a3969f891b5b8878fc719f51bdce18555fbbde0e4cb32a7d89ae35df93"
+    },
+    {
+      "site": "kairouan",
+      "year": 2025,
+      "start": "2025-03-01",
+      "latitude": 35.677,
+      "longitude": 10.097,
+      "url": "https://www.meteo.tn/sites/default/files/2025-02/imsakia%20kairouan_0.pdf#page=1",
+      "id": "6B3BY",
+      "height": 68,
+      "events": [
+        {
+          "key": "imsak",
+          "n": 30,
+          "base": [
+            0,
+            21,
+            30,
+            30
+          ],
+          "trial": [
+            28,
+            30,
+            30,
+            30
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "worse": 0,
+          "misses": []
+        },
+        {
+          "key": "maghrib",
+          "n": 30,
+          "base": [
+            0,
+            22,
+            30,
+            30
+          ],
+          "trial": [
+            29,
+            30,
+            30,
+            30
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "worse": 0,
+          "misses": []
+        }
+      ],
+      "weekdayIssues": [],
+      "overlap": [
+        "2025-03-20"
+      ],
+      "reminderDip": [
+        28,
+        30,
+        30,
+        30
+      ],
+      "catalogLoss": [
+        0,
+        0
+      ],
+      "catalogHits": [
+        30,
+        30
+      ],
+      "fresh": [
+        28,
+        29,
+        29,
+        29
+      ],
+      "digest": "0c38c5fc0e5fe5558c31b3046e2c800e57a28e26d57736556b563ed3f0594175"
+    },
+    {
+      "site": "kairouan",
+      "year": 2026,
+      "start": "2026-02-19",
+      "latitude": 35.677,
+      "longitude": 10.097,
+      "url": "https://www.meteo.tn/sites/default/files/2026-02/imsakia%20kairouan%201447.pdf#page=1",
+      "id": "6B3BY",
+      "height": 68,
+      "events": [
+        {
+          "key": "imsak",
+          "n": 30,
+          "base": [
+            0,
+            18,
+            30,
+            30
+          ],
+          "trial": [
+            0,
+            18,
+            30,
+            30
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "worse": 0,
+          "misses": [
+            {
+              "date": "2026-02-20",
+              "y": 2
+            },
+            {
+              "date": "2026-02-21",
+              "y": 2
+            },
+            {
+              "date": "2026-02-26",
+              "y": 2
+            },
+            {
+              "date": "2026-02-27",
+              "y": 2
+            },
+            {
+              "date": "2026-03-02",
+              "y": 2
+            },
+            {
+              "date": "2026-03-05",
+              "y": 2
+            },
+            {
+              "date": "2026-03-08",
+              "y": 2
+            },
+            {
+              "date": "2026-03-11",
+              "y": 2
+            },
+            {
+              "date": "2026-03-13",
+              "y": 2
+            },
+            {
+              "date": "2026-03-15",
+              "y": 2
+            },
+            {
+              "date": "2026-03-17",
+              "y": 2
+            },
+            {
+              "date": "2026-03-19",
+              "y": 2
+            }
+          ]
+        },
+        {
+          "key": "maghrib",
+          "n": 30,
+          "base": [
+            0,
+            21,
+            30,
+            30
+          ],
+          "trial": [
+            30,
+            30,
+            30,
+            30
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "worse": 0,
+          "misses": []
+        }
+      ],
+      "weekdayIssues": [
+        "2026-03-09",
+        "2026-03-10",
+        "2026-03-11",
+        "2026-03-12",
+        "2026-03-13"
+      ],
+      "overlap": [
+        "2026-03-20"
+      ],
+      "reminderDip": [
+        29,
+        30,
+        30,
+        30
+      ],
+      "catalogLoss": [
+        0,
+        0
+      ],
+      "catalogHits": [
+        18,
+        30
+      ],
+      "fresh": [
+        29,
+        29,
+        29,
+        29
+      ],
+      "digest": "5072fb68a3c777b50928eb04d867c7a028e36e12ba497bbb44e23712d8a6a617"
+    },
+    {
+      "site": "bizerte",
+      "year": 2025,
+      "start": "2025-03-01",
+      "latitude": 37.276,
+      "longitude": 9.873,
+      "url": "https://www.meteo.tn/sites/default/files/2025-02/imsakia%20bizerte.pdf#page=1",
+      "id": "JL2RS",
+      "height": 3,
+      "events": [
+        {
+          "key": "imsak",
+          "n": 30,
+          "base": [
+            3,
+            30,
+            30,
+            30
+          ],
+          "trial": [
+            11,
+            30,
+            30,
+            30
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "worse": 0,
+          "misses": []
+        },
+        {
+          "key": "maghrib",
+          "n": 30,
+          "base": [
+            8,
+            30,
+            30,
+            30
+          ],
+          "trial": [
+            18,
+            30,
+            30,
+            30
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "worse": 0,
+          "misses": []
+        }
+      ],
+      "weekdayIssues": [],
+      "overlap": [
+        "2025-03-20"
+      ],
+      "reminderDip": [
+        11,
+        30,
+        30,
+        30
+      ],
+      "catalogLoss": [
+        0,
+        0
+      ],
+      "catalogHits": [
+        30,
+        30
+      ],
+      "fresh": [
+        17,
+        29,
+        29,
+        29
+      ],
+      "digest": "592b9f8901de20182d861cf09fa9fcc5ef6a30b7a3df20b333a8570075a21125"
+    },
+    {
+      "site": "bizerte",
+      "year": 2026,
+      "start": "2026-02-19",
+      "latitude": 37.276,
+      "longitude": 9.873,
+      "url": "https://www.meteo.tn/sites/default/files/2026-02/imsakia%20bizerte.pdf#page=1",
+      "id": "JL2RS",
+      "height": 3,
+      "events": [
+        {
+          "key": "imsak",
+          "n": 0,
+          "base": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "trial": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "worse": 0,
+          "misses": []
+        },
+        {
+          "key": "maghrib",
+          "n": 30,
+          "base": [
+            2,
+            30,
+            30,
+            30
+          ],
+          "trial": [
+            21,
+            30,
+            30,
+            30
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "worse": 0,
+          "misses": []
+        }
+      ],
+      "weekdayIssues": [],
+      "overlap": [
+        "2026-03-20"
+      ],
+      "reminderDip": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "catalogLoss": [
+        0,
+        0
+      ],
+      "catalogHits": [
+        0,
+        30
+      ],
+      "fresh": [
+        20,
+        29,
+        29,
+        29
+      ],
+      "digest": "b13a2703d212b51e31444074c3f6741028c55cb186a4bc25df5ba57d185dc416"
+    }
+  ],
+  "summary": [
+    {
+      "site": "kairouan",
+      "id": "6B3BY",
+      "base": [
+        0,
+        52,
+        70,
+        70
+      ],
+      "now": [
+        68,
+        70,
+        70,
+        70
+      ],
+      "worse": 0,
+      "overlap": 2,
+      "days": 70
+    },
+    {
+      "site": "bizerte",
+      "id": "JL2RS",
+      "base": [
+        11,
+        66,
+        66,
+        66
+      ],
+      "now": [
+        43,
+        66,
+        66,
+        66
+      ],
+      "worse": 0,
+      "overlap": 2,
+      "days": 66
+    }
+  ]
+}

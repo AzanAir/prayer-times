@@ -1,0 +1,108 @@
+{
+  "catalog": 8490,
+  "malaysia": 31,
+  "pins": "3eb4bb7c279a0068341d73c084e3bcf9e80366bd9184bce773457711b25f79ac",
+  "ids": [
+    {
+      "id": "PLL9H",
+      "district": "KOTA BHARU"
+    }
+  ],
+  "control": {
+    "jeli": [
+      "JELI"
+    ],
+    "posDakoh": [
+      "LOJING"
+    ],
+    "village": [
+      "LOJING"
+    ]
+  },
+  "records": [
+    {
+      "year": 2022,
+      "days": 365,
+      "checks": 11315,
+      "changed": 365,
+      "selected": [
+        341,
+        365
+      ],
+      "swapped": [
+        101,
+        171
+      ]
+    },
+    {
+      "year": 2023,
+      "days": 365,
+      "checks": 11315,
+      "changed": 365,
+      "selected": [
+        337,
+        365
+      ],
+      "swapped": [
+        99,
+        173
+      ]
+    },
+    {
+      "year": 2024,
+      "days": 366,
+      "checks": 11346,
+      "changed": 366,
+      "selected": [
+        336,
+        366
+      ],
+      "swapped": [
+        95,
+        175
+      ]
+    },
+    {
+      "year": 2025,
+      "days": 365,
+      "checks": 11315,
+      "changed": 365,
+      "selected": [
+        330,
+        365
+      ],
+      "swapped": [
+        100,
+        174
+      ]
+    },
+    {
+      "year": 2026,
+      "days": 365,
+      "checks": 11315,
+      "changed": 365,
+      "selected": [
+        339,
+        365
+      ],
+      "swapped": [
+        98,
+        171
+      ]
+    },
+    {
+      "year": 2027,
+      "days": 365,
+      "checks": 11315,
+      "changed": 365,
+      "selected": [
+        339,
+        365
+      ],
+      "swapped": [
+        98,
+        173
+      ]
+    }
+  ]
+}

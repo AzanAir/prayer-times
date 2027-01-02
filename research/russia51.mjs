@@ -122,7 +122,7 @@ for(const year of [2023,2024,2025,2026]){
 const correction={date:"2024-05-24",event:"dhuhr",deltaMinutes:1,
  previousTranscription:"f44c8c705382a85efb4861f8235dd842229af478713d760d52f134566c367bef",
  source:"https://t.me/DUM_RF/2800"};
-assert.equal(digests["2024.txt"],"e5008a88e340c68ad7776ec529f98f29486417ee4d1f7f8e1b083e1e5200e072");
+assert.equal(digests["2024.txt"],"0c6526e737b1d151a05df2bd4824b6414ba10eb6510e9529e145a46aace8da55");
 assert.equal(digests["may24.jpg"],"f8b5295d41828be0d38677ce3aa4c87d0c5d81fe7620c775560995245f1ff2b9");
 const result={keys,digests,counts,overlap,periods,diagnostics,capStudy,correction};
 writeFileSync("site/calendar/review/russia51.json",JSON.stringify(result,null,2)+"\n");

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {readFileSync,writeFileSync,readdirSync} from "node:fs";
-import {createCatalogCalculator,calculatePrayerEvents} from "../dist/index.js";
+import {calculateTunisiaTimetableTrial,createCatalogCalculator,calculatePrayerEvents} from "../dist/index.js";
 import SolarTime from "../dist/vendor/adhan/SolarTime.js";
 
 const keys=["fajr","sunrise","dhuhr","asr","maghrib","isha"];
@@ -37,6 +37,11 @@ function check(group,date,clocks){
    }
    return c;
   });
+  if(id==="INM"){
+   const actual=calculateTunisiaTimetableTrial({site:"gafsa",date});
+   assert.deepEqual(keys.map(k=>minute(actual[k].time)),values);
+   assert.equal(actual.imsak.utcMinute,actual.fajr.utcMinute-10);
+  }
   if(id==="26TG9"){
    const actual=catalog(id,{date,method:"tunisia"});
    assert.deepEqual(keys.map(k=>minute(actual[k].time)),values);

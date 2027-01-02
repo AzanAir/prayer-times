@@ -63,10 +63,145 @@
       "en": "The mosque’s daily page showed 06:39 for Fajr and 18:00 for Isha on 27 December 2026. At our Moscow point AzanAir gave 06:53 and 18:00. This daily page changes. The observation does not identify a national angle.",
       "tr": "Moskova Merkez Camii sayfası 27 Aralık 2026’da sabahı 06.39, yatsıyı 18.00 gösterdi. Moskova örneğimizde AzanAir 06.53 ve 18.00 verdi. Sayfa günlük değişiyor. Tek günlük karşılaştırma ulusal bir açı belirlemeye yetmez.",
       "kind": "institution"
+    },
+    {
+      "by": "ДУМ РФ",
+      "title": "Расписание намазов · Москва · апрель 2024",
+      "year": "2024",
+      "kind": "institution",
+      "url": "https://t.me/DUM_RF/2625",
+      "en": "The April 2024 Moscow timetable shows Fajr moving one minute earlier each day from 16 April through the end of the month.",
+      "tr": "2024 Moskova çizelgesinde 16 Nisan’dan ay sonuna dek imsak her gün bir dakika erkene geliyor."
+    },
+    {
+      "by": "ДУМ РФ",
+      "title": "Расписание намазов · Москва · апрель 2025",
+      "year": "2025",
+      "kind": "institution",
+      "url": "https://t.me/DUM_RF/3906",
+      "en": "The April 2025 Moscow timetable shows Fajr moving one minute earlier each day from 23 April through the end of the month.",
+      "tr": "2025 Moskova çizelgesinde 23 Nisan’dan ay sonuna dek imsak her gün bir dakika erkene geliyor."
+    },
+    {
+      "by": "ДУМ РФ",
+      "title": "Расписание намазов · Москва · апрель 2022",
+      "year": "2022",
+      "kind": "institution",
+      "url": "https://t.me/DUM_RF/128",
+      "en": "A separate trial of the 2020–21 spring twilight rule preserved close times. Across the 32 published dates Fajr matched within one minute on 32 dates and Isha on 26.",
+      "tr": "2020–21 ilkbahar kuralı yakın saatler korunarak ayrıca sınandı. Yayımlanan 32 tarihte imsak 32 gün, yatsı 26 gün bir dakika içinde kaldı."
+    },
+    {
+      "by": "ДУМ РФ",
+      "title": "Время намазов по Москве и Московской области · июль 2023",
+      "year": "2023",
+      "kind": "institution",
+      "url": "https://t.me/DUM_RF/1514",
+      "en": "On 27–31 July the printed Fajr advances from 02:24 to 02:28 in one-minute steps. Isha follows Maghrib by 115 minutes throughout the month.",
+      "tr": "27–31 Temmuz’da imsak her gün bir dakika gecikerek 02.24’ten 02.28’e geliyor. Ay boyunca yatsı akşamdan 115 dakika sonra."
+    },
+    {
+      "by": "ДУМ РФ",
+      "title": "Время намазов по Москве и Московской области · июнь 2022",
+      "year": "2022",
+      "kind": "institution",
+      "url": "https://t.me/DUM_RF/313",
+      "en": "Fajr precedes sunrise by 115 minutes throughout June.",
+      "tr": "Haziran boyunca imsak güneşin doğuşundan 115 dakika önce."
+    },
+    {
+      "by": "ДУМ РФ",
+      "title": "Время намазов по Москве и Московской области · июль 2022",
+      "year": "2022",
+      "kind": "institution",
+      "url": "https://t.me/DUM_RF/375",
+      "en": "From 27 to 31 July, Fajr moves from 02:24 to 02:28 while sunrise moves from 04:19 to 04:27.",
+      "tr": "27–31 Temmuz arasında imsak 02.24’ten 02.28’e, güneşin doğuşu 04.19’dan 04.27’ye geliyor."
+    },
+    {
+      "by": "ДУМ РФ",
+      "title": "Время намазов по Москве и Московской области · август 2022",
+      "year": "2022",
+      "kind": "institution",
+      "url": "https://t.me/DUM_RF/424",
+      "en": "August 2022 Moscow timetable. Used to select the dawn model.",
+      "tr": "Ağustos 2022 Moskova takvimi. İmsak modelini seçmekte kullanıldı."
+    },
+    {
+      "by": "ДУМ РФ",
+      "title": "Время намазов по Москве и Московской области · сентябрь 2022",
+      "year": "2022",
+      "kind": "institution",
+      "url": "https://t.me/DUM_RF/479",
+      "en": "September 2022 Moscow timetable. Used to select the dawn model.",
+      "tr": "Eylül 2022 Moskova takvimi. İmsak modelini seçmekte kullanıldı."
+    },
+    {
+      "by": "ДУМ РФ",
+      "title": "Время намазов по Москве и Московской области · октябрь 2022",
+      "year": "2022",
+      "kind": "institution",
+      "url": "https://t.me/DUM_RF/583",
+      "en": "October 2022 Moscow timetable. Checked against the frozen dawn prediction.",
+      "tr": "Ekim 2022 Moskova takvimi. Önceden kaydedilen imsak tahminiyle karşılaştırıldı."
+    },
+    {
+      "by": "ДУМ РФ",
+      "title": "Время намазов по Москве и Московской области · ноябрь 2022",
+      "year": "2022",
+      "kind": "institution",
+      "url": "https://t.me/DUM_RF/627",
+      "en": "November 2022 Moscow timetable. Checked against the frozen dawn prediction.",
+      "tr": "Kasım 2022 Moskova takvimi. Önceden kaydedilen imsak tahminiyle karşılaştırıldı."
+    },
+    {
+      "by": "ДУМ РФ",
+      "title": "Время намазов по Москве и Московской области · декабрь 2022",
+      "year": "2022",
+      "kind": "institution",
+      "url": "https://t.me/DUM_RF/759",
+      "en": "December 2022 Moscow timetable. Checked against the frozen dawn prediction.",
+      "tr": "Aralık 2022 Moskova takvimi. Önceden kaydedilen imsak tahminiyle karşılaştırıldı."
+    },
+    {
+      "by": "ДУМ РФ",
+      "title": "Время намазов по Москве и Московской области · май 2023",
+      "year": "2023",
+      "kind": "institution",
+      "url": "https://t.me/DUM_RF/1304",
+      "en": "Two independent readings agreed on the six prayer columns for all 31 days.",
+      "tr": "İki bağımsız okumada 31 günün altı vakit sütunu da eşleşti."
+    },
+    {
+      "by": "ДУМ РФ",
+      "title": "Время намазов по Москве и Московской области · май 2024",
+      "year": "2024",
+      "kind": "institution",
+      "url": "https://t.me/DUM_RF/2800",
+      "en": "The separate Moscow trial reconstructs the gradual transition to summer.",
+      "tr": "Moskova denemesi yaz saatlerine kademeli geçişi bu ay için ayrıca modeller."
+    },
+    {
+      "by": "ДУМ РФ",
+      "title": "Расписание молитв · Рамадан 2023",
+      "year": "2023",
+      "kind": "institution",
+      "url": "https://www.mihrab.ru/images/news/Ramadan_2023.jpeg",
+      "en": "Moscow and Moscow region, 23 March to 21 April 2023. The last row is Eid. All six columns are included.",
+      "tr": "Moskova ve Moskova bölgesi için 23 Mart–21 Nisan 2023 çizelgesi. Son satır bayram günüdür. Altı sütunu da karşılaştırdık."
+    },
+    {
+      "by": "ДУМ РФ",
+      "title": "Расписание молитв · Рамадан 2024",
+      "year": "2024",
+      "kind": "institution",
+      "url": "https://t.me/DUM_RF/2535",
+      "en": "Moscow, 11 March to 10 April 2024. The last ten days also appear in the April timetable. All 60 repeated times match.",
+      "tr": "Moskova için 11 Mart–10 Nisan 2024 çizelgesi. Son on gün nisan takviminde de yer alıyor. Tekrarlanan 60 vakit aynı."
     }
   ],
-  "en": "In Kazan, a summer night can have both sunset and sunrise yet lack the twilight crossings needed for the Russia profile. By default, AzanAir limits the interval from sunset to Isha to a quarter of the night and the interval from Fajr to sunrise to 16/60 of the night. To compare summer timetables, check how the local calendar handles continuous twilight as well as which angles it specifies. In Moscow, the spring 2021 early dawn results and the late dawn in the winter 2026 example also warn against a uniform offset.",
-  "tr": "Kazan’da bazı yaz gecelerinde Güneş batıp yeniden doğsa da Rusya profilinde kullanılan açılara ulaşmaz. Varsayılan ayarlarda AzanAir, gün batımından yatsıya kadar geçen süreyi gecenin dörtte biriyle, sabah vaktinden gün doğumuna kadar geçen süreyi ise gecenin 16/60’ıyla sınırlar. Yaz vakitlerini karşılaştırırken yerel takvimin kullandığı açıların yanı sıra alacakaranlığın gece boyunca sürdüğü günlerde vakitleri nasıl belirlediğine de bakmak gerekir. Moskova’da 2021 baharında sabahın erken, 2026 kış örneğinde geç çıkması da tek bir dakika düzeltmesinin sakıncasını gösteriyor.",
+  "en": "In Moscow, a historical trial covers the reviewed spring dates in 2022–24, including May 2023 and May 2024. The spring anchors are empirical and are not applied across Russia. In Kazan, a summer night can have both sunset and sunrise yet lack the twilight crossings needed for the Russia profile. By default, AzanAir limits the interval from sunset to Isha to a quarter of the night and the interval from Fajr to sunrise to 16/60 of the night. To compare summer timetables, check how the local calendar handles continuous twilight as well as which angles it specifies. In Moscow, the spring 2021 early dawn results and the late dawn in the winter 2026 example also warn against a uniform offset. In Moscow, the April Fajr progression changed between 2024 and 2025. Using either April model in the other year matched only 17 of 30 mornings within three minutes. The optional retain-close calculation preserved all three exact Isha matches displaced by the original trial in Ramadan 2021. All 30 Fajr times were within one minute. This does not establish a general rule for Russia.",
+  "tr": "Moskova için Mayıs 2023 ve Mayıs 2024 dahil 2022–24 döneminde incelenen ilkbahar günleri ayrı bir tarihsel denemede ele alındı. İlkbahar başlangıçları veriden çıkarıldı ve Rusya geneline uygulanmıyor. Kazan’da bazı yaz gecelerinde Güneş batıp yeniden doğsa da Rusya profilinde kullanılan açılara ulaşmaz. Varsayılan ayarlarda AzanAir, gün batımından yatsıya kadar geçen süreyi gecenin dörtte biriyle, sabah vaktinden gün doğumuna kadar geçen süreyi ise gecenin 16/60’ıyla sınırlar. Yaz vakitlerini karşılaştırırken yerel takvimin kullandığı açıların yanı sıra alacakaranlığın gece boyunca sürdüğü günlerde vakitleri nasıl belirlediğine de bakmak gerekir. Moskova’da 2021 baharında sabahın erken, 2026 kış örneğinde geç çıkması da tek bir dakika düzeltmesinin sakıncasını gösteriyor. Moskova’da nisan ayındaki imsak geçişi 2024 ile 2025 arasında değişti. Her iki nisan modelini diğer yıla uyguladığımızda 30 sabahın yalnız 17’si üç dakika içinde kaldı. İsteğe bağlı retain-close hesabı 2021 Ramazan’ında ilk denemenin bozduğu üç birebir yatsı eşleşmesini korudu. 30 imsağın tamamı bir dakika içindeydi. Bu sonuç Rusya geneli için bir kural belirlemiyor.",
   "origin": {
     "authority": {
       "en": "AlAdhan attributes method 14 to the Spiritual Administration of Muslims of Russia. The administration’s own guidance describes prayer signs. We could not verify a formal decision adopting 16° and 15°.",

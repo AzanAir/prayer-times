@@ -1,0 +1,420 @@
+[
+  {
+    "id": "5ZFPR",
+    "city": "London · United Kingdom",
+    "latitude": 51.521648,
+    "longitude": -0.1067255,
+    "timezone": "Europe/London",
+    "countryCode": "GB",
+    "days": 1826,
+    "noon": [
+      1809,
+      1826,
+      1826,
+      1826
+    ],
+    "evening": [
+      1777,
+      1826,
+      1826,
+      1826
+    ],
+    "digest": "531aa307d662512462613494b7bb19f8e1f7c0c37bfdd67986a20642c14be833"
+  },
+  {
+    "id": "7Z46E",
+    "city": "Berlin · Germany",
+    "latitude": 52.519932,
+    "longitude": 13.3746841,
+    "timezone": "Europe/Berlin",
+    "countryCode": "DE",
+    "days": 1826,
+    "noon": [
+      1806,
+      1826,
+      1826,
+      1826
+    ],
+    "evening": [
+      1768,
+      1826,
+      1826,
+      1826
+    ],
+    "digest": "b3a08d87b5551d25e251fe255dec7e287507c4183ea2cf90eb046d8f2bcaeac5"
+  },
+  {
+    "id": "XPNZV",
+    "city": "東京 · Japan",
+    "latitude": 35.695126,
+    "longitude": 139.75391,
+    "timezone": "Asia/Tokyo",
+    "countryCode": "JP",
+    "days": 1826,
+    "noon": [
+      1800,
+      1826,
+      1826,
+      1826
+    ],
+    "evening": [
+      1783,
+      1826,
+      1826,
+      1826
+    ],
+    "digest": "0c5a0bbff6e6767566e025b931e50465f17acfdb7da77391d74648fc28786a6c"
+  },
+  {
+    "id": "25W9J",
+    "city": "Cape Town · South Africa",
+    "latitude": -33.92584,
+    "longitude": 18.42322,
+    "timezone": "Africa/Johannesburg",
+    "countryCode": "ZA",
+    "days": 1826,
+    "noon": [
+      1808,
+      1826,
+      1826,
+      1826
+    ],
+    "evening": [
+      1774,
+      1826,
+      1826,
+      1826
+    ],
+    "digest": "3167198fad3a8a0f966e0e23de9f6909b5fcefefd1fc057302c791e879787d5d"
+  },
+  {
+    "id": "5U7J7",
+    "city": "Kuala Lumpur · Malaysia",
+    "latitude": 3.160318,
+    "longitude": 101.691466,
+    "timezone": "Asia/Kuala_Lumpur",
+    "countryCode": "MY",
+    "days": 1826,
+    "noon": [
+      1810,
+      1826,
+      1826,
+      1826
+    ],
+    "evening": [
+      1789,
+      1826,
+      1826,
+      1826
+    ],
+    "digest": "7013367d2402495baf98fd31ca8a0b36e9efac476337606db5e62521e30fcf3d"
+  },
+  {
+    "id": "W5QDP",
+    "city": "Stockholm · Sweden",
+    "latitude": 59.330254,
+    "longitude": 18.0382365,
+    "timezone": "Europe/Stockholm",
+    "countryCode": "SE",
+    "days": 1826,
+    "noon": [
+      1809,
+      1826,
+      1826,
+      1826
+    ],
+    "evening": [
+      1756,
+      1826,
+      1826,
+      1826
+    ],
+    "digest": "2f4f14d4704ad8cd54f05e583becac3819c55b7bafa72f7366c2bedf2e8562eb"
+  },
+  {
+    "id": "P2VDL",
+    "city": "São Paulo · Brazil",
+    "latitude": -23.570533,
+    "longitude": -46.663713,
+    "timezone": "America/Sao_Paulo",
+    "countryCode": "BR",
+    "days": 1826,
+    "noon": [
+      1809,
+      1826,
+      1826,
+      1826
+    ],
+    "evening": [
+      1785,
+      1826,
+      1826,
+      1826
+    ],
+    "digest": "5c296fc62a6f3ebdabcebd8720a9c1882560588983e4fc0ecc5ebdfb6b17947d"
+  },
+  {
+    "id": "65ZLG",
+    "city": "Nairobi · Kenya",
+    "latitude": -1.28333,
+    "longitude": 36.81667,
+    "timezone": "Africa/Nairobi",
+    "countryCode": "KE",
+    "days": 1826,
+    "noon": [
+      1800,
+      1826,
+      1826,
+      1826
+    ],
+    "evening": [
+      1800,
+      1826,
+      1826,
+      1826
+    ],
+    "digest": "48ad1704afe2eb619d0489de2517fcffbb64db78ac5d0d50f29a5ed325c0b7a9"
+  },
+  {
+    "id": "Y6DE7",
+    "city": "Jakarta · Indonesia",
+    "latitude": -6.182283,
+    "longitude": 106.839426,
+    "timezone": "Asia/Jakarta",
+    "countryCode": "ID",
+    "days": 1826,
+    "noon": [
+      1809,
+      1826,
+      1826,
+      1826
+    ],
+    "evening": [
+      1790,
+      1826,
+      1826,
+      1826
+    ],
+    "digest": "3005f2795773b8744fd18d6c72c2ea3e32a00350ef9b80403fef15dc139a6e22"
+  },
+  {
+    "id": "2HJSG",
+    "city": "Newcastle upon Tyne · United Kingdom",
+    "latitude": 54.989692,
+    "longitude": -1.627914,
+    "timezone": "Europe/London",
+    "countryCode": "GB",
+    "days": 1826,
+    "noon": [
+      1810,
+      1826,
+      1826,
+      1826
+    ],
+    "evening": [
+      1773,
+      1826,
+      1826,
+      1826
+    ],
+    "digest": "6e2bfbc74c710bf32ade67bc269098edfbfd2a13cbf79a835ad3a5edf2f116c7"
+  },
+  {
+    "id": "4RYBE",
+    "city": "Glasgow · United Kingdom",
+    "latitude": 55.860766,
+    "longitude": -4.268234,
+    "timezone": "Europe/London",
+    "countryCode": "GB",
+    "days": 1826,
+    "noon": [
+      1799,
+      1826,
+      1826,
+      1826
+    ],
+    "evening": [
+      1782,
+      1826,
+      1826,
+      1826
+    ],
+    "digest": "c63e08a8bc0af2e49dc5ca6b71d67df2f7eb7dc5b252453f8293e641d7775866"
+  },
+  {
+    "id": "D8F7Q",
+    "city": "Helsinki · Finland",
+    "latitude": 60.16952,
+    "longitude": 24.9411049,
+    "timezone": "Europe/Helsinki",
+    "countryCode": "FI",
+    "days": 1826,
+    "noon": [
+      1801,
+      1826,
+      1826,
+      1826
+    ],
+    "evening": [
+      1762,
+      1826,
+      1826,
+      1826
+    ],
+    "digest": "a3e0c780a7bf65bcd0e02f19192e09fbbbde364f6512580fdf24c4a72ce6ad0b"
+  },
+  {
+    "id": "U7V3B",
+    "city": "Dublin · Ireland",
+    "latitude": 53.363305,
+    "longitude": -6.2637401,
+    "timezone": "Europe/Dublin",
+    "countryCode": "IE",
+    "days": 1826,
+    "noon": [
+      1799,
+      1826,
+      1826,
+      1826
+    ],
+    "evening": [
+      1783,
+      1826,
+      1826,
+      1826
+    ],
+    "digest": "c670336717c80bba33251629c9d1c637a6309ce9e9b3b676bc7569f05a7909bc"
+  },
+  {
+    "id": "7YLHL",
+    "city": "Toronto · Ontario · Canada",
+    "latitude": 43.64877,
+    "longitude": -79.38171,
+    "timezone": "America/Toronto",
+    "countryCode": "CA",
+    "days": 1826,
+    "noon": [
+      1806,
+      1826,
+      1826,
+      1826
+    ],
+    "evening": [
+      1778,
+      1826,
+      1826,
+      1826
+    ],
+    "digest": "7bd50c251b38fd6f81c75f3a0f239834639803a0858a54f275352f3b2d15a4aa"
+  },
+  {
+    "id": "JK84T",
+    "city": "Lima · Peru",
+    "latitude": -12.049141,
+    "longitude": -77.021217,
+    "timezone": "America/Lima",
+    "countryCode": "PE",
+    "days": 1826,
+    "noon": [
+      1801,
+      1826,
+      1826,
+      1826
+    ],
+    "evening": [
+      1780,
+      1826,
+      1826,
+      1826
+    ],
+    "digest": "27a00026692c25db7d39b42edd750db8afb9286b6bfb57c8842f9c0394f3d52c"
+  },
+  {
+    "id": "6Y6XR",
+    "city": "Auckland · New Zealand",
+    "latitude": -36.849193,
+    "longitude": 174.764111,
+    "timezone": "Pacific/Auckland",
+    "countryCode": "NZ",
+    "days": 1826,
+    "noon": [
+      1792,
+      1826,
+      1826,
+      1826
+    ],
+    "evening": [
+      1785,
+      1826,
+      1826,
+      1826
+    ],
+    "digest": "c9796a0f763865ab727d3ebdde6c36b8a0817d474c64de77a89efdb0a1d1aeeb"
+  },
+  {
+    "id": "B9XR4",
+    "city": "Derry · United Kingdom",
+    "latitude": 54.992132,
+    "longitude": -7.296416,
+    "timezone": "Europe/London",
+    "countryCode": "GB",
+    "days": 1826,
+    "noon": [
+      1801,
+      1826,
+      1826,
+      1826
+    ],
+    "evening": [
+      1774,
+      1826,
+      1826,
+      1826
+    ],
+    "digest": "6c3fcab58fc28346687b9aea56de1df391840312b560d672ae952b0fa8786141"
+  },
+  {
+    "id": "6HGZV",
+    "city": "Hamilton · United Kingdom",
+    "latitude": 55.778175,
+    "longitude": -4.061008,
+    "timezone": "Europe/London",
+    "countryCode": "GB",
+    "days": 1826,
+    "noon": [
+      1809,
+      1826,
+      1826,
+      1826
+    ],
+    "evening": [
+      1773,
+      1826,
+      1826,
+      1826
+    ],
+    "digest": "d13d460fe513405eaabc343e56fedb863ca6777cea598a978b722f4443d20cfa"
+  },
+  {
+    "id": "4Z6EW",
+    "city": "Edinburgh · United Kingdom",
+    "latitude": 55.944321,
+    "longitude": -3.242511,
+    "timezone": "Europe/London",
+    "countryCode": "GB",
+    "days": 1826,
+    "noon": [
+      1800,
+      1826,
+      1826,
+      1826
+    ],
+    "evening": [
+      1778,
+      1826,
+      1826,
+      1826
+    ],
+    "digest": "83ea66d47a334730ed7c8bd499ac0873293dd612a3fcccfda51845a82ddc7846"
+  }
+]

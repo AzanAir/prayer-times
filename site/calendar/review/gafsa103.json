@@ -1,0 +1,674 @@
+{
+  "rows": [
+    {
+      "year": 2022,
+      "point": "inm",
+      "start": "2022-04-02",
+      "url": "https://www.meteo.tn/sites/default/files/2022-03/imsakia%20gafsa%201443.pdf#page=2",
+      "hash": "667c7706aff86213f15fb556e37f6596904761dc8a932123ac96d2935a7ec1dc",
+      "events": [
+        {
+          "key": "imsak",
+          "base": [
+            0,
+            0,
+            0,
+            23
+          ],
+          "trial": [
+            27,
+            30,
+            30,
+            30
+          ],
+          "sky": [
+            25,
+            30,
+            30,
+            30
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "worse": 0,
+          "peakSolar": 1
+        },
+        {
+          "key": "maghrib",
+          "base": [
+            0,
+            0,
+            4,
+            30
+          ],
+          "trial": [
+            30,
+            30,
+            30,
+            30
+          ],
+          "sky": [
+            30,
+            30,
+            30,
+            30
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "worse": 0,
+          "peakSolar": 0
+        }
+      ]
+    },
+    {
+      "year": 2022,
+      "point": "catalog",
+      "start": "2022-04-02",
+      "url": "https://www.meteo.tn/sites/default/files/2022-03/imsakia%20gafsa%201443.pdf#page=2",
+      "hash": "667c7706aff86213f15fb556e37f6596904761dc8a932123ac96d2935a7ec1dc",
+      "events": [
+        {
+          "key": "imsak",
+          "base": [
+            0,
+            0,
+            0,
+            23
+          ],
+          "trial": [
+            27,
+            30,
+            30,
+            30
+          ],
+          "sky": [
+            26,
+            30,
+            30,
+            30
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "worse": 0,
+          "peakSolar": 1
+        },
+        {
+          "key": "maghrib",
+          "base": [
+            0,
+            0,
+            5,
+            30
+          ],
+          "trial": [
+            29,
+            30,
+            30,
+            30
+          ],
+          "sky": [
+            29,
+            30,
+            30,
+            30
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "worse": 0,
+          "peakSolar": 0
+        }
+      ]
+    },
+    {
+      "year": 2023,
+      "point": "inm",
+      "start": "2023-03-23",
+      "url": "https://www.meteo.tn/sites/default/files/2023-03/gafsa_2023.pdf#page=1",
+      "hash": "dfccc07c37f51c48c84db5121f40418c4ee7aadd02d779ed4aa31afd0b6ce091",
+      "events": [
+        {
+          "key": "imsak",
+          "base": [
+            0,
+            0,
+            3,
+            29
+          ],
+          "trial": [
+            28,
+            30,
+            30,
+            30
+          ],
+          "sky": [
+            28,
+            30,
+            30,
+            30
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "worse": 0,
+          "peakSolar": 0
+        },
+        {
+          "key": "maghrib",
+          "base": [
+            0,
+            0,
+            7,
+            30
+          ],
+          "trial": [
+            30,
+            30,
+            30,
+            30
+          ],
+          "sky": [
+            30,
+            30,
+            30,
+            30
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "worse": 0,
+          "peakSolar": 0
+        }
+      ]
+    },
+    {
+      "year": 2023,
+      "point": "catalog",
+      "start": "2023-03-23",
+      "url": "https://www.meteo.tn/sites/default/files/2023-03/gafsa_2023.pdf#page=1",
+      "hash": "dfccc07c37f51c48c84db5121f40418c4ee7aadd02d779ed4aa31afd0b6ce091",
+      "events": [
+        {
+          "key": "imsak",
+          "base": [
+            0,
+            0,
+            3,
+            29
+          ],
+          "trial": [
+            28,
+            30,
+            30,
+            30
+          ],
+          "sky": [
+            28,
+            30,
+            30,
+            30
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "worse": 0,
+          "peakSolar": 0
+        },
+        {
+          "key": "maghrib",
+          "base": [
+            0,
+            0,
+            7,
+            30
+          ],
+          "trial": [
+            30,
+            30,
+            30,
+            30
+          ],
+          "sky": [
+            30,
+            30,
+            30,
+            30
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "worse": 0,
+          "peakSolar": 0
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "point": "inm",
+      "start": "2024-03-11",
+      "url": "https://www.meteo.tn/sites/default/files/2024-03/gafsa_2024.pdf#page=1",
+      "hash": "6ee20e09b2e0febb5ce32d6e23ef78f9fe298b7da79bd08c931173daf1d41b30",
+      "events": [
+        {
+          "key": "imsak",
+          "base": [
+            0,
+            0,
+            1,
+            30
+          ],
+          "trial": [
+            30,
+            30,
+            30,
+            30
+          ],
+          "sky": [
+            30,
+            30,
+            30,
+            30
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "worse": 0,
+          "peakSolar": 0
+        },
+        {
+          "key": "maghrib",
+          "base": [
+            0,
+            0,
+            7,
+            30
+          ],
+          "trial": [
+            30,
+            30,
+            30,
+            30
+          ],
+          "sky": [
+            30,
+            30,
+            30,
+            30
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "worse": 0,
+          "peakSolar": 0
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "point": "catalog",
+      "start": "2024-03-11",
+      "url": "https://www.meteo.tn/sites/default/files/2024-03/gafsa_2024.pdf#page=1",
+      "hash": "6ee20e09b2e0febb5ce32d6e23ef78f9fe298b7da79bd08c931173daf1d41b30",
+      "events": [
+        {
+          "key": "imsak",
+          "base": [
+            0,
+            0,
+            1,
+            30
+          ],
+          "trial": [
+            30,
+            30,
+            30,
+            30
+          ],
+          "sky": [
+            29,
+            30,
+            30,
+            30
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "worse": 0,
+          "peakSolar": 1
+        },
+        {
+          "key": "maghrib",
+          "base": [
+            0,
+            0,
+            7,
+            30
+          ],
+          "trial": [
+            30,
+            30,
+            30,
+            30
+          ],
+          "sky": [
+            30,
+            30,
+            30,
+            30
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "worse": 0,
+          "peakSolar": 0
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "point": "inm",
+      "start": "2025-03-01",
+      "url": "https://www.meteo.tn/sites/default/files/2025-02/imsakia%20Gafsa.pdf#page=1",
+      "hash": "969a3b7573a76aefd83a7637ab0358a92aabb7fee74aa967250c503cf7ef112e",
+      "events": [
+        {
+          "key": "imsak",
+          "base": [
+            0,
+            0,
+            5,
+            30
+          ],
+          "trial": [
+            29,
+            30,
+            30,
+            30
+          ],
+          "sky": [
+            29,
+            30,
+            30,
+            30
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "worse": 0,
+          "peakSolar": 0
+        },
+        {
+          "key": "maghrib",
+          "base": [
+            0,
+            0,
+            7,
+            30
+          ],
+          "trial": [
+            29,
+            30,
+            30,
+            30
+          ],
+          "sky": [
+            29,
+            30,
+            30,
+            30
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "worse": 0,
+          "peakSolar": 1
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "point": "catalog",
+      "start": "2025-03-01",
+      "url": "https://www.meteo.tn/sites/default/files/2025-02/imsakia%20Gafsa.pdf#page=1",
+      "hash": "969a3b7573a76aefd83a7637ab0358a92aabb7fee74aa967250c503cf7ef112e",
+      "events": [
+        {
+          "key": "imsak",
+          "base": [
+            0,
+            0,
+            5,
+            30
+          ],
+          "trial": [
+            29,
+            30,
+            30,
+            30
+          ],
+          "sky": [
+            29,
+            30,
+            30,
+            30
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "worse": 0,
+          "peakSolar": 0
+        },
+        {
+          "key": "maghrib",
+          "base": [
+            0,
+            0,
+            7,
+            30
+          ],
+          "trial": [
+            29,
+            30,
+            30,
+            30
+          ],
+          "sky": [
+            29,
+            30,
+            30,
+            30
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "worse": 0,
+          "peakSolar": 1
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "point": "inm",
+      "start": "2026-02-19",
+      "url": "https://www.meteo.tn/sites/default/files/2026-02/imsakia%20Gafsa%201447.pdf#page=1",
+      "hash": "6c83b6115ffaef87781c19a64d787d5340bae23d3e94500936da9e016bbbeea5",
+      "events": [
+        {
+          "key": "imsak",
+          "base": [
+            0,
+            0,
+            6,
+            30
+          ],
+          "trial": [
+            30,
+            30,
+            30,
+            30
+          ],
+          "sky": [
+            30,
+            30,
+            30,
+            30
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "worse": 0,
+          "peakSolar": 0
+        },
+        {
+          "key": "maghrib",
+          "base": [
+            0,
+            0,
+            8,
+            30
+          ],
+          "trial": [
+            29,
+            30,
+            30,
+            30
+          ],
+          "sky": [
+            30,
+            30,
+            30,
+            30
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "worse": 0,
+          "peakSolar": 1
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "point": "catalog",
+      "start": "2026-02-19",
+      "url": "https://www.meteo.tn/sites/default/files/2026-02/imsakia%20Gafsa%201447.pdf#page=1",
+      "hash": "6c83b6115ffaef87781c19a64d787d5340bae23d3e94500936da9e016bbbeea5",
+      "events": [
+        {
+          "key": "imsak",
+          "base": [
+            0,
+            0,
+            6,
+            30
+          ],
+          "trial": [
+            29,
+            30,
+            30,
+            30
+          ],
+          "sky": [
+            30,
+            30,
+            30,
+            30
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "worse": 0,
+          "peakSolar": 1
+        },
+        {
+          "key": "maghrib",
+          "base": [
+            0,
+            0,
+            8,
+            30
+          ],
+          "trial": [
+            29,
+            30,
+            30,
+            30
+          ],
+          "sky": [
+            30,
+            30,
+            30,
+            30
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "worse": 0,
+          "peakSolar": 1
+        }
+      ]
+    }
+  ]
+}

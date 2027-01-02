@@ -1,0 +1,1646 @@
+{
+  "hashes": {
+    "2026-10.js": "426bec493cc934558c118051b443696734cba27ab4a1a2e7ebabccf117f62b3c",
+    "2026-11.js": "17f3372351fc53c1bcf22d0bb32ffee5b0e13592c8e0950b6710a5150a63c9eb",
+    "2026-12.js": "6616d96c807331cfd1fb720b036b83d79b57c402f7dcc2ce8962afca1e388f69",
+    "2027-01.js": "ff55464f1d84be29732e756d19c7acef1eea5beb4f2ecf12d1d1073b96fe2a81",
+    "MA.txt": "736a3d9b833d01fb34d0ad1663cc4c01df91ef53486dd83ad80aa4d20b1e4690",
+    "srtm.json": "0c0747bc7019c537fbc1d7faea7ef0f229d8162af7a55e7340339deb5ebb8e3f"
+  },
+  "start": "2026-10-01",
+  "end": "2027-01-09",
+  "dates": 101,
+  "autumn": {
+    "days": 2300,
+    "base": [
+      47,
+      615,
+      1245,
+      1452
+    ],
+    "trial": [
+      677,
+      1818,
+      2278,
+      2300
+    ],
+    "lost": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gained": [
+      630,
+      1203,
+      1033,
+      848
+    ],
+    "maxError": 3
+  },
+  "january": {
+    "days": 225,
+    "base": [
+      1,
+      50,
+      122,
+      136
+    ],
+    "trial": [
+      57,
+      174,
+      223,
+      225
+    ],
+    "lost": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gained": [
+      56,
+      124,
+      101,
+      89
+    ],
+    "maxError": 3
+  },
+  "sites": [
+    {
+      "geonames": "2543549",
+      "name": "العرائش",
+      "latitude": 35.19321,
+      "longitude": -6.15572,
+      "elevation": 38,
+      "autumn": {
+        "days": 92,
+        "base": [
+          7,
+          89,
+          92,
+          92
+        ],
+        "trial": [
+          8,
+          92,
+          92,
+          92
+        ],
+        "lost": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gained": [
+          1,
+          3,
+          0,
+          0
+        ],
+        "maxError": 1
+      },
+      "january": {
+        "days": 9,
+        "base": [
+          0,
+          8,
+          9,
+          9
+        ],
+        "trial": [
+          0,
+          9,
+          9,
+          9
+        ],
+        "lost": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gained": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "maxError": 1
+      }
+    },
+    {
+      "geonames": "2557055",
+      "name": "أصيلة",
+      "latitude": 35.46522,
+      "longitude": -6.03415,
+      "elevation": 16,
+      "autumn": {
+        "days": 92,
+        "base": [
+          1,
+          87,
+          92,
+          92
+        ],
+        "trial": [
+          1,
+          87,
+          92,
+          92
+        ],
+        "lost": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gained": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "maxError": 2
+      },
+      "january": {
+        "days": 9,
+        "base": [
+          0,
+          8,
+          9,
+          9
+        ],
+        "trial": [
+          0,
+          8,
+          9,
+          9
+        ],
+        "lost": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gained": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "maxError": 2
+      }
+    },
+    {
+      "geonames": "2553455",
+      "name": "شفشاون",
+      "latitude": 35.16878,
+      "longitude": -5.2636,
+      "elevation": 605,
+      "autumn": {
+        "days": 92,
+        "base": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "trial": [
+          0,
+          17,
+          92,
+          92
+        ],
+        "lost": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gained": [
+          0,
+          17,
+          92,
+          92
+        ],
+        "maxError": 2
+      },
+      "january": {
+        "days": 9,
+        "base": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "trial": [
+          0,
+          1,
+          9,
+          9
+        ],
+        "lost": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gained": [
+          0,
+          1,
+          9,
+          9
+        ],
+        "maxError": 2
+      }
+    },
+    {
+      "geonames": "2558545",
+      "name": "الحسيمة",
+      "latitude": 35.25165,
+      "longitude": -3.93723,
+      "elevation": 78,
+      "autumn": {
+        "days": 92,
+        "base": [
+          0,
+          33,
+          92,
+          92
+        ],
+        "trial": [
+          0,
+          80,
+          92,
+          92
+        ],
+        "lost": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gained": [
+          0,
+          47,
+          0,
+          0
+        ],
+        "maxError": 2
+      },
+      "january": {
+        "days": 9,
+        "base": [
+          0,
+          1,
+          9,
+          9
+        ],
+        "trial": [
+          0,
+          9,
+          9,
+          9
+        ],
+        "lost": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gained": [
+          0,
+          8,
+          0,
+          0
+        ],
+        "maxError": 1
+      }
+    },
+    {
+      "geonames": "2555467",
+      "name": "بركان",
+      "latitude": 34.92,
+      "longitude": -2.32,
+      "elevation": 173,
+      "autumn": {
+        "days": 92,
+        "base": [
+          0,
+          46,
+          92,
+          92
+        ],
+        "trial": [
+          67,
+          92,
+          92,
+          92
+        ],
+        "lost": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gained": [
+          67,
+          46,
+          0,
+          0
+        ],
+        "maxError": 1
+      },
+      "january": {
+        "days": 9,
+        "base": [
+          0,
+          3,
+          9,
+          9
+        ],
+        "trial": [
+          8,
+          9,
+          9,
+          9
+        ],
+        "lost": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gained": [
+          8,
+          6,
+          0,
+          0
+        ],
+        "maxError": 1
+      }
+    },
+    {
+      "geonames": "2541479",
+      "name": "الناظور",
+      "latitude": 35.16813,
+      "longitude": -2.93352,
+      "elevation": 19,
+      "autumn": {
+        "days": 92,
+        "base": [
+          0,
+          38,
+          92,
+          92
+        ],
+        "trial": [
+          0,
+          38,
+          92,
+          92
+        ],
+        "lost": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gained": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "maxError": 2
+      },
+      "january": {
+        "days": 9,
+        "base": [
+          0,
+          2,
+          9,
+          9
+        ],
+        "trial": [
+          0,
+          2,
+          9,
+          9
+        ],
+        "lost": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gained": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "maxError": 2
+      }
+    },
+    {
+      "geonames": "2552407",
+      "name": "دبدو",
+      "latitude": 33.98228,
+      "longitude": -3.04263,
+      "elevation": 994,
+      "autumn": {
+        "days": 92,
+        "base": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "trial": [
+          36,
+          92,
+          92,
+          92
+        ],
+        "lost": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gained": [
+          36,
+          92,
+          92,
+          92
+        ],
+        "maxError": 1
+      },
+      "january": {
+        "days": 9,
+        "base": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "trial": [
+          2,
+          9,
+          9,
+          9
+        ],
+        "lost": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gained": [
+          2,
+          9,
+          9,
+          9
+        ],
+        "maxError": 1
+      }
+    },
+    {
+      "geonames": "2550078",
+      "name": "الجديدة",
+      "latitude": 33.25682,
+      "longitude": -8.50882,
+      "elevation": 11,
+      "autumn": {
+        "days": 92,
+        "base": [
+          10,
+          92,
+          92,
+          92
+        ],
+        "trial": [
+          10,
+          92,
+          92,
+          92
+        ],
+        "lost": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gained": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "maxError": 1
+      },
+      "january": {
+        "days": 9,
+        "base": [
+          0,
+          9,
+          9,
+          9
+        ],
+        "trial": [
+          0,
+          9,
+          9,
+          9
+        ],
+        "lost": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gained": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "maxError": 1
+      }
+    },
+    {
+      "geonames": "2544333",
+      "name": "خنيفرة",
+      "latitude": 32.93492,
+      "longitude": -5.66167,
+      "elevation": 869,
+      "autumn": {
+        "days": 92,
+        "base": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "trial": [
+          48,
+          92,
+          92,
+          92
+        ],
+        "lost": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gained": [
+          48,
+          92,
+          92,
+          91
+        ],
+        "maxError": 1
+      },
+      "january": {
+        "days": 9,
+        "base": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "trial": [
+          5,
+          9,
+          9,
+          9
+        ],
+        "lost": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gained": [
+          5,
+          9,
+          9,
+          9
+        ],
+        "maxError": 1
+      }
+    },
+    {
+      "geonames": "2540689",
+      "name": "وادي زم",
+      "latitude": 32.8627,
+      "longitude": -6.57359,
+      "elevation": 784,
+      "autumn": {
+        "days": 92,
+        "base": [
+          0,
+          0,
+          0,
+          7
+        ],
+        "trial": [
+          47,
+          92,
+          92,
+          92
+        ],
+        "lost": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gained": [
+          47,
+          92,
+          92,
+          85
+        ],
+        "maxError": 1
+      },
+      "january": {
+        "days": 9,
+        "base": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "trial": [
+          3,
+          9,
+          9,
+          9
+        ],
+        "lost": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gained": [
+          3,
+          9,
+          9,
+          9
+        ],
+        "maxError": 1
+      }
+    },
+    {
+      "geonames": "2529317",
+      "name": "تازة",
+      "latitude": 34.21,
+      "longitude": -4.01,
+      "elevation": 530,
+      "autumn": {
+        "days": 92,
+        "base": [
+          0,
+          0,
+          0,
+          5
+        ],
+        "trial": [
+          0,
+          61,
+          92,
+          92
+        ],
+        "lost": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gained": [
+          0,
+          61,
+          92,
+          87
+        ],
+        "maxError": 2
+      },
+      "january": {
+        "days": 9,
+        "base": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "trial": [
+          0,
+          4,
+          9,
+          9
+        ],
+        "lost": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gained": [
+          0,
+          4,
+          9,
+          9
+        ],
+        "maxError": 2
+      }
+    },
+    {
+      "geonames": "2549263",
+      "name": "الصويرة",
+      "latitude": 31.5125,
+      "longitude": -9.77,
+      "elevation": 7,
+      "autumn": {
+        "days": 92,
+        "base": [
+          8,
+          92,
+          92,
+          92
+        ],
+        "trial": [
+          8,
+          92,
+          92,
+          92
+        ],
+        "lost": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gained": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "maxError": 1
+      },
+      "january": {
+        "days": 9,
+        "base": [
+          0,
+          9,
+          9,
+          9
+        ],
+        "trial": [
+          0,
+          9,
+          9,
+          9
+        ],
+        "lost": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gained": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "maxError": 1
+      }
+    },
+    {
+      "geonames": "2530641",
+      "name": "تامصلوحت",
+      "latitude": 31.49472,
+      "longitude": -8.09772,
+      "elevation": 564,
+      "autumn": {
+        "days": 92,
+        "base": [
+          0,
+          0,
+          0,
+          74
+        ],
+        "trial": [
+          57,
+          92,
+          92,
+          92
+        ],
+        "lost": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gained": [
+          57,
+          92,
+          92,
+          18
+        ],
+        "maxError": 1
+      },
+      "january": {
+        "days": 9,
+        "base": [
+          0,
+          0,
+          0,
+          4
+        ],
+        "trial": [
+          4,
+          9,
+          9,
+          9
+        ],
+        "lost": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gained": [
+          4,
+          9,
+          9,
+          5
+        ],
+        "maxError": 1
+      }
+    },
+    {
+      "geonames": "2529649",
+      "name": "تارودانت",
+      "latitude": 30.47028,
+      "longitude": -8.87695,
+      "elevation": 236,
+      "autumn": {
+        "days": 92,
+        "base": [
+          0,
+          0,
+          64,
+          92
+        ],
+        "trial": [
+          14,
+          92,
+          92,
+          92
+        ],
+        "lost": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gained": [
+          14,
+          92,
+          28,
+          0
+        ],
+        "maxError": 1
+      },
+      "january": {
+        "days": 9,
+        "base": [
+          0,
+          0,
+          7,
+          9
+        ],
+        "trial": [
+          1,
+          9,
+          9,
+          9
+        ],
+        "lost": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gained": [
+          1,
+          9,
+          2,
+          0
+        ],
+        "maxError": 1
+      }
+    },
+    {
+      "geonames": "2527089",
+      "name": "تزنيت",
+      "latitude": 29.69742,
+      "longitude": -9.73162,
+      "elevation": 240,
+      "autumn": {
+        "days": 92,
+        "base": [
+          0,
+          6,
+          88,
+          92
+        ],
+        "trial": [
+          45,
+          92,
+          92,
+          92
+        ],
+        "lost": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gained": [
+          45,
+          86,
+          4,
+          0
+        ],
+        "maxError": 1
+      },
+      "january": {
+        "days": 9,
+        "base": [
+          0,
+          0,
+          8,
+          9
+        ],
+        "trial": [
+          3,
+          9,
+          9,
+          9
+        ],
+        "lost": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gained": [
+          3,
+          9,
+          1,
+          0
+        ],
+        "maxError": 1
+      }
+    },
+    {
+      "geonames": "7280528",
+      "name": "الرشيدية",
+      "latitude": 31.9314,
+      "longitude": -4.42663,
+      "elevation": 1037,
+      "autumn": {
+        "days": 92,
+        "base": [
+          0,
+          0,
+          0,
+          2
+        ],
+        "trial": [
+          90,
+          92,
+          92,
+          92
+        ],
+        "lost": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gained": [
+          90,
+          92,
+          92,
+          90
+        ],
+        "maxError": 1
+      },
+      "january": {
+        "days": 9,
+        "base": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "trial": [
+          7,
+          9,
+          9,
+          9
+        ],
+        "lost": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gained": [
+          7,
+          9,
+          9,
+          9
+        ],
+        "maxError": 1
+      }
+    },
+    {
+      "geonames": "2548623",
+      "name": "كلميمة",
+      "latitude": 31.69227,
+      "longitude": -4.95256,
+      "elevation": 1032,
+      "autumn": {
+        "days": 92,
+        "base": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "trial": [
+          76,
+          92,
+          92,
+          92
+        ],
+        "lost": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gained": [
+          76,
+          92,
+          92,
+          92
+        ],
+        "maxError": 1
+      },
+      "january": {
+        "days": 9,
+        "base": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "trial": [
+          8,
+          9,
+          9,
+          9
+        ],
+        "lost": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gained": [
+          8,
+          9,
+          9,
+          9
+        ],
+        "maxError": 1
+      }
+    },
+    {
+      "geonames": "2540850",
+      "name": "ورزازات",
+      "latitude": 30.91894,
+      "longitude": -6.89341,
+      "elevation": 1113,
+      "autumn": {
+        "days": 92,
+        "base": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "trial": [
+          63,
+          92,
+          92,
+          92
+        ],
+        "lost": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gained": [
+          63,
+          92,
+          92,
+          92
+        ],
+        "maxError": 1
+      },
+      "january": {
+        "days": 9,
+        "base": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "trial": [
+          7,
+          9,
+          9,
+          9
+        ],
+        "lost": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gained": [
+          7,
+          9,
+          9,
+          9
+        ],
+        "maxError": 1
+      }
+    },
+    {
+      "geonames": "2534515",
+      "name": "سيدي إفني",
+      "latitude": 29.37975,
+      "longitude": -10.17299,
+      "elevation": 44,
+      "autumn": {
+        "days": 92,
+        "base": [
+          0,
+          0,
+          81,
+          92
+        ],
+        "trial": [
+          0,
+          0,
+          87,
+          92
+        ],
+        "lost": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gained": [
+          0,
+          0,
+          6,
+          0
+        ],
+        "maxError": 3
+      },
+      "january": {
+        "days": 9,
+        "base": [
+          0,
+          0,
+          8,
+          9
+        ],
+        "trial": [
+          0,
+          0,
+          9,
+          9
+        ],
+        "lost": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gained": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "maxError": 2
+      }
+    },
+    {
+      "geonames": "2548526",
+      "name": "كلميم",
+      "latitude": 28.98696,
+      "longitude": -10.05738,
+      "elevation": 300,
+      "autumn": {
+        "days": 92,
+        "base": [
+          0,
+          0,
+          2,
+          75
+        ],
+        "trial": [
+          0,
+          48,
+          92,
+          92
+        ],
+        "lost": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gained": [
+          0,
+          48,
+          90,
+          17
+        ],
+        "maxError": 2
+      },
+      "january": {
+        "days": 9,
+        "base": [
+          0,
+          0,
+          0,
+          6
+        ],
+        "trial": [
+          0,
+          5,
+          9,
+          9
+        ],
+        "lost": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gained": [
+          0,
+          5,
+          9,
+          3
+        ],
+        "maxError": 2
+      }
+    },
+    {
+      "geonames": "2530241",
+      "name": "طانطان",
+      "latitude": 28.43799,
+      "longitude": -11.10321,
+      "elevation": 46,
+      "autumn": {
+        "days": 92,
+        "base": [
+          0,
+          13,
+          90,
+          92
+        ],
+        "trial": [
+          0,
+          15,
+          92,
+          92
+        ],
+        "lost": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gained": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "maxError": 2
+      },
+      "january": {
+        "days": 9,
+        "base": [
+          0,
+          0,
+          9,
+          9
+        ],
+        "trial": [
+          0,
+          1,
+          9,
+          9
+        ],
+        "lost": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gained": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "maxError": 2
+      }
+    },
+    {
+      "geonames": "2461874",
+      "name": "السمارة",
+      "latitude": 26.73841,
+      "longitude": -11.67194,
+      "elevation": 189,
+      "autumn": {
+        "days": 92,
+        "base": [
+          0,
+          19,
+          92,
+          92
+        ],
+        "trial": [
+          25,
+          92,
+          92,
+          92
+        ],
+        "lost": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gained": [
+          25,
+          73,
+          0,
+          0
+        ],
+        "maxError": 1
+      },
+      "january": {
+        "days": 9,
+        "base": [
+          0,
+          1,
+          9,
+          9
+        ],
+        "trial": [
+          3,
+          9,
+          9,
+          9
+        ],
+        "lost": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gained": [
+          3,
+          8,
+          0,
+          0
+        ],
+        "maxError": 1
+      }
+    },
+    {
+      "geonames": "2529923",
+      "name": "طرفاية",
+      "latitude": 27.9392,
+      "longitude": -12.92604,
+      "elevation": 5,
+      "autumn": {
+        "days": 92,
+        "base": [
+          21,
+          92,
+          92,
+          92
+        ],
+        "trial": [
+          21,
+          92,
+          92,
+          92
+        ],
+        "lost": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gained": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "maxError": 1
+      },
+      "january": {
+        "days": 9,
+        "base": [
+          1,
+          9,
+          9,
+          9
+        ],
+        "trial": [
+          1,
+          9,
+          9,
+          9
+        ],
+        "lost": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gained": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "maxError": 1
+      }
+    },
+    {
+      "geonames": "2463161",
+      "name": "أوسرد",
+      "latitude": 22.554,
+      "longitude": -14.33,
+      "elevation": 306,
+      "autumn": {
+        "days": 92,
+        "base": [
+          0,
+          8,
+          92,
+          92
+        ],
+        "trial": [
+          61,
+          92,
+          92,
+          92
+        ],
+        "lost": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gained": [
+          61,
+          84,
+          0,
+          0
+        ],
+        "maxError": 1
+      },
+      "january": {
+        "days": 9,
+        "base": [
+          0,
+          0,
+          9,
+          9
+        ],
+        "trial": [
+          5,
+          9,
+          9,
+          9
+        ],
+        "lost": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gained": [
+          5,
+          9,
+          0,
+          0
+        ],
+        "maxError": 1
+      }
+    },
+    {
+      "geonames": "2548769",
+      "name": "فم زكيد",
+      "latitude": 30.08792,
+      "longitude": -6.87119,
+      "elevation": 698,
+      "autumn": {
+        "days": 92,
+        "base": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "trial": [
+          0,
+          0,
+          75,
+          92
+        ],
+        "lost": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gained": [
+          0,
+          0,
+          75,
+          92
+        ],
+        "maxError": 3
+      },
+      "january": {
+        "days": 9,
+        "base": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "trial": [
+          0,
+          0,
+          7,
+          9
+        ],
+        "lost": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gained": [
+          0,
+          0,
+          7,
+          9
+        ],
+        "maxError": 3
+      }
+    }
+  ]
+}

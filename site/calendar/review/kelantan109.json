@@ -1,0 +1,2335 @@
+{
+  "rows": [
+    {
+      "year": 2022,
+      "zone": "KTN01",
+      "latitude": 6.1254,
+      "longitude": 102.2381,
+      "timezone": "Asia/Kuala_Lumpur",
+      "days": 365,
+      "sha256": "132f55a8afd847b1d4892f09baaa06abb8ae22c0c1b8a331261f727848e47efd",
+      "auto": 365,
+      "worse": 0,
+      "manualLoss": 1,
+      "events": [
+        {
+          "key": "fajr",
+          "point": [
+            12,
+            330,
+            362,
+            362
+          ],
+          "local": [
+            12,
+            330,
+            362,
+            362
+          ]
+        },
+        {
+          "key": "sunrise",
+          "point": [
+            15,
+            338,
+            363,
+            363
+          ],
+          "local": [
+            15,
+            338,
+            363,
+            363
+          ]
+        },
+        {
+          "key": "dhuhr",
+          "point": [
+            0,
+            325,
+            365,
+            365
+          ],
+          "local": [
+            0,
+            325,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "asr",
+          "point": [
+            4,
+            336,
+            364,
+            364
+          ],
+          "local": [
+            4,
+            336,
+            364,
+            364
+          ]
+        },
+        {
+          "key": "maghrib",
+          "point": [
+            16,
+            341,
+            365,
+            365
+          ],
+          "local": [
+            16,
+            341,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "isha",
+          "point": [
+            0,
+            0,
+            7,
+            278
+          ],
+          "local": [
+            341,
+            365,
+            365,
+            365
+          ]
+        }
+      ],
+      "digest": "ef064950ff63fc4dabfabf7feb3ffa695fd393255149c304b4f684fadcee1120"
+    },
+    {
+      "year": 2022,
+      "zone": "KTN02",
+      "latitude": 5.7025,
+      "longitude": 101.8432,
+      "timezone": "Asia/Kuala_Lumpur",
+      "days": 365,
+      "sha256": "cf806345759e7f2fcfec804781d30295ad404fc38166b7b8166199ec40d85416",
+      "auto": 365,
+      "worse": 0,
+      "manualLoss": 2,
+      "events": [
+        {
+          "key": "fajr",
+          "point": [
+            70,
+            187,
+            280,
+            363
+          ],
+          "local": [
+            70,
+            187,
+            280,
+            363
+          ]
+        },
+        {
+          "key": "sunrise",
+          "point": [
+            84,
+            197,
+            312,
+            364
+          ],
+          "local": [
+            84,
+            197,
+            312,
+            364
+          ]
+        },
+        {
+          "key": "dhuhr",
+          "point": [
+            0,
+            198,
+            362,
+            364
+          ],
+          "local": [
+            0,
+            198,
+            362,
+            364
+          ]
+        },
+        {
+          "key": "asr",
+          "point": [
+            43,
+            187,
+            340,
+            364
+          ],
+          "local": [
+            43,
+            187,
+            340,
+            364
+          ]
+        },
+        {
+          "key": "maghrib",
+          "point": [
+            85,
+            185,
+            319,
+            364
+          ],
+          "local": [
+            85,
+            185,
+            319,
+            364
+          ]
+        },
+        {
+          "key": "isha",
+          "point": [
+            0,
+            12,
+            166,
+            249
+          ],
+          "local": [
+            330,
+            365,
+            365,
+            365
+          ]
+        }
+      ],
+      "digest": "8a7ee560c3179e27e06a54fdbf9feefd73033ecff82a835bc1583f378b3c6408"
+    },
+    {
+      "year": 2023,
+      "zone": "KTN01",
+      "latitude": 6.1254,
+      "longitude": 102.2381,
+      "timezone": "Asia/Kuala_Lumpur",
+      "days": 365,
+      "sha256": "b9a5810e60e70766dcfb4270df4320bb25b1c3ddc302b0aa8ebeb684c9dedc48",
+      "auto": 365,
+      "worse": 0,
+      "manualLoss": 6,
+      "events": [
+        {
+          "key": "fajr",
+          "point": [
+            12,
+            329,
+            365,
+            365
+          ],
+          "local": [
+            12,
+            329,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "sunrise",
+          "point": [
+            13,
+            336,
+            365,
+            365
+          ],
+          "local": [
+            13,
+            336,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "dhuhr",
+          "point": [
+            0,
+            336,
+            365,
+            365
+          ],
+          "local": [
+            0,
+            336,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "asr",
+          "point": [
+            6,
+            337,
+            365,
+            365
+          ],
+          "local": [
+            6,
+            337,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "maghrib",
+          "point": [
+            16,
+            331,
+            365,
+            365
+          ],
+          "local": [
+            16,
+            331,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "isha",
+          "point": [
+            0,
+            0,
+            9,
+            277
+          ],
+          "local": [
+            337,
+            365,
+            365,
+            365
+          ]
+        }
+      ],
+      "digest": "89531bb024606ccb5c22a6065ffb17645959c8a20c93d0cb6a93a30a3c732704"
+    },
+    {
+      "year": 2023,
+      "zone": "KTN02",
+      "latitude": 5.7025,
+      "longitude": 101.8432,
+      "timezone": "Asia/Kuala_Lumpur",
+      "days": 365,
+      "sha256": "706e5f5684ee0eef9628ebd8501fff5a21b3dc2d2ac81fc4ce38a561ff511087",
+      "auto": 365,
+      "worse": 0,
+      "manualLoss": 2,
+      "events": [
+        {
+          "key": "fajr",
+          "point": [
+            71,
+            188,
+            282,
+            365
+          ],
+          "local": [
+            71,
+            188,
+            282,
+            365
+          ]
+        },
+        {
+          "key": "sunrise",
+          "point": [
+            80,
+            199,
+            319,
+            365
+          ],
+          "local": [
+            80,
+            199,
+            319,
+            365
+          ]
+        },
+        {
+          "key": "dhuhr",
+          "point": [
+            0,
+            207,
+            365,
+            365
+          ],
+          "local": [
+            0,
+            207,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "asr",
+          "point": [
+            38,
+            183,
+            344,
+            365
+          ],
+          "local": [
+            38,
+            183,
+            344,
+            365
+          ]
+        },
+        {
+          "key": "maghrib",
+          "point": [
+            86,
+            190,
+            319,
+            365
+          ],
+          "local": [
+            86,
+            190,
+            319,
+            365
+          ]
+        },
+        {
+          "key": "isha",
+          "point": [
+            0,
+            8,
+            165,
+            245
+          ],
+          "local": [
+            333,
+            365,
+            365,
+            365
+          ]
+        }
+      ],
+      "digest": "e08de7f441afaa7099c5b0eb1fefee4b292c49864e8aa78a5d463959f417eb70"
+    },
+    {
+      "year": 2024,
+      "zone": "KTN01",
+      "latitude": 6.1254,
+      "longitude": 102.2381,
+      "timezone": "Asia/Kuala_Lumpur",
+      "days": 366,
+      "sha256": "66c9001659d42a5565dc5c27444dc7cb5934c81d056fd7b2776451f0770e6e60",
+      "auto": 366,
+      "worse": 0,
+      "manualLoss": 2,
+      "events": [
+        {
+          "key": "fajr",
+          "point": [
+            9,
+            328,
+            366,
+            366
+          ],
+          "local": [
+            9,
+            328,
+            366,
+            366
+          ]
+        },
+        {
+          "key": "sunrise",
+          "point": [
+            17,
+            339,
+            366,
+            366
+          ],
+          "local": [
+            17,
+            339,
+            366,
+            366
+          ]
+        },
+        {
+          "key": "dhuhr",
+          "point": [
+            0,
+            327,
+            366,
+            366
+          ],
+          "local": [
+            0,
+            327,
+            366,
+            366
+          ]
+        },
+        {
+          "key": "asr",
+          "point": [
+            9,
+            347,
+            366,
+            366
+          ],
+          "local": [
+            9,
+            347,
+            366,
+            366
+          ]
+        },
+        {
+          "key": "maghrib",
+          "point": [
+            14,
+            333,
+            366,
+            366
+          ],
+          "local": [
+            14,
+            333,
+            366,
+            366
+          ]
+        },
+        {
+          "key": "isha",
+          "point": [
+            0,
+            0,
+            10,
+            270
+          ],
+          "local": [
+            336,
+            366,
+            366,
+            366
+          ]
+        }
+      ],
+      "digest": "b814c9c70dacb214c7ef81acae9da2c31eb88e882feef1319c3e964af4e6ce34"
+    },
+    {
+      "year": 2024,
+      "zone": "KTN02",
+      "latitude": 5.7025,
+      "longitude": 101.8432,
+      "timezone": "Asia/Kuala_Lumpur",
+      "days": 366,
+      "sha256": "b9d529a2939c0622159479eb0711091581f2a56cd8d8af42bc88a53beea9592a",
+      "auto": 366,
+      "worse": 0,
+      "manualLoss": 0,
+      "events": [
+        {
+          "key": "fajr",
+          "point": [
+            68,
+            187,
+            288,
+            366
+          ],
+          "local": [
+            68,
+            187,
+            288,
+            366
+          ]
+        },
+        {
+          "key": "sunrise",
+          "point": [
+            73,
+            198,
+            315,
+            366
+          ],
+          "local": [
+            73,
+            198,
+            315,
+            366
+          ]
+        },
+        {
+          "key": "dhuhr",
+          "point": [
+            0,
+            200,
+            366,
+            366
+          ],
+          "local": [
+            0,
+            200,
+            366,
+            366
+          ]
+        },
+        {
+          "key": "asr",
+          "point": [
+            35,
+            187,
+            352,
+            366
+          ],
+          "local": [
+            35,
+            187,
+            352,
+            366
+          ]
+        },
+        {
+          "key": "maghrib",
+          "point": [
+            85,
+            197,
+            316,
+            366
+          ],
+          "local": [
+            85,
+            197,
+            316,
+            366
+          ]
+        },
+        {
+          "key": "isha",
+          "point": [
+            0,
+            10,
+            160,
+            245
+          ],
+          "local": [
+            342,
+            366,
+            366,
+            366
+          ]
+        }
+      ],
+      "digest": "c239673bc20555913426f0126595b316b80962c8b32b5ff82edaa501eee7cbaf"
+    },
+    {
+      "year": 2025,
+      "zone": "KTN01",
+      "latitude": 6.1254,
+      "longitude": 102.2381,
+      "timezone": "Asia/Kuala_Lumpur",
+      "days": 365,
+      "sha256": "fb5e1b050ea5cdd949bcaf0f67e9ac846519a584905440306787cec21dfd40ad",
+      "auto": 365,
+      "worse": 0,
+      "manualLoss": 4,
+      "events": [
+        {
+          "key": "fajr",
+          "point": [
+            12,
+            331,
+            365,
+            365
+          ],
+          "local": [
+            12,
+            331,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "sunrise",
+          "point": [
+            16,
+            341,
+            365,
+            365
+          ],
+          "local": [
+            16,
+            341,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "dhuhr",
+          "point": [
+            0,
+            332,
+            365,
+            365
+          ],
+          "local": [
+            0,
+            332,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "asr",
+          "point": [
+            7,
+            348,
+            365,
+            365
+          ],
+          "local": [
+            7,
+            348,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "maghrib",
+          "point": [
+            15,
+            341,
+            365,
+            365
+          ],
+          "local": [
+            15,
+            341,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "isha",
+          "point": [
+            0,
+            0,
+            6,
+            269
+          ],
+          "local": [
+            330,
+            365,
+            365,
+            365
+          ]
+        }
+      ],
+      "digest": "35045a17dd7e93feeffd05b1a92a9e15c1a8bd42c06817630405d7d6ed0346df"
+    },
+    {
+      "year": 2025,
+      "zone": "KTN02",
+      "latitude": 5.7025,
+      "longitude": 101.8432,
+      "timezone": "Asia/Kuala_Lumpur",
+      "days": 365,
+      "sha256": "2c9e0a3153e114636dc4f1d64faf9abf691902c656a69805c385ec526959c813",
+      "auto": 365,
+      "worse": 0,
+      "manualLoss": 0,
+      "events": [
+        {
+          "key": "fajr",
+          "point": [
+            62,
+            193,
+            281,
+            365
+          ],
+          "local": [
+            62,
+            193,
+            281,
+            365
+          ]
+        },
+        {
+          "key": "sunrise",
+          "point": [
+            79,
+            199,
+            311,
+            365
+          ],
+          "local": [
+            79,
+            199,
+            311,
+            365
+          ]
+        },
+        {
+          "key": "dhuhr",
+          "point": [
+            0,
+            197,
+            365,
+            365
+          ],
+          "local": [
+            0,
+            197,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "asr",
+          "point": [
+            36,
+            194,
+            347,
+            365
+          ],
+          "local": [
+            36,
+            194,
+            347,
+            365
+          ]
+        },
+        {
+          "key": "maghrib",
+          "point": [
+            88,
+            190,
+            320,
+            365
+          ],
+          "local": [
+            88,
+            190,
+            320,
+            365
+          ]
+        },
+        {
+          "key": "isha",
+          "point": [
+            0,
+            16,
+            161,
+            247
+          ],
+          "local": [
+            338,
+            365,
+            365,
+            365
+          ]
+        }
+      ],
+      "digest": "67da1fc773981b0fdb2c59208b73f2e895304708a3ad91a62ad4a02e8320d79b"
+    },
+    {
+      "year": 2026,
+      "zone": "WLY01",
+      "latitude": 3.139,
+      "longitude": 101.6869,
+      "timezone": "Asia/Kuala_Lumpur",
+      "days": 365,
+      "sha256": "4ae843c48a7744d4b63d6b426eb74915d7064e6053238d434e0c2369f43a1fab",
+      "auto": 0,
+      "worse": 0,
+      "manualLoss": 0,
+      "events": [
+        {
+          "key": "fajr",
+          "point": [
+            22,
+            213,
+            344,
+            365
+          ],
+          "local": [
+            22,
+            213,
+            344,
+            365
+          ]
+        },
+        {
+          "key": "sunrise",
+          "point": [
+            261,
+            365,
+            365,
+            365
+          ],
+          "local": [
+            261,
+            365,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "dhuhr",
+          "point": [
+            0,
+            258,
+            365,
+            365
+          ],
+          "local": [
+            0,
+            258,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "asr",
+          "point": [
+            15,
+            259,
+            352,
+            365
+          ],
+          "local": [
+            15,
+            259,
+            352,
+            365
+          ]
+        },
+        {
+          "key": "maghrib",
+          "point": [
+            9,
+            200,
+            350,
+            365
+          ],
+          "local": [
+            9,
+            200,
+            350,
+            365
+          ]
+        },
+        {
+          "key": "isha",
+          "point": [
+            15,
+            192,
+            346,
+            365
+          ],
+          "local": [
+            15,
+            192,
+            346,
+            365
+          ]
+        }
+      ],
+      "digest": "6f3333a32e954e31023230c7948649764de1fbd07fd61c2086fadb1ecb9b62f2"
+    },
+    {
+      "year": 2026,
+      "zone": "WLY02",
+      "latitude": 5.2831,
+      "longitude": 115.2308,
+      "timezone": "Asia/Kuala_Lumpur",
+      "days": 365,
+      "sha256": "d3cfe1a055c77a8fe88b54a63fcc5d8895f3fcd1ec0635e34b9c023b8164bb25",
+      "auto": 0,
+      "worse": 0,
+      "manualLoss": 0,
+      "events": [
+        {
+          "key": "fajr",
+          "point": [
+            229,
+            365,
+            365,
+            365
+          ],
+          "local": [
+            229,
+            365,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "sunrise",
+          "point": [
+            197,
+            365,
+            365,
+            365
+          ],
+          "local": [
+            197,
+            365,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "dhuhr",
+          "point": [
+            198,
+            365,
+            365,
+            365
+          ],
+          "local": [
+            198,
+            365,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "asr",
+          "point": [
+            228,
+            365,
+            365,
+            365
+          ],
+          "local": [
+            228,
+            365,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "maghrib",
+          "point": [
+            232,
+            365,
+            365,
+            365
+          ],
+          "local": [
+            232,
+            365,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "isha",
+          "point": [
+            227,
+            365,
+            365,
+            365
+          ],
+          "local": [
+            227,
+            365,
+            365,
+            365
+          ]
+        }
+      ],
+      "digest": "78a2b4f815f3de8092716b1709e407c069d60f045b4d61a8806ee5587386387a"
+    },
+    {
+      "year": 2026,
+      "zone": "MLK01",
+      "latitude": 2.1896,
+      "longitude": 102.2501,
+      "timezone": "Asia/Kuala_Lumpur",
+      "days": 365,
+      "sha256": "0a659cd5a8bab9cf114aed0cd147782a6c973b10fd8b7dc695e150f38691845a",
+      "auto": 0,
+      "worse": 0,
+      "manualLoss": 0,
+      "events": [
+        {
+          "key": "fajr",
+          "point": [
+            23,
+            305,
+            365,
+            365
+          ],
+          "local": [
+            23,
+            305,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "sunrise",
+          "point": [
+            23,
+            293,
+            365,
+            365
+          ],
+          "local": [
+            23,
+            293,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "dhuhr",
+          "point": [
+            0,
+            296,
+            365,
+            365
+          ],
+          "local": [
+            0,
+            296,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "asr",
+          "point": [
+            7,
+            304,
+            365,
+            365
+          ],
+          "local": [
+            7,
+            304,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "maghrib",
+          "point": [
+            18,
+            289,
+            365,
+            365
+          ],
+          "local": [
+            18,
+            289,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "isha",
+          "point": [
+            26,
+            292,
+            365,
+            365
+          ],
+          "local": [
+            26,
+            292,
+            365,
+            365
+          ]
+        }
+      ],
+      "digest": "d4091a89b7a34662d56277e48151bf2cebbe91b076ab214e9b3ea1e8b6657c83"
+    },
+    {
+      "year": 2026,
+      "zone": "SWK08",
+      "latitude": 1.5533,
+      "longitude": 110.3592,
+      "timezone": "Asia/Kuala_Lumpur",
+      "days": 365,
+      "sha256": "eab26a81ceee6c6cd8244bd97c7d1fa5595ff81867e098783a83e0d996ba4911",
+      "auto": 0,
+      "worse": 0,
+      "manualLoss": 0,
+      "events": [
+        {
+          "key": "fajr",
+          "point": [
+            0,
+            1,
+            235,
+            365
+          ],
+          "local": [
+            0,
+            1,
+            235,
+            365
+          ]
+        },
+        {
+          "key": "sunrise",
+          "point": [
+            0,
+            0,
+            222,
+            365
+          ],
+          "local": [
+            0,
+            0,
+            222,
+            365
+          ]
+        },
+        {
+          "key": "dhuhr",
+          "point": [
+            0,
+            0,
+            201,
+            365
+          ],
+          "local": [
+            0,
+            0,
+            201,
+            365
+          ]
+        },
+        {
+          "key": "asr",
+          "point": [
+            0,
+            0,
+            227,
+            365
+          ],
+          "local": [
+            0,
+            0,
+            227,
+            365
+          ]
+        },
+        {
+          "key": "maghrib",
+          "point": [
+            0,
+            12,
+            210,
+            365
+          ],
+          "local": [
+            0,
+            12,
+            210,
+            365
+          ]
+        },
+        {
+          "key": "isha",
+          "point": [
+            0,
+            13,
+            212,
+            365
+          ],
+          "local": [
+            0,
+            13,
+            212,
+            365
+          ]
+        }
+      ],
+      "digest": "94e3a816bd2db93f79fe08a361bae6c4868f8f2b102e97b86ffb273d951d946e"
+    },
+    {
+      "year": 2026,
+      "zone": "KTN01",
+      "latitude": 6.1254,
+      "longitude": 102.2381,
+      "timezone": "Asia/Kuala_Lumpur",
+      "days": 365,
+      "sha256": "638e3633638f9a539a2b0d27317de9b9bdd3212f2eba99f5835ea2cda822f2dd",
+      "auto": 365,
+      "worse": 0,
+      "manualLoss": 3,
+      "events": [
+        {
+          "key": "fajr",
+          "point": [
+            7,
+            333,
+            365,
+            365
+          ],
+          "local": [
+            7,
+            333,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "sunrise",
+          "point": [
+            15,
+            340,
+            365,
+            365
+          ],
+          "local": [
+            15,
+            340,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "dhuhr",
+          "point": [
+            0,
+            328,
+            365,
+            365
+          ],
+          "local": [
+            0,
+            328,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "asr",
+          "point": [
+            5,
+            346,
+            365,
+            365
+          ],
+          "local": [
+            5,
+            346,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "maghrib",
+          "point": [
+            18,
+            340,
+            365,
+            365
+          ],
+          "local": [
+            18,
+            340,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "isha",
+          "point": [
+            0,
+            0,
+            6,
+            277
+          ],
+          "local": [
+            339,
+            365,
+            365,
+            365
+          ]
+        }
+      ],
+      "digest": "8480947a103fffcb4f2370058cc6712489161d17df757a16c2a9abbde3639ca4"
+    },
+    {
+      "year": 2026,
+      "zone": "KTN02",
+      "latitude": 5.7025,
+      "longitude": 101.8432,
+      "timezone": "Asia/Kuala_Lumpur",
+      "days": 365,
+      "sha256": "366026979ae7b9eab5f65c10cd284a97acd4e82bf19e04c817968630dcf7ab59",
+      "auto": 365,
+      "worse": 0,
+      "manualLoss": 2,
+      "events": [
+        {
+          "key": "fajr",
+          "point": [
+            70,
+            190,
+            282,
+            365
+          ],
+          "local": [
+            70,
+            190,
+            282,
+            365
+          ]
+        },
+        {
+          "key": "sunrise",
+          "point": [
+            85,
+            196,
+            313,
+            365
+          ],
+          "local": [
+            85,
+            196,
+            313,
+            365
+          ]
+        },
+        {
+          "key": "dhuhr",
+          "point": [
+            0,
+            211,
+            365,
+            365
+          ],
+          "local": [
+            0,
+            211,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "asr",
+          "point": [
+            41,
+            183,
+            343,
+            365
+          ],
+          "local": [
+            41,
+            183,
+            343,
+            365
+          ]
+        },
+        {
+          "key": "maghrib",
+          "point": [
+            86,
+            188,
+            319,
+            365
+          ],
+          "local": [
+            86,
+            188,
+            319,
+            365
+          ]
+        },
+        {
+          "key": "isha",
+          "point": [
+            0,
+            13,
+            164,
+            250
+          ],
+          "local": [
+            329,
+            365,
+            365,
+            365
+          ]
+        }
+      ],
+      "digest": "266e2eb0bc2c4804f51395a5f45e40a479210c9aa8096c49b6cbaa60d6743972"
+    },
+    {
+      "year": 2026,
+      "zone": "SGR01",
+      "latitude": 3.0738,
+      "longitude": 101.5183,
+      "timezone": "Asia/Kuala_Lumpur",
+      "days": 365,
+      "sha256": "cda1f4ae0cf644aa0daf57d89201d00dee3bdc29a9e0e45d82506ce2d2894747",
+      "auto": 0,
+      "worse": 0,
+      "manualLoss": 0,
+      "events": [
+        {
+          "key": "fajr",
+          "point": [
+            159,
+            303,
+            365,
+            365
+          ],
+          "local": [
+            159,
+            303,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "sunrise",
+          "point": [
+            0,
+            186,
+            365,
+            365
+          ],
+          "local": [
+            0,
+            186,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "dhuhr",
+          "point": [
+            142,
+            365,
+            365,
+            365
+          ],
+          "local": [
+            142,
+            365,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "asr",
+          "point": [
+            179,
+            332,
+            365,
+            365
+          ],
+          "local": [
+            179,
+            332,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "maghrib",
+          "point": [
+            140,
+            300,
+            365,
+            365
+          ],
+          "local": [
+            140,
+            300,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "isha",
+          "point": [
+            143,
+            290,
+            365,
+            365
+          ],
+          "local": [
+            143,
+            290,
+            365,
+            365
+          ]
+        }
+      ],
+      "digest": "04b4aea991dd1f1409be1a773b0a97db23738bc0d73d0bc0c6dc608c5f184dd4"
+    },
+    {
+      "year": 2026,
+      "zone": "JHR02",
+      "latitude": 1.4927,
+      "longitude": 103.7414,
+      "timezone": "Asia/Kuala_Lumpur",
+      "days": 365,
+      "sha256": "8856f6dc253dd88a7f374d0660764058383fb09fa9d3ec670a4be53097d86387",
+      "auto": 0,
+      "worse": 0,
+      "manualLoss": 0,
+      "events": [
+        {
+          "key": "fajr",
+          "point": [
+            84,
+            343,
+            365,
+            365
+          ],
+          "local": [
+            84,
+            343,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "sunrise",
+          "point": [
+            71,
+            345,
+            365,
+            365
+          ],
+          "local": [
+            71,
+            345,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "dhuhr",
+          "point": [
+            34,
+            348,
+            365,
+            365
+          ],
+          "local": [
+            34,
+            348,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "asr",
+          "point": [
+            72,
+            353,
+            365,
+            365
+          ],
+          "local": [
+            72,
+            353,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "maghrib",
+          "point": [
+            80,
+            348,
+            365,
+            365
+          ],
+          "local": [
+            80,
+            348,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "isha",
+          "point": [
+            79,
+            345,
+            365,
+            365
+          ],
+          "local": [
+            79,
+            345,
+            365,
+            365
+          ]
+        }
+      ],
+      "digest": "52240c47d6533cc32542c6c28983d22dbc8e97788e8ba562449bb0afc470dfa7"
+    },
+    {
+      "year": 2026,
+      "zone": "SBH07",
+      "latitude": 5.9804,
+      "longitude": 116.0735,
+      "timezone": "Asia/Kuala_Lumpur",
+      "days": 365,
+      "sha256": "21f4b68544e5b1d94c503a56fde03b40245b9746df4f46e882d8c0e52d18aa09",
+      "auto": 0,
+      "worse": 0,
+      "manualLoss": 0,
+      "events": [
+        {
+          "key": "fajr",
+          "point": [
+            147,
+            357,
+            365,
+            365
+          ],
+          "local": [
+            147,
+            357,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "sunrise",
+          "point": [
+            161,
+            362,
+            365,
+            365
+          ],
+          "local": [
+            161,
+            362,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "dhuhr",
+          "point": [
+            141,
+            365,
+            365,
+            365
+          ],
+          "local": [
+            141,
+            365,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "asr",
+          "point": [
+            145,
+            363,
+            365,
+            365
+          ],
+          "local": [
+            145,
+            363,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "maghrib",
+          "point": [
+            144,
+            365,
+            365,
+            365
+          ],
+          "local": [
+            144,
+            365,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "isha",
+          "point": [
+            150,
+            365,
+            365,
+            365
+          ],
+          "local": [
+            150,
+            365,
+            365,
+            365
+          ]
+        }
+      ],
+      "digest": "acf3df4b9fa1a0f654fe8ec90612ac45ddc944b884aeddc67aa503c176449a56"
+    },
+    {
+      "year": 2026,
+      "zone": "PLS01",
+      "latitude": 6.4414,
+      "longitude": 100.1986,
+      "timezone": "Asia/Kuala_Lumpur",
+      "days": 365,
+      "sha256": "e79ae4e999f939ddc4a22869e905963b33d171544b3a7ee8a2743ec27cccc7d9",
+      "auto": 0,
+      "worse": 0,
+      "manualLoss": 0,
+      "events": [
+        {
+          "key": "fajr",
+          "point": [
+            266,
+            365,
+            365,
+            365
+          ],
+          "local": [
+            266,
+            365,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "sunrise",
+          "point": [
+            245,
+            365,
+            365,
+            365
+          ],
+          "local": [
+            245,
+            365,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "dhuhr",
+          "point": [
+            222,
+            365,
+            365,
+            365
+          ],
+          "local": [
+            222,
+            365,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "asr",
+          "point": [
+            238,
+            365,
+            365,
+            365
+          ],
+          "local": [
+            238,
+            365,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "maghrib",
+          "point": [
+            234,
+            365,
+            365,
+            365
+          ],
+          "local": [
+            234,
+            365,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "isha",
+          "point": [
+            256,
+            365,
+            365,
+            365
+          ],
+          "local": [
+            256,
+            365,
+            365,
+            365
+          ]
+        }
+      ],
+      "digest": "10047a1c1bca375fcb718fe93b7ca2f4fad7a4d64a6c64f4636bf1bd9e1b1af3"
+    },
+    {
+      "year": 2026,
+      "zone": "TRG01",
+      "latitude": 5.3296,
+      "longitude": 103.137,
+      "timezone": "Asia/Kuala_Lumpur",
+      "days": 365,
+      "sha256": "12d9fe8f0eef45cc7bc3dafdb5e64141c121302a2bfc95d734fb2bfd24f5b8ee",
+      "auto": 0,
+      "worse": 0,
+      "manualLoss": 0,
+      "events": [
+        {
+          "key": "fajr",
+          "point": [
+            108,
+            365,
+            365,
+            365
+          ],
+          "local": [
+            108,
+            365,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "sunrise",
+          "point": [
+            107,
+            365,
+            365,
+            365
+          ],
+          "local": [
+            107,
+            365,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "dhuhr",
+          "point": [
+            81,
+            365,
+            365,
+            365
+          ],
+          "local": [
+            81,
+            365,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "asr",
+          "point": [
+            106,
+            365,
+            365,
+            365
+          ],
+          "local": [
+            106,
+            365,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "maghrib",
+          "point": [
+            112,
+            365,
+            365,
+            365
+          ],
+          "local": [
+            112,
+            365,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "isha",
+          "point": [
+            121,
+            365,
+            365,
+            365
+          ],
+          "local": [
+            121,
+            365,
+            365,
+            365
+          ]
+        }
+      ],
+      "digest": "72537af2daec14c7645018c144a2b234cbc8f230eb6b91e32da79fc5be1ed4f3"
+    },
+    {
+      "year": 2026,
+      "zone": "PNG01",
+      "latitude": 5.4141,
+      "longitude": 100.3288,
+      "timezone": "Asia/Kuala_Lumpur",
+      "days": 365,
+      "sha256": "64369624509e538e8c16f8d5cb4d87cc04c9e2e381b4361ba0755c51ea96e9c4",
+      "auto": 0,
+      "worse": 0,
+      "manualLoss": 0,
+      "events": [
+        {
+          "key": "fajr",
+          "point": [
+            80,
+            365,
+            365,
+            365
+          ],
+          "local": [
+            80,
+            365,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "sunrise",
+          "point": [
+            16,
+            323,
+            365,
+            365
+          ],
+          "local": [
+            16,
+            323,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "dhuhr",
+          "point": [
+            133,
+            365,
+            365,
+            365
+          ],
+          "local": [
+            133,
+            365,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "asr",
+          "point": [
+            129,
+            360,
+            365,
+            365
+          ],
+          "local": [
+            129,
+            360,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "maghrib",
+          "point": [
+            112,
+            365,
+            365,
+            365
+          ],
+          "local": [
+            112,
+            365,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "isha",
+          "point": [
+            107,
+            365,
+            365,
+            365
+          ],
+          "local": [
+            107,
+            365,
+            365,
+            365
+          ]
+        }
+      ],
+      "digest": "9124f3915ee01d370c3d4f203621db2a3350d9ba6acc411132a62f3908ea17c9"
+    },
+    {
+      "year": 2027,
+      "zone": "KTN01",
+      "latitude": 6.1254,
+      "longitude": 102.2381,
+      "timezone": "Asia/Kuala_Lumpur",
+      "days": 365,
+      "sha256": "6da107f1c64f24f709c87e2a85a768ace2f097bf35bb38fefda2977b33aecddc",
+      "auto": 365,
+      "worse": 0,
+      "manualLoss": 3,
+      "events": [
+        {
+          "key": "fajr",
+          "point": [
+            12,
+            332,
+            365,
+            365
+          ],
+          "local": [
+            12,
+            332,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "sunrise",
+          "point": [
+            11,
+            339,
+            365,
+            365
+          ],
+          "local": [
+            11,
+            339,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "dhuhr",
+          "point": [
+            0,
+            338,
+            365,
+            365
+          ],
+          "local": [
+            0,
+            338,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "asr",
+          "point": [
+            6,
+            340,
+            365,
+            365
+          ],
+          "local": [
+            6,
+            340,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "maghrib",
+          "point": [
+            15,
+            332,
+            365,
+            365
+          ],
+          "local": [
+            15,
+            332,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "isha",
+          "point": [
+            0,
+            0,
+            10,
+            278
+          ],
+          "local": [
+            339,
+            365,
+            365,
+            365
+          ]
+        }
+      ],
+      "digest": "f97f5f06f12809613633e70e71b65395fa2de3dfe35b15a3f24dc1455fb43e4b"
+    },
+    {
+      "year": 2027,
+      "zone": "KTN02",
+      "latitude": 5.7025,
+      "longitude": 101.8432,
+      "timezone": "Asia/Kuala_Lumpur",
+      "days": 365,
+      "sha256": "1705eaf1c590babc45a4cd70e2a2519d121a6ebe1d00272c893ed20e24ce9e70",
+      "auto": 365,
+      "worse": 0,
+      "manualLoss": 2,
+      "events": [
+        {
+          "key": "fajr",
+          "point": [
+            72,
+            188,
+            283,
+            365
+          ],
+          "local": [
+            72,
+            188,
+            283,
+            365
+          ]
+        },
+        {
+          "key": "sunrise",
+          "point": [
+            81,
+            199,
+            315,
+            365
+          ],
+          "local": [
+            81,
+            199,
+            315,
+            365
+          ]
+        },
+        {
+          "key": "dhuhr",
+          "point": [
+            0,
+            209,
+            365,
+            365
+          ],
+          "local": [
+            0,
+            209,
+            365,
+            365
+          ]
+        },
+        {
+          "key": "asr",
+          "point": [
+            41,
+            186,
+            344,
+            365
+          ],
+          "local": [
+            41,
+            186,
+            344,
+            365
+          ]
+        },
+        {
+          "key": "maghrib",
+          "point": [
+            85,
+            191,
+            319,
+            365
+          ],
+          "local": [
+            85,
+            191,
+            319,
+            365
+          ]
+        },
+        {
+          "key": "isha",
+          "point": [
+            0,
+            8,
+            165,
+            246
+          ],
+          "local": [
+            330,
+            365,
+            365,
+            365
+          ]
+        }
+      ],
+      "digest": "b1b68a555f485d9f1704fab85e7f9556dec586e0487c53be224ceaf38db26cac"
+    }
+  ],
+  "grid": [
+    {
+      "zone": "KTN01",
+      "cells": 4674,
+      "centres": 18696,
+      "edges": 44278,
+      "minPoint": 2,
+      "worse": 0
+    },
+    {
+      "zone": "KTN02",
+      "cells": 15656,
+      "centres": 62624,
+      "edges": 83538,
+      "minPoint": 1,
+      "worse": 0
+    }
+  ],
+  "ids": [
+    "PLL9H"
+  ]
+}

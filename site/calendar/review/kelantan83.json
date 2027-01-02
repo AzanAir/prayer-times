@@ -1,0 +1,322 @@
+[
+  {
+    "zone": "KTN01",
+    "year": 2018,
+    "sha256": "124d083da74779446d4252586d9a9950adabd1adf08c1b72d1f96ee73b3ae057",
+    "events": [
+      {
+        "key": "fajr",
+        "counts": [
+          340,
+          365,
+          365,
+          365
+        ],
+        "max": 1
+      },
+      {
+        "key": "sunrise",
+        "counts": [
+          339,
+          365,
+          365,
+          365
+        ],
+        "max": 1
+      },
+      {
+        "key": "dhuhr",
+        "counts": [
+          332,
+          365,
+          365,
+          365
+        ],
+        "max": 1
+      },
+      {
+        "key": "asr",
+        "counts": [
+          352,
+          365,
+          365,
+          365
+        ],
+        "max": 1
+      },
+      {
+        "key": "maghrib",
+        "counts": [
+          342,
+          365,
+          365,
+          365
+        ],
+        "max": 1
+      },
+      {
+        "key": "isha",
+        "counts": [
+          336,
+          365,
+          365,
+          365
+        ],
+        "max": 1
+      }
+    ],
+    "reminders": 364,
+    "modernWithin3": 0,
+    "jpl": {
+      "fajr": [
+        365,
+        365
+      ],
+      "isha": [
+        365,
+        365
+      ]
+    },
+    "digest": "e0b49d6afef9ebb7de27baf5d8bcc15240b5e6c2a757c3c3111ac684b3771c94"
+  },
+  {
+    "zone": "KTN01",
+    "year": 2019,
+    "sha256": "400a89549905dd49dc6d08d474d28190dde54116cc3742aa9f2c60bb37aa17d4",
+    "events": [
+      {
+        "key": "fajr",
+        "counts": [
+          336,
+          365,
+          365,
+          365
+        ],
+        "max": 1
+      },
+      {
+        "key": "sunrise",
+        "counts": [
+          345,
+          365,
+          365,
+          365
+        ],
+        "max": 1
+      },
+      {
+        "key": "dhuhr",
+        "counts": [
+          338,
+          365,
+          365,
+          365
+        ],
+        "max": 1
+      },
+      {
+        "key": "asr",
+        "counts": [
+          348,
+          365,
+          365,
+          365
+        ],
+        "max": 1
+      },
+      {
+        "key": "maghrib",
+        "counts": [
+          345,
+          365,
+          365,
+          365
+        ],
+        "max": 1
+      },
+      {
+        "key": "isha",
+        "counts": [
+          339,
+          365,
+          365,
+          365
+        ],
+        "max": 1
+      }
+    ],
+    "reminders": 365,
+    "modernWithin3": 0,
+    "jpl": {
+      "fajr": [
+        365,
+        365
+      ],
+      "isha": [
+        365,
+        365
+      ]
+    },
+    "digest": "cf23fbef0d521df61156b73322816eab687ee5ddf831dc7490b2e2dc78c70114"
+  },
+  {
+    "zone": "KTN02",
+    "year": 2018,
+    "sha256": "ca05cfb8457aa326782ae193a8eb0235360aa4c91afdd52332e349c75dbcd4f4",
+    "events": [
+      {
+        "key": "fajr",
+        "counts": [
+          330,
+          365,
+          365,
+          365
+        ],
+        "max": 1
+      },
+      {
+        "key": "sunrise",
+        "counts": [
+          343,
+          365,
+          365,
+          365
+        ],
+        "max": 1
+      },
+      {
+        "key": "dhuhr",
+        "counts": [
+          337,
+          365,
+          365,
+          365
+        ],
+        "max": 1
+      },
+      {
+        "key": "asr",
+        "counts": [
+          352,
+          365,
+          365,
+          365
+        ],
+        "max": 1
+      },
+      {
+        "key": "maghrib",
+        "counts": [
+          337,
+          365,
+          365,
+          365
+        ],
+        "max": 1
+      },
+      {
+        "key": "isha",
+        "counts": [
+          328,
+          365,
+          365,
+          365
+        ],
+        "max": 1
+      }
+    ],
+    "reminders": 362,
+    "modernWithin3": 0,
+    "jpl": {
+      "fajr": [
+        365,
+        365
+      ],
+      "isha": [
+        365,
+        365
+      ]
+    },
+    "digest": "ede20ce480c63091da45b338c9fd3da4b40fab95fae34815da9c238275ee4b69"
+  },
+  {
+    "zone": "KTN02",
+    "year": 2019,
+    "sha256": "335b87c4a84d3f4fa7ffe044e43c6cb3c8c743c6d56d95c493d58070a828ee30",
+    "events": [
+      {
+        "key": "fajr",
+        "counts": [
+          342,
+          365,
+          365,
+          365
+        ],
+        "max": 1
+      },
+      {
+        "key": "sunrise",
+        "counts": [
+          347,
+          365,
+          365,
+          365
+        ],
+        "max": 1
+      },
+      {
+        "key": "dhuhr",
+        "counts": [
+          335,
+          365,
+          365,
+          365
+        ],
+        "max": 1
+      },
+      {
+        "key": "asr",
+        "counts": [
+          353,
+          365,
+          365,
+          365
+        ],
+        "max": 1
+      },
+      {
+        "key": "maghrib",
+        "counts": [
+          339,
+          365,
+          365,
+          365
+        ],
+        "max": 1
+      },
+      {
+        "key": "isha",
+        "counts": [
+          334,
+          365,
+          365,
+          365
+        ],
+        "max": 1
+      }
+    ],
+    "reminders": 365,
+    "modernWithin3": 0,
+    "jpl": {
+      "fajr": [
+        365,
+        365
+      ],
+      "isha": [
+        365,
+        365
+      ]
+    },
+    "digest": "2d91895264017610eb5ed308f1f446ce8df9ca60598256146b2b539670fd7873"
+  }
+]

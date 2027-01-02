@@ -18,7 +18,7 @@ npm install @azanair/prayer-times
 
 Node.js 22.12 veya üzerini kullanın. ESM paketi TypeScript türlerini içerir. Çalışırken ek paket gerektirmez.
 
-**0.6.0 sürümüne geçiş** — Doha, Gafsa ve Kota Bharu için kimlikle hesaplanan vakitleri ve Moonsighting önbelleğini yenileyin. Nokta hesabını korumak için `catalogProfile: "standard"` seçin. [Değişiklikler](CHANGELOG.md)
+**0.7.0 sürümüne geçiş** — Moonsighting ve yerel katalog önbelleklerini yenileyin. Gece kontrolü çakışan vakitler için `local_prayer_night_collision` hatası verebilir. [Değişiklikler](CHANGELOG.md)
 
 **0.5.0 sürümüne geçiş** — Cezayir, Tunus, Dubai, Fas, JAKIM ve Kemenag için kayıtlı vakitleri yeniden hesaplayın. Bildirimleri ve yerel takvimi kontrol edin. [Değişiklikler](CHANGELOG.md) ve [yöntem bazında araştırma](https://docs.azanair.com/research?lang=tr) sayfalarında farkları ve deneysel seçenekleri inceleyebilirsiniz.
 

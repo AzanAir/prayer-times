@@ -1,0 +1,184 @@
+{
+  "digests": {
+    "aau.png": "df09102a4957c4ade985d75bf0bbbf15b77347c54b45ecd7299e692c9fedf88e",
+    "civil.jpg": "9e2abcacac61d45ba090ee06d49aefdfdca16d0425e5b681fd1dad8f02b26acd",
+    "visual.json": "11bf07d255a4265f9b4c8a4ab1ec4069205fd02e86ed0800df5d9f784436b9ec",
+    "models.json": "68ceefb17c3658aa2b2c6a0deaef9141713d45b459d8d13c13909e59b034f5d1",
+    "amman-zarqa.csv": "54b961f106339f5302b07b6d3214a1c1d66b0c8c136645d81f4ebae02d3c21c4",
+    "spring.csv": "d75cf38bbd79e0ebb8578f2b3c4f8783a4e03e63ba57534fe8652219dbc3f64f",
+    "jan26.csv": "fd4eeffc489ea8921de572e1bf8ecccf5e9b622cac9adb481086ba16bf762505"
+  },
+  "models": [
+    "city",
+    "marka",
+    "trial",
+    "flat",
+    "dip",
+    "atmosphere"
+  ],
+  "university": {
+    "city": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "marka": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "trial": [
+      0,
+      10,
+      30,
+      30
+    ],
+    "flat": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "dip": [
+      24,
+      30,
+      30,
+      30
+    ],
+    "atmosphere": [
+      0,
+      4,
+      30,
+      30
+    ]
+  },
+  "ministry": {
+    "city": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "marka": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "trial": [
+      26,
+      27,
+      27,
+      27
+    ],
+    "flat": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "dip": [
+      0,
+      5,
+      27,
+      27
+    ],
+    "atmosphere": [
+      20,
+      27,
+      27,
+      27
+    ]
+  },
+  "sharedUniversity": {
+    "city": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "marka": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "trial": [
+      0,
+      10,
+      27,
+      27
+    ],
+    "flat": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "dip": [
+      21,
+      27,
+      27,
+      27
+    ],
+    "atmosphere": [
+      0,
+      4,
+      27,
+      27
+    ]
+  },
+  "jan": [
+    {
+      "date": "2026-01-01",
+      "delta": [
+        34,
+        34,
+        28,
+        34,
+        29,
+        27
+      ]
+    },
+    {
+      "date": "2026-01-18",
+      "delta": [
+        33,
+        33,
+        27,
+        33,
+        29,
+        26
+      ]
+    },
+    {
+      "date": "2026-01-19",
+      "delta": [
+        33,
+        33,
+        27,
+        33,
+        28,
+        26
+      ]
+    }
+  ],
+  "absent": [
+    "2026-03-07",
+    "2026-03-12",
+    "2026-03-20"
+  ],
+  "paired": 27,
+  "delta": {
+    "1": 11,
+    "2": 16
+  },
+  "civil": {
+    "date": "2026-03-01",
+    "vsMinistry": 0,
+    "vsUniversity": -1
+  },
+  "predictions": "6740096eb1b5d1a63fcba3bcf637bfae6fd72c9aae4d77cb079379a8bb9cacfd"
+}

@@ -1,0 +1,53 @@
+{
+  "month": "2027-12",
+  "event": "dhuhr",
+  "institution": "Dawat-e-Islami",
+  "rows": [
+    {
+      "id": "VSUY9",
+      "source": "https://www.dawateislami.net/prayer-times/world/pakistan/karachi-prayer-times/",
+      "latitude": 24.8608,
+      "longitude": 67.0104,
+      "timezone": "Asia/Karachi",
+      "digest": "ce2fcdd00ede20a3bb1b757e7eb310148de0e1d8354d4860b324b3e62948fa19",
+      "predictions": "602f553b70f1a8e58431b11b8b782608f28120b23880e65d02a04f0e1a7e8f03",
+      "days": 31,
+      "minSeconds": -43,
+      "maxSeconds": 12,
+      "absoluteSeconds": [
+        31,
+        31,
+        31
+      ],
+      "roundedMinutes": [
+        20,
+        31,
+        31,
+        31
+      ]
+    },
+    {
+      "id": "Z48SR",
+      "source": "https://www.dawateislami.net/prayer-times/world/pakistan/gujranwala-prayer-times",
+      "latitude": 32.159008,
+      "longitude": 74.18949,
+      "timezone": "Asia/Karachi",
+      "digest": "02f01bd121354b38be64c8f21e5d6244e85f0421e9ab2c32b3b5015c0e7e05ef",
+      "predictions": "08e0b569b39d370b9f62ab18e03c0797cc3fb18c4858501a1d49d685db885720",
+      "days": 31,
+      "minSeconds": -47,
+      "maxSeconds": 11,
+      "absoluteSeconds": [
+        31,
+        31,
+        31
+      ],
+      "roundedMinutes": [
+        26,
+        31,
+        31,
+        31
+      ]
+    }
+  ]
+}

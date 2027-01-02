@@ -1,0 +1,2144 @@
+{
+  "rows": [
+    {
+      "id": "9CKH9",
+      "city": "Rovaniemi · Finland",
+      "latitude": 66.507491,
+      "longitude": 25.696927,
+      "timezone": "Europe/Helsinki",
+      "year": 2027,
+      "days": 365,
+      "option": 0,
+      "url": "https://www.moonsighting.com/praytable.php?year=2027&tz=Europe/Helsinki&lat=66.507491&lon=25.696927&method=0&both=true&time=0",
+      "sha256": "6a30761ad433801c69f4b992aaa98344bac215fcdecaaacef656c04a0f9dc848",
+      "madhab": "standard",
+      "profile": "general-standard",
+      "holdout": false,
+      "available": 335,
+      "changed": 26,
+      "missing": 0,
+      "base": [
+        125,
+        279,
+        304,
+        308
+      ],
+      "now": [
+        143,
+        301,
+        310,
+        311
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changedHits": [
+        18,
+        25,
+        25,
+        26
+      ],
+      "solar": [
+        22,
+        26,
+        26,
+        26
+      ],
+      "worse": [],
+      "unprotected": [],
+      "peak": 4,
+      "digest": "2110a43be5aa2eeb3febb6ee18a799680e7a1ee5c5d8786934fd470dd849910b",
+      "previous": "a62513f5c7232fa15e5232a9934798acf02d6048369352eedc471382d1da8764"
+    },
+    {
+      "id": "9CKH9",
+      "city": "Rovaniemi · Finland",
+      "latitude": 66.507491,
+      "longitude": 25.696927,
+      "timezone": "Europe/Helsinki",
+      "year": 2027,
+      "days": 365,
+      "option": 0,
+      "url": "https://www.moonsighting.com/praytable.php?year=2027&tz=Europe/Helsinki&lat=66.507491&lon=25.696927&method=0&both=true&time=0",
+      "sha256": "6a30761ad433801c69f4b992aaa98344bac215fcdecaaacef656c04a0f9dc848",
+      "madhab": "hanafi",
+      "profile": "method-0",
+      "holdout": false,
+      "available": 335,
+      "changed": 26,
+      "missing": 0,
+      "base": [
+        126,
+        282,
+        307,
+        311
+      ],
+      "now": [
+        144,
+        304,
+        313,
+        314
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changedHits": [
+        18,
+        25,
+        25,
+        26
+      ],
+      "solar": [
+        22,
+        26,
+        26,
+        26
+      ],
+      "worse": [],
+      "unprotected": [],
+      "peak": 4,
+      "digest": "b04958a0c9f8aa83ba719ea536345e845345b1cd1d7b3a61d5b376a4bce48efd",
+      "previous": "e884fb6cc3dd0cb5da7be68e25e0cb0e3bcec270de246520901ea858cf06b1bd"
+    },
+    {
+      "id": "SYTL9",
+      "city": "Tromsø · Norway",
+      "latitude": 69.683661,
+      "longitude": 18.975338,
+      "timezone": "Europe/Oslo",
+      "year": 2026,
+      "days": 365,
+      "option": 0,
+      "url": "https://www.moonsighting.com/praytable.php?year=2026&tz=Europe/Oslo&lat=69.683661&lon=18.975338&method=0&both=true&time=0",
+      "sha256": "8374270f9a8cb6c9b2e1ef78bea9d9d51236c01244541c2c98bdc24753078916",
+      "madhab": "standard",
+      "profile": "general-standard",
+      "holdout": false,
+      "available": 296,
+      "changed": 27,
+      "missing": 0,
+      "base": [
+        117,
+        240,
+        267,
+        274
+      ],
+      "now": [
+        133,
+        264,
+        279,
+        279
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changedHits": [
+        16,
+        26,
+        27,
+        27
+      ],
+      "solar": [
+        27,
+        27,
+        27,
+        27
+      ],
+      "worse": [],
+      "unprotected": [],
+      "peak": 4,
+      "digest": "a6b7a30569edf96fdc8e41a44d6559f5e4a5b86cebc65731402d7f84ec7c5b25",
+      "previous": "592e41d0afcb7a0c1ba014f205429e43135f3fe164e8ba1c4a2f41bec76ea202"
+    },
+    {
+      "id": "SYTL9",
+      "city": "Tromsø · Norway",
+      "latitude": 69.683661,
+      "longitude": 18.975338,
+      "timezone": "Europe/Oslo",
+      "year": 2026,
+      "days": 365,
+      "option": 0,
+      "url": "https://www.moonsighting.com/praytable.php?year=2026&tz=Europe/Oslo&lat=69.683661&lon=18.975338&method=0&both=true&time=0",
+      "sha256": "8374270f9a8cb6c9b2e1ef78bea9d9d51236c01244541c2c98bdc24753078916",
+      "madhab": "hanafi",
+      "profile": "method-0",
+      "holdout": false,
+      "available": 296,
+      "changed": 27,
+      "missing": 0,
+      "base": [
+        117,
+        241,
+        269,
+        276
+      ],
+      "now": [
+        133,
+        265,
+        281,
+        281
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changedHits": [
+        16,
+        26,
+        27,
+        27
+      ],
+      "solar": [
+        27,
+        27,
+        27,
+        27
+      ],
+      "worse": [],
+      "unprotected": [],
+      "peak": 4,
+      "digest": "38981e8a1a652262abee95a7b9a0e1d0926889ef6f368f3bc7fb2a2d8cdde350",
+      "previous": "930e001fdd91c5e0f230c12f789df98970e6012d9982cc27fcd863ca5074e6d7"
+    },
+    {
+      "id": "MQ97H",
+      "city": "Longyearbyen · Svalbard & Jan Mayen",
+      "latitude": 78.2186,
+      "longitude": 15.64007,
+      "timezone": "Arctic/Longyearbyen",
+      "year": 2027,
+      "days": 365,
+      "option": 0,
+      "url": "https://www.moonsighting.com/praytable.php?year=2027&tz=Arctic/Longyearbyen&lat=78.2186&lon=15.64007&method=0&both=true&time=0",
+      "sha256": "c1c0c57cf65e0528a5c6aecae8f955ae29743196fd0341149277408f1797880b",
+      "madhab": "standard",
+      "profile": "general-standard",
+      "holdout": false,
+      "available": 237,
+      "changed": 26,
+      "missing": 0,
+      "base": [
+        98,
+        155,
+        187,
+        197
+      ],
+      "now": [
+        110,
+        179,
+        207,
+        208
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changedHits": [
+        12,
+        24,
+        25,
+        25
+      ],
+      "solar": [
+        24,
+        26,
+        26,
+        26
+      ],
+      "worse": [],
+      "unprotected": [],
+      "peak": 12,
+      "digest": "11fc5561661cc15ab6e7fa9eab4cc9f275791a9a1e6140011115bcf952ced71f",
+      "previous": "5161c7d129c8718b24d159d1ef2fdcc6d2b2abbaf229fc2af88c94e82e3ec9f2"
+    },
+    {
+      "id": "MQ97H",
+      "city": "Longyearbyen · Svalbard & Jan Mayen",
+      "latitude": 78.2186,
+      "longitude": 15.64007,
+      "timezone": "Arctic/Longyearbyen",
+      "year": 2027,
+      "days": 365,
+      "option": 0,
+      "url": "https://www.moonsighting.com/praytable.php?year=2027&tz=Arctic/Longyearbyen&lat=78.2186&lon=15.64007&method=0&both=true&time=0",
+      "sha256": "c1c0c57cf65e0528a5c6aecae8f955ae29743196fd0341149277408f1797880b",
+      "madhab": "hanafi",
+      "profile": "method-0",
+      "holdout": false,
+      "available": 237,
+      "changed": 26,
+      "missing": 0,
+      "base": [
+        98,
+        155,
+        188,
+        198
+      ],
+      "now": [
+        110,
+        179,
+        208,
+        209
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changedHits": [
+        12,
+        24,
+        25,
+        25
+      ],
+      "solar": [
+        24,
+        26,
+        26,
+        26
+      ],
+      "worse": [],
+      "unprotected": [],
+      "peak": 12,
+      "digest": "3acbe9f0643fb81af23e5c281994589096b23254dffc3dbba572121545d30fda",
+      "previous": "a4baf28d11a194808f23d6a5c08b4e5e32afefe49f7177ce34f69328ce20a7ae"
+    },
+    {
+      "id": "7TTAQ",
+      "city": "Kiruna · Sweden",
+      "latitude": 67.8465,
+      "longitude": 20.259791,
+      "timezone": "Europe/Stockholm",
+      "year": 2028,
+      "days": 366,
+      "option": 0,
+      "url": "https://www.moonsighting.com/praytable.php?year=2028&tz=Europe/Stockholm&lat=67.8465&lon=20.259791&method=0&both=true&time=0",
+      "sha256": "3cb2ca8bfcac0b379018a229a5ab07d6c2ed22a05a7a594f318bb33a5eb374d2",
+      "madhab": "standard",
+      "profile": "general-standard",
+      "holdout": false,
+      "available": 316,
+      "changed": 29,
+      "missing": 0,
+      "base": [
+        127,
+        259,
+        282,
+        287
+      ],
+      "now": [
+        147,
+        285,
+        290,
+        290
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changedHits": [
+        20,
+        28,
+        28,
+        28
+      ],
+      "solar": [
+        27,
+        29,
+        29,
+        29
+      ],
+      "worse": [],
+      "unprotected": [],
+      "peak": 6,
+      "digest": "0404b72a0272f014bb578b6a570ef4b3bc4513643c318cdc3edb4044030025f1",
+      "previous": "bb639d8e2b481c9490f6fc39407e1f8892cdb74aab6aad491097c46b0440a199"
+    },
+    {
+      "id": "7TTAQ",
+      "city": "Kiruna · Sweden",
+      "latitude": 67.8465,
+      "longitude": 20.259791,
+      "timezone": "Europe/Stockholm",
+      "year": 2028,
+      "days": 366,
+      "option": 0,
+      "url": "https://www.moonsighting.com/praytable.php?year=2028&tz=Europe/Stockholm&lat=67.8465&lon=20.259791&method=0&both=true&time=0",
+      "sha256": "3cb2ca8bfcac0b379018a229a5ab07d6c2ed22a05a7a594f318bb33a5eb374d2",
+      "madhab": "hanafi",
+      "profile": "method-0",
+      "holdout": false,
+      "available": 316,
+      "changed": 29,
+      "missing": 0,
+      "base": [
+        127,
+        261,
+        284,
+        289
+      ],
+      "now": [
+        147,
+        287,
+        292,
+        292
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changedHits": [
+        20,
+        28,
+        28,
+        28
+      ],
+      "solar": [
+        27,
+        29,
+        29,
+        29
+      ],
+      "worse": [],
+      "unprotected": [],
+      "peak": 6,
+      "digest": "fc863caffd5809be239612dab3691d2558d534b2428e655255806d2a3af7dc46",
+      "previous": "e6070a93631876896c501db87aa82b5bac38914f8adbeab4746cb8ae72ca8c2f"
+    },
+    {
+      "id": "NJCPV",
+      "city": "Harstad · Norway",
+      "latitude": 68.79833,
+      "longitude": 16.54165,
+      "timezone": "Europe/Oslo",
+      "year": 2025,
+      "days": 365,
+      "option": 0,
+      "url": "https://www.moonsighting.com/praytable.php?year=2025&tz=Europe/Oslo&lat=68.79833&lon=16.54165&method=0&both=true&time=0",
+      "sha256": "02bb3775b77a97bbceb9ceb44ccda0b7925c1b43c165e7a59e77d610d28bb841",
+      "madhab": "standard",
+      "profile": "general-standard",
+      "holdout": false,
+      "available": 304,
+      "changed": 30,
+      "missing": 0,
+      "base": [
+        120,
+        248,
+        276,
+        281
+      ],
+      "now": [
+        141,
+        275,
+        286,
+        286
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changedHits": [
+        21,
+        28,
+        30,
+        30
+      ],
+      "solar": [
+        29,
+        30,
+        30,
+        30
+      ],
+      "worse": [],
+      "unprotected": [],
+      "peak": 5,
+      "digest": "44bb28c3f95d97036356ed1b218ce53feac7fc17b703afe441a88a6a1c052482",
+      "previous": "731b74f921ee8cb2d85d9441f0ffef7b6743d73f74ccd34fe8beb1dbafe3ef68"
+    },
+    {
+      "id": "NJCPV",
+      "city": "Harstad · Norway",
+      "latitude": 68.79833,
+      "longitude": 16.54165,
+      "timezone": "Europe/Oslo",
+      "year": 2025,
+      "days": 365,
+      "option": 0,
+      "url": "https://www.moonsighting.com/praytable.php?year=2025&tz=Europe/Oslo&lat=68.79833&lon=16.54165&method=0&both=true&time=0",
+      "sha256": "02bb3775b77a97bbceb9ceb44ccda0b7925c1b43c165e7a59e77d610d28bb841",
+      "madhab": "hanafi",
+      "profile": "method-0",
+      "holdout": false,
+      "available": 304,
+      "changed": 30,
+      "missing": 0,
+      "base": [
+        120,
+        249,
+        277,
+        282
+      ],
+      "now": [
+        141,
+        276,
+        287,
+        287
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changedHits": [
+        21,
+        28,
+        30,
+        30
+      ],
+      "solar": [
+        29,
+        30,
+        30,
+        30
+      ],
+      "worse": [],
+      "unprotected": [],
+      "peak": 5,
+      "digest": "54bf4804a81caa2e06fe63b375a9fc021f66664685c885d720c252ca7a1e5bce",
+      "previous": "328726024df21763545e5e649d2cbd58128c06941a512720b549ab4c882eb8e8"
+    },
+    {
+      "id": "WP2YG",
+      "city": "Bodø · Norway",
+      "latitude": 67.28267,
+      "longitude": 14.37513,
+      "timezone": "Europe/Oslo",
+      "year": 2029,
+      "days": 365,
+      "option": 0,
+      "url": "https://www.moonsighting.com/praytable.php?year=2029&tz=Europe/Oslo&lat=67.28267&lon=14.37513&method=0&both=true&time=0",
+      "sha256": "3646e52a09c9ab87eed06fa9031a8d0d05df360ad30fb67183f0ac8081819789",
+      "madhab": "standard",
+      "profile": "general-standard",
+      "holdout": false,
+      "available": 322,
+      "changed": 29,
+      "missing": 0,
+      "base": [
+        104,
+        251,
+        277,
+        282
+      ],
+      "now": [
+        125,
+        276,
+        285,
+        285
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changedHits": [
+        21,
+        27,
+        29,
+        29
+      ],
+      "solar": [
+        29,
+        29,
+        29,
+        29
+      ],
+      "worse": [],
+      "unprotected": [],
+      "peak": 4,
+      "digest": "a2c2f38d65becd87278ff465fa8b40422afa6037c45b7f1e3219ad17fde3fb02",
+      "previous": "bcf8c94ed9a89fe0c9b96c5746f52eedd27fea405b76ed26e0e1a12a666b6893"
+    },
+    {
+      "id": "WP2YG",
+      "city": "Bodø · Norway",
+      "latitude": 67.28267,
+      "longitude": 14.37513,
+      "timezone": "Europe/Oslo",
+      "year": 2029,
+      "days": 365,
+      "option": 0,
+      "url": "https://www.moonsighting.com/praytable.php?year=2029&tz=Europe/Oslo&lat=67.28267&lon=14.37513&method=0&both=true&time=0",
+      "sha256": "3646e52a09c9ab87eed06fa9031a8d0d05df360ad30fb67183f0ac8081819789",
+      "madhab": "hanafi",
+      "profile": "method-0",
+      "holdout": false,
+      "available": 322,
+      "changed": 29,
+      "missing": 0,
+      "base": [
+        105,
+        253,
+        279,
+        284
+      ],
+      "now": [
+        126,
+        278,
+        287,
+        287
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changedHits": [
+        21,
+        27,
+        29,
+        29
+      ],
+      "solar": [
+        29,
+        29,
+        29,
+        29
+      ],
+      "worse": [],
+      "unprotected": [],
+      "peak": 4,
+      "digest": "d3f3fbf5a11a48e595cb64a94bbec683aee5629402e423d8839a94051a2258cc",
+      "previous": "0d3e95875ca57b20352177defacb79a563b3031c2b58959247a497e3412d3019"
+    },
+    {
+      "id": "7QE3N",
+      "city": "Kirkenes · Norway",
+      "latitude": 69.724365,
+      "longitude": 30.055037,
+      "timezone": "Europe/Oslo",
+      "year": 2028,
+      "days": 366,
+      "option": 0,
+      "url": "https://www.moonsighting.com/praytable.php?year=2028&tz=Europe/Oslo&lat=69.724365&lon=30.055037&method=0&both=true&time=0",
+      "sha256": "58842a8af68cddf002168a79ad4e80d7f072ea79fbb5cfac30c0348a4d0b35f9",
+      "madhab": "standard",
+      "profile": "general-standard",
+      "holdout": false,
+      "available": 297,
+      "changed": 30,
+      "missing": 0,
+      "base": [
+        124,
+        244,
+        268,
+        277
+      ],
+      "now": [
+        145,
+        272,
+        281,
+        281
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changedHits": [
+        21,
+        28,
+        29,
+        29
+      ],
+      "solar": [
+        28,
+        30,
+        30,
+        30
+      ],
+      "worse": [],
+      "unprotected": [],
+      "peak": 7,
+      "digest": "e5eff8d8295dc07f2a7a62f0635b9c4511acfaf231ccd09ec662c891a4cb9d1b",
+      "previous": "d5476a3746e9f58e5cd58535f7b869f767a5851b0952ec913134d52d736f7e28"
+    },
+    {
+      "id": "7QE3N",
+      "city": "Kirkenes · Norway",
+      "latitude": 69.724365,
+      "longitude": 30.055037,
+      "timezone": "Europe/Oslo",
+      "year": 2028,
+      "days": 366,
+      "option": 0,
+      "url": "https://www.moonsighting.com/praytable.php?year=2028&tz=Europe/Oslo&lat=69.724365&lon=30.055037&method=0&both=true&time=0",
+      "sha256": "58842a8af68cddf002168a79ad4e80d7f072ea79fbb5cfac30c0348a4d0b35f9",
+      "madhab": "hanafi",
+      "profile": "method-0",
+      "holdout": false,
+      "available": 297,
+      "changed": 30,
+      "missing": 0,
+      "base": [
+        124,
+        244,
+        269,
+        278
+      ],
+      "now": [
+        145,
+        272,
+        282,
+        282
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changedHits": [
+        21,
+        28,
+        29,
+        29
+      ],
+      "solar": [
+        28,
+        30,
+        30,
+        30
+      ],
+      "worse": [],
+      "unprotected": [],
+      "peak": 7,
+      "digest": "b626891b23cb64b2e12c4addb2ee6daa1e51656edbc54ade48b6ef67efc6ea7d",
+      "previous": "2634a30a2626d2ae30d5b92b67d5bb936aeeeb4db23a914152cf03672e79ec23"
+    },
+    {
+      "id": "RXJ9F",
+      "city": "Sveagruva · Svalbard & Jan Mayen",
+      "latitude": 77.90029,
+      "longitude": 16.72006,
+      "timezone": "Arctic/Longyearbyen",
+      "year": 2028,
+      "days": 366,
+      "option": 0,
+      "url": "https://www.moonsighting.com/praytable.php?year=2028&tz=Arctic/Longyearbyen&lat=77.90029&lon=16.72006&method=0&both=true&time=0",
+      "sha256": "b135549ccb78e475d3c50110cb771426ca66002e14eb750852c6b6d3d4aeac4e",
+      "madhab": "standard",
+      "profile": "general-standard",
+      "holdout": false,
+      "available": 240,
+      "changed": 25,
+      "missing": 0,
+      "base": [
+        110,
+        163,
+        191,
+        204
+      ],
+      "now": [
+        128,
+        187,
+        212,
+        214
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changedHits": [
+        18,
+        24,
+        25,
+        25
+      ],
+      "solar": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "worse": [],
+      "unprotected": [
+        "2028-03-19",
+        "2028-09-22",
+        "2028-09-23",
+        "2028-09-24"
+      ],
+      "peak": 7,
+      "digest": "e0092d7c09bc835b587d8f455dae136db63b94efe86509ea0c3cb508ff4b02d7",
+      "previous": "c04efe33efb02d544bf8e3b37b36eb09fd8927fc3bc6f568d128af3de8f55a4f"
+    },
+    {
+      "id": "RXJ9F",
+      "city": "Sveagruva · Svalbard & Jan Mayen",
+      "latitude": 77.90029,
+      "longitude": 16.72006,
+      "timezone": "Arctic/Longyearbyen",
+      "year": 2028,
+      "days": 366,
+      "option": 0,
+      "url": "https://www.moonsighting.com/praytable.php?year=2028&tz=Arctic/Longyearbyen&lat=77.90029&lon=16.72006&method=0&both=true&time=0",
+      "sha256": "b135549ccb78e475d3c50110cb771426ca66002e14eb750852c6b6d3d4aeac4e",
+      "madhab": "hanafi",
+      "profile": "method-0",
+      "holdout": false,
+      "available": 240,
+      "changed": 25,
+      "missing": 0,
+      "base": [
+        109,
+        162,
+        190,
+        204
+      ],
+      "now": [
+        127,
+        186,
+        211,
+        214
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changedHits": [
+        18,
+        24,
+        25,
+        25
+      ],
+      "solar": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "worse": [],
+      "unprotected": [
+        "2028-03-19",
+        "2028-09-22",
+        "2028-09-23",
+        "2028-09-24"
+      ],
+      "peak": 7,
+      "digest": "f04c40ae5a0f71fef927336982eb7288fd4103b26296472575ccda090eb5f217",
+      "previous": "b053a2ac4c932c486e1e97b6782581554df54467647f94b3f93cb1e331891ac6"
+    },
+    {
+      "id": "9CKH9",
+      "city": "Rovaniemi · Finland",
+      "latitude": 66.507491,
+      "longitude": 25.696927,
+      "timezone": "Europe/Helsinki",
+      "year": 2027,
+      "days": 365,
+      "option": 1,
+      "url": "https://www.moonsighting.com/praytable.php?year=2027&tz=Europe/Helsinki&lat=66.507491&lon=25.696927&method=1&both=true&time=0",
+      "sha256": "fe40657c551caa82933c5a6f679851a81f73071d21c0a194561c7943fc0d3b8a",
+      "madhab": "standard",
+      "profile": "white-standard",
+      "holdout": false,
+      "available": 335,
+      "changed": 26,
+      "missing": 0,
+      "base": [
+        125,
+        279,
+        304,
+        308
+      ],
+      "now": [
+        143,
+        301,
+        310,
+        311
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changedHits": [
+        18,
+        25,
+        25,
+        26
+      ],
+      "solar": [
+        22,
+        26,
+        26,
+        26
+      ],
+      "worse": [],
+      "unprotected": [],
+      "peak": 4,
+      "digest": "291c80d0d2ea81cc1c61949ae1a72d4e0877564a282a6d2021a35739b39ac8d4",
+      "previous": "9f09224421713cc60c1bcc5cfcaf9509b584fbe8ef02c0415718c18d90aa8506"
+    },
+    {
+      "id": "9CKH9",
+      "city": "Rovaniemi · Finland",
+      "latitude": 66.507491,
+      "longitude": 25.696927,
+      "timezone": "Europe/Helsinki",
+      "year": 2027,
+      "days": 365,
+      "option": 1,
+      "url": "https://www.moonsighting.com/praytable.php?year=2027&tz=Europe/Helsinki&lat=66.507491&lon=25.696927&method=1&both=true&time=0",
+      "sha256": "fe40657c551caa82933c5a6f679851a81f73071d21c0a194561c7943fc0d3b8a",
+      "madhab": "hanafi",
+      "profile": "method-1",
+      "holdout": false,
+      "available": 335,
+      "changed": 26,
+      "missing": 0,
+      "base": [
+        126,
+        282,
+        307,
+        311
+      ],
+      "now": [
+        144,
+        304,
+        313,
+        314
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changedHits": [
+        18,
+        25,
+        25,
+        26
+      ],
+      "solar": [
+        22,
+        26,
+        26,
+        26
+      ],
+      "worse": [],
+      "unprotected": [],
+      "peak": 4,
+      "digest": "929f605b831cadff71ab48c1f4791cd2b01162da83abe15fe273d8ba16401f3e",
+      "previous": "bbfd324a8683c3102dabe3834a1a33addc18c26d9ede994aa6fa04d3a339f7fb"
+    },
+    {
+      "id": "SYTL9",
+      "city": "Tromsø · Norway",
+      "latitude": 69.683661,
+      "longitude": 18.975338,
+      "timezone": "Europe/Oslo",
+      "year": 2026,
+      "days": 365,
+      "option": 1,
+      "url": "https://www.moonsighting.com/praytable.php?year=2026&tz=Europe/Oslo&lat=69.683661&lon=18.975338&method=1&both=true&time=0",
+      "sha256": "d0a9f0f6be078cf0f6d2762b8c335e0376de54529c74e6c8d4c8ab3afbab2ff9",
+      "madhab": "standard",
+      "profile": "white-standard",
+      "holdout": false,
+      "available": 296,
+      "changed": 27,
+      "missing": 0,
+      "base": [
+        117,
+        240,
+        267,
+        274
+      ],
+      "now": [
+        133,
+        264,
+        279,
+        279
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changedHits": [
+        16,
+        26,
+        27,
+        27
+      ],
+      "solar": [
+        27,
+        27,
+        27,
+        27
+      ],
+      "worse": [],
+      "unprotected": [],
+      "peak": 4,
+      "digest": "fe413a0dcad065b1bd508e6fee04aba92663728d3225882ca4b7fd0209d42296",
+      "previous": "a4e3bc4785d7cfa505d02b873c0c8592c9caaec75f65658af751191053cbb180"
+    },
+    {
+      "id": "SYTL9",
+      "city": "Tromsø · Norway",
+      "latitude": 69.683661,
+      "longitude": 18.975338,
+      "timezone": "Europe/Oslo",
+      "year": 2026,
+      "days": 365,
+      "option": 1,
+      "url": "https://www.moonsighting.com/praytable.php?year=2026&tz=Europe/Oslo&lat=69.683661&lon=18.975338&method=1&both=true&time=0",
+      "sha256": "d0a9f0f6be078cf0f6d2762b8c335e0376de54529c74e6c8d4c8ab3afbab2ff9",
+      "madhab": "hanafi",
+      "profile": "method-1",
+      "holdout": false,
+      "available": 296,
+      "changed": 27,
+      "missing": 0,
+      "base": [
+        117,
+        241,
+        269,
+        276
+      ],
+      "now": [
+        133,
+        265,
+        281,
+        281
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changedHits": [
+        16,
+        26,
+        27,
+        27
+      ],
+      "solar": [
+        27,
+        27,
+        27,
+        27
+      ],
+      "worse": [],
+      "unprotected": [],
+      "peak": 4,
+      "digest": "e32fc88763e025a81ac5f1d6bd1cadcc0e299382408c0002589da8548f6c244e",
+      "previous": "3a08ec31a029f5fdc422e525fb5e0b60bd39da3e57f15aede95b52bc0a8c2deb"
+    },
+    {
+      "id": "MQ97H",
+      "city": "Longyearbyen · Svalbard & Jan Mayen",
+      "latitude": 78.2186,
+      "longitude": 15.64007,
+      "timezone": "Arctic/Longyearbyen",
+      "year": 2027,
+      "days": 365,
+      "option": 1,
+      "url": "https://www.moonsighting.com/praytable.php?year=2027&tz=Arctic/Longyearbyen&lat=78.2186&lon=15.64007&method=1&both=true&time=0",
+      "sha256": "9d9fd06089ddc4b9f433f96edf24cfa3eee49b6a4cccf6cb89b3087c8ae2d228",
+      "madhab": "standard",
+      "profile": "white-standard",
+      "holdout": false,
+      "available": 237,
+      "changed": 26,
+      "missing": 0,
+      "base": [
+        98,
+        155,
+        187,
+        197
+      ],
+      "now": [
+        110,
+        179,
+        207,
+        208
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changedHits": [
+        12,
+        24,
+        25,
+        25
+      ],
+      "solar": [
+        24,
+        26,
+        26,
+        26
+      ],
+      "worse": [],
+      "unprotected": [],
+      "peak": 12,
+      "digest": "bc6c7017f959c336cb7c65930663b207e95519a15f3a64d1474154dcff0e4f01",
+      "previous": "2b9845da3f76ad6467a7c143c2a5124096c4a2fc7592f535ea45d373700f59a7"
+    },
+    {
+      "id": "MQ97H",
+      "city": "Longyearbyen · Svalbard & Jan Mayen",
+      "latitude": 78.2186,
+      "longitude": 15.64007,
+      "timezone": "Arctic/Longyearbyen",
+      "year": 2027,
+      "days": 365,
+      "option": 1,
+      "url": "https://www.moonsighting.com/praytable.php?year=2027&tz=Arctic/Longyearbyen&lat=78.2186&lon=15.64007&method=1&both=true&time=0",
+      "sha256": "9d9fd06089ddc4b9f433f96edf24cfa3eee49b6a4cccf6cb89b3087c8ae2d228",
+      "madhab": "hanafi",
+      "profile": "method-1",
+      "holdout": false,
+      "available": 237,
+      "changed": 26,
+      "missing": 0,
+      "base": [
+        98,
+        155,
+        188,
+        198
+      ],
+      "now": [
+        110,
+        179,
+        208,
+        209
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changedHits": [
+        12,
+        24,
+        25,
+        25
+      ],
+      "solar": [
+        24,
+        26,
+        26,
+        26
+      ],
+      "worse": [],
+      "unprotected": [],
+      "peak": 12,
+      "digest": "0944d676a014a07fe2db19e1d35d077de7d6bd24a0302c6e48906a00ef4b3072",
+      "previous": "0c8f88e66c8965afaf6d49e5654fd3afc2912d328ec261fc2bb3e6df153b0668"
+    },
+    {
+      "id": "7TTAQ",
+      "city": "Kiruna · Sweden",
+      "latitude": 67.8465,
+      "longitude": 20.259791,
+      "timezone": "Europe/Stockholm",
+      "year": 2028,
+      "days": 366,
+      "option": 1,
+      "url": "https://www.moonsighting.com/praytable.php?year=2028&tz=Europe/Stockholm&lat=67.8465&lon=20.259791&method=1&both=true&time=0",
+      "sha256": "8386e72183277a3c17f2986d044f3f87511cd0535e993cfafa856d6a1f49beae",
+      "madhab": "standard",
+      "profile": "white-standard",
+      "holdout": false,
+      "available": 316,
+      "changed": 29,
+      "missing": 0,
+      "base": [
+        127,
+        259,
+        282,
+        287
+      ],
+      "now": [
+        147,
+        285,
+        290,
+        290
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changedHits": [
+        20,
+        28,
+        28,
+        28
+      ],
+      "solar": [
+        27,
+        29,
+        29,
+        29
+      ],
+      "worse": [],
+      "unprotected": [],
+      "peak": 6,
+      "digest": "d3b40be54f0727d1832a02873bc0769b6ca601e2d0e4bf20cdde4ebca93650d0",
+      "previous": "0e1cae5c76ddb0d9c5915e8bf9155ac9bcc3ac2d7b448450c4dc93d334def738"
+    },
+    {
+      "id": "7TTAQ",
+      "city": "Kiruna · Sweden",
+      "latitude": 67.8465,
+      "longitude": 20.259791,
+      "timezone": "Europe/Stockholm",
+      "year": 2028,
+      "days": 366,
+      "option": 1,
+      "url": "https://www.moonsighting.com/praytable.php?year=2028&tz=Europe/Stockholm&lat=67.8465&lon=20.259791&method=1&both=true&time=0",
+      "sha256": "8386e72183277a3c17f2986d044f3f87511cd0535e993cfafa856d6a1f49beae",
+      "madhab": "hanafi",
+      "profile": "method-1",
+      "holdout": false,
+      "available": 316,
+      "changed": 29,
+      "missing": 0,
+      "base": [
+        127,
+        261,
+        284,
+        289
+      ],
+      "now": [
+        147,
+        287,
+        292,
+        292
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changedHits": [
+        20,
+        28,
+        28,
+        28
+      ],
+      "solar": [
+        27,
+        29,
+        29,
+        29
+      ],
+      "worse": [],
+      "unprotected": [],
+      "peak": 6,
+      "digest": "b642f55bc405e7b5c8f3f5e535f544c5fca3daaeceaf544f1b7de06ddef9eeec",
+      "previous": "34b515732de6c62c9007f968cb492985263b08707fb4985bb64b591ebf602f44"
+    },
+    {
+      "id": "NJCPV",
+      "city": "Harstad · Norway",
+      "latitude": 68.79833,
+      "longitude": 16.54165,
+      "timezone": "Europe/Oslo",
+      "year": 2025,
+      "days": 365,
+      "option": 1,
+      "url": "https://www.moonsighting.com/praytable.php?year=2025&tz=Europe/Oslo&lat=68.79833&lon=16.54165&method=1&both=true&time=0",
+      "sha256": "2b1ed794fb78bee10d67a8311578af80de9063ba98458f0c284416abb03c5ff0",
+      "madhab": "standard",
+      "profile": "white-standard",
+      "holdout": false,
+      "available": 304,
+      "changed": 30,
+      "missing": 0,
+      "base": [
+        120,
+        248,
+        276,
+        281
+      ],
+      "now": [
+        141,
+        275,
+        286,
+        286
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changedHits": [
+        21,
+        28,
+        30,
+        30
+      ],
+      "solar": [
+        29,
+        30,
+        30,
+        30
+      ],
+      "worse": [],
+      "unprotected": [],
+      "peak": 5,
+      "digest": "6b760b41cb86cc292d7f5023e964f91c22fd7fb8ce7530cfba0ee2b5ad1a3fd7",
+      "previous": "c2b81e6be24a8fd2bf0bca53d00066e779c9029a9ccdc082f9c92f9d2f0baac7"
+    },
+    {
+      "id": "NJCPV",
+      "city": "Harstad · Norway",
+      "latitude": 68.79833,
+      "longitude": 16.54165,
+      "timezone": "Europe/Oslo",
+      "year": 2025,
+      "days": 365,
+      "option": 1,
+      "url": "https://www.moonsighting.com/praytable.php?year=2025&tz=Europe/Oslo&lat=68.79833&lon=16.54165&method=1&both=true&time=0",
+      "sha256": "2b1ed794fb78bee10d67a8311578af80de9063ba98458f0c284416abb03c5ff0",
+      "madhab": "hanafi",
+      "profile": "method-1",
+      "holdout": false,
+      "available": 304,
+      "changed": 30,
+      "missing": 0,
+      "base": [
+        120,
+        249,
+        277,
+        282
+      ],
+      "now": [
+        141,
+        276,
+        287,
+        287
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changedHits": [
+        21,
+        28,
+        30,
+        30
+      ],
+      "solar": [
+        29,
+        30,
+        30,
+        30
+      ],
+      "worse": [],
+      "unprotected": [],
+      "peak": 5,
+      "digest": "8ccf73d368247c705b73c7406c6584245662ff4bb67adc45eff8b8ba6c66a71c",
+      "previous": "b881a96a6f279068edc34410a2f7f0ebe0e2cac58ef49e52a5d55299f20fe486"
+    },
+    {
+      "id": "WP2YG",
+      "city": "Bodø · Norway",
+      "latitude": 67.28267,
+      "longitude": 14.37513,
+      "timezone": "Europe/Oslo",
+      "year": 2029,
+      "days": 365,
+      "option": 1,
+      "url": "https://www.moonsighting.com/praytable.php?year=2029&tz=Europe/Oslo&lat=67.28267&lon=14.37513&method=1&both=true&time=0",
+      "sha256": "4bd0576219d55a327d2c2834b4e255b07151ac56ef148aefa01a861fa28d27d5",
+      "madhab": "standard",
+      "profile": "white-standard",
+      "holdout": false,
+      "available": 322,
+      "changed": 29,
+      "missing": 0,
+      "base": [
+        104,
+        251,
+        277,
+        282
+      ],
+      "now": [
+        125,
+        276,
+        285,
+        285
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changedHits": [
+        21,
+        27,
+        29,
+        29
+      ],
+      "solar": [
+        29,
+        29,
+        29,
+        29
+      ],
+      "worse": [],
+      "unprotected": [],
+      "peak": 4,
+      "digest": "8269bff944eb70ee6b96eb5aabc7615a30868e0cdb9ec4a0da0d64c7ceda1e3c",
+      "previous": "90423bd4ea5c6ff2253ff537ee38beb3ceabba82466bf16632654273873642db"
+    },
+    {
+      "id": "WP2YG",
+      "city": "Bodø · Norway",
+      "latitude": 67.28267,
+      "longitude": 14.37513,
+      "timezone": "Europe/Oslo",
+      "year": 2029,
+      "days": 365,
+      "option": 1,
+      "url": "https://www.moonsighting.com/praytable.php?year=2029&tz=Europe/Oslo&lat=67.28267&lon=14.37513&method=1&both=true&time=0",
+      "sha256": "4bd0576219d55a327d2c2834b4e255b07151ac56ef148aefa01a861fa28d27d5",
+      "madhab": "hanafi",
+      "profile": "method-1",
+      "holdout": false,
+      "available": 322,
+      "changed": 29,
+      "missing": 0,
+      "base": [
+        105,
+        253,
+        279,
+        284
+      ],
+      "now": [
+        126,
+        278,
+        287,
+        287
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changedHits": [
+        21,
+        27,
+        29,
+        29
+      ],
+      "solar": [
+        29,
+        29,
+        29,
+        29
+      ],
+      "worse": [],
+      "unprotected": [],
+      "peak": 4,
+      "digest": "d54257909b73dc6a8f3ad0cfb927e01be0d75083322838e5c745188fadf37e8b",
+      "previous": "c3c497d7d4494e969314df15120675de859e365888718a29e07c7b3b74a76418"
+    },
+    {
+      "id": "7QE3N",
+      "city": "Kirkenes · Norway",
+      "latitude": 69.724365,
+      "longitude": 30.055037,
+      "timezone": "Europe/Oslo",
+      "year": 2028,
+      "days": 366,
+      "option": 1,
+      "url": "https://www.moonsighting.com/praytable.php?year=2028&tz=Europe/Oslo&lat=69.724365&lon=30.055037&method=1&both=true&time=0",
+      "sha256": "554cf192955c9182e42ad34046d3c2a5182b85a10cb139aaa6e7d9d3f451ef65",
+      "madhab": "standard",
+      "profile": "white-standard",
+      "holdout": false,
+      "available": 297,
+      "changed": 30,
+      "missing": 0,
+      "base": [
+        124,
+        244,
+        268,
+        277
+      ],
+      "now": [
+        145,
+        272,
+        281,
+        281
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changedHits": [
+        21,
+        28,
+        29,
+        29
+      ],
+      "solar": [
+        28,
+        30,
+        30,
+        30
+      ],
+      "worse": [],
+      "unprotected": [],
+      "peak": 7,
+      "digest": "fc36907489f55845485f1197800c0533141aba834dcdac47a3017a9a045e455a",
+      "previous": "ca95e3f567ff65db50066e7a47918eb543726e6d0acb0f876886085342d7c1d9"
+    },
+    {
+      "id": "7QE3N",
+      "city": "Kirkenes · Norway",
+      "latitude": 69.724365,
+      "longitude": 30.055037,
+      "timezone": "Europe/Oslo",
+      "year": 2028,
+      "days": 366,
+      "option": 1,
+      "url": "https://www.moonsighting.com/praytable.php?year=2028&tz=Europe/Oslo&lat=69.724365&lon=30.055037&method=1&both=true&time=0",
+      "sha256": "554cf192955c9182e42ad34046d3c2a5182b85a10cb139aaa6e7d9d3f451ef65",
+      "madhab": "hanafi",
+      "profile": "method-1",
+      "holdout": false,
+      "available": 297,
+      "changed": 30,
+      "missing": 0,
+      "base": [
+        124,
+        244,
+        269,
+        278
+      ],
+      "now": [
+        145,
+        272,
+        282,
+        282
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changedHits": [
+        21,
+        28,
+        29,
+        29
+      ],
+      "solar": [
+        28,
+        30,
+        30,
+        30
+      ],
+      "worse": [],
+      "unprotected": [],
+      "peak": 7,
+      "digest": "fa211931bdf3856182e2f1ff3ddd6d548ed2c8ac18719d034f9b50f6790a5b17",
+      "previous": "1ecaf6495c108b9a899d32d4c46b1f7e84ce65d33422b5e5dbe9b2b85c9f9a09"
+    },
+    {
+      "id": "RXJ9F",
+      "city": "Sveagruva · Svalbard & Jan Mayen",
+      "latitude": 77.90029,
+      "longitude": 16.72006,
+      "timezone": "Arctic/Longyearbyen",
+      "year": 2028,
+      "days": 366,
+      "option": 1,
+      "url": "https://www.moonsighting.com/praytable.php?year=2028&tz=Arctic/Longyearbyen&lat=77.90029&lon=16.72006&method=1&both=true&time=0",
+      "sha256": "121b41633dc28bb42261c45367948e9cab0fc5d5d015d8e37520a4582690a810",
+      "madhab": "standard",
+      "profile": "white-standard",
+      "holdout": false,
+      "available": 240,
+      "changed": 25,
+      "missing": 0,
+      "base": [
+        110,
+        163,
+        191,
+        204
+      ],
+      "now": [
+        128,
+        187,
+        212,
+        214
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changedHits": [
+        18,
+        24,
+        25,
+        25
+      ],
+      "solar": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "worse": [],
+      "unprotected": [
+        "2028-03-19",
+        "2028-09-22",
+        "2028-09-23",
+        "2028-09-24"
+      ],
+      "peak": 7,
+      "digest": "6c09a3fefd1945cb4afe9441d98a78b5f77c010cb54bb19e90eb147fc5b58693",
+      "previous": "ae38a0e23364144bd97dc1a82eca3e1d94a681763f8bf61483dd42236a726073"
+    },
+    {
+      "id": "RXJ9F",
+      "city": "Sveagruva · Svalbard & Jan Mayen",
+      "latitude": 77.90029,
+      "longitude": 16.72006,
+      "timezone": "Arctic/Longyearbyen",
+      "year": 2028,
+      "days": 366,
+      "option": 1,
+      "url": "https://www.moonsighting.com/praytable.php?year=2028&tz=Arctic/Longyearbyen&lat=77.90029&lon=16.72006&method=1&both=true&time=0",
+      "sha256": "121b41633dc28bb42261c45367948e9cab0fc5d5d015d8e37520a4582690a810",
+      "madhab": "hanafi",
+      "profile": "method-1",
+      "holdout": false,
+      "available": 240,
+      "changed": 25,
+      "missing": 0,
+      "base": [
+        109,
+        162,
+        190,
+        204
+      ],
+      "now": [
+        127,
+        186,
+        211,
+        214
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changedHits": [
+        18,
+        24,
+        25,
+        25
+      ],
+      "solar": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "worse": [],
+      "unprotected": [
+        "2028-03-19",
+        "2028-09-22",
+        "2028-09-23",
+        "2028-09-24"
+      ],
+      "peak": 7,
+      "digest": "3efe53e9df00d855d0d92ec236a3104651508650fb5baaa5223e6f7aac312b9b",
+      "previous": "7361c64b84605dfe6c259747ebfc280b9193ac91752381f91b2b204cf62fbbe7"
+    },
+    {
+      "id": "3EBFT",
+      "city": "Мурманск · Russia",
+      "latitude": 68.96778,
+      "longitude": 33.09922,
+      "timezone": "Europe/Moscow",
+      "year": 2029,
+      "days": 365,
+      "option": 0,
+      "url": "https://www.moonsighting.com/praytable.php?year=2029&tz=Europe/Moscow&lat=68.96778&lon=33.09922&method=0&both=true&time=0",
+      "sha256": "25615e6202836ec6c8c4426c1b65d5cb6a3f71df825a81fb67853aaa2c62a82c",
+      "madhab": "standard",
+      "profile": "general-standard",
+      "holdout": true,
+      "available": 302,
+      "changed": 31,
+      "missing": 0,
+      "base": [
+        120,
+        249,
+        273,
+        280
+      ],
+      "now": [
+        138,
+        276,
+        285,
+        285
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changedHits": [
+        18,
+        30,
+        31,
+        31
+      ],
+      "solar": [
+        27,
+        31,
+        31,
+        31
+      ],
+      "worse": [],
+      "unprotected": [],
+      "peak": 112,
+      "digest": "0a20b769513322be4ff8473eb7655de6f64e6e7762fb81f3e42d95229d8a85c2",
+      "previous": "61eeb58565377ad19b754198221f27bf76483dd302bc5a78f6b64a9990bbf4ed"
+    },
+    {
+      "id": "3EBFT",
+      "city": "Мурманск · Russia",
+      "latitude": 68.96778,
+      "longitude": 33.09922,
+      "timezone": "Europe/Moscow",
+      "year": 2029,
+      "days": 365,
+      "option": 0,
+      "url": "https://www.moonsighting.com/praytable.php?year=2029&tz=Europe/Moscow&lat=68.96778&lon=33.09922&method=0&both=true&time=0",
+      "sha256": "25615e6202836ec6c8c4426c1b65d5cb6a3f71df825a81fb67853aaa2c62a82c",
+      "madhab": "hanafi",
+      "profile": "method-0",
+      "holdout": true,
+      "available": 302,
+      "changed": 31,
+      "missing": 0,
+      "base": [
+        120,
+        250,
+        274,
+        281
+      ],
+      "now": [
+        138,
+        277,
+        286,
+        286
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changedHits": [
+        18,
+        30,
+        31,
+        31
+      ],
+      "solar": [
+        27,
+        31,
+        31,
+        31
+      ],
+      "worse": [],
+      "unprotected": [],
+      "peak": 112,
+      "digest": "13059aca61c190a316a6dea003f924de11d97af7572f12764f1d3b49d14e4220",
+      "previous": "cb718515a463253e570da93dd874d98e5822dfdd8e962127fa25fe80ad5f5c17"
+    },
+    {
+      "id": "ETBMX",
+      "city": "Inuvik · Northwest Territories · Canada",
+      "latitude": 68.36166,
+      "longitude": -133.72817,
+      "timezone": "America/Inuvik",
+      "year": 2026,
+      "days": 365,
+      "option": 1,
+      "url": "https://www.moonsighting.com/praytable.php?year=2026&tz=America/Inuvik&lat=68.36166&lon=-133.72817&method=1&both=true&time=0",
+      "sha256": "1f093f7ac17a5359dcc8bc80b491c65b934a8d8e451ffe3bd284d8686354e9e3",
+      "madhab": "standard",
+      "profile": "white-standard",
+      "holdout": true,
+      "available": 309,
+      "changed": 28,
+      "missing": 0,
+      "base": [
+        114,
+        252,
+        279,
+        284
+      ],
+      "now": [
+        133,
+        278,
+        289,
+        289
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changedHits": [
+        19,
+        27,
+        28,
+        28
+      ],
+      "solar": [
+        23,
+        28,
+        28,
+        28
+      ],
+      "worse": [],
+      "unprotected": [],
+      "peak": 113,
+      "digest": "e1a90dd1ad2113f70aecd09744b602b83dd134a403eb40318f83f01a4cc58bed",
+      "previous": "18405ccd93f27724342e8bf42bbadeb7ce82a8135d15857187c38200a021e4d8"
+    },
+    {
+      "id": "ETBMX",
+      "city": "Inuvik · Northwest Territories · Canada",
+      "latitude": 68.36166,
+      "longitude": -133.72817,
+      "timezone": "America/Inuvik",
+      "year": 2026,
+      "days": 365,
+      "option": 1,
+      "url": "https://www.moonsighting.com/praytable.php?year=2026&tz=America/Inuvik&lat=68.36166&lon=-133.72817&method=1&both=true&time=0",
+      "sha256": "1f093f7ac17a5359dcc8bc80b491c65b934a8d8e451ffe3bd284d8686354e9e3",
+      "madhab": "hanafi",
+      "profile": "method-1",
+      "holdout": true,
+      "available": 309,
+      "changed": 28,
+      "missing": 0,
+      "base": [
+        114,
+        253,
+        280,
+        285
+      ],
+      "now": [
+        133,
+        279,
+        290,
+        290
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changedHits": [
+        19,
+        27,
+        28,
+        28
+      ],
+      "solar": [
+        23,
+        28,
+        28,
+        28
+      ],
+      "worse": [],
+      "unprotected": [],
+      "peak": 113,
+      "digest": "0b30b8992f0546e96cbbb73f96a6c0d9a93ef03eefb8596a66997deacb3f5b76",
+      "previous": "e22e5f99052df11e2443f39f107799eafb1da5fdf476d76f6319ec29e8f28cd1"
+    },
+    {
+      "id": "C8R66",
+      "city": "Норильск · Russia",
+      "latitude": 69.317885,
+      "longitude": 88.212264,
+      "timezone": "Asia/Krasnoyarsk",
+      "year": 2028,
+      "days": 366,
+      "option": 0,
+      "url": "https://www.moonsighting.com/praytable.php?year=2028&tz=Asia/Krasnoyarsk&lat=69.317885&lon=88.212264&method=0&both=true&time=0",
+      "sha256": "d9ff0f993c535b3a669ec2578891445c05ac991c699992f2a5b1cd5b7f7ba08c",
+      "madhab": "standard",
+      "profile": "general-standard",
+      "holdout": true,
+      "available": 301,
+      "changed": 31,
+      "missing": 0,
+      "base": [
+        124,
+        247,
+        272,
+        279
+      ],
+      "now": [
+        145,
+        276,
+        284,
+        284
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changedHits": [
+        21,
+        29,
+        30,
+        30
+      ],
+      "solar": [
+        30,
+        31,
+        31,
+        31
+      ],
+      "worse": [],
+      "unprotected": [],
+      "peak": 8,
+      "digest": "ce92b427b42d3de8dc86d5f88c57c807919b720401eeb7ad66982bc06357a5de",
+      "previous": "97d0276e4a23c77b46fd87a99dc831f930024511ca5c07fa317fd5fdaa997164"
+    },
+    {
+      "id": "C8R66",
+      "city": "Норильск · Russia",
+      "latitude": 69.317885,
+      "longitude": 88.212264,
+      "timezone": "Asia/Krasnoyarsk",
+      "year": 2028,
+      "days": 366,
+      "option": 0,
+      "url": "https://www.moonsighting.com/praytable.php?year=2028&tz=Asia/Krasnoyarsk&lat=69.317885&lon=88.212264&method=0&both=true&time=0",
+      "sha256": "d9ff0f993c535b3a669ec2578891445c05ac991c699992f2a5b1cd5b7f7ba08c",
+      "madhab": "hanafi",
+      "profile": "method-0",
+      "holdout": true,
+      "available": 301,
+      "changed": 31,
+      "missing": 0,
+      "base": [
+        124,
+        249,
+        274,
+        281
+      ],
+      "now": [
+        145,
+        278,
+        286,
+        286
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changedHits": [
+        21,
+        29,
+        30,
+        30
+      ],
+      "solar": [
+        30,
+        31,
+        31,
+        31
+      ],
+      "worse": [],
+      "unprotected": [],
+      "peak": 8,
+      "digest": "dd9ff8fd10df1c543980b131e150a8aa49e77891ece2f781a2e99aa1b33de1b6",
+      "previous": "cf3935ab469a7c863e957f27b8baf06696fc9d18e325d20749f531f0dab63aae"
+    },
+    {
+      "id": "39R3H",
+      "city": "Pajala · Sweden",
+      "latitude": 67.212628,
+      "longitude": 23.363697,
+      "timezone": "Europe/Stockholm",
+      "year": 2025,
+      "days": 365,
+      "option": 1,
+      "url": "https://www.moonsighting.com/praytable.php?year=2025&tz=Europe/Stockholm&lat=67.212628&lon=23.363697&method=1&both=true&time=0",
+      "sha256": "fbe9a95b695bec4e3b7f3b991f7509320d05cbe3b3107bc5a6244842dce432b3",
+      "madhab": "standard",
+      "profile": "white-standard",
+      "holdout": true,
+      "available": 324,
+      "changed": 24,
+      "missing": 0,
+      "base": [
+        127,
+        256,
+        280,
+        285
+      ],
+      "now": [
+        145,
+        280,
+        287,
+        287
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changedHits": [
+        18,
+        24,
+        24,
+        24
+      ],
+      "solar": [
+        23,
+        24,
+        24,
+        24
+      ],
+      "worse": [],
+      "unprotected": [],
+      "peak": 116,
+      "digest": "8543486d9f4d34eac9e579fd2c6c480bd2edaf8d4715519c629ef6149e9ac307",
+      "previous": "43bee8452b0e724abf3d85898609e43ecc942636e58e844ed4f1e68f1f0e3cfe"
+    },
+    {
+      "id": "39R3H",
+      "city": "Pajala · Sweden",
+      "latitude": 67.212628,
+      "longitude": 23.363697,
+      "timezone": "Europe/Stockholm",
+      "year": 2025,
+      "days": 365,
+      "option": 1,
+      "url": "https://www.moonsighting.com/praytable.php?year=2025&tz=Europe/Stockholm&lat=67.212628&lon=23.363697&method=1&both=true&time=0",
+      "sha256": "fbe9a95b695bec4e3b7f3b991f7509320d05cbe3b3107bc5a6244842dce432b3",
+      "madhab": "hanafi",
+      "profile": "method-1",
+      "holdout": true,
+      "available": 324,
+      "changed": 24,
+      "missing": 0,
+      "base": [
+        127,
+        258,
+        282,
+        287
+      ],
+      "now": [
+        145,
+        282,
+        289,
+        289
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changedHits": [
+        18,
+        24,
+        24,
+        24
+      ],
+      "solar": [
+        23,
+        24,
+        24,
+        24
+      ],
+      "worse": [],
+      "unprotected": [],
+      "peak": 116,
+      "digest": "53e3a26a810701a9603853313451a0ed6824dbfbfe077850ab2652ed5144f173",
+      "previous": "efc567bf0937ad861e2bd31c17f9f39a76bfa9699f59df7853e8e36463968fa3"
+    }
+  ]
+}

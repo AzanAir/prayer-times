@@ -1,0 +1,54 @@
+import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
+import {readFileSync,writeFileSync} from "node:fs";
+import {calculatePrayerEvents} from "../dist/index.js";
+import prior from "../site/calendar/review/mwl48.json" with {type:"json"};
+const root="test-data/private/swarm/mwl95/";
+const raw=f=>readFileSync(root+f);
+const sha=f=>createHash("sha256").update(raw(f)).digest("hex");
+const {keys}=prior;
+const minute=s=>Number(s.split(":")[0])*60+Number(s.slice(-2));
+const compare=(point,date,ref,madhab="standard",method="mwl")=>{
+ const events=calculatePrayerEvents({...point,date,method,madhab});
+ return keys.map((k,i)=>{assert.equal(events[k].dayOffset,0);return minute(events[k].time)-ref[i]});
+};
+const counts=rows=>keys.map((_,i)=>[0,1,2,3].map(t=>rows.filter(r=>Math.abs(r[i])<=t).length));
+const digest=sha("vista.pdf");
+assert.equal(digest,"678ef40ba6aab49aa64f33a03310d56707c8ea635f4bf06fabba6b8e7492fe9d");
+const rows=raw("vista.txt").toString().trim().split(/\r?\n/).filter(s=>/^\s*\d+\s+\d+\s+[A-Z][a-z]+\s+\d+:/.test(s)).map((s,i)=>{
+ const p=s.trim().replace(/(\d)(AM|PM)/g,"$1 $2").split(/\s+/);
+ const day=new Date(Date.UTC(2026,1,18+i));
+ assert.equal(p.length,15);
+ assert.equal(+p[0],day.getUTCDate());
+ assert.equal(+p[1],i+1);
+ assert.equal(p[2],day.toLocaleDateString("en-US",{weekday:"short",timeZone:"UTC"}));
+ const times=keys.map((_,j)=>minute(p[3+2*j])%720+({AM:0,PM:720})[p[4+2*j]]);
+ assert.ok(times.every((v,k)=>Number.isInteger(v)&&(!k||times[k-1]<v)));
+ return {date:day.toISOString().slice(0,10),times};
+});
+assert.equal(rows.length,30);
+assert.deepEqual(rows.map(({date,times})=>[date,...times]),raw("vista-second.csv").toString().trim().split(/\r?\n/).map(s=>{const [date,...r]=s.split(",");return [date,...r.map(minute)]}));
+const point={latitude:33.2118,longitude:-117.2316,timezone:"America/Los_Angeles"};
+const trial=(p,m)=>rows.map(({date,times})=>compare(p,date,times,m));
+const base=trial(point);
+const prediction=createHash('sha256').update(JSON.stringify(rows.map(({times},i)=>times.map((v,k)=>v+base[i][k])))).digest('hex');
+const vista={prediction,point,digest,start:rows[0].date,end:rows.at(-1).date,days:rows.length,counts:counts(base),hanafiAsr:counts(trial(point,"hanafi"))[3],range:keys.map((_,i)=>[Math.min(...base.map(d=>d[i])),Math.max(...base.map(d=>d[i]))]),clockChange:rows[18].times.map((v,i)=>v-rows[17].times[i])};
+console.log(vista);
+const date="2027-01-01";
+const portal=prior.portal.map(({id,latitude,longitude,timezone,delta:before})=>{
+ const f=id+".txt",lines=raw(f).toString().trim().split("\n");
+ assert.equal(lines[1],raw("../mwl48/"+f).toString().trim().split("\n")[1]);
+ assert.equal(lines.slice(5,8).join("/"),"الجمعة/1 يناير/2027");
+ const ref=["الفجر","الشروق","الظهر","العصر","المغرب","العشاء"].map(label=>{
+  const j=lines.indexOf(label);
+  assert.ok(j>=0);
+  const [,clock,period]=lines[j+1].match(/^(\d\d:[0-5]\d) (ص|م)$/);
+  return minute(clock)%720+(period==="ص"?0:720);
+ });
+ assert.ok(ref.every((v,i)=>!i||v>ref[i-1]));
+ const p={latitude,longitude,timezone};
+ const delta=compare(p,date,ref);
+ return {id,digest:sha(f),delta,counts:counts([before,delta]),...(id==="9TBAN"?{umm:compare(p,date,ref,"standard","umm-al-qura")}:{})};
+});
+console.log(portal.map(p=>[p.id,p.delta,p.umm]));
+writeFileSync("site/calendar/review/mwl95.json",JSON.stringify({keys,dates:[prior.date,date],portal,vista},null,2)+"\n");

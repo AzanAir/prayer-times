@@ -1,0 +1,664 @@
+{
+  "rows": [
+    {
+      "id": "39R3H",
+      "changed": 128,
+      "missing": [],
+      "over1": [],
+      "large": [
+        {
+          "date": "2025-05-30",
+          "shift": 116,
+          "diff": 0,
+          "tomorrowRise": true
+        },
+        {
+          "date": "2028-05-30",
+          "shift": 116,
+          "diff": -1,
+          "tomorrowRise": true
+        },
+        {
+          "date": "2029-05-30",
+          "shift": 115,
+          "diff": -1,
+          "tomorrowRise": true
+        }
+      ]
+    },
+    {
+      "id": "3EBFT",
+      "changed": 145,
+      "missing": [],
+      "over1": [],
+      "large": [
+        {
+          "date": "2025-05-20",
+          "shift": 111,
+          "diff": 0,
+          "tomorrowRise": true
+        },
+        {
+          "date": "2029-05-20",
+          "shift": 112,
+          "diff": 0,
+          "tomorrowRise": true
+        }
+      ]
+    },
+    {
+      "id": "3Y334",
+      "changed": 144,
+      "missing": [],
+      "over1": [],
+      "large": [
+        {
+          "date": "2026-05-28",
+          "shift": 114,
+          "diff": -1,
+          "tomorrowRise": true
+        }
+      ]
+    },
+    {
+      "id": "7QE3N",
+      "changed": 149,
+      "missing": [],
+      "over1": [],
+      "large": [
+        {
+          "date": "2027-05-17",
+          "shift": 111,
+          "diff": 0,
+          "tomorrowRise": true
+        }
+      ]
+    },
+    {
+      "id": "7TTAQ",
+      "changed": 142,
+      "missing": [],
+      "over1": [],
+      "large": [
+        {
+          "date": "2025-05-26",
+          "shift": 115,
+          "diff": 0,
+          "tomorrowRise": true
+        },
+        {
+          "date": "2029-05-26",
+          "shift": 114,
+          "diff": -1,
+          "tomorrowRise": true
+        }
+      ]
+    },
+    {
+      "id": "88SHG",
+      "changed": 32,
+      "missing": [],
+      "over1": [],
+      "large": []
+    },
+    {
+      "id": "95T48",
+      "changed": 139,
+      "missing": [],
+      "over1": [],
+      "large": [
+        {
+          "date": "2026-05-31",
+          "shift": 116,
+          "diff": -1,
+          "tomorrowRise": true
+        },
+        {
+          "date": "2027-05-31",
+          "shift": 115,
+          "diff": -1,
+          "tomorrowRise": true
+        }
+      ]
+    },
+    {
+      "id": "9CKH9",
+      "changed": 117,
+      "missing": [],
+      "over1": [],
+      "large": [
+        {
+          "date": "2025-06-05",
+          "shift": 120,
+          "diff": 0,
+          "tomorrowRise": true
+        },
+        {
+          "date": "2026-06-05",
+          "shift": 118,
+          "diff": -1,
+          "tomorrowRise": true
+        },
+        {
+          "date": "2029-06-05",
+          "shift": 119,
+          "diff": -1,
+          "tomorrowRise": true
+        }
+      ]
+    },
+    {
+      "id": "C8R66",
+      "changed": 151,
+      "missing": [],
+      "over1": [],
+      "large": [
+        {
+          "date": "2027-05-19",
+          "shift": 112,
+          "diff": 0,
+          "tomorrowRise": true
+        }
+      ]
+    },
+    {
+      "id": "DM5WD",
+      "changed": 65,
+      "missing": [],
+      "over1": [],
+      "large": [
+        {
+          "date": "2025-06-16",
+          "shift": 125,
+          "diff": 0,
+          "tomorrowRise": true
+        },
+        {
+          "date": "2026-06-16",
+          "shift": 125,
+          "diff": 0,
+          "tomorrowRise": true
+        },
+        {
+          "date": "2027-06-16",
+          "shift": 124,
+          "diff": 0,
+          "tomorrowRise": true
+        },
+        {
+          "date": "2027-06-17",
+          "shift": 125,
+          "diff": -1,
+          "tomorrowRise": true
+        },
+        {
+          "date": "2028-06-16",
+          "shift": 125,
+          "diff": -1,
+          "tomorrowRise": true
+        },
+        {
+          "date": "2029-06-16",
+          "shift": 124,
+          "diff": 0,
+          "tomorrowRise": true
+        }
+      ]
+    },
+    {
+      "id": "ERCVS",
+      "changed": 101,
+      "missing": [],
+      "over1": [],
+      "large": [
+        {
+          "date": "2025-06-09",
+          "shift": 121,
+          "diff": 0,
+          "tomorrowRise": true
+        },
+        {
+          "date": "2027-06-10",
+          "shift": 122,
+          "diff": -1,
+          "tomorrowRise": true
+        },
+        {
+          "date": "2028-06-09",
+          "shift": 121,
+          "diff": 0,
+          "tomorrowRise": true
+        },
+        {
+          "date": "2029-06-09",
+          "shift": 121,
+          "diff": 0,
+          "tomorrowRise": true
+        }
+      ]
+    },
+    {
+      "id": "ETBMX",
+      "changed": 141,
+      "missing": [],
+      "over1": [],
+      "large": [
+        {
+          "date": "2026-05-23",
+          "shift": 113,
+          "diff": -1,
+          "tomorrowRise": true
+        },
+        {
+          "date": "2027-05-23",
+          "shift": 112,
+          "diff": 0,
+          "tomorrowRise": true
+        }
+      ]
+    },
+    {
+      "id": "GEAQ2",
+      "changed": 44,
+      "missing": [],
+      "over1": [],
+      "large": []
+    },
+    {
+      "id": "HNXRV",
+      "changed": 116,
+      "missing": [],
+      "over1": [],
+      "large": [
+        {
+          "date": "2025-06-04",
+          "shift": 119,
+          "diff": 0,
+          "tomorrowRise": true
+        },
+        {
+          "date": "2026-06-04",
+          "shift": 118,
+          "diff": 0,
+          "tomorrowRise": true
+        },
+        {
+          "date": "2029-06-04",
+          "shift": 119,
+          "diff": 0,
+          "tomorrowRise": true
+        }
+      ]
+    },
+    {
+      "id": "JU8Y6",
+      "changed": 15,
+      "missing": [],
+      "over1": [],
+      "large": []
+    },
+    {
+      "id": "MQ97H",
+      "changed": 127,
+      "missing": [],
+      "over1": [],
+      "large": [
+        {
+          "date": "2028-04-17",
+          "shift": 97,
+          "diff": 0,
+          "tomorrowRise": true
+        }
+      ]
+    },
+    {
+      "id": "NJCPV",
+      "changed": 152,
+      "missing": [],
+      "over1": [],
+      "large": [
+        {
+          "date": "2026-05-21",
+          "shift": 112,
+          "diff": 0,
+          "tomorrowRise": true
+        }
+      ]
+    },
+    {
+      "id": "NMV5Q",
+      "changed": 142,
+      "missing": [],
+      "over1": [],
+      "large": [
+        {
+          "date": "2027-05-28",
+          "shift": 115,
+          "diff": 0,
+          "tomorrowRise": true
+        },
+        {
+          "date": "2028-05-27",
+          "shift": 114,
+          "diff": 0,
+          "tomorrowRise": true
+        }
+      ]
+    },
+    {
+      "id": "QRXES",
+      "changed": 136,
+      "missing": [],
+      "over1": [],
+      "large": [
+        {
+          "date": "2025-05-22",
+          "shift": 114,
+          "diff": 0,
+          "tomorrowRise": true
+        },
+        {
+          "date": "2026-05-22",
+          "shift": 112,
+          "diff": 0,
+          "tomorrowRise": true
+        }
+      ]
+    },
+    {
+      "id": "RXJ9F",
+      "changed": 127,
+      "missing": [],
+      "over1": [],
+      "large": []
+    },
+    {
+      "id": "SYTL9",
+      "changed": 145,
+      "missing": [],
+      "over1": [],
+      "large": [
+        {
+          "date": "2027-05-17",
+          "shift": 110,
+          "diff": 0,
+          "tomorrowRise": true
+        }
+      ]
+    },
+    {
+      "id": "SYUH4",
+      "changed": 131,
+      "missing": [],
+      "over1": [],
+      "large": [
+        {
+          "date": "2026-05-23",
+          "shift": 113,
+          "diff": 0,
+          "tomorrowRise": true
+        },
+        {
+          "date": "2027-05-23",
+          "shift": 113,
+          "diff": 0,
+          "tomorrowRise": true
+        }
+      ]
+    },
+    {
+      "id": "TA6CG",
+      "changed": 91,
+      "missing": [],
+      "over1": [],
+      "large": [
+        {
+          "date": "2025-06-13",
+          "shift": 122,
+          "diff": 0,
+          "tomorrowRise": true
+        },
+        {
+          "date": "2025-06-14",
+          "shift": 125,
+          "diff": 0,
+          "tomorrowRise": true
+        },
+        {
+          "date": "2026-06-14",
+          "shift": 124,
+          "diff": 0,
+          "tomorrowRise": true
+        },
+        {
+          "date": "2027-06-14",
+          "shift": 124,
+          "diff": 0,
+          "tomorrowRise": true
+        },
+        {
+          "date": "2028-06-13",
+          "shift": 123,
+          "diff": -1,
+          "tomorrowRise": true
+        },
+        {
+          "date": "2029-06-13",
+          "shift": 122,
+          "diff": 0,
+          "tomorrowRise": true
+        },
+        {
+          "date": "2029-06-14",
+          "shift": 125,
+          "diff": 0,
+          "tomorrowRise": true
+        }
+      ]
+    },
+    {
+      "id": "VG6LA",
+      "changed": 92,
+      "missing": [],
+      "over1": [],
+      "large": [
+        {
+          "date": "2025-06-10",
+          "shift": 122,
+          "diff": -1,
+          "tomorrowRise": true
+        },
+        {
+          "date": "2026-06-10",
+          "shift": 122,
+          "diff": 0,
+          "tomorrowRise": true
+        },
+        {
+          "date": "2027-06-10",
+          "shift": 121,
+          "diff": -1,
+          "tomorrowRise": true
+        },
+        {
+          "date": "2029-06-10",
+          "shift": 122,
+          "diff": -1,
+          "tomorrowRise": true
+        }
+      ]
+    },
+    {
+      "id": "WMTCJ",
+      "changed": 91,
+      "missing": [],
+      "over1": [],
+      "large": [
+        {
+          "date": "2025-06-14",
+          "shift": 123,
+          "diff": 0,
+          "tomorrowRise": true
+        },
+        {
+          "date": "2026-06-14",
+          "shift": 123,
+          "diff": -1,
+          "tomorrowRise": true
+        },
+        {
+          "date": "2027-06-15",
+          "shift": 125,
+          "diff": 0,
+          "tomorrowRise": true
+        },
+        {
+          "date": "2028-06-14",
+          "shift": 124,
+          "diff": 0,
+          "tomorrowRise": true
+        },
+        {
+          "date": "2029-06-14",
+          "shift": 123,
+          "diff": 0,
+          "tomorrowRise": true
+        }
+      ]
+    },
+    {
+      "id": "WP2YG",
+      "changed": 133,
+      "missing": [],
+      "over1": [],
+      "large": [
+        {
+          "date": "2026-05-30",
+          "shift": 116,
+          "diff": -1,
+          "tomorrowRise": true
+        },
+        {
+          "date": "2027-05-30",
+          "shift": 116,
+          "diff": 0,
+          "tomorrowRise": true
+        }
+      ]
+    },
+    {
+      "id": "WRPXG",
+      "changed": 69,
+      "missing": [],
+      "over1": [],
+      "large": [
+        {
+          "date": "2025-06-13",
+          "shift": 122,
+          "diff": 0,
+          "tomorrowRise": true
+        },
+        {
+          "date": "2025-06-14",
+          "shift": 124,
+          "diff": -1,
+          "tomorrowRise": true
+        },
+        {
+          "date": "2026-06-14",
+          "shift": 124,
+          "diff": 0,
+          "tomorrowRise": true
+        },
+        {
+          "date": "2027-06-14",
+          "shift": 124,
+          "diff": 0,
+          "tomorrowRise": true
+        },
+        {
+          "date": "2028-06-13",
+          "shift": 123,
+          "diff": 0,
+          "tomorrowRise": true
+        },
+        {
+          "date": "2029-06-13",
+          "shift": 122,
+          "diff": 0,
+          "tomorrowRise": true
+        },
+        {
+          "date": "2029-06-14",
+          "shift": 124,
+          "diff": -1,
+          "tomorrowRise": true
+        }
+      ]
+    },
+    {
+      "id": "X5PMH",
+      "changed": 118,
+      "missing": [],
+      "over1": [],
+      "large": [
+        {
+          "date": "2026-06-05",
+          "shift": 120,
+          "diff": 0,
+          "tomorrowRise": true
+        },
+        {
+          "date": "2027-06-05",
+          "shift": 118,
+          "diff": -1,
+          "tomorrowRise": true
+        }
+      ]
+    },
+    {
+      "id": "XJZAN",
+      "changed": 85,
+      "missing": [],
+      "over1": [],
+      "large": [
+        {
+          "date": "2025-06-14",
+          "shift": 125,
+          "diff": 1,
+          "tomorrowRise": true
+        },
+        {
+          "date": "2026-06-14",
+          "shift": 123,
+          "diff": 0,
+          "tomorrowRise": true
+        },
+        {
+          "date": "2027-06-14",
+          "shift": 124,
+          "diff": 0,
+          "tomorrowRise": true
+        },
+        {
+          "date": "2028-06-13",
+          "shift": 122,
+          "diff": 0,
+          "tomorrowRise": true
+        },
+        {
+          "date": "2028-06-14",
+          "shift": 125,
+          "diff": 0,
+          "tomorrowRise": true
+        },
+        {
+          "date": "2029-06-14",
+          "shift": 125,
+          "diff": 1,
+          "tomorrowRise": true
+        }
+      ]
+    }
+  ]
+}

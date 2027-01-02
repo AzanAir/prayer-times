@@ -542,5 +542,181 @@
     "longitude": -6.5802,
     "timezone": "Africa/Casablanca",
     "countryCode": "MA"
+  },
+  {
+    "id": "26TG9",
+    "city": "Gafsa",
+    "latitude": 34.425,
+    "longitude": 8.78417,
+    "timezone": "Africa/Tunis",
+    "countryCode": "TN"
+  },
+  {
+    "id": "NPZJS",
+    "city": "Doha",
+    "latitude": 25.251557,
+    "longitude": 51.564826,
+    "timezone": "Asia/Qatar",
+    "countryCode": "QA"
+  },
+  {
+    "id": "629V5",
+    "city": "Moscow",
+    "latitude": 55.741469,
+    "longitude": 37.615561,
+    "timezone": "Europe/Moscow",
+    "countryCode": "RU"
+  },
+  {
+    "id": "ETBMX",
+    "city": "Inuvik",
+    "latitude": 68.36166,
+    "longitude": -133.72817,
+    "timezone": "America/Inuvik",
+    "countryCode": "CA"
+  },
+  {
+    "id": "6B3BY",
+    "city": "Kairouan",
+    "latitude": 35.6781,
+    "longitude": 10.09633,
+    "timezone": "Africa/Tunis",
+    "countryCode": "TN"
+  },
+  {
+    "id": "JL2RS",
+    "city": "Bizerte",
+    "latitude": 37.27442,
+    "longitude": 9.87391,
+    "timezone": "Africa/Tunis",
+    "countryCode": "TN"
+  },
+  {
+    "id": "A9PTY",
+    "city": "New York",
+    "latitude": 40.68295,
+    "longitude": -73.9708,
+    "timezone": "America/New_York",
+    "countryCode": "US"
+  },
+  {
+    "id": "5ACS4",
+    "city": "Sydney",
+    "latitude": -33.868633,
+    "longitude": 151.209421,
+    "timezone": "Australia/Sydney",
+    "countryCode": "AU"
+  },
+  {
+    "id": "XPNZV",
+    "city": "東京",
+    "latitude": 35.695126,
+    "longitude": 139.75391,
+    "timezone": "Asia/Tokyo",
+    "countryCode": "JP"
+  },
+  {
+    "id": "25W9J",
+    "city": "Cape Town",
+    "latitude": -33.92584,
+    "longitude": 18.42322,
+    "timezone": "Africa/Johannesburg",
+    "countryCode": "ZA"
+  },
+  {
+    "id": "P2VDL",
+    "city": "São Paulo",
+    "latitude": -23.570533,
+    "longitude": -46.663713,
+    "timezone": "America/Sao_Paulo",
+    "countryCode": "BR"
+  },
+  {
+    "id": "65ZLG",
+    "city": "Nairobi",
+    "latitude": -1.28333,
+    "longitude": 36.81667,
+    "timezone": "Africa/Nairobi",
+    "countryCode": "KE"
+  },
+  {
+    "id": "Y6DE7",
+    "city": "Jakarta",
+    "latitude": -6.182283,
+    "longitude": 106.839426,
+    "timezone": "Asia/Jakarta",
+    "countryCode": "ID"
+  },
+  {
+    "id": "2HJSG",
+    "city": "Newcastle upon Tyne",
+    "latitude": 54.989692,
+    "longitude": -1.627914,
+    "timezone": "Europe/London",
+    "countryCode": "GB"
+  },
+  {
+    "id": "4RYBE",
+    "city": "Glasgow",
+    "latitude": 55.860766,
+    "longitude": -4.268234,
+    "timezone": "Europe/London",
+    "countryCode": "GB"
+  },
+  {
+    "id": "U7V3B",
+    "city": "Dublin",
+    "latitude": 53.363305,
+    "longitude": -6.2637401,
+    "timezone": "Europe/Dublin",
+    "countryCode": "IE"
+  },
+  {
+    "id": "7YLHL",
+    "city": "Toronto",
+    "latitude": 43.64877,
+    "longitude": -79.38171,
+    "timezone": "America/Toronto",
+    "countryCode": "CA"
+  },
+  {
+    "id": "JK84T",
+    "city": "Lima",
+    "latitude": -12.049141,
+    "longitude": -77.021217,
+    "timezone": "America/Lima",
+    "countryCode": "PE"
+  },
+  {
+    "id": "6Y6XR",
+    "city": "Auckland",
+    "latitude": -36.849193,
+    "longitude": 174.764111,
+    "timezone": "Pacific/Auckland",
+    "countryCode": "NZ"
+  },
+  {
+    "id": "B9XR4",
+    "city": "Derry",
+    "latitude": 54.992132,
+    "longitude": -7.296416,
+    "timezone": "Europe/London",
+    "countryCode": "GB"
+  },
+  {
+    "id": "6HGZV",
+    "city": "Hamilton",
+    "latitude": 55.778175,
+    "longitude": -4.061008,
+    "timezone": "Europe/London",
+    "countryCode": "GB"
+  },
+  {
+    "id": "4Z6EW",
+    "city": "Edinburgh",
+    "latitude": 55.944321,
+    "longitude": -3.242511,
+    "timezone": "Europe/London",
+    "countryCode": "GB"
   }
 ]

@@ -109,10 +109,64 @@
       "url": "https://www.e-solat.gov.my/",
       "en": "Zone names, district coverage and published prayer clocks for the annual comparison.",
       "tr": "Yıllık karşılaştırmadaki bölge adları, kapsanan ilçeler ve yayımlanmış vakitler."
+    },
+    {
+      "by": "Majlis Agama Islam dan Adat Istiadat Melayu Kelantan",
+      "title": "Fatwa Mengenai Penyelarasan Zon Waktu Sembahyang Bagi Negeri Kelantan",
+      "year": "2002",
+      "kind": "institution",
+      "url": "https://ciri.islam.gov.my/view/get_content.php?id=10773&ty=1",
+      "en": "The gazetted ruling puts Kota Bharu in zone one with Bandar Rantau Panjang as its reference. It assigns Jeli to zone two and selects Pos Dakoh as the reference instead of Jeli.",
+      "tr": "Resmî karar Kota Bharu’yu birinci bölgeye bağlıyor ve referans olarak Bandar Rantau Panjang’ı gösteriyor. Jeli ikinci bölgede bulunuyor. Karar bu bölge için Pos Dakoh’u seçiyor ve Jeli’nin referans alınmasını dışlıyor."
+    },
+    {
+      "title": "Waktu subuh Kelantan dilewatkan 4 minit",
+      "by": "Malaysiakini",
+      "year": "2020",
+      "kind": "technical",
+      "url": "https://www.malaysiakini.com/news/521867",
+      "en": "The report quotes the state mufti on changing Fajr from 19° to 18° on 24 April 2020. In our 2018–19 station replay the historical 19° rule matched all 1,460 dawns within one minute.",
+      "tr": "Haberde eyalet müftüsünün 24 Nisan 2020’de sabah açısının 19°’den 18°’ye geçtiğini açıklayan sözleri aktarılıyor. 2018–19 istasyon hesaplarımızda 19° ile 1.460 sabahın tamamı bir dakika içinde kaldı."
+    },
+    {
+      "title": "Aspek Syariah dan Sains dalam Penetapan Waktu Solat Yang Tepat",
+      "by": "Mohamad Saupi Che Awang",
+      "year": "",
+      "kind": "technical",
+      "url": "https://mabbim.dbp.my/wordpress/wp-content/uploads/2015/04/syariah.pdf#page=7",
+      "en": "The account distinguishes Kelantan’s 107° zenith distance for Isha, equivalent to a solar depression of 17°, from the 108° used elsewhere in Malaysia.",
+      "tr": "Çalışma Kelantan’ın yatsı için kullandığı 107° zenit uzaklığını, Malezya’nın diğer eyaletlerindeki 108° değerinden ayırıyor. 107° zenit uzaklığı ufkun 17° altına karşılık geliyor."
+    },
+    {
+      "title": "Jadual Waktu Imsak dan Berbuka Puasa 1441 H · Kelantan",
+      "by": "JAKIM",
+      "year": "2020",
+      "kind": "institution",
+      "url": "https://www.islam.gov.my/images/documents/JADUAL_WIBP_2020_1441_Kelantan.pdf",
+      "en": "The earlier edition lists the fasting reminder and sunset for both zones from 24 April through 23 May. It does not cover the preceding 23 days.",
+      "tr": "İlk baskıda iki bölgenin 24 Nisan–23 Mayıs imsak hatırlatması ve iftarı yer alıyor. Önceki 23 gün bu belgede yok."
+    },
+    {
+      "title": "Jadual Waktu Imsak dan Berbuka Puasa · Kemaskini 21 April",
+      "by": "JAKIM",
+      "year": "2020",
+      "kind": "institution",
+      "url": "https://www.islam.gov.my/images/documents/JADUAL-WIBP-2020-1441-Kelantan--4-minit.pdf",
+      "en": "The revision moves all 60 reminders four minutes later, with no change to sunset. Both columns agree exactly with the corresponding e-Solat entries.",
+      "tr": "Güncellemede 60 hatırlatma dört dakika ileri alındı. İftar değişmedi. İki sütun da e-Solat kayıtlarıyla birebir aynı."
+    },
+    {
+      "title": "Gazetir Negeri Kelantan",
+      "by": "MyGeoName",
+      "year": "",
+      "kind": "institution",
+      "url": "https://mygeoname.mygeoportal.gov.my/pdf/03.pdf#page=16",
+      "en": "District labels and coordinates in indexed excerpts provide a geographic check at 209 initial and 295 additional locations. Prayer times come separately from JAKIM.",
+      "tr": "Dizine alınan bölümlerdeki ilçe adları ve koordinatlarla ilk 209 ve sonraki 295 noktada coğrafi kontrol yapıldı. Vakitlerin kaynağı JAKIM’dir."
     }
   ],
-  "en": "AzanAir calculates 18° directly. Adding eight minutes again would count the change twice. In Kuching, only 26 of 2,190 city results met the one-minute threshold against SWK08, down from 67. At the candidate reference point all 2,190 met it. The library keeps the coordinates supplied by the caller.",
-  "tr": "AzanAir doğrudan 18° hesabı yapıyor. Sekiz dakika daha eklemek değişikliği iki kez uygulamak olur. Kuching şehir merkezinde SWK08 takvimine bir dakika içinde uyan vakit sayısı 2.190 içinde 67’den 26’ya düştü. Aday referans noktasında ise 2.190 vaktin tamamı bu sınırda kaldı. Kütüphane verilen koordinatları koruyor.",
+  "en": "AzanAir calculates 18° directly for Fajr. Adding another eight minutes would count the change twice. For Kelantan Isha, version 0.7.0 can use a confirmed KTN01 or KTN02 reference while retaining the other city times. In parts of Kota Bharu and Jeli, suggestJakimIshaZone offers a code for you to check against JAKIM before selecting it. In 2022–27, the catalog calculator can select this station for a GPS point with MY and Asia/Kuala_Lumpur when the local profile is explicitly requested. Manual region and station choices take precedence. For Isha alone, 2018–27 is supported except 2021 in KTN02. For full historical KTN01 and KTN02 schedules in 2018–19, use 19° Fajr and 17° Isha. In 2020 the historical calculation switches to 18° on 24 April. Full schedules exclude 1–23 April 2020 in KTN02. The 2021 station estimates retain the normal event order even where the e-Solat archive does not. On the same 2022–27 dates, 4,024 of 4,382 Isha times matched exactly and all were within one minute. Use the full zone calculation for a district timetable. The choice to change only Isha is an AzanAir option. In Kuching, only 26 of 2,190 city results were within one minute of SWK08. At the candidate reference point all 2,190 met it.",
+  "tr": "AzanAir sabah için doğrudan 18° kullanır. Sekiz dakika daha eklemek değişikliği iki kez uygulamak olur. 0.7.0 sürümünde Kelantan yatsısı için KTN01 veya KTN02 referansını seçerek diğer şehir vakitlerini koruyabilirsiniz. Kota Bharu ve Jeli’nin bazı kesimlerinde suggestJakimIshaZone bir kod önerir. Seçmeden önce JAKIM’den doğrulayın. 2022–27 için katalog hesaplayıcısı MY ve Asia/Kuala_Lumpur bilgilerini taşıyan GPS noktasında yerel profil açıkça seçilirse istasyonu belirleyebilir. Elle seçilen bölge ve istasyon önceliklidir. Yalnız yatsı için 2018–27 destekleniyor. KTN02’de 2021 hariç. KTN01 ve KTN02 için 2018–19 tam bölge hesabı sabah 19°, yatsı 17° kullanır. 2020’de sabah açısı 24 Nisan’da 18°’ye geçer. KTN02’de 1–23 Nisan 2020 tam bölge hesabının dışında. 2021 istasyon tahminleri, e-Solat arşivinde sırası bozuk vakitlerde de normal vakit sırasını korur. Aynı 2022–27 tarihlerinde 4.382 yatsının 4.024’ü birebir, tamamı bir dakika içinde eşleşti. İlçe takvimi için tam bölge hesabını kullanın. Yalnız yatsıyı değiştirmek AzanAir’in sunduğu bir seçenektir. Kuching’de 2.190 şehir vaktinin yalnız 26’sı SWK08’e bir dakika içinde uydu. Aday referans noktasında tamamı bu sınırda kaldı.",
   "origin": {
     "authority": {
       "en": "Malaysia’s national MKI committee adopted 18° for Fajr in November 2019 after a JAKIM study. The earlier 20° and 18° pair appears in Tahir Jalaluddin’s manual.",

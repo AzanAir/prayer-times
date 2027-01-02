@@ -1,0 +1,482 @@
+[
+  {
+    "model": "retain",
+    "madhab": "standard",
+    "events": [
+      {
+        "key": "fajr",
+        "changes": 420,
+        "missing": 0,
+        "better": 411,
+        "worse": 9,
+        "gain3": 381,
+        "loss3": 2
+      },
+      {
+        "key": "sunrise",
+        "changes": 419,
+        "missing": 1,
+        "better": 419,
+        "worse": 0,
+        "gain3": 389,
+        "loss3": 0
+      },
+      {
+        "key": "dhuhr",
+        "changes": 0,
+        "missing": 0,
+        "better": 0,
+        "worse": 0,
+        "gain3": 0,
+        "loss3": 0
+      },
+      {
+        "key": "asr",
+        "changes": 0,
+        "missing": 0,
+        "better": 0,
+        "worse": 0,
+        "gain3": 0,
+        "loss3": 0
+      },
+      {
+        "key": "maghrib",
+        "changes": 417,
+        "missing": 3,
+        "better": 417,
+        "worse": 0,
+        "gain3": 390,
+        "loss3": 0
+      },
+      {
+        "key": "isha",
+        "changes": 420,
+        "missing": 0,
+        "better": 406,
+        "worse": 14,
+        "gain3": 389,
+        "loss3": 0
+      }
+    ]
+  },
+  {
+    "model": "fine",
+    "madhab": "standard",
+    "events": [
+      {
+        "key": "fajr",
+        "changes": 367,
+        "missing": 0,
+        "better": 349,
+        "worse": 18,
+        "gain3": 15,
+        "loss3": 2
+      },
+      {
+        "key": "sunrise",
+        "changes": 357,
+        "missing": 780,
+        "better": 357,
+        "worse": 0,
+        "gain3": 16,
+        "loss3": 0
+      },
+      {
+        "key": "dhuhr",
+        "changes": 0,
+        "missing": 0,
+        "better": 0,
+        "worse": 0,
+        "gain3": 0,
+        "loss3": 0
+      },
+      {
+        "key": "asr",
+        "changes": 1118,
+        "missing": 0,
+        "better": 305,
+        "worse": 792,
+        "gain3": 135,
+        "loss3": 54
+      },
+      {
+        "key": "maghrib",
+        "changes": 359,
+        "missing": 778,
+        "better": 359,
+        "worse": 0,
+        "gain3": 12,
+        "loss3": 0
+      },
+      {
+        "key": "isha",
+        "changes": 367,
+        "missing": 0,
+        "better": 346,
+        "worse": 21,
+        "gain3": 14,
+        "loss3": 0
+      }
+    ]
+  },
+  {
+    "model": "both",
+    "madhab": "standard",
+    "events": [
+      {
+        "key": "fajr",
+        "changes": 431,
+        "missing": 0,
+        "better": 413,
+        "worse": 18,
+        "gain3": 381,
+        "loss3": 2
+      },
+      {
+        "key": "sunrise",
+        "changes": 421,
+        "missing": 780,
+        "better": 421,
+        "worse": 0,
+        "gain3": 389,
+        "loss3": 0
+      },
+      {
+        "key": "dhuhr",
+        "changes": 0,
+        "missing": 0,
+        "better": 0,
+        "worse": 0,
+        "gain3": 0,
+        "loss3": 0
+      },
+      {
+        "key": "asr",
+        "changes": 1118,
+        "missing": 0,
+        "better": 305,
+        "worse": 792,
+        "gain3": 135,
+        "loss3": 54
+      },
+      {
+        "key": "maghrib",
+        "changes": 422,
+        "missing": 779,
+        "better": 422,
+        "worse": 0,
+        "gain3": 390,
+        "loss3": 0
+      },
+      {
+        "key": "isha",
+        "changes": 431,
+        "missing": 0,
+        "better": 409,
+        "worse": 22,
+        "gain3": 389,
+        "loss3": 0
+      }
+    ]
+  },
+  {
+    "model": "guarded",
+    "madhab": "standard",
+    "events": [
+      {
+        "key": "fajr",
+        "changes": 384,
+        "missing": 0,
+        "better": 384,
+        "worse": 0,
+        "gain3": 378,
+        "loss3": 0
+      },
+      {
+        "key": "sunrise",
+        "changes": 384,
+        "missing": 0,
+        "better": 384,
+        "worse": 0,
+        "gain3": 384,
+        "loss3": 0
+      },
+      {
+        "key": "dhuhr",
+        "changes": 0,
+        "missing": 0,
+        "better": 0,
+        "worse": 0,
+        "gain3": 0,
+        "loss3": 0
+      },
+      {
+        "key": "asr",
+        "changes": 0,
+        "missing": 0,
+        "better": 0,
+        "worse": 0,
+        "gain3": 0,
+        "loss3": 0
+      },
+      {
+        "key": "maghrib",
+        "changes": 384,
+        "missing": 0,
+        "better": 384,
+        "worse": 0,
+        "gain3": 382,
+        "loss3": 0
+      },
+      {
+        "key": "isha",
+        "changes": 384,
+        "missing": 0,
+        "better": 384,
+        "worse": 0,
+        "gain3": 382,
+        "loss3": 0
+      }
+    ]
+  },
+  {
+    "model": "retain",
+    "madhab": "hanafi",
+    "events": [
+      {
+        "key": "fajr",
+        "changes": 380,
+        "missing": 0,
+        "better": 372,
+        "worse": 8,
+        "gain3": 345,
+        "loss3": 0
+      },
+      {
+        "key": "sunrise",
+        "changes": 380,
+        "missing": 0,
+        "better": 380,
+        "worse": 0,
+        "gain3": 353,
+        "loss3": 0
+      },
+      {
+        "key": "dhuhr",
+        "changes": 0,
+        "missing": 0,
+        "better": 0,
+        "worse": 0,
+        "gain3": 0,
+        "loss3": 0
+      },
+      {
+        "key": "asr",
+        "changes": 0,
+        "missing": 0,
+        "better": 0,
+        "worse": 0,
+        "gain3": 0,
+        "loss3": 0
+      },
+      {
+        "key": "maghrib",
+        "changes": 378,
+        "missing": 2,
+        "better": 378,
+        "worse": 0,
+        "gain3": 355,
+        "loss3": 0
+      },
+      {
+        "key": "isha",
+        "changes": 380,
+        "missing": 0,
+        "better": 367,
+        "worse": 13,
+        "gain3": 354,
+        "loss3": 0
+      }
+    ]
+  },
+  {
+    "model": "fine",
+    "madhab": "hanafi",
+    "events": [
+      {
+        "key": "fajr",
+        "changes": 346,
+        "missing": 0,
+        "better": 326,
+        "worse": 20,
+        "gain3": 19,
+        "loss3": 0
+      },
+      {
+        "key": "sunrise",
+        "changes": 330,
+        "missing": 788,
+        "better": 330,
+        "worse": 0,
+        "gain3": 17,
+        "loss3": 0
+      },
+      {
+        "key": "dhuhr",
+        "changes": 0,
+        "missing": 0,
+        "better": 0,
+        "worse": 0,
+        "gain3": 0,
+        "loss3": 0
+      },
+      {
+        "key": "asr",
+        "changes": 1118,
+        "missing": 0,
+        "better": 243,
+        "worse": 864,
+        "gain3": 112,
+        "loss3": 47
+      },
+      {
+        "key": "maghrib",
+        "changes": 326,
+        "missing": 792,
+        "better": 326,
+        "worse": 0,
+        "gain3": 16,
+        "loss3": 0
+      },
+      {
+        "key": "isha",
+        "changes": 346,
+        "missing": 0,
+        "better": 317,
+        "worse": 29,
+        "gain3": 16,
+        "loss3": 0
+      }
+    ]
+  },
+  {
+    "model": "both",
+    "madhab": "hanafi",
+    "events": [
+      {
+        "key": "fajr",
+        "changes": 409,
+        "missing": 0,
+        "better": 385,
+        "worse": 24,
+        "gain3": 347,
+        "loss3": 0
+      },
+      {
+        "key": "sunrise",
+        "changes": 393,
+        "missing": 788,
+        "better": 393,
+        "worse": 0,
+        "gain3": 355,
+        "loss3": 0
+      },
+      {
+        "key": "dhuhr",
+        "changes": 0,
+        "missing": 0,
+        "better": 0,
+        "worse": 0,
+        "gain3": 0,
+        "loss3": 0
+      },
+      {
+        "key": "asr",
+        "changes": 1118,
+        "missing": 0,
+        "better": 243,
+        "worse": 864,
+        "gain3": 112,
+        "loss3": 47
+      },
+      {
+        "key": "maghrib",
+        "changes": 389,
+        "missing": 792,
+        "better": 389,
+        "worse": 0,
+        "gain3": 356,
+        "loss3": 0
+      },
+      {
+        "key": "isha",
+        "changes": 409,
+        "missing": 0,
+        "better": 376,
+        "worse": 33,
+        "gain3": 355,
+        "loss3": 0
+      }
+    ]
+  },
+  {
+    "model": "guarded",
+    "madhab": "hanafi",
+    "events": [
+      {
+        "key": "fajr",
+        "changes": 350,
+        "missing": 0,
+        "better": 350,
+        "worse": 0,
+        "gain3": 344,
+        "loss3": 0
+      },
+      {
+        "key": "sunrise",
+        "changes": 350,
+        "missing": 0,
+        "better": 350,
+        "worse": 0,
+        "gain3": 350,
+        "loss3": 0
+      },
+      {
+        "key": "dhuhr",
+        "changes": 0,
+        "missing": 0,
+        "better": 0,
+        "worse": 0,
+        "gain3": 0,
+        "loss3": 0
+      },
+      {
+        "key": "asr",
+        "changes": 0,
+        "missing": 0,
+        "better": 0,
+        "worse": 0,
+        "gain3": 0,
+        "loss3": 0
+      },
+      {
+        "key": "maghrib",
+        "changes": 350,
+        "missing": 0,
+        "better": 350,
+        "worse": 0,
+        "gain3": 348,
+        "loss3": 0
+      },
+      {
+        "key": "isha",
+        "changes": 350,
+        "missing": 0,
+        "better": 350,
+        "worse": 0,
+        "gain3": 348,
+        "loss3": 0
+      }
+    ]
+  }
+]

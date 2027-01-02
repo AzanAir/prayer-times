@@ -28,10 +28,91 @@
       "kind": "institution",
       "en": "Section II of the resolution allows a two-minute margin, earlier for Fajr and sunrise and later for Dhuhr, Asr, Maghrib and Isha. AzanAir’s MWL profile uses the two twilight angles without those margins.",
       "tr": "Kararın ikinci maddesine göre ihtiyat payı uygulanırken fecr ve gün doğumu iki dakika erkene, öğle, ikindi, akşam ve yatsı iki dakika ileriye alınır. AzanAir’ın MWL profili iki alacakaranlık açısını bu payları eklemeden kullanıyor."
+    },
+    {
+      "by": "Somers Town Mosque",
+      "title": "Prayer timetable · London",
+      "year": "2025",
+      "kind": "institution",
+      "url": "https://www.somerstownmosque.com/wp-content/uploads/2025/01/Somers-Town-Mosque-2025.pdf",
+      "en": "This timetable credits the unified London schedule. Its 62 December twilight intervals match Southall in December 2026.",
+      "tr": "Bu çizelge ortak Londra takvimini kaynak gösteriyor. Aralık ayındaki 62 alacakaranlık aralığı Southall’ın Aralık 2026 saatleriyle aynı."
+    },
+    {
+      "by": "East London Mosque",
+      "title": "Prayer times and calendar explained",
+      "year": "",
+      "kind": "institution",
+      "url": "https://www.eastlondonmosque.org.uk/prayer-times-and-calendar-explained",
+      "en": "London reference margins and the 2025 intervals above reproduced 155 of 155 times within a minute at Southall in December 2026. This comparison excludes Asr.",
+      "tr": "Londra payları ve yukarıdaki 2025 aralıklarıyla Aralık 2026’da Southall için 155 vaktin tamamı bir dakika içinde kaldı. İkindi bu deneye dahil edilmedi."
+    },
+    {
+      "title": "Gebetszeiten München",
+      "by": "Al-Ummah Moschee München",
+      "year": "",
+      "kind": "institution",
+      "url": "https://moschee-al-ummah.de/gebetszeiten",
+      "en": "The mosque specifies MWL 18° and 17° and distinguishes calculated prayer starts from congregation times. We inferred the one-seventh limit and local margins from monthly schedules.",
+      "tr": "Cami MWL için 18° ve 17° açılarını açıklıyor. Hesaplanan başlangıç saatleriyle kameti ayırıyor. Gecenin yedide biri sınırını ve yerel payları aylık çizelgelerden çıkardık."
+    },
+    {
+      "title": "East London Mosque prayer timetable 2024",
+      "by": "East London Mosque",
+      "year": "2024",
+      "kind": "institution",
+      "url": "https://storage.googleapis.com/wp-static/wp-orphansinneed/2024/09/cc89bb3e-elmprayertimetable2024.pdf",
+      "en": "The archived copy credits the London Unified Prayer Timetable and lists both Asr rules. In our separate M25 trial, all seven columns agreed within two minutes on all 366 dates.",
+      "tr": "Arşiv kopyası Londra ortak takvimini kaynak gösteriyor ve ikindi için iki sütun veriyor. Ayrı M25 denememizde 366 günün tamamında yedi sütundaki fark en fazla iki dakikaydı."
+    },
+    {
+      "title": "ELM Ramadan Timetable 2024",
+      "by": "East London Mosque",
+      "year": "2024",
+      "kind": "institution",
+      "url": "https://www.eastlondonmosque.org.uk/News/ramadan-timetable-2024",
+      "en": "The mosque attributes the fasting boundaries to the regional timetable. Both boundaries match the archived calendar from 10 March to 10 April, including the clock change.",
+      "tr": "Cami oruç başlangıcı ve iftar için bölgesel takvimi kaynak gösteriyor. 10 Mart–10 Nisan arasında saat değişimi dahil iki vakit de arşiv kopyasıyla aynı."
+    },
+    {
+      "title": "Ramadan Schedule 2026",
+      "by": "Masjid Al-Ittehad, Vista",
+      "year": "2026",
+      "kind": "institution",
+      "url": "https://www.masjidalittehad.com/uploads/1/4/2/8/142882997/2026ramadancalendarfinal.pdf#page=1",
+      "en": "The timetable names MWL. All six events agree within one minute over 30 days at the estimated mosque location. The sheet does not specify the shadow factor or coordinates.",
+      "tr": "Takvim MWL adını veriyor. Tahmini cami konumunda 30 gün boyunca altı vakit de bir dakika içinde kalıyor. Belgede gölge katsayısı ve koordinatlar belirtilmiyor."
+    },
+    {
+      "title": "Ramadhan 2024 Iqamah time table",
+      "by": "Islamic Center of Conejo Valley",
+      "year": "2024",
+      "kind": "institution",
+      "url": "https://img1.wsimg.com/blobby/go/7944d3a7-e2c4-4cea-89b6-6f8c14ed9116/downloads/ICCV%20Ramadan%20Calender%202024%20-%201445%20AH.pdf?ver=1725223278079#page=1",
+      "en": "The calendar gives MWL angles of 18° and 17° and separates Fajr from a five-minute earlier cutoff. Its Asr times agree with the Hanafi calculation within one minute over 30 days. The shadow factor is not stated.",
+      "tr": "Takvim MWL açılarını 18° ve 17° olarak verir. Sahur için imsak vaktinden beş dakika önce ayrı bir sınır gösterir. İkindi 30 gün boyunca Hanefi hesabına bir dakika içinde uyar. Gölge katsayısı belirtilmez."
+    },
+    {
+      "title": "East London Mosque prayer timetable 2023",
+      "by": "East London Mosque",
+      "year": "2023",
+      "kind": "institution",
+      "url": "https://oin.storage.googleapis.com/upload/www.orphansinneed.org.uk/other/elm_prayer_timetable_2023.pdf",
+      "en": "In this archived copy, both Asr columns and the other five events match the London M25 trial within two minutes on all 365 days. The result is specific to the London timetable.",
+      "tr": "Arşiv kopyasındaki iki ikindi sütunu ve diğer beş vakit 365 gün boyunca Londra M25 denemesiyle iki dakika içinde uyuşuyor. Sonuç Londra takvimine özgü."
+    },
+    {
+      "title": "ELM Ramadan Timetable 2023",
+      "by": "East London Mosque",
+      "year": "2023",
+      "kind": "institution",
+      "url": "https://www.eastlondonmosque.org.uk/news/ramadan-timetable-2023",
+      "en": "The mosque identifies the London Unified Prayer Timetable as the source for fasting boundaries. All 64 entries from 21 March to 21 April match the archived calendar.",
+      "tr": "Cami imsak ve iftar için Londra ortak takvimini kaynak gösteriyor. 21 Mart–21 Nisan arasındaki 64 saat arşiv kopyasıyla birebir aynı."
     }
   ],
-  "en": "On short nights, AzanAir by default limits the interval before sunrise for Fajr to 18/60 of the night and the interval after sunset for Isha to 17/60. For a five-hour night, those limits are 90 and 85 minutes respectively. A local timetable using the committee’s annual averages can therefore differ even when it uses the same twilight angles on longer nights.",
-  "tr": "AzanAir varsayılan ayarlarda kısa gecelerde fecr ile gün doğumu arasındaki süreyi gecenin 18/60’ı, gün batımı ile yatsı arasındaki süreyi ise gecenin 17/60’ı ile sınırlar. Beş saatlik bir gecede bu sınırlar sırasıyla 90 ve 85 dakikadır. Komisyonun önerdiği yıllık ortalamaları kullanan yerel bir takvim, uzun gecelerde aynı açıları esas alsa bile kısa gecelerde farklı vakitler verebilir.",
+  "en": "On short nights, AzanAir by default limits the interval before sunrise for Fajr to 18/60 of the night and the interval after sunset for Isha to 17/60. For a five-hour night, those limits are 90 and 85 minutes respectively. A local timetable using the committee’s annual averages can therefore differ even when it uses the same twilight angles on longer nights. For Southall in December 2026 the 18° and 17° point crossings agree with an independent solar calculation. The published twilight intervals match the London timetable. The source of those local times remains unconfirmed.",
+  "tr": "AzanAir varsayılan ayarlarda kısa gecelerde fecr ile gün doğumu arasındaki süreyi gecenin 18/60’ı, gün batımı ile yatsı arasındaki süreyi ise gecenin 17/60’ı ile sınırlar. Beş saatlik bir gecede bu sınırlar sırasıyla 90 ve 85 dakikadır. Komisyonun önerdiği yıllık ortalamaları kullanan yerel bir takvim, uzun gecelerde aynı açıları esas alsa bile kısa gecelerde farklı vakitler verebilir. Southall’da Aralık 2026 için 18° ve 17° geçişleri bağımsız Güneş hesabıyla uyuşuyor. Yayımlanan alacakaranlık aralıkları Londra takvimine uyuyor. Yerel saatlerin kaynağı henüz doğrulanmadı.",
   "origin": {
     "authority": {
       "en": "In Mecca in 1986, the Muslim World League’s Islamic Fiqh Council adopted the two angles in its sixth resolution of the ninth session, after consulting a panel of astronomers.",

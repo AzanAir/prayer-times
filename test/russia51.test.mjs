@@ -22,7 +22,7 @@ test("Day 107 is a historical hypothesis and fails on recent calendars",()=>{
   assert.equal(capStudy[2023].day,"2023-04-17");
   assert.equal(capStudy[2024].day,"2024-04-16");
   assert.deepEqual(Object.values(capStudy).map(g=>g.within3),[30,82,38,38]);
-  assert.throws(()=>calculateMoscowTimetableTrial({date:"2024-04-16"}),/studied calendar date/);
+  assert.doesNotThrow(()=>calculateMoscowTimetableTrial({date:"2024-04-16"}));
 });
 
 test("The verified 24 May 2024 Dhuhr correction remains distinct from the original capture",()=>{

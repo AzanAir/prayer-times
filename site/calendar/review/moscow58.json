@@ -1,0 +1,629 @@
+{
+  "sources": [
+    {
+      "month": "2023-05",
+      "url": "https://t.me/DUM_RF/1304",
+      "sha256": "188ff538207c841d106adf450967dfa0578fe42feca0e767f425484a10420231"
+    },
+    {
+      "month": "2023-06",
+      "url": "https://t.me/DUM_RF/1401",
+      "sha256": "d6eed62146ca3b7e956b3c6bbda1a75dac9eb2c42eb1cbc1cec7c3274f943148"
+    },
+    {
+      "month": "2025-04",
+      "url": "https://t.me/DUM_RF/3906",
+      "sha256": "d22f2a878f78b413de65894710cf21ecb8b7cb5e9a5f3bf072a66ddd76d1fcd5"
+    }
+  ],
+  "digest": "5bf9d821b9ba0ca22cae0407317183bd1dd79ed2dfcd4f6ef8f7e1b2d3f36c53",
+  "transcription": "763ad6b50f381ffdf261d700423747d57ad63970ce50fc3e7ebc6f0e668c3dfa",
+  "duplicate": 60,
+  "first115": "2023-05-14",
+  "transitions": [
+    {
+      "year": 2024,
+      "oneMinuteSequence": "2024-04-16",
+      "springMiss": null,
+      "rule25Miss": "2024-04-18"
+    },
+    {
+      "year": 2025,
+      "oneMinuteSequence": "2025-04-23",
+      "springMiss": "2025-04-18",
+      "rule25Miss": null
+    }
+  ],
+  "rows": [
+    {
+      "id": "new",
+      "days": 61,
+      "models": {
+        "baseline": {
+          "counts": [
+            2,
+            4,
+            5,
+            7
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "max": 18
+        },
+        "spring": {
+          "counts": [
+            15,
+            51,
+            52,
+            53
+          ],
+          "lost": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "gained": 46,
+          "max": 15
+        },
+        "guarded": {
+          "counts": [
+            17,
+            50,
+            52,
+            53
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 46,
+          "max": 15
+        },
+        "rule25": {
+          "counts": [
+            1,
+            5,
+            9,
+            13
+          ],
+          "lost": [
+            2,
+            4,
+            5,
+            7
+          ],
+          "gained": 13,
+          "max": 22
+        },
+        "rule26": {
+          "counts": [
+            2,
+            5,
+            8,
+            12
+          ],
+          "lost": [
+            2,
+            4,
+            5,
+            7
+          ],
+          "gained": 12,
+          "max": 22
+        },
+        "seasonal": {
+          "counts": [
+            14,
+            60,
+            61,
+            61
+          ],
+          "lost": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "gained": 54,
+          "max": 2
+        },
+        "protectedSeasonal": {
+          "counts": [
+            16,
+            59,
+            61,
+            61
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 54,
+          "max": 2
+        }
+      }
+    },
+    {
+      "id": "2023-05",
+      "days": 31,
+      "models": {
+        "baseline": {
+          "counts": [
+            2,
+            4,
+            5,
+            7
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "max": 11
+        },
+        "spring": {
+          "counts": [
+            14,
+            31,
+            31,
+            31
+          ],
+          "lost": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "gained": 24,
+          "max": 1
+        },
+        "guarded": {
+          "counts": [
+            16,
+            30,
+            31,
+            31
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 24,
+          "max": 2
+        },
+        "rule25": {
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "lost": [
+            2,
+            4,
+            5,
+            7
+          ],
+          "gained": 0,
+          "max": 22
+        },
+        "rule26": {
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "lost": [
+            2,
+            4,
+            5,
+            7
+          ],
+          "gained": 0,
+          "max": 22
+        },
+        "seasonal": {
+          "counts": [
+            14,
+            31,
+            31,
+            31
+          ],
+          "lost": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "gained": 24,
+          "max": 1
+        },
+        "protectedSeasonal": {
+          "counts": [
+            16,
+            30,
+            31,
+            31
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 24,
+          "max": 2
+        }
+      }
+    },
+    {
+      "id": "2023-06",
+      "days": 30,
+      "models": {
+        "baseline": {
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "max": 18
+        },
+        "spring": {
+          "counts": [
+            1,
+            20,
+            21,
+            22
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 22,
+          "max": 15
+        },
+        "guarded": {
+          "counts": [
+            1,
+            20,
+            21,
+            22
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 22,
+          "max": 15
+        },
+        "rule25": {
+          "counts": [
+            1,
+            5,
+            9,
+            13
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 13,
+          "max": 5
+        },
+        "rule26": {
+          "counts": [
+            2,
+            5,
+            8,
+            12
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 12,
+          "max": 5
+        },
+        "seasonal": {
+          "counts": [
+            0,
+            29,
+            30,
+            30
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 30,
+          "max": 2
+        },
+        "protectedSeasonal": {
+          "counts": [
+            0,
+            29,
+            30,
+            30
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 30,
+          "max": 2
+        }
+      }
+    },
+    {
+      "id": "2024-04",
+      "days": 30,
+      "models": {
+        "baseline": {
+          "counts": [
+            0,
+            1,
+            2,
+            2
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "max": 23
+        },
+        "spring": {
+          "counts": [
+            25,
+            30,
+            30,
+            30
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 28,
+          "max": 1
+        },
+        "guarded": {
+          "counts": [
+            24,
+            30,
+            30,
+            30
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 28,
+          "max": 1
+        },
+        "rule25": {
+          "counts": [
+            11,
+            16,
+            16,
+            17
+          ],
+          "lost": [
+            0,
+            1,
+            2,
+            2
+          ],
+          "gained": 17,
+          "max": 23
+        },
+        "rule26": {
+          "counts": [
+            0,
+            8,
+            16,
+            16
+          ],
+          "lost": [
+            0,
+            1,
+            2,
+            2
+          ],
+          "gained": 16,
+          "max": 23
+        },
+        "seasonal": {
+          "counts": [
+            25,
+            30,
+            30,
+            30
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 28,
+          "max": 1
+        },
+        "protectedSeasonal": {
+          "counts": [
+            24,
+            30,
+            30,
+            30
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 28,
+          "max": 1
+        }
+      }
+    },
+    {
+      "id": "2025-04",
+      "days": 30,
+      "models": {
+        "baseline": {
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "max": 27
+        },
+        "spring": {
+          "counts": [
+            10,
+            17,
+            17,
+            17
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 17,
+          "max": 20
+        },
+        "guarded": {
+          "counts": [
+            10,
+            17,
+            17,
+            17
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 17,
+          "max": 20
+        },
+        "rule25": {
+          "counts": [
+            20,
+            30,
+            30,
+            30
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 30,
+          "max": 1
+        },
+        "rule26": {
+          "counts": [
+            0,
+            19,
+            30,
+            30
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 30,
+          "max": 2
+        },
+        "seasonal": {
+          "counts": [
+            10,
+            17,
+            17,
+            17
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 17,
+          "max": 20
+        },
+        "protectedSeasonal": {
+          "counts": [
+            10,
+            17,
+            17,
+            17
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": 17,
+          "max": 20
+        }
+      }
+    }
+  ]
+}

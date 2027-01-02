@@ -72,10 +72,19 @@
       "en": "The ministry’s monthly file for 2026-12 contributed 465 city-days. The comparison uses all six daily times and the original city coordinates from the AzanAir catalog.",
       "tr": "2026 yılının 12. ayına ait bakanlık dosyasından 465 şehir-gün aldık. Her gün altı vakti AzanAir kataloğundaki şehir koordinatlarında karşılaştırdık.",
       "kind": "institution"
+    },
+    {
+      "by": "وزارة الأوقاف والشؤون الإسلامية",
+      "title": "مواقيت الصلاة · يناير 2027",
+      "year": "2027",
+      "kind": "institution",
+      "url": "https://www.habous.gov.ma/data/horaires-2027-01.js",
+      "en": "The GMT export covered 1–9 January when checked. At these 15 points the elevation estimate raised the number of sunrises within three minutes from 103 to 135 out of 135.",
+      "tr": "İncelenen GMT dosyası 1–9 Ocak günlerini kapsıyordu. Bu 15 noktada 135 doğuştan üç dakika içindeki sayı rakım tahminiyle 103’ten 135’e çıktı."
     }
   ],
-  "en": "Sunrise still falls up to six minutes late. The comparison uses the same dates that informed the change. The profile keeps a zero-height horizon and the five-minute Maghrib allowance. Local terrain and the reference point need separate verification before any further correction.",
-  "tr": "Doğuşta kalan fark bazı günlerde altı dakikaya ulaşıyor. Karşılaştırmada düzeltmeyi seçtiğimiz tarihleri kullandık. Gözlemci yüksekliği sıfır, akşam payı beş dakika olarak kaldı. Yeni bir düzeltmeden önce yerel ufku ve takvimde kullanılan referans noktasını doğrulamak gerekir.",
+  "en": "At zero elevation, sunrise can be six minutes late. For 15 verified catalog points version 0.7.0 uses the earlier of standard sunrise and an elevation estimate between 1 October 2026 and 9 January 2027. The absolute difference decreased on 872 days across the cities and stayed the same on 643. Spring and summer remain unverified. Point calculations and manual horizons are unchanged.",
+  "tr": "Sıfır rakımda doğuş altı dakika geç çıkabiliyor. 0.7.0 sürümünde 15 doğrulanmış katalog noktasında 1 Ekim 2026–9 Ocak 2027 arasında standart doğuş ile rakım tahmininden erken olanı kullanıyoruz. Şehirler genelinde 872 günde mutlak fark azaldı, 643 günde aynı kaldı. İlkbahar ve yaz doğrulanmadı. Koordinat hesabı ve elle girilen ufuk değerleri değişmedi.",
   "origin": {
     "authority": {
       "en": "Morocco’s Ministry of Habous and Islamic Affairs sets the timetable for mosques. The published guidance quoted here does not identify who chose the exact values used in AzanAir.",

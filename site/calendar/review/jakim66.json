@@ -1,0 +1,560 @@
+[
+  {
+    "zone": "KTN01",
+    "id": "PLL9H",
+    "year": 2020,
+    "latitude": 6.04861,
+    "longitude": 102.273206,
+    "days": 366,
+    "source": "0c9e0466166e414d6e2ccb388cd52fc6f4b41b6f4b95f0628d8161178d9c1fe3",
+    "standard": {
+      "before": [
+        0,
+        0,
+        26,
+        308
+      ],
+      "after": [
+        335,
+        366,
+        366,
+        366
+      ],
+      "gain": [
+        335,
+        366,
+        340,
+        58
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "worse": []
+    },
+    "regional": {
+      "before": [
+        0,
+        306,
+        366,
+        366
+      ],
+      "after": [
+        335,
+        366,
+        366,
+        366
+      ],
+      "gain": [
+        335,
+        60,
+        0,
+        0
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "worse": []
+    },
+    "exceptions": [],
+    "independent": [
+      337,
+      366,
+      366,
+      366
+    ],
+    "engine": "2a1179f92d57e23be626666f6017638805abfbbf89d42bee195a2db1317a5321"
+  },
+  {
+    "zone": "KTN01",
+    "id": "PLL9H",
+    "year": 2021,
+    "latitude": 6.04861,
+    "longitude": 102.273206,
+    "days": 365,
+    "source": "920816992282c6490a394e8ac9462f577a388c8c54d26fde9a48a4da0d4bc92b",
+    "standard": {
+      "before": [
+        0,
+        0,
+        33,
+        308
+      ],
+      "after": [
+        329,
+        364,
+        364,
+        364
+      ],
+      "gain": [
+        329,
+        364,
+        331,
+        56
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "worse": []
+    },
+    "regional": {
+      "before": [
+        0,
+        302,
+        364,
+        364
+      ],
+      "after": [
+        329,
+        364,
+        364,
+        364
+      ],
+      "gain": [
+        329,
+        62,
+        0,
+        0
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "worse": [
+        {
+          "date": "2021-04-18",
+          "point": 718,
+          "station": 719,
+          "thresholds": []
+        }
+      ]
+    },
+    "exceptions": [
+      {
+        "date": "2021-04-18",
+        "base": 723,
+        "regional": 718,
+        "selected": 719,
+        "independent": 719
+      }
+    ],
+    "independent": [
+      333,
+      364,
+      364,
+      364
+    ],
+    "engine": "8a0d68b3b873b39ead299b379e6f2bdcc05b4218b1e92055c3bcbab6298e86d8"
+  },
+  {
+    "zone": "KTN01",
+    "id": "study",
+    "year": 2020,
+    "latitude": 6.1254,
+    "longitude": 102.2381,
+    "days": 366,
+    "source": "0c9e0466166e414d6e2ccb388cd52fc6f4b41b6f4b95f0628d8161178d9c1fe3",
+    "standard": {
+      "before": [
+        0,
+        0,
+        9,
+        271
+      ],
+      "after": [
+        335,
+        366,
+        366,
+        366
+      ],
+      "gain": [
+        335,
+        366,
+        357,
+        95
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "worse": []
+    },
+    "regional": {
+      "before": [
+        33,
+        340,
+        366,
+        366
+      ],
+      "after": [
+        335,
+        366,
+        366,
+        366
+      ],
+      "gain": [
+        306,
+        26,
+        0,
+        0
+      ],
+      "loss": [
+        4,
+        0,
+        0,
+        0
+      ],
+      "worse": [
+        {
+          "date": "2020-05-07",
+          "point": 0,
+          "station": 1,
+          "thresholds": [
+            0
+          ]
+        },
+        {
+          "date": "2020-05-12",
+          "point": 0,
+          "station": 1,
+          "thresholds": [
+            0
+          ]
+        },
+        {
+          "date": "2020-05-20",
+          "point": 0,
+          "station": 1,
+          "thresholds": [
+            0
+          ]
+        },
+        {
+          "date": "2020-06-03",
+          "point": 0,
+          "station": 1,
+          "thresholds": [
+            0
+          ]
+        }
+      ]
+    },
+    "exceptions": [],
+    "independent": [
+      337,
+      366,
+      366,
+      366
+    ],
+    "engine": "e02b7cee93af62bafa2f67c155ebafc7b63619e3662e925bb6d07f60f90f45d8"
+  },
+  {
+    "zone": "KTN01",
+    "id": "study",
+    "year": 2021,
+    "latitude": 6.1254,
+    "longitude": 102.2381,
+    "days": 365,
+    "source": "920816992282c6490a394e8ac9462f577a388c8c54d26fde9a48a4da0d4bc92b",
+    "standard": {
+      "before": [
+        0,
+        0,
+        6,
+        270
+      ],
+      "after": [
+        329,
+        364,
+        364,
+        364
+      ],
+      "gain": [
+        329,
+        364,
+        358,
+        94
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "worse": []
+    },
+    "regional": {
+      "before": [
+        30,
+        341,
+        364,
+        364
+      ],
+      "after": [
+        329,
+        364,
+        364,
+        364
+      ],
+      "gain": [
+        302,
+        23,
+        0,
+        0
+      ],
+      "loss": [
+        3,
+        0,
+        0,
+        0
+      ],
+      "worse": [
+        {
+          "date": "2021-05-24",
+          "point": 0,
+          "station": 1,
+          "thresholds": [
+            0
+          ]
+        },
+        {
+          "date": "2021-06-10",
+          "point": 0,
+          "station": 1,
+          "thresholds": [
+            0
+          ]
+        },
+        {
+          "date": "2021-06-22",
+          "point": 0,
+          "station": 1,
+          "thresholds": [
+            0
+          ]
+        }
+      ]
+    },
+    "exceptions": [
+      {
+        "date": "2021-04-18",
+        "base": 723,
+        "regional": 719,
+        "selected": 719,
+        "independent": 719
+      }
+    ],
+    "independent": [
+      333,
+      364,
+      364,
+      364
+    ],
+    "engine": "a5ead5fa52fe600366620e9901e524ade6aa7feb525dace83b5c7cd569f210f9"
+  },
+  {
+    "zone": "KTN02",
+    "id": "Jeli",
+    "year": 2020,
+    "latitude": 5.7025,
+    "longitude": 101.8432,
+    "days": 366,
+    "source": "69ac5924cc407ad86ca5ef67b62abfac07d789fe977c8e2122aa6180c4071289",
+    "standard": {
+      "before": [
+        0,
+        9,
+        160,
+        245
+      ],
+      "after": [
+        347,
+        366,
+        366,
+        366
+      ],
+      "gain": [
+        347,
+        357,
+        206,
+        121
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "worse": []
+    },
+    "regional": {
+      "before": [
+        101,
+        200,
+        329,
+        366
+      ],
+      "after": [
+        347,
+        366,
+        366,
+        366
+      ],
+      "gain": [
+        246,
+        166,
+        37,
+        0
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "worse": []
+    },
+    "exceptions": [],
+    "independent": [
+      346,
+      366,
+      366,
+      366
+    ],
+    "engine": "310afdf6ff0c13fe79b67a1a895489ff84b75effa152b4a76b0323606435adbc"
+  },
+  {
+    "zone": "KTN02",
+    "id": "Jeli",
+    "year": 2021,
+    "latitude": 5.7025,
+    "longitude": 101.8432,
+    "days": 365,
+    "source": "727f696dab88f06d0aacac94868b28fe202e0aa808ea5ee7700abd50fd4f7b6a",
+    "standard": {
+      "before": [
+        0,
+        20,
+        161,
+        245
+      ],
+      "after": [
+        322,
+        361,
+        362,
+        362
+      ],
+      "gain": [
+        322,
+        342,
+        201,
+        117
+      ],
+      "loss": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "worse": [
+        {
+          "date": "2021-03-18",
+          "point": 1,
+          "station": -2,
+          "thresholds": [
+            1
+          ]
+        }
+      ]
+    },
+    "regional": {
+      "before": [
+        91,
+        194,
+        317,
+        362
+      ],
+      "after": [
+        322,
+        361,
+        362,
+        362
+      ],
+      "gain": [
+        231,
+        167,
+        45,
+        0
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "worse": [
+        {
+          "date": "2021-02-16",
+          "point": 718,
+          "station": 720,
+          "thresholds": []
+        },
+        {
+          "date": "2021-02-17",
+          "point": 718,
+          "station": 720,
+          "thresholds": []
+        }
+      ]
+    },
+    "exceptions": [
+      {
+        "date": "2021-02-16",
+        "base": 722,
+        "regional": 718,
+        "selected": 720,
+        "independent": 720
+      },
+      {
+        "date": "2021-02-17",
+        "base": 722,
+        "regional": 718,
+        "selected": 720,
+        "independent": 720
+      },
+      {
+        "date": "2021-03-18",
+        "base": 1,
+        "regional": -3,
+        "selected": -2,
+        "independent": -2
+      },
+      {
+        "date": "2021-08-30",
+        "base": 723,
+        "regional": 719,
+        "selected": 719,
+        "independent": 719
+      }
+    ],
+    "independent": [
+      321,
+      361,
+      362,
+      362
+    ],
+    "engine": "c738d3c6c06fbe643234943fb7280b9e7e1de6630f8b751c6c8eda21fb90a1ee"
+  }
+]

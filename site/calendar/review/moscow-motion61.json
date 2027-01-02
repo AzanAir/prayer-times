@@ -1,0 +1,652 @@
+[
+  {
+    "year": 2023,
+    "rows": [
+      {
+        "key": "fajr",
+        "selected": {
+          "exact": 4,
+          "one": 59,
+          "three": 61,
+          "lost": 0,
+          "gained": 0,
+          "worse": 0
+        },
+        "fixed": {
+          "exact": 4,
+          "one": 58,
+          "three": 61,
+          "lost": 0,
+          "gained": 0,
+          "worse": 1
+        },
+        "moving": {
+          "exact": 2,
+          "one": 60,
+          "three": 61,
+          "lost": 2,
+          "gained": 0,
+          "worse": 2
+        },
+        "sameMinute": 60,
+        "maxSeconds": 30
+      },
+      {
+        "key": "sunrise",
+        "selected": {
+          "exact": 6,
+          "one": 60,
+          "three": 61,
+          "lost": 0,
+          "gained": 0,
+          "worse": 0
+        },
+        "fixed": {
+          "exact": 6,
+          "one": 59,
+          "three": 61,
+          "lost": 0,
+          "gained": 0,
+          "worse": 1
+        },
+        "moving": {
+          "exact": 3,
+          "one": 61,
+          "three": 61,
+          "lost": 3,
+          "gained": 0,
+          "worse": 3
+        },
+        "sameMinute": 60,
+        "maxSeconds": 30
+      },
+      {
+        "key": "dhuhr",
+        "selected": {
+          "exact": 26,
+          "one": 61,
+          "three": 61,
+          "lost": 0,
+          "gained": 0,
+          "worse": 0
+        },
+        "fixed": {
+          "exact": 28,
+          "one": 61,
+          "three": 61,
+          "lost": 0,
+          "gained": 2,
+          "worse": 0
+        },
+        "moving": {
+          "exact": 28,
+          "one": 61,
+          "three": 61,
+          "lost": 0,
+          "gained": 2,
+          "worse": 0
+        },
+        "sameMinute": 59,
+        "maxSeconds": 30.6
+      },
+      {
+        "key": "asr",
+        "selected": {
+          "exact": 28,
+          "one": 61,
+          "three": 61,
+          "lost": 0,
+          "gained": 0,
+          "worse": 0
+        },
+        "fixed": {
+          "exact": 28,
+          "one": 61,
+          "three": 61,
+          "lost": 0,
+          "gained": 0,
+          "worse": 0
+        },
+        "moving": {
+          "exact": 28,
+          "one": 61,
+          "three": 61,
+          "lost": 0,
+          "gained": 0,
+          "worse": 0
+        },
+        "sameMinute": 61,
+        "maxSeconds": 29.9
+      },
+      {
+        "key": "maghrib",
+        "selected": {
+          "exact": 11,
+          "one": 56,
+          "three": 61,
+          "lost": 0,
+          "gained": 0,
+          "worse": 0
+        },
+        "fixed": {
+          "exact": 11,
+          "one": 56,
+          "three": 61,
+          "lost": 0,
+          "gained": 0,
+          "worse": 0
+        },
+        "moving": {
+          "exact": 7,
+          "one": 61,
+          "three": 61,
+          "lost": 6,
+          "gained": 2,
+          "worse": 6
+        },
+        "sameMinute": 61,
+        "maxSeconds": 29.6
+      },
+      {
+        "key": "isha",
+        "selected": {
+          "exact": 11,
+          "one": 56,
+          "three": 61,
+          "lost": 0,
+          "gained": 0,
+          "worse": 0
+        },
+        "fixed": {
+          "exact": 11,
+          "one": 56,
+          "three": 61,
+          "lost": 0,
+          "gained": 0,
+          "worse": 0
+        },
+        "moving": {
+          "exact": 7,
+          "one": 61,
+          "three": 61,
+          "lost": 6,
+          "gained": 2,
+          "worse": 6
+        },
+        "sameMinute": 61,
+        "maxSeconds": 29.6
+      }
+    ],
+    "misses": [
+      {
+        "date": "2023-06-01",
+        "key": "maghrib",
+        "errors": [
+          -2,
+          -2,
+          -1
+        ]
+      },
+      {
+        "date": "2023-06-01",
+        "key": "isha",
+        "errors": [
+          -2,
+          -2,
+          -1
+        ]
+      },
+      {
+        "date": "2023-06-05",
+        "key": "maghrib",
+        "errors": [
+          -2,
+          -2,
+          -1
+        ]
+      },
+      {
+        "date": "2023-06-05",
+        "key": "isha",
+        "errors": [
+          -2,
+          -2,
+          -1
+        ]
+      },
+      {
+        "date": "2023-06-11",
+        "key": "maghrib",
+        "errors": [
+          -2,
+          -2,
+          -1
+        ]
+      },
+      {
+        "date": "2023-06-11",
+        "key": "isha",
+        "errors": [
+          -2,
+          -2,
+          -1
+        ]
+      },
+      {
+        "date": "2023-06-15",
+        "key": "maghrib",
+        "errors": [
+          -2,
+          -2,
+          -1
+        ]
+      },
+      {
+        "date": "2023-06-15",
+        "key": "isha",
+        "errors": [
+          -2,
+          -2,
+          -1
+        ]
+      },
+      {
+        "date": "2023-06-17",
+        "key": "maghrib",
+        "errors": [
+          -2,
+          -2,
+          -1
+        ]
+      },
+      {
+        "date": "2023-06-17",
+        "key": "isha",
+        "errors": [
+          -2,
+          -2,
+          -1
+        ]
+      },
+      {
+        "date": "2023-06-20",
+        "key": "fajr",
+        "errors": [
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "date": "2023-06-20",
+        "key": "sunrise",
+        "errors": [
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "date": "2023-07-23",
+        "key": "fajr",
+        "errors": [
+          2,
+          2,
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2024,
+    "rows": [
+      {
+        "key": "fajr",
+        "selected": {
+          "exact": 3,
+          "one": 60,
+          "three": 61,
+          "lost": 0,
+          "gained": 0,
+          "worse": 0
+        },
+        "fixed": {
+          "exact": 3,
+          "one": 60,
+          "three": 61,
+          "lost": 0,
+          "gained": 0,
+          "worse": 0
+        },
+        "moving": {
+          "exact": 2,
+          "one": 60,
+          "three": 61,
+          "lost": 1,
+          "gained": 0,
+          "worse": 1
+        },
+        "sameMinute": 61,
+        "maxSeconds": 29.2
+      },
+      {
+        "key": "sunrise",
+        "selected": {
+          "exact": 3,
+          "one": 61,
+          "three": 61,
+          "lost": 0,
+          "gained": 0,
+          "worse": 0
+        },
+        "fixed": {
+          "exact": 3,
+          "one": 61,
+          "three": 61,
+          "lost": 0,
+          "gained": 0,
+          "worse": 0
+        },
+        "moving": {
+          "exact": 1,
+          "one": 61,
+          "three": 61,
+          "lost": 2,
+          "gained": 0,
+          "worse": 2
+        },
+        "sameMinute": 61,
+        "maxSeconds": 29.2
+      },
+      {
+        "key": "dhuhr",
+        "selected": {
+          "exact": 0,
+          "one": 56,
+          "three": 61,
+          "lost": 0,
+          "gained": 0,
+          "worse": 0
+        },
+        "fixed": {
+          "exact": 0,
+          "one": 55,
+          "three": 61,
+          "lost": 0,
+          "gained": 0,
+          "worse": 1
+        },
+        "moving": {
+          "exact": 0,
+          "one": 55,
+          "three": 61,
+          "lost": 0,
+          "gained": 0,
+          "worse": 1
+        },
+        "sameMinute": 60,
+        "maxSeconds": 30.2
+      },
+      {
+        "key": "asr",
+        "selected": {
+          "exact": 30,
+          "one": 61,
+          "three": 61,
+          "lost": 0,
+          "gained": 0,
+          "worse": 0
+        },
+        "fixed": {
+          "exact": 30,
+          "one": 61,
+          "three": 61,
+          "lost": 0,
+          "gained": 0,
+          "worse": 0
+        },
+        "moving": {
+          "exact": 30,
+          "one": 61,
+          "three": 61,
+          "lost": 0,
+          "gained": 0,
+          "worse": 0
+        },
+        "sameMinute": 59,
+        "maxSeconds": 30.4
+      },
+      {
+        "key": "maghrib",
+        "selected": {
+          "exact": 15,
+          "one": 55,
+          "three": 61,
+          "lost": 0,
+          "gained": 0,
+          "worse": 0
+        },
+        "fixed": {
+          "exact": 15,
+          "one": 55,
+          "three": 61,
+          "lost": 0,
+          "gained": 0,
+          "worse": 0
+        },
+        "moving": {
+          "exact": 1,
+          "one": 61,
+          "three": 61,
+          "lost": 14,
+          "gained": 0,
+          "worse": 14
+        },
+        "sameMinute": 61,
+        "maxSeconds": 29.1
+      },
+      {
+        "key": "isha",
+        "selected": {
+          "exact": 14,
+          "one": 54,
+          "three": 61,
+          "lost": 0,
+          "gained": 0,
+          "worse": 0
+        },
+        "fixed": {
+          "exact": 14,
+          "one": 54,
+          "three": 61,
+          "lost": 0,
+          "gained": 0,
+          "worse": 0
+        },
+        "moving": {
+          "exact": 1,
+          "one": 60,
+          "three": 61,
+          "lost": 13,
+          "gained": 0,
+          "worse": 13
+        },
+        "sameMinute": 61,
+        "maxSeconds": 29.1
+      }
+    ],
+    "misses": [
+      {
+        "date": "2024-06-01",
+        "key": "dhuhr",
+        "errors": [
+          -2,
+          -2,
+          -2
+        ]
+      },
+      {
+        "date": "2024-06-01",
+        "key": "maghrib",
+        "errors": [
+          -2,
+          -2,
+          -1
+        ]
+      },
+      {
+        "date": "2024-06-01",
+        "key": "isha",
+        "errors": [
+          -2,
+          -2,
+          -1
+        ]
+      },
+      {
+        "date": "2024-06-05",
+        "key": "maghrib",
+        "errors": [
+          -2,
+          -2,
+          -1
+        ]
+      },
+      {
+        "date": "2024-06-05",
+        "key": "isha",
+        "errors": [
+          -2,
+          -2,
+          -1
+        ]
+      },
+      {
+        "date": "2024-06-06",
+        "key": "dhuhr",
+        "errors": [
+          -2,
+          -2,
+          -2
+        ]
+      },
+      {
+        "date": "2024-06-06",
+        "key": "maghrib",
+        "errors": [
+          -2,
+          -2,
+          -1
+        ]
+      },
+      {
+        "date": "2024-06-06",
+        "key": "isha",
+        "errors": [
+          -2,
+          -2,
+          -1
+        ]
+      },
+      {
+        "date": "2024-06-07",
+        "key": "maghrib",
+        "errors": [
+          -2,
+          -2,
+          -1
+        ]
+      },
+      {
+        "date": "2024-06-07",
+        "key": "isha",
+        "errors": [
+          -2,
+          -2,
+          -1
+        ]
+      },
+      {
+        "date": "2024-06-08",
+        "key": "maghrib",
+        "errors": [
+          -2,
+          -2,
+          -1
+        ]
+      },
+      {
+        "date": "2024-06-08",
+        "key": "isha",
+        "errors": [
+          -2,
+          -2,
+          -1
+        ]
+      },
+      {
+        "date": "2024-06-09",
+        "key": "maghrib",
+        "errors": [
+          -2,
+          -2,
+          -1
+        ]
+      },
+      {
+        "date": "2024-06-09",
+        "key": "isha",
+        "errors": [
+          -2,
+          -2,
+          -1
+        ]
+      },
+      {
+        "date": "2024-06-16",
+        "key": "dhuhr",
+        "errors": [
+          -2,
+          -2,
+          -2
+        ]
+      },
+      {
+        "date": "2024-06-21",
+        "key": "dhuhr",
+        "errors": [
+          -2,
+          -2,
+          -2
+        ]
+      },
+      {
+        "date": "2024-07-14",
+        "key": "dhuhr",
+        "errors": [
+          -2,
+          -2,
+          -2
+        ]
+      },
+      {
+        "date": "2024-07-22",
+        "key": "fajr",
+        "errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "date": "2024-07-30",
+        "key": "isha",
+        "errors": [
+          -2,
+          -2,
+          -2
+        ]
+      }
+    ]
+  }
+]

@@ -16,5 +16,5 @@ test("The official Moscow 2022 sheet includes 30 fasting days and both neighbour
 test("The new holdout rules out extending a single existing profile across years",()=>{
  assert.deepEqual(groups.all.old.within1,[32,0,0,32,0,32]);
  for(const m of ["v25","v26"])assert.deepEqual(groups.all[m].within3,[0,32,32,32,32,32]);
- assert.throws(()=>calculateMoscowTimetableTrial({date:"2022-04-17"}),/studied calendar date/);
+ assert.doesNotThrow(()=>calculateMoscowTimetableTrial({date:"2022-05-03"}));
 });

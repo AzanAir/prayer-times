@@ -297,9 +297,11 @@ Tüm 12 takvimde ilk şehir noktalarıyla karşılaştırınca ±1 içinde 4.891
 
 ### Kelantan’ın iki bölgesinde 2020–27
 
+[JAKIM’in yayımladığı karar](https://ciri.islam.gov.my/view/get_content.php?id=10773&ty=1) Jeli için Pos Dakoh’u doğruluyor. [İstasyon ile köyün ayrımı](kelantan58.md) ve [yatsıya özel karşılaştırma](../site/calendar/review/isha58.json) aynı 2022–27 günlerine dayanıyor. İlk iki şehir noktasında üç dakika içinde 3.131 yatsı vardı. Açıkça seçilen bölgeyi yalnız yatsıya uygulayınca 4.382 yatsının tamamı bir dakika içinde kaldı, bunların 4.024’ü birebir eşleşti. Kalan vakitleri ve elle seçilen ikindiyi koruduk. Bu seçenek coğrafi sınır tespiti yapmıyor. Tekrar çalıştırmak için özel arşivle `node research/isha58.mjs`, yalnız özet ve hesaplayıcı denetimi için `node --test test/isha58.test.mjs` kullanılır.
+
 [16 yıllık bölge takvimi](../site/calendar/review/kelantan-years.json) ile [tekrar çalıştırma adımları](calendar-audit.md#kelantan-annual-replay-and-change-of-dawn-criterion). 2022–26’da her bölge ve yıl için altı vaktin her biri ±1 dakika içinde %99’u geçti. 21.912 vaktin 21.900’ü bu sınırda. Kalan 12 farkın tamamı 2022’de. Yedi fark yaklaşık 12 saat, dört sabah vakti imsak uyarısıyla aynı veya ondan erken, 2 Ocak’ta KTN02 öğlesi 23.09. Bu satırların tamamı puanda tutuldu. 2027’yi de kapsayan ayrı kontrolde 4.382 yatsının tamamı 17° ile ±1 dakika içinde. Aynı noktalarda 18° ile yalnızca 82 yatsı ±3 dakika içinde. Bu inceleme şehir karşılaştırmasının puanını değiştirmiyor.
 
-[Kelantan Müftüsü’nün duyurusunda](https://www.malaysiakini.com/news/521867) sabahın 19°’den 18°’ye geçiş tarihi 24 Nisan 2020. Bağımsız PyEphem hesabında 1–23 Nisan günlerinin tümü KTN01’de 19° ile, KTN02’de 18° ile ±1 dakikada eşleşti. Erken geçiş için ayrı karar doğrulanamadı. 2021’de yaklaşık 12 saat farklı 22 kayıt var. Her iki yılı da yalnız araştırmada gösteriyoruz.
+[Kelantan Müftüsü’nün duyurusunda](https://www.malaysiakini.com/news/521867) sabahın 19°’den 18°’ye geçiş tarihi 24 Nisan 2020. Bağımsız PyEphem hesabında 1–23 Nisan günlerinin tümü KTN01’de 19° ile, KTN02’de 18° ile ±1 dakikada eşleşti. Erken geçiş için ayrı karar doğrulanamadı. 2021’de yaklaşık 12 saat farklı 22 kayıt var. [2020 karşılaştırmasında](kelantan84.md) yalnız KTN02’de 1–23 Nisan tam bölge hesabının dışında. 2021 için her iki bölgenin tam takvimi yalnız araştırmada gösteriliyor.
 
 ### Diyanet’in 2027 takvimlerinde yerel saat değişimleri
 
@@ -577,7 +579,7 @@ Perlis’te 1 Mart sabahı kaynakta 18.23 görünüyor. 21 Mart doğuşunda şeh
 
 [22 yöntemin özetleri](../site/calendar/review/difference-notes.json) 27.812 konum-gün ve 166.187 gözlenmiş vakit içeriyor. Bu sayılar arşiv büyüklüğünü gösteriyor. Yalnızca karşılaştırma amacıyla incelenen örnekler de bu toplama dahil. Farkı hesaplarken AzanAir saatinden takvimdeki vakit girişini çıkarıyoruz. Eksi değer daha erken demek. İlk ve son tarih arasındaki her gün fark olmayabilir. Eksik vakitleri puanlamıyoruz. Grafikte tolerans değişse bile açıklamalar ±1 dakikayı esas alıyor. Cemaatle namaza başlama saatlerini karşılaştırmaya katmıyoruz.
 
-Türkiye ve Almanya örneklemindeki 246 farkın tamamı [Marl-Hamm](../site/calendar/review/marl-hamm.json) için görüldü. [Haltern Belediyesi](https://www.haltern-am-see.de/bso?id=12224&seite=angebot) ve [sınır düzenlemesi](https://recht.nrw.de/system/files/BH/4050-562.htm) komşu belediyedeki noktaları da denememize dayanak sağladı. Diyanet’in hangi noktayı kullandığını doğrulayamadık. [Asya ve Okyanusya denemelerinde](../site/calendar/review/asia-point-bias.json) de mevcut konumları ve puanları koruduk.
+Türkiye ve Almanya örnekleminde bir dakikayı aşan 246 farkın tamamı [Marl-Hamm](../site/calendar/review/marl-hamm.json) için görüldü. Bunların 230’u üç dakikayı da aştı. [Gündüz karşılaştırmasında](marl80.md) 11 noktayı inceledik. [Haltern Belediyesi](https://www.haltern-am-see.de/bso?id=12224&seite=angebot) ve [sınır düzenlemesi](https://recht.nrw.de/system/files/BH/4050-562.htm) komşu belediyedeki noktaları da denememize dayanak sağladı. Diyanet’in hangi noktayı kullandığını doğrulayamadık. [Asya ve Okyanusya denemelerinde](../site/calendar/review/asia-point-bias.json) de mevcut konumları ve puanları koruduk.
 
 Kingston’da [Minaret 4](https://github.com/KamalAbdali/minaret/tree/b6508942c1ae3bf3579f1f942768001cf623a849) kendi koordinatlarıyla 973 sabahın 726’sında, mevcut hesap ise 761’inde bir dakika içinde kaldı. [Güncel takvim](https://kingstonmuslims.ca/prayer-timings/) bu yazılımın kullanıldığını doğrulamıyor. Selangor’da 105 başka doğuş dizisini artık yılları da hesaba katarak 115 biçimde hizaladık. 41.975 döngüsel kaydırmanın hiçbiri SGR01’in 2022 yılını birebir vermedi. Ertesi günün hesabını kullanınca önceki on eşleşme kayboldu. İki denemede de varsayılan hesabı koruduk.
 
@@ -903,11 +905,13 @@ Tekrarlamak için karşılaştırılan commit’i ayrı bir dizinde derleyin. G�
 
 ### İlk günleri yeni profillerle yeniden hesaplama
 
-[16 açık satır](../site/research.html?lang=tr#openPairs) için yalnız aynı örneklemi kullandık. [Hesap denetimi](../site/calendar/review/profile-checks48.json) beş yöntemin altı vaktini de kapsıyor. Kaynak arşivin dosya özetlerini, her vaktin paydasını ve dört toleransta eski sonuçları `node research/profile-checks48.mjs` ile kontrol ediyoruz.
+[16 açık satır](../site/research.html?lang=tr#openPairs) için yalnız aynı örneklemi kullandık. [Hesap denetimi](../site/calendar/review/profile-checks48.json) sekiz yöntemin altı vaktini de kapsıyor. Kaynak arşivin dosya özetlerini, her vaktin paydasını ve dört toleransta eski sonuçları `node research/profile-checks48.mjs` ile kontrol ediyoruz.
 
-- **Katalog kimliğiyle beş çift**. Doha’da NPZJS ile akşam ve yatsı 90/90. Tunus grubunda yalnız Kafsa’yı INM noktasından 26TG9 noktasına ve yerel ufuk hesabına taşıdık. İmsak ve yatsı 40/40, akşam 68/68. GPS ve açık bölge seçenekleri değişmedi.
-- **Açık seçimle beş çift**. Moonsighting seçeneği 2 ile öğle, akşam ve yatsı 365/365. Londra’da dört birebir yatsı bir dakika kaydığı için genel yöntemi değiştirmedik. KTN01 ve KTN02 için yalnız yatsıyı bölge hesabından alınca Malezya’da 4.380/4.380. Fas rakım denemesinde doğuş 1.380/1.380.
-- **Altı çift açık**. Southall’da dört vakit, Moskova’da imsak ve Ürdün’de doğuş. Kısa örnekleme uyan kuralların başka tarih veya kurumlara taşınması doğrulanamadı. Ayrıca eksik üç vakit ile altı uyumsuz takvim karşılaştırması bu 16 satırın dışında.
+- **Katalog kimliğiyle altı çift**. Doha’da NPZJS ile akşam ve yatsı 90/90. Tunus grubunda yalnız Kafsa’yı INM noktasından 26TG9 noktasına ve yerel ufuk hesabına taşıdık. İmsak ve yatsı 40/40, akşam 68/68. Fas’ta 15 katalog noktasının doğuşu 1.380/1.380. Kafsa’daki nokta değişikliğini sabit koordinat iyileştirmesi saymıyoruz.
+- **Açık seçimle beş çift**. Moonsighting seçeneği 2 ile öğle, akşam ve yatsı 365/365. Londra’da [dört birebir yatsı](msc78.md) bir dakika kayıyor. [KTN01 ve KTN02](jakim78.md) için yalnız yatsıyı bölge hesabından alınca 4.380/4.380. [Moskova](moscow59.md) 2021 Ramazanında yakın saatleri koruyan denemeyle 30/30 imsak ve altı vakitte sıfır birebir kayıp.
+- **Yerel denemeyle beş çift**. Southall’da M25 ile imsak, doğuş, öğle ve yatsı 31/31. Ancak Aralık 2026’da 20 birebir ikindi değişti. [2026 genelinde](southall71.md) M25 hesabında 64, yerel ikindiyi koruyunca 63 vakit üç dakikayı aşıyor. [Amman’da](amman75.md) iki noktalı modelle ilk üç doğuş da eşik içinde, geniş örneklemde 245/252.
+
+Üç eksik ve altı farklı kurala dayanan vakit bu 16 satırın dışında. İlk örneklemin 107/132 sonucu değişmedi. Farklı seçeneklerle aynı günlerin 16 satırında da ±3 sınırına ulaşmak, bütün bölgelerde hedefi sağladığımız anlamına gelmiyor.
 
 Bu sonuçlar bağımsız yeni gözlemler değildir. İkincil kaynaklardan aktarılan takvimler ve sınırlı örneklemler bütün bölgeyi doğrulamaz.
 

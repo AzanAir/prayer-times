@@ -1,0 +1,674 @@
+[
+  {
+    "id": "9CKH9",
+    "year": 2027,
+    "city": "Rovaniemi · Finland",
+    "latitude": 66.507491,
+    "longitude": 25.696927,
+    "timezone": "Europe/Helsinki",
+    "url": "https://www.moonsighting.com/praytable.php?year=2027&tz=Europe/Helsinki&lat=66.507491&lon=25.696927&method=1&both=true&time=0",
+    "sha256": "fe40657c551caa82933c5a6f679851a81f73071d21c0a194561c7943fc0d3b8a",
+    "madhab": "standard",
+    "moonsightingProfile": "white-standard",
+    "days": 365,
+    "observed": 365,
+    "changed": 24,
+    "unordered": 23,
+    "base": [
+      171,
+      318,
+      323,
+      339
+    ],
+    "now": [
+      194,
+      341,
+      342,
+      342
+    ],
+    "lost": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "jpl": [
+      23,
+      24,
+      24,
+      24
+    ],
+    "worse": [],
+    "noon": [
+      358,
+      365,
+      365,
+      365
+    ],
+    "sunset": [
+      174,
+      291,
+      291,
+      291
+    ],
+    "evenings": 335,
+    "ishaDifferences": 223,
+    "digest": "9f09224421713cc60c1bcc5cfcaf9509b584fbe8ef02c0415718c18d90aa8506"
+  },
+  {
+    "id": "9CKH9",
+    "year": 2027,
+    "city": "Rovaniemi · Finland",
+    "latitude": 66.507491,
+    "longitude": 25.696927,
+    "timezone": "Europe/Helsinki",
+    "url": "https://www.moonsighting.com/praytable.php?year=2027&tz=Europe/Helsinki&lat=66.507491&lon=25.696927&method=1&both=true&time=0",
+    "sha256": "fe40657c551caa82933c5a6f679851a81f73071d21c0a194561c7943fc0d3b8a",
+    "madhab": "hanafi",
+    "moonsightingProfile": "method-1",
+    "days": 365,
+    "observed": 365,
+    "changed": 31,
+    "unordered": 20,
+    "base": [
+      160,
+      314,
+      325,
+      326
+    ],
+    "now": [
+      189,
+      345,
+      345,
+      345
+    ],
+    "lost": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "jpl": [
+      31,
+      31,
+      31,
+      31
+    ],
+    "worse": [],
+    "noon": [
+      358,
+      365,
+      365,
+      365
+    ],
+    "sunset": [
+      177,
+      294,
+      294,
+      294
+    ],
+    "evenings": 335,
+    "ishaDifferences": 223,
+    "digest": "bbfd324a8683c3102dabe3834a1a33addc18c26d9ede994aa6fa04d3a339f7fb"
+  },
+  {
+    "id": "SYTL9",
+    "year": 2026,
+    "city": "Tromsø · Norway",
+    "latitude": 69.683661,
+    "longitude": 18.975338,
+    "timezone": "Europe/Oslo",
+    "url": "https://www.moonsighting.com/praytable.php?year=2026&tz=Europe/Oslo&lat=69.683661&lon=18.975338&method=1&both=true&time=0",
+    "sha256": "d0a9f0f6be078cf0f6d2762b8c335e0376de54529c74e6c8d4c8ab3afbab2ff9",
+    "madhab": "standard",
+    "moonsightingProfile": "white-standard",
+    "days": 365,
+    "observed": 365,
+    "changed": 68,
+    "unordered": 12,
+    "base": [
+      115,
+      238,
+      243,
+      248
+    ],
+    "now": [
+      169,
+      304,
+      306,
+      309
+    ],
+    "lost": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "jpl": [
+      65,
+      68,
+      68,
+      68
+    ],
+    "worse": [],
+    "noon": [
+      357,
+      365,
+      365,
+      365
+    ],
+    "sunset": [
+      120,
+      217,
+      227,
+      229
+    ],
+    "evenings": 247,
+    "ishaDifferences": 177,
+    "digest": "01ea08edc19e7b2775ebbc01a669853d7ce43ea1756760de550395edae7a3495"
+  },
+  {
+    "id": "SYTL9",
+    "year": 2026,
+    "city": "Tromsø · Norway",
+    "latitude": 69.683661,
+    "longitude": 18.975338,
+    "timezone": "Europe/Oslo",
+    "url": "https://www.moonsighting.com/praytable.php?year=2026&tz=Europe/Oslo&lat=69.683661&lon=18.975338&method=1&both=true&time=0",
+    "sha256": "d0a9f0f6be078cf0f6d2762b8c335e0376de54529c74e6c8d4c8ab3afbab2ff9",
+    "madhab": "hanafi",
+    "moonsightingProfile": "method-1",
+    "days": 365,
+    "observed": 365,
+    "changed": 71,
+    "unordered": 8,
+    "base": [
+      90,
+      236,
+      241,
+      243
+    ],
+    "now": [
+      134,
+      307,
+      308,
+      308
+    ],
+    "lost": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "jpl": [
+      67,
+      71,
+      71,
+      71
+    ],
+    "worse": [],
+    "noon": [
+      357,
+      365,
+      365,
+      365
+    ],
+    "sunset": [
+      120,
+      219,
+      229,
+      231
+    ],
+    "evenings": 247,
+    "ishaDifferences": 177,
+    "digest": "2f92666d13a5da5e1671b8d83463aa8a8f55c949c9ec00433bd337594c9e2047"
+  },
+  {
+    "id": "MQ97H",
+    "year": 2027,
+    "city": "Longyearbyen · Svalbard & Jan Mayen",
+    "latitude": 78.2186,
+    "longitude": 15.64007,
+    "timezone": "Arctic/Longyearbyen",
+    "url": "https://www.moonsighting.com/praytable.php?year=2027&tz=Arctic/Longyearbyen&lat=78.2186&lon=15.64007&method=1&both=true&time=0",
+    "sha256": "9d9fd06089ddc4b9f433f96edf24cfa3eee49b6a4cccf6cb89b3087c8ae2d228",
+    "madhab": "standard",
+    "moonsightingProfile": "white-standard",
+    "days": 365,
+    "observed": 365,
+    "changed": 126,
+    "unordered": 5,
+    "base": [
+      6,
+      111,
+      126,
+      130
+    ],
+    "now": [
+      43,
+      233,
+      249,
+      251
+    ],
+    "lost": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "jpl": [
+      123,
+      126,
+      126,
+      126
+    ],
+    "worse": [],
+    "noon": [
+      355,
+      365,
+      365,
+      365
+    ],
+    "sunset": [
+      46,
+      98,
+      110,
+      112
+    ],
+    "evenings": 126,
+    "ishaDifferences": 54,
+    "digest": "ba2b43ae401c6a6396bcdbdbd579dba9c8c424e89f2d5040acabd7caa233b90b"
+  },
+  {
+    "id": "MQ97H",
+    "year": 2027,
+    "city": "Longyearbyen · Svalbard & Jan Mayen",
+    "latitude": 78.2186,
+    "longitude": 15.64007,
+    "timezone": "Arctic/Longyearbyen",
+    "url": "https://www.moonsighting.com/praytable.php?year=2027&tz=Arctic/Longyearbyen&lat=78.2186&lon=15.64007&method=1&both=true&time=0",
+    "sha256": "9d9fd06089ddc4b9f433f96edf24cfa3eee49b6a4cccf6cb89b3087c8ae2d228",
+    "madhab": "hanafi",
+    "moonsightingProfile": "method-1",
+    "days": 365,
+    "observed": 365,
+    "changed": 128,
+    "unordered": 4,
+    "base": [
+      4,
+      103,
+      122,
+      125
+    ],
+    "now": [
+      25,
+      203,
+      248,
+      250
+    ],
+    "lost": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "jpl": [
+      120,
+      128,
+      128,
+      128
+    ],
+    "worse": [],
+    "noon": [
+      355,
+      365,
+      365,
+      365
+    ],
+    "sunset": [
+      46,
+      98,
+      110,
+      113
+    ],
+    "evenings": 126,
+    "ishaDifferences": 54,
+    "digest": "96428681f5d3ad03fa446ed14e5d1034e1eab04a1fc9b9848035bb87cb6e47d4"
+  },
+  {
+    "id": "7TTAQ",
+    "year": 2028,
+    "city": "Kiruna · Sweden",
+    "latitude": 67.8465,
+    "longitude": 20.259791,
+    "timezone": "Europe/Stockholm",
+    "url": "https://www.moonsighting.com/praytable.php?year=2028&tz=Europe/Stockholm&lat=67.8465&lon=20.259791&method=1&both=true&time=0",
+    "sha256": "8386e72183277a3c17f2986d044f3f87511cd0535e993cfafa856d6a1f49beae",
+    "madhab": "standard",
+    "moonsightingProfile": "white-standard",
+    "days": 366,
+    "observed": 366,
+    "changed": 45,
+    "unordered": 17,
+    "base": [
+      147,
+      282,
+      288,
+      303
+    ],
+    "now": [
+      184,
+      327,
+      332,
+      341
+    ],
+    "lost": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "jpl": [
+      43,
+      45,
+      45,
+      45
+    ],
+    "worse": [],
+    "noon": [
+      355,
+      366,
+      366,
+      366
+    ],
+    "sunset": [
+      146,
+      262,
+      267,
+      267
+    ],
+    "evenings": 293,
+    "ishaDifferences": 209,
+    "digest": "1b2e756085d3fd456d7a73678cb7e34029c7934603323abb625008308e1b465e"
+  },
+  {
+    "id": "7TTAQ",
+    "year": 2028,
+    "city": "Kiruna · Sweden",
+    "latitude": 67.8465,
+    "longitude": 20.259791,
+    "timezone": "Europe/Stockholm",
+    "url": "https://www.moonsighting.com/praytable.php?year=2028&tz=Europe/Stockholm&lat=67.8465&lon=20.259791&method=1&both=true&time=0",
+    "sha256": "8386e72183277a3c17f2986d044f3f87511cd0535e993cfafa856d6a1f49beae",
+    "madhab": "hanafi",
+    "moonsightingProfile": "method-1",
+    "days": 366,
+    "observed": 366,
+    "changed": 51,
+    "unordered": 12,
+    "base": [
+      146,
+      279,
+      286,
+      290
+    ],
+    "now": [
+      182,
+      328,
+      331,
+      334
+    ],
+    "lost": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "jpl": [
+      46,
+      51,
+      51,
+      51
+    ],
+    "worse": [],
+    "noon": [
+      355,
+      366,
+      366,
+      366
+    ],
+    "sunset": [
+      146,
+      263,
+      269,
+      269
+    ],
+    "evenings": 293,
+    "ishaDifferences": 209,
+    "digest": "5857b8d40fa3921f90f8a1ac1d138b0e67bdcdbb609e9fb3a67bbfa67f6f4729"
+  },
+  {
+    "id": "NJCPV",
+    "year": 2025,
+    "city": "Harstad · Norway",
+    "latitude": 68.79833,
+    "longitude": 16.54165,
+    "timezone": "Europe/Oslo",
+    "url": "https://www.moonsighting.com/praytable.php?year=2025&tz=Europe/Oslo&lat=68.79833&lon=16.54165&method=1&both=true&time=0",
+    "sha256": "2b1ed794fb78bee10d67a8311578af80de9063ba98458f0c284416abb03c5ff0",
+    "madhab": "standard",
+    "moonsightingProfile": "white-standard",
+    "days": 365,
+    "observed": 365,
+    "changed": 60,
+    "unordered": 14,
+    "base": [
+      125,
+      257,
+      265,
+      272
+    ],
+    "now": [
+      175,
+      316,
+      319,
+      322
+    ],
+    "lost": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "jpl": [
+      58,
+      60,
+      60,
+      60
+    ],
+    "worse": [],
+    "noon": [
+      355,
+      365,
+      365,
+      365
+    ],
+    "sunset": [
+      140,
+      236,
+      244,
+      244
+    ],
+    "evenings": 267,
+    "ishaDifferences": 191,
+    "digest": "71c0f1a9f2a59d6772941e057d0bcf08c4e9c10ff3216bff6b0c833ee78219cc"
+  },
+  {
+    "id": "NJCPV",
+    "year": 2025,
+    "city": "Harstad · Norway",
+    "latitude": 68.79833,
+    "longitude": 16.54165,
+    "timezone": "Europe/Oslo",
+    "url": "https://www.moonsighting.com/praytable.php?year=2025&tz=Europe/Oslo&lat=68.79833&lon=16.54165&method=1&both=true&time=0",
+    "sha256": "2b1ed794fb78bee10d67a8311578af80de9063ba98458f0c284416abb03c5ff0",
+    "madhab": "hanafi",
+    "moonsightingProfile": "method-1",
+    "days": 365,
+    "observed": 365,
+    "changed": 62,
+    "unordered": 10,
+    "base": [
+      112,
+      253,
+      258,
+      262
+    ],
+    "now": [
+      163,
+      314,
+      316,
+      318
+    ],
+    "lost": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "jpl": [
+      62,
+      62,
+      62,
+      62
+    ],
+    "worse": [],
+    "noon": [
+      355,
+      365,
+      365,
+      365
+    ],
+    "sunset": [
+      140,
+      237,
+      245,
+      245
+    ],
+    "evenings": 267,
+    "ishaDifferences": 191,
+    "digest": "abfed0b1d53c2016ed0e6cca7a05b60abab1fbe8fb0233292e1a09d87049b257"
+  },
+  {
+    "id": "WP2YG",
+    "year": 2029,
+    "city": "Bodø · Norway",
+    "latitude": 67.28267,
+    "longitude": 14.37513,
+    "timezone": "Europe/Oslo",
+    "url": "https://www.moonsighting.com/praytable.php?year=2029&tz=Europe/Oslo&lat=67.28267&lon=14.37513&method=1&both=true&time=0",
+    "sha256": "4bd0576219d55a327d2c2834b4e255b07151ac56ef148aefa01a861fa28d27d5",
+    "madhab": "standard",
+    "moonsightingProfile": "white-standard",
+    "days": 365,
+    "observed": 365,
+    "changed": 41,
+    "unordered": 24,
+    "base": [
+      162,
+      298,
+      307,
+      319
+    ],
+    "now": [
+      197,
+      337,
+      342,
+      346
+    ],
+    "lost": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "jpl": [
+      37,
+      41,
+      41,
+      41
+    ],
+    "worse": [],
+    "noon": [
+      358,
+      365,
+      365,
+      365
+    ],
+    "sunset": [
+      173,
+      273,
+      275,
+      275
+    ],
+    "evenings": 323,
+    "ishaDifferences": 219,
+    "digest": "90423bd4ea5c6ff2253ff537ee38beb3ceabba82466bf16632654273873642db"
+  },
+  {
+    "id": "WP2YG",
+    "year": 2029,
+    "city": "Bodø · Norway",
+    "latitude": 67.28267,
+    "longitude": 14.37513,
+    "timezone": "Europe/Oslo",
+    "url": "https://www.moonsighting.com/praytable.php?year=2029&tz=Europe/Oslo&lat=67.28267&lon=14.37513&method=1&both=true&time=0",
+    "sha256": "4bd0576219d55a327d2c2834b4e255b07151ac56ef148aefa01a861fa28d27d5",
+    "madhab": "hanafi",
+    "moonsightingProfile": "method-1",
+    "days": 365,
+    "observed": 365,
+    "changed": 44,
+    "unordered": 15,
+    "base": [
+      139,
+      297,
+      308,
+      313
+    ],
+    "now": [
+      175,
+      340,
+      347,
+      349
+    ],
+    "lost": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "jpl": [
+      44,
+      44,
+      44,
+      44
+    ],
+    "worse": [],
+    "noon": [
+      358,
+      365,
+      365,
+      365
+    ],
+    "sunset": [
+      173,
+      275,
+      277,
+      277
+    ],
+    "evenings": 323,
+    "ishaDifferences": 219,
+    "digest": "c3c497d7d4494e969314df15120675de859e365888718a29e07c7b3b74a76418"
+  }
+]

@@ -17,7 +17,7 @@ test("Moscow 2023 is a new transfer check, independent of the two modern fitted 
 test("Secondary 2027 forecasts are separate and do not extend the trial",()=>{
   assert.equal(report.secondary2027.days,12);
   assert.equal(report.scores[2027],undefined);
-  for(const date of ["2023-04-17","2023-04-21","2027-01-01","2027-07-01"]){
+  for(const date of ["2027-02-01","2027-07-01"]){
     assert.throws(()=>calculateMoscowTimetableTrial({date}),/studied calendar date/);
   }
 });

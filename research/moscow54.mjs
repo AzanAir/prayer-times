@@ -62,7 +62,7 @@ function read(path){
  return b;
 }
 read("research/russia51.mjs");
-assert.equal(digests["russia51.mjs"],"cf690ba5a95b41cedb3203b31be746402cafb3d0a842c3c58f32aaf58a2e2d54");
+assert.equal(digests["russia51.mjs"],"b7a1f8cacd80887ab7e810c1521d790ddbb4422919f127e247439003d4893f89");
 const dir="test-data/private/swarm/moscow54/";
 read(dir+"poster22.jpg");
 assert.equal(digests["poster22.jpg"],"b711fba78bd1c4a22e12bb643700d86d9229a7831ac9302e692ebc811ad36a4b");

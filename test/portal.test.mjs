@@ -194,7 +194,7 @@ test("the API guide and search list only the two package releases",()=>{
 });
 
 test("package guides pin npm versions and keep offline downloads in both languages",()=>{
-  for(const [name,version] of [["prayer-times","0.6.0"],["location-catalog","1.4.2"]]){
+  for(const [name,version] of [["prayer-times","0.7.0"],["location-catalog","1.4.2"]]){
     for(const tr of [false,true]){
       const main={};
       runInNewContext(read("libraries.js"),{
@@ -212,7 +212,7 @@ test("package guides pin npm versions and keep offline downloads in both languag
       assert.equal(sources.length,(main.innerHTML.match(/class="entry"/g)||[]).length);
       assert.ok(sources.length>0);
       for(const [,link] of sources){
-        if(name==="prayer-times")assert.match(link,/\/blob\/v0\.6\.0\/src\/\w+\.ts#L\d+$/);
+        if(name==="prayer-times")assert.match(link,/\/blob\/v0\.7\.0\/src\/\w+\.ts#L\d+$/);
         else assert.match(link,/\/blob\/v1\.4\.2\/\w+\.mjs#L\d+$/);
       }
       assert.ok(main.innerHTML.includes("npm install --save-exact @azanair/"+name+"@"+version));
@@ -299,9 +299,9 @@ test("release history stays accessible for both libraries",()=>{
     const log=readFileSync(new URL("../CHANGELOG.md",import.meta.url),"utf8");
     for(const [,v] of log.matchAll(/^## (\d\S*)/gm))assert.ok(main.innerHTML.includes(">v"+v+"<"));
     assert.ok(main.innerHTML.includes(">v1.4.2<"));
-    assert.ok(main.innerHTML.includes("prayer-times/releases/tag/v0.6.0"));
+    assert.ok(main.innerHTML.includes("prayer-times/releases/tag/v0.7.0"));
     assert.ok(main.innerHTML.includes("location-catalog/releases/tag/v1.4.2"));
-    assert.ok(main.innerHTML.includes("npmjs.com/package/@azanair/prayer-times/v/0.6.0"));
+    assert.ok(main.innerHTML.includes("npmjs.com/package/@azanair/prayer-times/v/0.7.0"));
     assert.ok(main.innerHTML.includes("npmjs.com/package/@azanair/location-catalog/v/1.4.2"));
   }
 });

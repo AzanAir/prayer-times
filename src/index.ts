@@ -1,3 +1,5 @@
+import { gafsaInterior } from "./gafsa-grid.js";
+import { interiors } from "./kelantan-grid.js";
 import { moroccoCatalog } from "./morocco-catalog.js";
 import { londonSolar, londonTwilight } from "./london.js";
 import { refinedCrossing } from "./dawn-crossing.js";
@@ -6,8 +8,9 @@ import { catalogCalculator, type CatalogLocation, type CountryLookup } from "./c
 export type { CatalogLocation, CatalogOptions, CountryLookup } from "./catalog.js";
 import { countryIshaAngle, worldIshaAngle } from "./country.js";
 import { missingModelDawn, experimentalMinutes, southernTwilight, type DiyanetProfile } from "./turkey.js";
+import { shadowLength } from "./vendor/adhan/Madhab.js";
 import Astronomical from "./vendor/adhan/Astronomical.js";
-import { dayOfYear } from "./vendor/adhan/DateUtils.js";
+import { dayOfYear, MIN_PRAYER_GAP_MS } from "./vendor/adhan/DateUtils.js";
 import TimeComponents from "./vendor/adhan/TimeComponents.js";
 import SolarTime from "./vendor/adhan/SolarTime.js";
 import { calendarDay } from "./ramadan.js";
@@ -37,8 +40,10 @@ export interface PrayerOptions {
   ramadanNight?: boolean;
   /** Explicit state selection. Never infer it from Malaysian coordinates. */
   jakimRegion?: "kelantan";
-  /** Provider options 0/1 require Hanafi Asr (General/white twilight), 2 standard Asr (red). General-standard keeps standard Asr and General twilight with margins. */
-  moonsightingProfile?: "general-standard" | "method-0" | "method-1" | "method-2" | "method-2-previous-night" | "method-2-local-asr";
+  /** Opt in to Kelantan zone Isha only (2018–27 except KTN02 in 2021). The caller must confirm the zone. */
+  jakimIshaZone?: "KTN01" | "KTN02";
+  /** Provider options 0/1 require Hanafi Asr (General/white twilight), 2 standard Asr (red). For dual-column tables, select general-standard, white-standard or red-hanafi to use the other Asr column. The local-asr trials use the corresponding shadow factor. */
+  moonsightingProfile?: "general-standard" | "white-standard" | "red-hanafi" | "red-hanafi-local-asr" | "method-0" | "method-1" | "method-2" | "method-2-previous-night" | "method-2-local-asr";
   /** Singapore preview. Round every event up and delay Dhuhr by one minute. */
   // Use upward-iftar only on a locally confirmed day of Ramadan fasting.
   singaporeProfile?: "upward" | "upward-iftar";
@@ -51,8 +56,8 @@ export interface PrayerOptions {
   countryCode?: string;
   /** Experimental override. "world" requires a catalog country and zone pair. */
   diyanetProfile?: DiyanetProfile | "world";
-  /** Opt-in seasonal trials. Moving-sun-first falls back to pre-midnight only at the original ratio. Autumn-dawn adds a polar return check. */
-  diyanetDawnTransition?: "pre-midnight" | "moving-sun" | "moving-sun-first" | "autumn-dawn";
+  /** Opt-in seasonal trials. Moving-sun-first falls back to pre-midnight only at the original ratio. Autumn trials extend polar dawn. Retain-close preserves one-minute ties. */
+  diyanetDawnTransition?: "pre-midnight" | "moving-sun" | "moving-sun-first" | "autumn-dawn" | "autumn-retain-close";
   /** Optional southern 18°/17° trial. Only fills missing twilight with a local horizon. */
   diyanetSouthernTwilight?: "last-dawn";
   madhab?: "standard" | "hanafi";
@@ -109,11 +114,114 @@ export function calculatePrayerEvents(options: PrayerOptions): PrayerEvents {
   return validateSchedule(computeEvents(options));
 }
 
-// ID alone is insufficient. Coordinate-only callers and explicit profiles
-// keep the point calculation. Never extend a city control to a whole country.
-function localCatalogEvents(id: string, input: PrayerOptions): PrayerEvents {
+function zoneAtInterior(latitude: number, longitude: number) {
+  if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) return undefined;
+  const x = Math.floor(longitude * 400), y = Math.floor(latitude * 400);
+  // Runs are ordered by latitude, then by their disjoint longitude intervals.
+  let low = 0, high = interiors.length;
+  while (low < high) {
+    const mid = (low + high) >>> 1;
+    const [line, left, right, zone] = interiors[mid]!;
+    if (line < y || (line === y && right < x)) low = mid + 1;
+    else if (line > y || left > x) high = mid;
+    else return zone === 1 ? "KTN01" : "KTN02";
+  }
+  return undefined;
+}
+
+/** Advisory only. Confirm with JAKIM before passing the result as jakimIshaZone.
+ * Covers interior cells of Kota Bharu and Jeli, not entire districts. */
+export function suggestJakimIshaZone(options: PrayerOptions): "KTN01" | "KTN02" | undefined {
+  if (options.method?.toLowerCase() !== "jakim" || options.timezone !== "Asia/Kuala_Lumpur" ||
+      (options.countryCode !== undefined && options.countryCode !== "MY") ||
+      options.jakimRegion !== undefined || options.jakimIshaZone !== undefined) return undefined;
+  const zone = zoneAtInterior(options.latitude, options.longitude);
+  if (!zone || !supportsKelantanIsha(zone, options.date)) return undefined;
+  calendarDay(options.date);
+  return zone;
+}
+
+// The single-event archive extends beyond the complete zone schedules.
+// In 2021 KTN02 the station displaced an existing one-minute match.
+function supportsKelantanIsha(zone: "KTN01" | "KTN02", date: string) {
+  return typeof date === "string" && /^(201[89]|202[0-7])-/.test(date) &&
+    !(zone === "KTN02" && date.startsWith("2021-"));
+}
+
+// Exact catalog controls for the committee margins. See research/moon88.md, moon99.md and moon112.md.
+const moonPoints: Readonly<Record<string, readonly [string, string, number, number]>> = {
+  "25W9J": ["ZA","Africa/Johannesburg",-33.92584,18.42322],
+  "2HJSG": ["GB","Europe/London",54.989692,-1.627914],
+  "4RYBE": ["GB","Europe/London",55.860766,-4.268234],
+  "4Z6EW": ["GB","Europe/London",55.944321,-3.242511],
+  "5ACS4": ["AU","Australia/Sydney",-33.868633,151.209421],
+  "5U7J7": ["MY","Asia/Kuala_Lumpur",3.160318,101.691466],
+  "5ZFPR": ["GB","Europe/London",51.521648,-0.1067255],
+  "65ZLG": ["KE","Africa/Nairobi",-1.28333,36.81667],
+  "6HGZV": ["GB","Europe/London",55.778175,-4.061008],
+  "6Y6XR": ["NZ","Pacific/Auckland",-36.849193,174.764111],
+  "7YLHL": ["CA","America/Toronto",43.64877,-79.38171],
+  "7Z46E": ["DE","Europe/Berlin",52.519932,13.3746841],
+  "A9PTY": ["US","America/New_York",40.68295,-73.9708],
+  "BJU89": ["TR","Europe/Istanbul",41.007107,28.972182],
+  "B9XR4": ["GB","Europe/London",54.992132,-7.296416],
+  "DRCYF": ["GH","Africa/Accra",5.545935,-0.210089],
+  "D8F7Q": ["FI","Europe/Helsinki",60.16952,24.9411049],
+  "JK84T": ["PE","America/Lima",-12.049141,-77.021217],
+  "LUCDZ": ["EC","America/Guayaquil",-0.22985,-78.52495],
+  "P2VDL": ["BR","America/Sao_Paulo",-23.570533,-46.663713],
+  "U7V3B": ["IE","Europe/Dublin",53.363305,-6.2637401],
+  "VBB49": ["PH","Asia/Manila",14.6042,120.9822],
+  "W5QDP": ["SE","Europe/Stockholm",59.330254,18.0382365],
+  "XPNZV": ["JP","Asia/Tokyo",35.695126,139.75391],
+  "Y6DE7": ["ID","Asia/Jakarta",-6.182283,106.839426],
+};
+
+// ID alone is insufficient. Coordinates require an explicit local profile.
+function localCatalogEvents(id: string | undefined, input: PrayerOptions): PrayerEvents {
+  if (id === undefined) {
+    // A conservative subset of Oued Ailou. Keep the supplied point and
+    // use the same local calendar model as the verified Gafsa city ID.
+    if (input.countryCode === "TN" && input.timezone === "Africa/Tunis" &&
+        input.method.toLowerCase() === "tunisia" && input.regionalProfile === undefined &&
+        /^202[5-7]-/.test(input.date)) {
+      const x = Math.floor(input.longitude * 4000), y = Math.floor(input.latitude * 4000);
+      if (gafsaInterior.some(([line, left, right]) => line === y && left! <= x && x <= right!)) {
+        return tunisiaHorizon(calculatePrayerEvents(input), input.date, input.latitude, input.longitude, 314, false);
+      }
+    }
+    if (input.countryCode === "MY" && /^202[2-7]-/.test(input.date)) {
+      const zone = suggestJakimIshaZone(input);
+      if (zone) return calculatePrayerEvents({ ...input, jakimIshaZone: zone });
+    }
+    return calculatePrayerEvents(input);
+  }
   const { date, latitude, longitude, countryCode, timezone } = input;
+  if (input.method.toLowerCase() === "moonsighting" && input.moonsightingProfile === undefined &&
+      date >= "2026-01-01" && date <= "2030-12-31" && Object.hasOwn(moonPoints, id)) {
+    const [country, zone, lat, lon] = moonPoints[id];
+    if (countryCode === country && timezone === zone && latitude === lat && longitude === lon) {
+      // Keep General twilight and the caller's Asr choice. Never select red
+      // or white twilight from the comparison calendar.
+      return calculatePrayerEvents({
+        ...input, moonsightingProfile: input.madhab === "hanafi" ? "method-0" : "general-standard",
+      });
+    }
+  }
+  if (id === "PLL9H" && input.method.toLowerCase() === "jakim" && input.jakimRegion === undefined && input.jakimIshaZone === undefined &&
+      countryCode === "MY" && timezone === malaysiaCatalog.PLL9H[3] &&
+      latitude === malaysiaCatalog.PLL9H[1] && longitude === malaysiaCatalog.PLL9H[2] &&
+      supportsKelantanIsha("KTN01", date)) {
+    return calculatePrayerEvents({ ...input, jakimIshaZone: "KTN01" });
+  }
   const events = calculatePrayerEvents(input);
+  if (input.method.toLowerCase() === "morocco" && input.moroccoHorizon === undefined &&
+      countryCode === "MA" && timezone === "Africa/Casablanca" &&
+      date >= moroccoStart && date <= moroccoElevationEnd && Object.hasOwn(moroccoCatalog, id)) {
+    const key = id as keyof typeof moroccoCatalog;
+    const [lat, lon] = moroccoCatalog[key];
+    if (latitude === lat && longitude === lon) return elevationSunrise(key, input, events);
+  }
   if (id === "NPZJS" && countryCode === "QA" && timezone === "Asia/Qatar" &&
       latitude === 25.251557 && longitude === 51.564826 &&
       input.method.toLowerCase() === "qatar" && input.regionalProfile === undefined &&
@@ -126,22 +234,22 @@ function localCatalogEvents(id: string, input: PrayerOptions): PrayerEvents {
     const maghrib = shift({ utcMinute: start / 60000 }, Math.ceil(solar.sunset * 60) + 2);
     return validateSchedule({ ...events, maghrib, isha: shift(maghrib, 90) });
   }
+  // The Ramadan sheets independently check sunset, not the five other prayers.
+  if (countryCode === "TN" && timezone === "Africa/Tunis" && input.method.toLowerCase() === "tunisia" &&
+      input.regionalProfile === undefined && /^202[56]-/.test(date)) {
+    const height = id === "6B3BY" && latitude === 35.6781 && longitude === 10.09633 ? 68 :
+      id === "JL2RS" && latitude === 37.27442 && longitude === 9.87391 ? 3 : undefined;
+    if (height !== undefined) {
+      const adjusted = tunisiaHorizon({ ...events }, date, latitude, longitude, height, true);
+      return adjusted.maghrib.utcMinute === events.maghrib.utcMinute ? events : adjusted;
+    }
+  }
   if (id === "26TG9" && countryCode === "TN" && timezone === "Africa/Tunis" &&
       latitude === 34.425 && longitude === 8.78417 &&
       input.method.toLowerCase() === "tunisia" && input.regionalProfile === undefined &&
       /^202[5-7]-/.test(date)) {
     // The SAT elevation is a model input, not a measured skyline.
     return tunisiaHorizon(events, date, latitude, longitude, 314, false);
-  }
-  if (id === "PLL9H" && input.method.toLowerCase() === "jakim" && input.jakimRegion === undefined &&
-      countryCode === "MY" && timezone === malaysiaCatalog.PLL9H[3] &&
-      latitude === malaysiaCatalog.PLL9H[1] && longitude === malaysiaCatalog.PLL9H[2] &&
-      /^202[2-7]-/.test(date)) {
-    const location = { id, countryCode, timezone, latitude, longitude };
-    const district = date.startsWith("2027-")
-      ? calculateJakim2027CatalogTrial({ date, location })
-      : calculateJakimCatalogTrial({ date, location });
-    return validateSchedule({ ...events, isha: district.events.isha });
   }
   return events;
 }
@@ -163,8 +271,8 @@ export interface DiyanetEstimateOptions {
   /** World mode can opt into northern seasonal estimates or a substitute latitude. */
   polar?: "seasonal" | "nearest-latitude" | "unresolved";
   diyanetProfile?: DiyanetProfile | "world";
-  /** Opt-in seasonal trials. Moving-sun-first falls back to pre-midnight only at the original ratio. Autumn-dawn adds a polar return check. */
-  diyanetDawnTransition?: "pre-midnight" | "moving-sun" | "moving-sun-first" | "autumn-dawn";
+  /** Opt-in seasonal trials. Moving-sun-first falls back to pre-midnight only at the original ratio. Autumn trials extend polar dawn. Retain-close preserves one-minute ties. */
+  diyanetDawnTransition?: "pre-midnight" | "moving-sun" | "moving-sun-first" | "autumn-dawn" | "autumn-retain-close";
   /** Optional southern 18°/17° trial. Only fills missing twilight with a local horizon. */
   diyanetSouthernTwilight?: "last-dawn";
 }
@@ -435,6 +543,16 @@ export interface PrayerExplanation {
   shadowLengths: number | null;
   polarSubstitution: boolean;
   twilightLimited: boolean;
+  /** Rounded local sunset-to-sunrise duration evaluated for the preceding-night rule. */
+  precedingNightMinutes?: number;
+  /** Local sunset to the following sunrise for a rounded Isha seventh. */
+  followingNightMinutes?: number;
+  /** A seventh was shorter than the minimum and the seasonal fallback crossed the night. */
+  minimumTwilightMinutes?: number;
+  /** Physical sunrise when substituted Fajr reaches or passes it. Check locally. */
+  localSunriseUtcMinute?: number;
+  /** A physical dawn-side crossing was retained on a partly substituted day. */
+  restoredLocalSunrise?: boolean;
 }
 
 export type PrayerExplanations = Record<keyof PrayerEvents, PrayerExplanation>;
@@ -532,31 +650,45 @@ const moroccoElevations: Record<keyof typeof moroccoCatalog, number> = {
   "5P88B": 372, "9QC9C": 25, "ARHAC": 32, "BLT56": 342, "F6MV7": 540, "FGXVG": 553, "FJV9Y": 457, "GCXB9": 90, "HD6VH": 29, "J59XG": 32, "JDRFN": 51, "JPJKX": 804, "SLED5": 124, "YGSDP": 532, "ZELAG": 13
 };
 
-/** Historical Habous trial, 1 Oct – 31 Dec 2026 (through 9 Jan 2027 for elevation only). The elevation model
- * changes only sunrise relative to standard Morocco, with no calendar input. */
+const moroccoStart = "2026-10-01";
+const moroccoElevationEnd = "2027-01-09";
+
+function elevationSunrise(id: keyof typeof moroccoCatalog, input: PrayerOptions, events: PrayerEvents): PrayerEvents {
+  const height = moroccoElevations[id];
+  const dip = Math.acos(6371000 / (6371000 + height)) * 180 / Math.PI;
+  const { sunrise } = calculatePrayerEvents({ ...input, moroccoHorizon: { east: dip, west: 0 } });
+  return sunrise.utcMinute < events.sunrise.utcMinute ? validateSchedule({ ...events, sunrise }) : events;
+}
+
+/** Historical Habous trials. The elevation model needs no calendar input.
+ * Calibrated sunrise uses the first week of October 2026 only after that week.
+ * Both sunrise models leave the other five standard Morocco events intact. */
 export function calculateMoroccoCatalogTrial({ date, location, model = "calendar" }: {
   date: string;
   location: CatalogLocation;
-  model?: "calendar" | "elevation-sunrise";
+  model?: "calendar" | "elevation-sunrise" | "calibrated-sunrise";
 }): PrayerEvents {
   calendarDay(date);
-  const last = model === "elevation-sunrise" ? "2027-01-09" : "2026-12-31";
-  if (date < "2026-10-01" || date > last)
-    throw new RangeError(`Morocco catalog trial requires 2026-10-01 through ${last}`);
+  const first = model === "calibrated-sunrise" ? "2026-10-08" : moroccoStart;
+  const last = model === "calendar" ? "2026-12-31" : moroccoElevationEnd;
+  if (date < first || date > last)
+    throw new RangeError(`Morocco catalog trial requires ${first} through ${last}`);
   if (!location || typeof location.id !== "string" || !Object.hasOwn(moroccoCatalog, location.id))
     throw new RangeError("Unsupported Morocco catalog location");
   const [latitude, longitude, firstEast, firstWest, east, west] = moroccoCatalog[location.id as keyof typeof moroccoCatalog];
   if (location.countryCode !== "MA" || location.timezone !== "Africa/Casablanca" ||
       location.latitude !== latitude || location.longitude !== longitude)
     throw new RangeError("Morocco catalog location mismatch");
-  if (model === "elevation-sunrise") {
-    const height = moroccoElevations[location.id as keyof typeof moroccoCatalog];
-    const dip = Math.acos(6371000 / (6371000 + height)) * 180 / Math.PI;
+  if (model === "elevation-sunrise" || model === "calibrated-sunrise") {
     const point = { date, latitude, longitude, timezone: "Africa/Casablanca", method: "morocco" } as const;
-    const events = calculatePrayerEvents(point);
-    const { sunrise } = calculatePrayerEvents({ ...point, moroccoHorizon: { east: dip, west: 0 } });
-    if (sunrise.utcMinute < events.sunrise.utcMinute) events.sunrise = sunrise;
-    return validateSchedule(events);
+    const terrain = elevationSunrise(location.id as keyof typeof moroccoCatalog, point, calculatePrayerEvents(point));
+    if (model === "elevation-sunrise") return terrain;
+    const fitted = explainPrayerEvents({ ...point, moroccoHorizon: { east, west: 0 } });
+    const { baseUtcMs, adjustmentMinutes } = fitted.details.sunrise;
+    const difference = baseUtcMs + adjustmentMinutes * 60000 - terrain.sunrise.utcMinute * 60000;
+    return Math.abs(difference) > 60000
+      ? validateSchedule({ ...terrain, sunrise: fitted.events.sunrise })
+      : terrain;
   }
   if (model !== "calendar") throw new RangeError("Unknown Morocco catalog model");
   if (date === "2026-10-01")
@@ -594,7 +726,7 @@ function localSolarDay(start: number, point: Coordinates, offset: OffsetResolver
   return { ms, solar };
 }
 
-function computeEvents(options: PrayerOptions, trace?: WeakMap<PrayerEvent, PrayerExplanation>): PrayerEvents {
+function computeEvents(options: PrayerOptions, trace?: WeakMap<PrayerEvent, PrayerExplanation>, restoreMorning = true): PrayerEvents {
   const { latitude, longitude, date, timezone, madhab = "standard" } = options;
   if (!Number.isFinite(latitude) || Math.abs(latitude) > 90 ||
       !Number.isFinite(longitude) || Math.abs(longitude) > 180) {
@@ -622,17 +754,40 @@ function computeEvents(options: PrayerOptions, trace?: WeakMap<PrayerEvent, Pray
     throw new RangeError("Invalid Singapore profile");
   }
   const previousNight = options.moonsightingProfile === "method-2-previous-night";
-  const localAsr = options.moonsightingProfile === "method-2-local-asr";
-  const method2 = options.moonsightingProfile === "method-2" || previousNight || localAsr;
-  const hanafiProfile = options.moonsightingProfile === "method-0" || options.moonsightingProfile === "method-1";
+  const hanafiAsrTrial = options.moonsightingProfile === "red-hanafi-local-asr";
+  const standardAsrTrial = options.moonsightingProfile === "method-2-local-asr";
+  const localAsr = standardAsrTrial || hanafiAsrTrial;
+  const redHanafi = options.moonsightingProfile === "red-hanafi" || hanafiAsrTrial;
+  const method2 = options.moonsightingProfile === "method-2" || previousNight || standardAsrTrial;
+  const white = options.moonsightingProfile === "method-1" || options.moonsightingProfile === "white-standard";
+  const red = method2 || redHanafi;
+  const standardProfile = method2 || options.moonsightingProfile === "general-standard" || options.moonsightingProfile === "white-standard";
+  const hanafiProfile = options.moonsightingProfile === "method-0" || options.moonsightingProfile === "method-1" || redHanafi;
   if (options.moonsightingProfile !== undefined &&
       (options.method.toLowerCase() !== "moonsighting" ||
-       !((method2 || options.moonsightingProfile === "general-standard") && madhab === "standard" || hanafiProfile && madhab === "hanafi"))) {
+       !(standardProfile && madhab === "standard" || hanafiProfile && madhab === "hanafi"))) {
     throw new RangeError("Invalid Moonsighting profile");
   }
   if (options.jakimRegion !== undefined &&
       (options.method.toLowerCase() !== "jakim" || options.jakimRegion !== "kelantan")) {
     throw new RangeError("Invalid JAKIM region");
+  }
+  if (options.jakimIshaZone !== undefined) {
+    const { jakimIshaZone: zone, ...point } = options;
+    if ((zone !== "KTN01" && zone !== "KTN02") || options.method.toLowerCase() !== "jakim" ||
+        timezone !== "Asia/Kuala_Lumpur" || options.countryCode !== "MY" ||
+        options.jakimRegion !== undefined || !supportsKelantanIsha(zone, date))
+      throw new RangeError("Invalid JAKIM Isha zone or scope");
+    // Reject a conflict with a known record. Never choose a zone by proximity.
+    const known = Object.values(malaysiaCatalog).find(([,lat,lon]) => lat === latitude && lon === longitude);
+    if (known && known[0] !== zone) throw new RangeError("JAKIM Isha zone conflicts with catalog point");
+    const events = computeEvents(point, trace);
+    const [[lat, lon]] = date.startsWith("2027-") ? malaysia2027[zone] : malaysia2026[zone];
+    const reference = computeEvents({
+      date, latitude: lat, longitude: lon, timezone, method: "jakim", jakimRegion: "kelantan",
+    }, trace);
+    // Keep the explanation for the actual 17° crossing at the reference point.
+    return { ...events, isha: reference.isha };
   }
   if (options.diyanetSouthernTwilight !== undefined &&
       (options.diyanetSouthernTwilight !== "last-dawn" || options.method !== "diyanet-experimental" ||
@@ -641,7 +796,8 @@ function computeEvents(options: PrayerOptions, trace?: WeakMap<PrayerEvent, Pray
     throw new RangeError("Invalid southern twilight trial");
   if (options.diyanetDawnTransition !== undefined &&
       ((options.diyanetDawnTransition !== "pre-midnight" && options.diyanetDawnTransition !== "moving-sun" &&
-        options.diyanetDawnTransition !== "moving-sun-first" && options.diyanetDawnTransition !== "autumn-dawn") ||
+        options.diyanetDawnTransition !== "moving-sun-first" && options.diyanetDawnTransition !== "autumn-dawn" &&
+        options.diyanetDawnTransition !== "autumn-retain-close") ||
        options.method !== "diyanet-experimental" ||
        options.diyanetProfile !== "world" || options.polar !== "seasonal"))
     throw new RangeError("Invalid Diyanet dawn transition");
@@ -679,9 +835,9 @@ function computeEvents(options: PrayerOptions, trace?: WeakMap<PrayerEvent, Pray
   params.adjustments.dhuhr = policy.noonDelay ?? 0;
   params.adjustments.maghrib = policy.maghribDelay ?? 0;
 
-  if (method2) {
+  if (red) {
     params.shafaq = "ahmer";
-  } else if (options.moonsightingProfile === "method-1") {
+  } else if (white) {
     params.shafaq = "abyad";
   }
   if (options.singaporeProfile) {
@@ -715,7 +871,7 @@ function computeEvents(options: PrayerOptions, trace?: WeakMap<PrayerEvent, Pray
 
   function at(candidate: number): PrayerEvents | null {
     const point = new Coordinates(candidate, longitude);
-    const retainHorizon = method2 && polar === "nearest-latitude";
+    let retainHorizon = red && polar === "nearest-latitude";
     const compute = (shift: number) => {
       const effective = seasonal && shift
         ? Object.assign(new CalculationParameters("MoonsightingCommittee"), params, { seasonalDayOffset: -shift })
@@ -727,6 +883,21 @@ function computeEvents(options: PrayerOptions, trace?: WeakMap<PrayerEvent, Pray
     const noon = local(times.dhuhr.getTime() / 60000);
     if (noon < 0 || noon >= 1440) times = compute(noon < 0 ? 1 : -1);
     if (!times.isValid) return null;
+    // In deep northern winter an unavailable Asr shadow need not replace
+    // real horizon crossings. Stay clear of one-sided polar transitions.
+    if (!red && options.moonsightingProfile !== undefined && latitude > 60 &&
+        times.substituted && polar === "nearest-latitude" && (options.highLatitude ?? "angle") === "angle") {
+      const ms = times.date.getTime();
+      const solar = new SolarTime(times.date, point);
+      if (solar.solar.declination < -18 && Number.isFinite(solar.sunrise + solar.sunset) &&
+          [-1, 1].every(day => {
+            const adjacent = new SolarTime(new Date(ms + day * 86400000), point);
+            return Number.isFinite(adjacent.sunrise + adjacent.sunset);
+          })) {
+        retainHorizon = true;
+        times = compute((ms - start) / 86400000);
+      }
+    }
     const proxy = candidate !== latitude || times.substituted;
     const dawn = proxy || times.estimatedFajr;
     const events = {
@@ -784,54 +955,157 @@ function computeEvents(options: PrayerOptions, trace?: WeakMap<PrayerEvent, Pray
         });
       }
     }
-    // A morning belongs to the preceding night. Use local minute-level
-    // horizon crossings only. Proxy days and missing sunsets keep method 2.
-    if (previousNight && latitude >= 55 && !proxy) {
+    // Outside the explicit previous-night trial, use the preceding night
+    // only for General and white under continuous civil twilight.
+    const shortNight = !red && options.moonsightingProfile !== undefined &&
+      polar === "nearest-latitude" && (options.highLatitude ?? "angle") === "angle" && latitude > 60;
+    if ((previousNight || shortNight) && latitude >= 55 && !proxy) {
       const { ms, solar } = localSolarDay(start, point, offset);
       const date = new Date(start);
+      // If the seasonal fallback crosses the opposite horizon, keep the
+      // five-minute minimum at both ends. Leave room for the ten-minute
+      // reminder. Use the actual crossings bracketing this night.
+      const minimum = MIN_PRAYER_GAP_MS / 60000;
+      const canUseMinimum = (night: number, direction: -1 | 1) => {
+        if (!Number.isFinite(night) || night <= 2 * minimum + 10 || Math.round(night / 7) >= minimum) return false;
+        const adjacent = compute((ms - start) / 86400000 + direction);
+        if (!adjacent.isValid) return false;
+        if (!adjacent.substituted) return true;
+        // A missing sunset tomorrow may move the entire morning to a proxy.
+        // Our local sunset and tomorrow's physical sunrise still exist.
+        // Only repair a collision, leaving the proxy reminder strictly later.
+        if (direction !== 1) return false;
+        const dawn = adjacent.fajr.getTime() / 60000;
+        const sunset = events.maghrib.utcMinute - (policy.maghribDelay ?? 0);
+        return events.isha.utcMinute >= dawn && sunset + minimum < dawn - 10;
+      };
+      // A raw seventh just below five minutes can invoke the seasonal
+      // fallback after sunrise. Check the same rounded horizons as Fajr.
+      if (shortNight && events.isha.estimated) {
+        const set = events.maghrib.utcMinute - (policy.maghribDelay ?? 0);
+        const rise = ms / 60000 + 1440 + Math.round(new SolarTime(new Date(ms + 86400000), point).sunrise * 60);
+        const floor = events.isha.utcMinute >= rise && canUseMinimum(rise - set, 1);
+        const seventh = floor ? minimum : (rise - set) / 7;
+        const rounded = Math.round(seventh);
+        if (events.isha.utcMinute >= rise && rounded * 60000 === MIN_PRAYER_GAP_MS &&
+            set + rounded > events.maghrib.utcMinute) {
+          events.isha = event(new Date((set + rounded) * 60000), true);
+          trace?.set(events.isha, {
+            baseUtcMs: (set + seventh) * 60000, adjustmentMinutes: 0,
+            roundingMs: (set + rounded) * 60000 - (set + seventh) * 60000,
+            solarDepressionDegrees: null, sunsetIntervalMinutes: null, shadowLengths: null,
+            polarSubstitution: false, twilightLimited: true, followingNightMinutes: rise - set,
+            ...(floor ? { minimumTwilightMinutes: minimum } : {}),
+          });
+        }
+      }
       const sunset = new SolarTime(new Date(ms - 86400000), point).sunset;
       const minutes = 1440 + Math.round(60 * solar.sunrise) - Math.round(60 * sunset);
-      if (minutes > 0 && minutes < 1440) {
+      // Conservative lower bound for the Sun at local midnight.
+      const continuous = latitude + Math.min(solar.prevSolar.declination,
+        solar.solar.declination, solar.nextSolar.declination) > 84;
+      if ((previousNight || continuous) && minutes > 0 && minutes < 1440) {
         const rise = new Date(ms + Math.floor(solar.sunrise * 3600) * 1000);
         const limit = Astronomical.seasonAdjustedMorningTwilight(
           latitude, dayOfYear(date), date.getUTCFullYear(), rise);
-        const baseUtcMs = Math.max(limit.getTime(), events.sunrise.utcMinute * 60000 - Math.round(minutes * 60000 / 7));
+        const floor = shortNight && events.fajr.utcMinute <= events.sunrise.utcMinute - minutes &&
+          canUseMinimum(minutes, -1);
+        const intervalMs = floor ? MIN_PRAYER_GAP_MS : Math.round(minutes * 60000 / 7);
+        const baseUtcMs = Math.max(limit.getTime(), events.sunrise.utcMinute * 60000 - intervalMs);
         const rounded = Math.round(baseUtcMs / 60000) * 60000;
-        if (rounded < events.sunrise.utcMinute * 60000) {
+        const retainClose = shortNight && Math.abs(rounded / 60000 - events.fajr.utcMinute) <= 1;
+        const gap = events.sunrise.utcMinute * 60000 - rounded;
+        if (!retainClose && gap >= (shortNight ? MIN_PRAYER_GAP_MS : 1)) {
           for (const key of ["fajr", "imsak"] as const) {
             const adjustmentMinutes = key === "imsak" ? -10 : 0;
             events[key] = event(new Date(rounded), true, adjustmentMinutes);
             trace?.set(events[key], {
               baseUtcMs, adjustmentMinutes, roundingMs: rounded - baseUtcMs,
               solarDepressionDegrees: null, sunsetIntervalMinutes: null, shadowLengths: null,
-              polarSubstitution: false, twilightLimited: true,
+              polarSubstitution: false, twilightLimited: true, precedingNightMinutes: minutes,
+              ...(floor ? { minimumTwilightMinutes: minimum } : {}),
             });
           }
         }
       }
     }
-    // A polar night can still have local -18° crossings. Only replace the
-    // borrowed twilight when both crossings bracket the proxy horizon.
-    if (method2 && times.substituted && polar === "nearest-latitude") {
+    // The local shadow depends on the selected Asr column, independently of twilight.
+    if (options.moonsightingProfile !== undefined && times.substituted && polar === "nearest-latitude") {
       const { ms, solar } = localSolarDay(start, point, offset);
+      // A missing evening can force a whole-day proxy even when sunrise
+      // still exists. Keep the actual crossing if the previous local Isha
+      // leaves room for both the reminder and a seventh of the night.
+      if (restoreMorning && shortNight && candidate === latitude &&
+          latitude + Math.min(solar.prevSolar.declination, solar.solar.declination,
+            solar.nextSolar.declination) > 84 && Number.isFinite(solar.sunrise)) {
+        const riseMs = ms + Math.floor(solar.sunrise * 3600) * 1000;
+        const rise = Math.round(riseMs / 60000);
+        if (events.fajr.utcMinute >= rise && rise < events.dhuhr.utcMinute) {
+          const yesterday = new Date(start - 86400000).toISOString().slice(0, 10);
+          // The prior evening is independent of its own morning correction.
+          const prior = computeEvents({ ...options, date: yesterday }, undefined, false);
+          const night = rise - prior.maghrib.utcMinute + (policy.maghribDelay ?? 0);
+          const minimum = MIN_PRAYER_GAP_MS / 60000;
+          const portion = Math.max(minimum, night / 7);
+          const dawnMs = rise * 60000 - Math.round(portion * 60000);
+          const fajr = Math.round(dawnMs / 60000);
+          if (!prior.maghrib.estimated && night > 2 * minimum + 10 && night < 1440 &&
+              prior.isha.utcMinute < fajr - 10) {
+            for (const key of ["sunrise", "fajr", "imsak"] as const) {
+              const horizon = key === "sunrise";
+              const baseUtcMs = horizon ? riseMs : dawnMs;
+              const adjustmentMinutes = key === "imsak" ? -10 : 0;
+              const rounded = (horizon ? rise : fajr) * 60000;
+              events[key] = event(new Date(rounded), !horizon, adjustmentMinutes);
+              trace?.set(events[key], {
+                baseUtcMs, adjustmentMinutes, roundingMs: rounded - baseUtcMs,
+                solarDepressionDegrees: horizon ? 50/60 : null, sunsetIntervalMinutes: null,
+                shadowLengths: null, polarSubstitution: false, twilightLimited: !horizon,
+                restoredLocalSunrise: true,
+                ...(!horizon ? { precedingNightMinutes: night } : {}),
+                ...(!horizon && night / 7 < minimum ? { minimumTwilightMinutes: minimum } : {}),
+              });
+            }
+          }
+        }
+      }
+      if (trace && candidate === latitude) {
+        const rise = ms / 60000 + Math.round(solar.sunrise * 60);
+        const dawnInfo = trace.get(events.fajr);
+        if (dawnInfo && Number.isFinite(rise) && events.fajr.utcMinute >= rise) {
+          dawnInfo.localSunriseUtcMinute = rise;
+        }
+      }
       // A local shadow can exist even when there is no sunset.
-      const shadowMs = ms + Math.floor(solar.afternoon(1) * 3600) * 1000;
+      const factor = shadowLength(params.madhab);
+      const shadowMs = ms + Math.floor(solar.afternoon(factor) * 3600) * 1000;
       const shadowMinute = Math.round(shadowMs / 60000);
-      if (shadowMinute > events.dhuhr.utcMinute && shadowMinute < events.maghrib.utcMinute) {
+      const retainClose = !red && Math.abs(shadowMinute - events.asr.utcMinute) <= 1;
+      if (!retainClose && shadowMinute > events.dhuhr.utcMinute && shadowMinute < events.maghrib.utcMinute) {
         events.asr = event(new Date(shadowMinute * 60000), false);
         trace?.set(events.asr, {
           baseUtcMs: shadowMs, adjustmentMinutes: 0, roundingMs: shadowMinute * 60000 - shadowMs,
-          solarDepressionDegrees: null, sunsetIntervalMinutes: null, shadowLengths: 1,
+          solarDepressionDegrees: null, sunsetIntervalMinutes: null, shadowLengths: factor,
           polarSubstitution: false, twilightLimited: false,
         });
       }
-      if (!Number.isFinite(solar.sunrise) && !Number.isFinite(solar.sunset) &&
+      // During a transition, a missing morning horizon does not establish
+      // an evening one. Check each side of the solar day independently.
+      const below = (declination: number) => latitude > 0 && latitude - declination > 90 + 50 / 60;
+      const dawnSide = below(solar.solar.declination);
+      const duskSide = below(solar.nextSolar.declination);
+      const wholeNight = dawnSide && duskSide;
+      const transition = !red && (options.highLatitude ?? "angle") === "angle" &&
+        (dawnSide !== duskSide) && below(Astronomical.interpolate(solar.solar.declination,
+          solar.prevSolar.declination, solar.nextSolar.declination, solar.transit / 24));
+      if ((red || wholeNight || transition) && !Number.isFinite(solar.sunrise) && !Number.isFinite(solar.sunset) &&
           Math.abs(latitude - solar.solar.declination) > 90) {
         const morning = ms + Math.floor(solar.hourAngle(-18, false) * 3600) * 1000;
         const evening = ms + Math.floor(solar.hourAngle(-18, true) * 3600) * 1000;
         if (Math.round(morning / 60000) < events.sunrise.utcMinute &&
             Math.round(evening / 60000) > events.maghrib.utcMinute) {
           for (const key of ["imsak", "fajr", "isha"] as const) {
+            if (transition && !(key === "isha" ? duskSide : dawnSide)) continue;
             const baseUtcMs = key === "isha" ? evening : morning;
             const adjustmentMinutes = key === "imsak" ? -10 : 0;
             const rounded = Math.round(baseUtcMs / 60000) * 60000;
@@ -849,7 +1123,8 @@ function computeEvents(options: PrayerOptions, trace?: WeakMap<PrayerEvent, Pray
       // Only bridge a two-minute rounding gap when there is a real local shadow.
       // Never extrapolate a shadow below the horizon or move a proxy event.
       const { ms, solar } = localSolarDay(start, point, offset);
-      const moving = ms / 60000 + solar.afternoon(1) * 60;
+      const factor = shadowLength(params.madhab);
+      const moving = ms / 60000 + solar.afternoon(factor) * 60;
       const base = events.asr.utcMinute;
       if (Number.isFinite(moving) && Math.round(moving) === base) {
         const rad = Math.PI / 180;
@@ -857,7 +1132,7 @@ function computeEvents(options: PrayerOptions, trace?: WeakMap<PrayerEvent, Pray
           solar.prevSolar.declination, solar.nextSolar.declination, solar.transit / 24);
         const lat = latitude * rad;
         const altitude = Math.PI / 2 - Math.abs(lat - dec);
-        const angle = Math.atan(Math.sin(altitude) / (Math.cos(altitude) + Math.sin(altitude)));
+        const angle = Math.atan(Math.sin(altitude) / (Math.cos(altitude) + factor * Math.sin(altitude)));
         const cosine = (Math.sin(angle) - Math.sin(lat) * Math.sin(dec)) / (Math.cos(lat) * Math.cos(dec));
         const fixed = Math.round(ms / 60000 + solar.transit * 60 + 4 * Math.acos(cosine) / rad);
         const step = Math.sign(fixed - base);
@@ -1023,6 +1298,16 @@ function overnightEvents(options: PrayerOptions, checkReminder: boolean): Prayer
   if (result.fajr.estimated && !policy.afterSunset) {
     const yesterday = start - 86400000;
     const prior = resolve({ ...civil, date: new Date(yesterday).toISOString().slice(0, 10) });
+    if (options.moonsightingProfile && options.latitude > 60 && result.sunrise.estimated &&
+        (options.polar ?? "nearest-latitude") === "nearest-latitude" &&
+        (options.highLatitude ?? "angle") === "angle" && !prior.events.maghrib.estimated) {
+      const { events, details } = explainPrayerEvents(options);
+      if (details.sunrise.restoredLocalSunrise && prior.events.isha.utcMinute < events.imsak.utcMinute) {
+        result.sunrise = events.sunrise;
+        result.fajr = events.fajr;
+        result.imsak = events.imsak;
+      }
+    }
     if (prior.overnight && prior.events.maghrib.estimated) {
       const n = night(yesterday);
       if (checkReminder && n.fajr - 10 <= n.isha) throw new RangeError("local_prayer_night_collision");
@@ -1032,6 +1317,26 @@ function overnightEvents(options: PrayerOptions, checkReminder: boolean): Prayer
     }
   }
   return result;
+}
+
+// The checked API can drop the advance reminder. Compute the same evening
+// independently on both calls, even if the following day uses a proxy.
+function checkedMoonEvening(q: PrayerOptions, evening: PrayerEvents) {
+  if (evening.maghrib.estimated || !evening.isha.estimated) return;
+  const point = new Coordinates(q.latitude, q.longitude);
+  const { ms, solar } = localSolarDay(calendarDay(q.date), point, offsetResolver(q.timezone));
+  const next = new SolarTime(new Date(ms + 86400000), point);
+  const rise = ms / 60000 + 1440 + Math.round(next.sunrise * 60);
+  const set = ms / 60000 + Math.round(solar.sunset * 60);
+  const night = rise - set;
+  const minimum = MIN_PRAYER_GAP_MS / 60000;
+  if (Number.isFinite(next.sunset) || !Number.isFinite(night) || night <= 0 || Math.round(night / 7) >= minimum ||
+      evening.maghrib.utcMinute !== set + 3 || evening.isha.utcMinute < rise ||
+      q.latitude + Math.min(next.prevSolar.declination, next.solar.declination,
+        next.nextSolar.declination) <= 84) return;
+  if (night <= 2 * minimum) return { rise, fits: false };
+  evening.isha = localAdjustment(q.date, q.timezone)({ utcMinute: set }, minimum);
+  return { rise, fits: true };
 }
 
 /**
@@ -1051,6 +1356,26 @@ export function calculateCheckedOvernightEvents(
   const previous = { ...options, date: yesterday, ramadanNight: previousRamadanNight };
   const prior = validateSchedule(overnightEvents(previous, false));
   const events = validateSchedule(overnightEvents(options, false));
+  if (options.latitude > 60 && options.method.toLowerCase() === "moonsighting" &&
+      (options.polar ?? "nearest-latitude") === "nearest-latitude" &&
+      (options.highLatitude ?? "angle") === "angle" &&
+      ["general-standard", "white-standard", "method-0", "method-1"].includes(options.moonsightingProfile ?? "")) {
+    checkedMoonEvening(options, events);
+    const night = checkedMoonEvening(previous, prior);
+    if (night) {
+      if (!night.fits) throw new RangeError("local_prayer_night_collision");
+      const shift = localAdjustment(options.date, options.timezone);
+      const horizon = { utcMinute: night.rise };
+      const dawn = shift(horizon, -MIN_PRAYER_GAP_MS / 60000);
+      if (events.fajr.estimated && (events.fajr.utcMinute >= night.rise ||
+          events.fajr.utcMinute <= prior.isha.utcMinute)) {
+        events.sunrise = { ...shift(horizon, 0), estimated: false };
+        events.fajr = dawn;
+        events.imsak = shift(dawn, -10);
+      }
+    }
+    validateSchedule(events);
+  }
   const { fajr } = events;
   if (prior.isha.utcMinute >= fajr.utcMinute) {
     throw new RangeError("local_prayer_night_collision");
@@ -1126,8 +1451,9 @@ function experimentalEvents(options: PrayerOptions): PrayerEvents {
   let minutes: number[];
   let proxyLatitude: number | undefined;
   try {
-    const autumn = options.diyanetDawnTransition === "autumn-dawn";
-    const combined = options.diyanetDawnTransition === "moving-sun-first" || autumn;
+    const autumn = options.diyanetDawnTransition === "autumn-retain-close"
+      ? "retain-close" : options.diyanetDawnTransition === "autumn-dawn";
+    const combined = options.diyanetDawnTransition === "moving-sun-first" || !!autumn;
     minutes = experimentalMinutes(day, latitude, longitude, turkey, profile, seasonal,
       options.diyanetDawnTransition === "pre-midnight" || combined ? offset : undefined,
       options.diyanetDawnTransition === "moving-sun" || combined, sampleDay, autumn);
@@ -1329,7 +1655,7 @@ function kedahHistorical(date: string, zone: KedahZone): PrayerEvents {
 const labuanDates = /^(2018-(?!08-)|2019-|202[0-6]-)/;
 
 /**
- * WLY01 from 2014, WLY02 from 2018 except August 2018, KTN01–02 from 2022, SGR01–03, KDH02 and KDH05 from 2023. SGR01 also supports 2018–21.
+ * WLY01 from 2014, WLY02 from 2018 except August 2018, KTN01–02 in 2018–26 except 1–23 April 2020 for KTN02, SGR01–03, KDH02 and KDH05 from 2023. SGR01 also supports 2018–21.
  * All twenty other supported zones cover 2025–26.
  * In WLY01 and SGR01 the third point approximates Tanjung Rhu, not a certified
  * survey mark. Never infer a zone from a coordinate or reuse it after 2026.
@@ -1346,16 +1672,20 @@ export function calculateJakimHistoricalZone(options: {
   if (zone === "KDH02" || zone === "KDH05") return kedahHistorical(date, zone);
   if (typeof zone === "string" && Object.hasOwn(malaysia2026, zone)) {
     const allowed = zone === "WLY02" ? labuanDates :
-      zone === "KTN01" || zone === "KTN02" ? /^202[2-6]-/ :
+      zone === "KTN01" || zone === "KTN02" ? /^(201[89]|202[0-6])-/ :
       /^202[56]-/;
     if (!allowed.test(date)) throw new RangeError("Unsupported year for this Malaysian zone");
+    // The Jeli archive switches on 1 April, before the state-wide ruling.
+    if (zone === "KTN02" && date >= "2020-04-01" && date < "2020-04-24")
+      throw new RangeError("KTN02 Fajr is disputed for 1–23 April 2020");
     const refs = malaysia2026[zone as keyof typeof malaysia2026];
     const points = refs.map(([latitude, longitude]) => ({latitude, longitude}));
     if (zone === "WLY02") return historicalMalaysiaDawn(date, zone, points);
-    return calculateJakimZoneEvents({
-      date, points,
-      jakimRegion: zone === "KTN01" || zone === "KTN02" ? "kelantan" : undefined,
-    });
+    const kelantan = zone === "KTN01" || zone === "KTN02";
+    const events = calculateJakimZoneEvents({ date, points, jakimRegion: kelantan ? "kelantan" : undefined });
+    // Before the 2020 change Kelantan used 19° even after the federal
+    // November 2019 transition. The new state rule starts on 24 April.
+    return kelantan && date < "2020-04-24" ? historicalDawnAtAngle(date, points, events, 19) : events;
   }
   // The regional and national 2022 SGR01 sunrise series diverges from
   // the tested three-point rule. Do not interpolate across that year.
@@ -1398,9 +1728,14 @@ function historicalMalaysiaDawn(date: string, zone: "WLY01" | "WLY02" | "SGR01",
   // Selangor’s notice takes effect one day after the e-Solat change.
   // Restrict the earlier 20° rule to this historical option.
   if (date >= (zone === "SGR01" ? "2019-11-29" : "2019-11-30")) return events;
+  return historicalDawnAtAngle(date, points, events, 20);
+}
+
+function historicalDawnAtAngle(date: string, points: readonly {latitude: number; longitude: number}[],
+  events: PrayerEvents, depression: 19 | 20): PrayerEvents {
   const start = calendarDay(date);
   const dawn = Math.max(...points.map(point => {
-    const utcHours = new SolarTime(new Date(start), point).hourAngle(-20, false);
+    const utcHours = new SolarTime(new Date(start), point).hourAngle(-depression, false);
     return Math.ceil(Math.floor(utcHours * 3600) / 60);
   }));
   return estimatedDawn(events, start, dawn, offsetResolver("Asia/Kuala_Lumpur"));
@@ -1478,7 +1813,7 @@ export function calculateJakim2027CatalogTrial({ date, location }: {
   return { area, events: calculateJakim2027Trial({date, area}) };
 }
 
-function localAdjustment(date: string, timezone: string) {
+function localAdjustment(date: string, timezone: string | OffsetResolver) {
   const offset = offsetResolver(timezone);
   const start = calendarDay(date) / 60000;
   return function shift(event: Pick<PrayerEvent, "utcMinute">, adjustment: number): PrayerEvent {
@@ -1489,13 +1824,88 @@ function localAdjustment(date: string, timezone: string) {
   };
 }
 
+/** Reference coordinates, first year and Dhuhr allowance in seconds from
+ * page 13 of each Dawat-e-Islami perpetual timetable. */
+const dawatSites = {
+  karachi: [24 + 53/60 + 41/3600, 67 + 3/60 + 41/3600, 2008, 28],
+  "rawalpindi-islamabad": [33 + 38/60 + 39/3600, 73 + 4/60 + 12/3600, 2010, 32],
+  faisalabad: [31 + 24/60 + 58/3600, 73 + 4/60 + 31/3600, 2010, 16],
+  gujranwala: [32 + 8/60 + 59/3600, 74 + 11/60 + 30/3600, 2010, 20],
+  lahore: [31 + 32/60 + 40/3600, 74 + 21/60 + 2/3600, 2010, 28],
+  multan: [30 + 11/60 + 57/3600, 71 + 28/60 + 18/3600, 2010, 20],
+  hyderabad: [25 + 23/60 + 23/3600, 68 + 22/60 + 46/3600, 2010, 16],
+  quetta: [30 + 10/60 + 58/3600, 66 + 59/60 + 56/3600, 2011, 12],
+} as const;
+
+/** Estimated Dhuhr only. The latest transit over the stated 26-year
+ * period is inferred. Return the nearest minute in Asia/Karachi civil
+ * time, including historical DST. Never selected by the Karachi method. */
+export function calculateDawatDhuhrTrial({ date, site }: {
+  date: string;
+  site: keyof typeof dawatSites;
+}): PrayerEvent {
+  if (typeof site !== "string" || !Object.hasOwn(dawatSites, site))
+    throw new RangeError("Unknown Dawat timetable site");
+  const [latitude, longitude, start, seconds] = dawatSites[site];
+  const ms = calendarDay(date);
+  const day = new Date(ms);
+  const year = day.getUTCFullYear();
+  if (year < start || year >= start + 26)
+    throw new RangeError("Date outside Dawat timetable period");
+  const month = day.getUTCMonth();
+  const point = new Coordinates(latitude, longitude);
+  let latest = -Infinity;
+  for (let y = start; y < start + 26; y++) {
+    const candidate = new Date(Date.UTC(y, month, day.getUTCDate()));
+    if (candidate.getUTCMonth() !== month) continue; // Feb 29 in a common year
+    latest = Math.max(latest, new SolarTime(candidate, point).transit);
+  }
+  const utcMinute = ms / 60000 + Math.round(latest * 60 + seconds / 60);
+  return localAdjustment(date, "Asia/Karachi")({ utcMinute }, 0);
+}
+
+/** Qatar Calendar House comparison at NPZJS. The Dhuhr margin is empirical.
+ * January 2025 through the last reviewed day of Jumada II 1448 only.
+ */
+export function calculateDohaTimetableTrial({ date, madhab = "standard" }: {
+  date: string; madhab?: "standard" | "hanafi";
+}): PrayerEvents {
+  calendarDay(date);
+  if (date < "2025-01-01" || date > "2026-12-09")
+    throw new RangeError("Doha trial requires a studied calendar date");
+  const timezone = "Asia/Qatar";
+  const events = localCatalogEvents("NPZJS", {
+    date, madhab, latitude: 25.251557, longitude: 51.564826, timezone, countryCode: "QA", method: "qatar",
+  });
+  if (date < "2025-06-26") return events;
+  return validateSchedule({ ...events, dhuhr: localAdjustment(date, timezone)(events.dhuhr, 1) });
+}
+
+/** Local comparison with Al-Ummah, Munich. Only the MWL angles are confirmed
+ * by the publisher. The seventh and the two margins are empirical.
+ * The printed Asr agrees with Hanafi. Require the caller's choice explicitly.
+ */
+export function calculateMunichTimetableTrial({date, madhab}: {
+  date: string; madhab: "standard" | "hanafi";
+}): PrayerEvents {
+  const timezone = "Europe/Berlin";
+  const shift = localAdjustment(date, timezone);
+  if (date < "2026-12-01" || date > "2028-12-31" || (madhab !== "standard" && madhab !== "hanafi"))
+    throw new RangeError("Munich trial requires December 2026 through 2028 and an explicit Asr choice");
+  const point = calculatePrayerEvents({
+    date, latitude: 48.152126, longitude: 11.544467, timezone,
+    method: "mwl", madhab, highLatitude: "seventh",
+  });
+  return validateSchedule({...point, dhuhr: shift(point.dhuhr, 3), maghrib: shift(point.maghrib, 2)});
+}
+
 /** London M25 timetable trial. Local, empirical twilight intervals. No MWL option changes. */
 export function calculateLondonTimetableTrial({date, madhab = "standard"}: {
   date: string; madhab?: "standard" | "hanafi";
 }): PrayerEvents {
   const start = calendarDay(date);
-  if (date < "2025-01-01" || date > "2032-12-31" || (madhab !== "standard" && madhab !== "hanafi"))
-    throw new RangeError("London trial requires 2025–32 and standard or hanafi Asr");
+  if (date < "2023-01-01" || date > "2032-12-31" || (madhab !== "standard" && madhab !== "hanafi"))
+    throw new RangeError("London trial requires 2023–32 and standard or hanafi Asr");
   const { dawn, dusk } = londonTwilight(start);
   const timezone = "Europe/London";
   const shift = localAdjustment(date, timezone);
@@ -1525,11 +1935,23 @@ export function calculateLondonTimetableTrial({date, madhab = "standard"}: {
  * Use for recent local comparisons only. The 1982 Amman calendar used
  * a single reference point and does not support these horizon margins.
  */
-export function calculateAmmanTimetableTrial({ date }: { date: string }): PrayerEvents {
-  const local = { date, method: "jordan" as const, timezone: "Asia/Amman" };
+export function calculateAmmanTimetableTrial({ date, madhab = "standard", mode = "two-point" }: {
+  date: string;
+  madhab?: "standard" | "hanafi";
+  /** Use only the inferred timetable sunrise and keep Amman city times otherwise. */
+  mode?: "two-point" | "sunrise-only";
+}): PrayerEvents {
+  if (mode !== "two-point" && mode !== "sunrise-only") throw new RangeError("Invalid Amman trial mode");
+  if (mode === "sunrise-only" && !/^202[5-7]-/.test(date))
+    throw new RangeError("Amman sunrise trial requires 2025 through 2027");
+  const local = { date, madhab, method: "jordan" as const, timezone: "Asia/Amman" };
   const east = calculatePrayerEvents({ ...local, latitude: 31.98333, longitude: 35.98333 });
-  const west = calculatePrayerEvents({ ...local, latitude: 32.025, longitude: 35.8381 });
   const shift = localAdjustment(date, local.timezone);
+  if (mode === "sunrise-only") {
+    const city = calculatePrayerEvents({ ...local, latitude: 31.95522, longitude: 35.94503 });
+    return validateSchedule({ ...city, sunrise: shift(east.sunrise, -6) });
+  }
+  const west = calculatePrayerEvents({ ...local, latitude: 32.025, longitude: 35.8381 });
   return validateSchedule({
     imsak: east.imsak, fajr: east.fajr, sunrise: shift(east.sunrise, -6),
     dhuhr: west.dhuhr, asr: west.asr, maghrib: shift(west.maghrib, 1), isha: west.isha,
@@ -1600,12 +2022,12 @@ export function calculateSingaporeTimetableTrial({ date }: { date: string }): Pr
  * Research replay at three INM reference points. The choice of affected
  * events is empirical. These heights are not measurements of the skyline.
  */
-export function calculateTunisiaTimetableTrial({ date, site }: {
-  date: string; site: "gafsa" | "bizerte" | "kairouan";
+export function calculateTunisiaTimetableTrial({ date, site, madhab = "standard" }: {
+  date: string; site: "gafsa" | "bizerte" | "kairouan"; madhab?: "standard" | "hanafi";
 }): PrayerEvents {
   calendarDay(date);
-  if (date < "2025-01-01" || date > "2026-12-31")
-    throw new RangeError("Tunisia trial requires 2025 or 2026");
+  if (date < "2025-01-01" || date > (site === "gafsa" ? "2027-12-31" : "2026-12-31"))
+    throw new RangeError("Tunisia trial requires 2025 or 2026, or 2027 for Gafsa");
   const stations = {
     gafsa: { latitude: 34.421, longitude: 8.787, height: 314 },
     bizerte: { latitude: 37.276, longitude: 9.873, height: 3 },
@@ -1615,7 +2037,7 @@ export function calculateTunisiaTimetableTrial({ date, site }: {
     throw new RangeError("Unknown Tunisia trial site");
   const { latitude, longitude, height } = stations[site];
   const timezone = "Africa/Tunis";
-  const events = calculatePrayerEvents({ date, latitude, longitude, timezone, method: "tunisia" });
+  const events = calculatePrayerEvents({ date, latitude, longitude, timezone, method: "tunisia", madhab });
   // The Kairouan 2025 sample tracks all four crossings. In 2026
   // its solar table and twilight track the unmodified horizon.
   return tunisiaHorizon(events, date, latitude, longitude, height, site === "kairouan" && date.startsWith("2026-"));
@@ -1642,43 +2064,43 @@ function tunisiaHorizon(events: PrayerEvents, date: string, latitude: number, lo
  * Local retrospective Moscow timetable model. The two recent summer
  * transitions are empirical. Do not extrapolate to other years or cities.
  */
-export function calculateMoscowTimetableTrial({ date }: { date: string }): PrayerEvents {
+export function calculateMoscowTimetableTrial({
+  date, mode = "reconstruction", madhab = "standard",
+}: {
+  date: string;
+  /** Keep point times within one minute of the reconstruction. */
+  mode?: "reconstruction" | "retain-close";
+  madhab?: "standard" | "hanafi";
+}): PrayerEvents {
+  if (mode !== "reconstruction" && mode !== "retain-close")
+    throw new RangeError("Invalid Moscow timetable mode");
   const ms = calendarDay(date);
-  const old = (date >= "2020-04-24" && date <= "2020-05-23") ||
-    (date >= "2021-04-13" && date <= "2021-05-12");
-  if (!old && (date < "2025-01-01" || date > "2026-12-31"))
+  const old = date >= "2020-01-01" && date <= "2021-12-31";
+  const spring22 = date >= "2022-01-01" && date <= "2022-05-31";
+  const spring = /^202[34]-0[2-5]-/.test(date);
+  const historicalSeason = spring || /^202[2-4]-(?:0[6-9]|1[012])-/.test(date);
+  if (date < "2020-01-01" || date > "2027-01-31")
     throw new RangeError("Moscow trial requires a studied calendar date");
   const point = { latitude: 55.741469, longitude: 37.615561 };
   const timezone = "Europe/Moscow";
-  const local = { ...point, method: "russia" as const, timezone };
+  const local = { ...point, method: "russia" as const, timezone, madhab };
   const base = calculatePrayerEvents({ ...local, date });
   const start = ms / 60000;
   const minute = (event: PrayerEvent) => event.utcMinute - start;
   const shift = localAdjustment(date, timezone);
-  function result(fajr: number, sunrise: number, dhuhr: number, maghrib: number, isha: number) {
-    const move = (e: PrayerEvent, m: number) => shift(e, Math.round(m) - minute(e));
+  function result(fajr: number, sunrise: number, dhuhr: number, maghrib: number, isha?: number) {
+    const move = (e: PrayerEvent, m: number) => {
+      const delta = Math.round(m) - minute(e);
+      return mode === "retain-close" && Math.abs(delta) <= 1 ? e : shift(e, delta);
+    };
     return validateSchedule({
       imsak: move(base.imsak, fajr - 10), fajr: move(base.fajr, fajr),
       sunrise: move(base.sunrise, sunrise), dhuhr: move(base.dhuhr, dhuhr),
-      asr: base.asr, maghrib: move(base.maghrib, maghrib), isha: move(base.isha, isha),
+      asr: base.asr, maghrib: move(base.maghrib, maghrib), isha: isha === undefined ? base.isha : move(base.isha, isha),
     });
   }
   const year = date.slice(0, 4);
   const daysFrom = (md: string) => (ms - calendarDay(year + "-" + md)) / 86400000;
-  if (old) {
-    const anchor = (md: string, night: boolean) => {
-      const day = year + "-" + md;
-      const events = calculatePrayerEvents({ ...local, date: day, ...(night ? { highLatitude: "half" as const } : {}) });
-      return events[night ? "isha" : "fajr"].utcMinute - calendarDay(day) / 60000;
-    };
-    const days = daysFrom("04-24");
-    const rise = minute(base.sunrise), set = minute(base.maghrib);
-    return result(
-      days >= 0 ? Math.min(anchor("04-24", false) - days, rise - 120) : minute(base.fajr),
-      rise, minute(base.dhuhr) + 1, set,
-      days >= 2 ? Math.max(anchor("04-26", true) + days - 1, set + 120) : minute(base.isha) + 1,
-    );
-  }
   const sun = new SolarTime(new Date(ms), point);
   const noon = sun.transit * 60;
   const rad = Math.PI / 180, lat = point.latitude * rad;
@@ -1689,6 +2111,70 @@ export function calculateMoscowTimetableTrial({ date }: { date: string }): Praye
     return Math.acos(Math.max(-1, Math.min(1, c))) * 4 / rad;
   }
   const middle = (sun.solar.declination + sun.nextSolar.declination) / 2;
+  if (old || spring22) {
+    const anchor = (md: string, night: boolean) => {
+      const day = year + "-" + md;
+      const events = calculatePrayerEvents({ ...local, date: day, ...(night ? { highLatitude: "half" as const } : {}) });
+      return events[night ? "isha" : "fajr"].utcMinute - calendarDay(day) / 60000;
+    };
+    const days = daysFrom("04-24");
+    const rise = minute(base.sunrise), set = minute(base.maghrib);
+    // The spring slopes stop in summer. The 2020–21 calendars then
+    // use two-hour intervals and return to normal twilight separately.
+    if (old && date.slice(5) >= "06-21") {
+      const elapsed = daysFrom("07-26");
+      let dawn = rise - 120;
+      if (elapsed > 0) {
+        const day = year + "-07-26";
+        const julyRise = calculatePrayerEvents({ ...local, date: day }).sunrise;
+        const julyDawn = julyRise.utcMinute - calendarDay(day) / 60000 - 120;
+        dawn = Math.max(minute(base.fajr), julyDawn + elapsed);
+      }
+      return result(dawn, rise, minute(base.dhuhr) + 1, set, date.slice(5) < "08-01" ? set + 120 : undefined);
+    }
+    return result(
+      days >= 0 ? Math.min(anchor("04-24", false) - days, rise - 120) : minute(base.fajr),
+      // Model the 2022 sample with earlier twilight anchors and the
+      // later horizon and transit margins in the published timetable.
+      spring22 ? noon - arc(sun.solar.declination, -50 / 60) - 5 : rise,
+      spring22 ? noon + 5 : minute(base.dhuhr) + 1,
+      spring22 ? noon + arc(middle, -50 / 60) + 5 : set,
+      days >= 2 ? Math.max(anchor("04-26", true) + days - 1, set + 120) : minute(base.isha) + 1,
+    );
+  }
+  // In 2022–24 the late summer dawn is anchored to July 27.
+  // The August through December posters agree with the point Isha to within a minute.
+  if (historicalSeason) {
+    const rise = noon - arc(sun.solar.declination, -50 / 60) - 5;
+    const set = noon + arc(middle, -50 / 60) + 5;
+    if (spring) {
+      // Retrospective slopes from the two May calendars. Day numbers
+      // (not month/day labels) keep the leap-year shift explicit.
+      const day = daysFrom("01-01") + 1;
+      const anchor = (n: number) => new SolarTime(new Date(Date.UTC(Number(year), 0, n)), point);
+      const dawn = anchor(107), dusk = anchor(118);
+      const morning = (solar: SolarTime) => {
+        const dec = solar.solar.declination;
+        const radius = arc(dec, -50 / 60);
+        const limit = radius + 0.30 * (1440 - 2 * radius);
+        return solar.transit * 60 - Math.min(arc(dec, -18), limit);
+      };
+      const late = dusk.transit * 60 + arc((dusk.solar.declination + dusk.nextSolar.declination) / 2, -15);
+      const fajr = day < 107 ? morning(sun) : Math.min(morning(dawn) - (day - 107), rise - 115);
+      const isha = day < 118 ? noon + arc(middle, -15) : Math.max(late + (day - 118), set + 115);
+      return result(fajr, rise, noon + 5, set, isha);
+    }
+    const days = daysFrom("07-27");
+    let fajr = rise - 115;
+    if (days > 0) {
+      const anchor = new SolarTime(new Date(year + "-07-27"), point);
+      const dawn = anchor.transit * 60 - arc(anchor.solar.declination, -50 / 60) - 120;
+      // DUM RF posters support a shallower crossing in autumn 2022 only.
+      const depression = year === "2022" && date >= "2022-08-01" ? 16 : 18;
+      fajr = Math.max(noon - arc(sun.solar.declination, -depression), dawn + days);
+    }
+    return result(fajr, rise, noon + 5, set, date.slice(5, 7) >= "08" ? undefined : set + 115);
+  }
   const morning = year === "2025" ? sun.solar.declination : middle;
   const evening = year === "2025" ? middle : sun.nextSolar.declination;
   const rise = arc(morning, -50 / 60), set = arc(evening, -50 / 60);
@@ -1700,7 +2186,8 @@ export function calculateMoscowTimetableTrial({ date }: { date: string }): Praye
   return result(
     noon - Math.min(arc(morning, -18), rise + 0.30 * (1440 - 2 * rise)),
     noon - rise - 5, noon + 5, noon + set + 5,
-    noon + Math.min(arc(evening, -15), set + fraction * (1440 - 2 * set)),
+    // January 2023 uses the point Isha to preserve an exact poster match.
+    year === "2023" ? undefined : noon + Math.min(arc(evening, -15), set + fraction * (1440 - 2 * set)),
   );
 }
 

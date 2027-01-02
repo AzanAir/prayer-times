@@ -176,3 +176,5 @@ Punta Arenas, Ushuaia ve Río Gallegos’ta 2025–28 döneminde 840 gün tamaml
 `diyanetDawnTransition: "moving-sun-first"` · Bu deneyde hareketli Güneş referans oranını değiştirirse o yıl yalnız bu kural kullanılır. Oran değişmezse gece yarısı öncesi kuralı denenir. Önceki güne taşan imsakta tarih farkını koruyun. Gerçek −18° geçişi olmayabilir. [2027](regional-controls.md#moving-sun-first)
 
 `diyanetDawnTransition: "autumn-dawn"` yalnızca `diyanet-experimental`, `diyanetProfile: "world"` ve `polar: "seasonal"` ile seçilebilir. `moving-sun-first` üzerine kuzeyde bazı sonbahar imsak geçişlerini uzatır. Varsayılan değişmedi. [2027 karşılaştırması](https://docs.azanair.com/research?lang=tr#autumnStudy)
+
+Aynı koşullarda 0.7.0 sürümündeki `diyanetDawnTransition: "autumn-retain-close"`, yuvarlanmış UTC imsak tahminleri en fazla bir dakika farklıysa `moving-sun-first` sonucunu korur. Diğer günlerde `autumn-dawn` kullanır. 2027 incelemesinde ilk denemenin kaybettiği 22 birebir eşleşmeyi korur. Toplamda `autumn-dawn` seçeneğinden 15 daha az ±1 dakika eşleşmesi verir. ±3 dakika sayısı aynıdır. Varsayılan değişmedi.

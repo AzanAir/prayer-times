@@ -1,0 +1,1010 @@
+{
+  "rows": [
+    {
+      "id": "VSUY9",
+      "year": 2026,
+      "city": "karachi",
+      "url": "https://www.dawateislami.net/prayer-times/world/pakistan/karachi-prayer-times",
+      "digest": "76dad168393db4185d86497f94a7ddc9c04833e86277d5db9d547511f4ac4974",
+      "latitude": 24.8608,
+      "longitude": 67.0104,
+      "timezone": "Asia/Karachi",
+      "forecast": "61e1d63140146dbd1713f6772a7c7136598929c9cf55d751ead2e08da16a38c4",
+      "scores": [
+        {
+          "key": "fajr",
+          "min": 24,
+          "max": 82,
+          "within": [
+            0,
+            20,
+            31,
+            31
+          ],
+          "rounded": [
+            4,
+            31,
+            31,
+            31
+          ],
+          "plusOne": [
+            0,
+            0,
+            20,
+            31
+          ]
+        },
+        {
+          "key": "sunrise",
+          "min": 69,
+          "max": 126,
+          "within": [
+            0,
+            0,
+            25,
+            31
+          ],
+          "rounded": [
+            0,
+            11,
+            31,
+            31
+          ],
+          "plusOne": [
+            0,
+            0,
+            0,
+            25
+          ]
+        },
+        {
+          "key": "dhuhr",
+          "min": -44,
+          "max": 13,
+          "within": [
+            0,
+            31,
+            31,
+            31
+          ],
+          "rounded": [
+            20,
+            31,
+            31,
+            31
+          ],
+          "plusOne": [
+            0,
+            27,
+            31,
+            31
+          ]
+        },
+        {
+          "key": "asr",
+          "min": -127,
+          "max": -67,
+          "within": [
+            0,
+            0,
+            26,
+            31
+          ],
+          "rounded": [
+            0,
+            12,
+            31,
+            31
+          ],
+          "plusOne": [
+            0,
+            26,
+            31,
+            31
+          ]
+        },
+        {
+          "key": "maghrib",
+          "min": -126,
+          "max": -71,
+          "within": [
+            0,
+            0,
+            27,
+            31
+          ],
+          "rounded": [
+            0,
+            12,
+            31,
+            31
+          ],
+          "plusOne": [
+            0,
+            27,
+            31,
+            31
+          ]
+        },
+        {
+          "key": "isha",
+          "min": -42,
+          "max": 11,
+          "within": [
+            2,
+            31,
+            31,
+            31
+          ],
+          "rounded": [
+            22,
+            31,
+            31,
+            31
+          ],
+          "plusOne": [
+            0,
+            27,
+            31,
+            31
+          ]
+        }
+      ]
+    },
+    {
+      "id": "YT8KA",
+      "year": 2027,
+      "city": "lahore",
+      "url": "https://www.dawateislami.net/prayer-times/world/pakistan/lahore-prayer-times",
+      "digest": "19ba93eded6c08878c754816615ea56fd754acda6956c725bfbc57a0ea6f0d0d",
+      "latitude": 31.529702,
+      "longitude": 74.347287,
+      "timezone": "Asia/Karachi",
+      "forecast": "2bc8349e09699fc5d598eeb20b4637563102821e9df779ed349ef4b939afcd2f",
+      "scores": [
+        {
+          "key": "fajr",
+          "min": 10,
+          "max": 64,
+          "within": [
+            0,
+            27,
+            31,
+            31
+          ],
+          "rounded": [
+            10,
+            31,
+            31,
+            31
+          ],
+          "plusOne": [
+            0,
+            0,
+            27,
+            31
+          ]
+        },
+        {
+          "key": "sunrise",
+          "min": 93,
+          "max": 151,
+          "within": [
+            0,
+            0,
+            15,
+            31
+          ],
+          "rounded": [
+            0,
+            0,
+            29,
+            31
+          ],
+          "plusOne": [
+            0,
+            0,
+            0,
+            15
+          ]
+        },
+        {
+          "key": "dhuhr",
+          "min": -55,
+          "max": 2,
+          "within": [
+            0,
+            31,
+            31,
+            31
+          ],
+          "rounded": [
+            17,
+            31,
+            31,
+            31
+          ],
+          "plusOne": [
+            0,
+            30,
+            31,
+            31
+          ]
+        },
+        {
+          "key": "asr",
+          "min": -141,
+          "max": -91,
+          "within": [
+            0,
+            0,
+            19,
+            31
+          ],
+          "rounded": [
+            0,
+            0,
+            31,
+            31
+          ],
+          "plusOne": [
+            0,
+            19,
+            31,
+            31
+          ]
+        },
+        {
+          "key": "maghrib",
+          "min": -134,
+          "max": -82,
+          "within": [
+            0,
+            0,
+            21,
+            31
+          ],
+          "rounded": [
+            0,
+            5,
+            31,
+            31
+          ],
+          "plusOne": [
+            0,
+            21,
+            31,
+            31
+          ]
+        },
+        {
+          "key": "isha",
+          "min": -54,
+          "max": 4,
+          "within": [
+            0,
+            31,
+            31,
+            31
+          ],
+          "rounded": [
+            17,
+            31,
+            31,
+            31
+          ],
+          "plusOne": [
+            0,
+            29,
+            31,
+            31
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VHDDV",
+      "year": 2027,
+      "city": "faisalabad",
+      "url": "https://www.dawateislami.net/prayer-times/world/pakistan/faisalabad-prayer-times",
+      "digest": "f8b6a3d8fd3c2c8320d55ac4e3685411ddfad636d9c4e12c1b6af90e5bfa9e8b",
+      "latitude": 31.423155,
+      "longitude": 73.089126,
+      "timezone": "Asia/Karachi",
+      "forecast": "5baff87208e22a412a18a5dba6f35bfb90d9e898cd3ba7e5ef92c4397de47308",
+      "scores": [
+        {
+          "key": "fajr",
+          "min": -2,
+          "max": 58,
+          "within": [
+            1,
+            31,
+            31,
+            31
+          ],
+          "rounded": [
+            18,
+            31,
+            31,
+            31
+          ],
+          "plusOne": [
+            0,
+            2,
+            31,
+            31
+          ]
+        },
+        {
+          "key": "sunrise",
+          "min": 47,
+          "max": 106,
+          "within": [
+            0,
+            10,
+            31,
+            31
+          ],
+          "rounded": [
+            0,
+            25,
+            31,
+            31
+          ],
+          "plusOne": [
+            0,
+            0,
+            10,
+            31
+          ]
+        },
+        {
+          "key": "dhuhr",
+          "min": -51,
+          "max": 9,
+          "within": [
+            1,
+            31,
+            31,
+            31
+          ],
+          "rounded": [
+            19,
+            31,
+            31,
+            31
+          ],
+          "plusOne": [
+            0,
+            28,
+            31,
+            31
+          ]
+        },
+        {
+          "key": "asr",
+          "min": -146,
+          "max": -94,
+          "within": [
+            0,
+            0,
+            13,
+            31
+          ],
+          "rounded": [
+            0,
+            0,
+            31,
+            31
+          ],
+          "plusOne": [
+            0,
+            13,
+            31,
+            31
+          ]
+        },
+        {
+          "key": "maghrib",
+          "min": -111,
+          "max": -54,
+          "within": [
+            0,
+            6,
+            31,
+            31
+          ],
+          "rounded": [
+            0,
+            17,
+            31,
+            31
+          ],
+          "plusOne": [
+            0,
+            31,
+            31,
+            31
+          ]
+        },
+        {
+          "key": "isha",
+          "min": -50,
+          "max": 7,
+          "within": [
+            0,
+            31,
+            31,
+            31
+          ],
+          "rounded": [
+            21,
+            31,
+            31,
+            31
+          ],
+          "plusOne": [
+            0,
+            25,
+            31,
+            31
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WWVW4",
+      "year": 2027,
+      "city": "multan",
+      "url": "https://www.dawateislami.net/prayer-times/world/pakistan/multan-prayer-times",
+      "digest": "8dff06425df879f6e0508844456351e82e208a0a189419554f8db84650775703",
+      "latitude": 30.198473,
+      "longitude": 71.468461,
+      "timezone": "Asia/Karachi",
+      "forecast": "639861b90bae9a7f0a6fc13a6f9f6393ab6e764702131b074577a203adf688be",
+      "scores": [
+        {
+          "key": "fajr",
+          "min": 2,
+          "max": 60,
+          "within": [
+            0,
+            31,
+            31,
+            31
+          ],
+          "rounded": [
+            18,
+            31,
+            31,
+            31
+          ],
+          "plusOne": [
+            0,
+            0,
+            31,
+            31
+          ]
+        },
+        {
+          "key": "sunrise",
+          "min": 52,
+          "max": 110,
+          "within": [
+            0,
+            6,
+            31,
+            31
+          ],
+          "rounded": [
+            0,
+            24,
+            31,
+            31
+          ],
+          "plusOne": [
+            0,
+            0,
+            6,
+            31
+          ]
+        },
+        {
+          "key": "dhuhr",
+          "min": -46,
+          "max": 13,
+          "within": [
+            0,
+            31,
+            31,
+            31
+          ],
+          "rounded": [
+            21,
+            31,
+            31,
+            31
+          ],
+          "plusOne": [
+            0,
+            26,
+            31,
+            31
+          ]
+        },
+        {
+          "key": "asr",
+          "min": -139,
+          "max": -83,
+          "within": [
+            0,
+            0,
+            25,
+            31
+          ],
+          "rounded": [
+            0,
+            10,
+            31,
+            31
+          ],
+          "plusOne": [
+            0,
+            25,
+            31,
+            31
+          ]
+        },
+        {
+          "key": "maghrib",
+          "min": -107,
+          "max": -49,
+          "within": [
+            0,
+            7,
+            31,
+            31
+          ],
+          "rounded": [
+            0,
+            20,
+            31,
+            31
+          ],
+          "plusOne": [
+            0,
+            31,
+            31,
+            31
+          ]
+        },
+        {
+          "key": "isha",
+          "min": -46,
+          "max": 13,
+          "within": [
+            0,
+            31,
+            31,
+            31
+          ],
+          "rounded": [
+            21,
+            31,
+            31,
+            31
+          ],
+          "plusOne": [
+            0,
+            26,
+            31,
+            31
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VSUY9",
+      "year": 2027,
+      "city": "karachi",
+      "url": "https://www.dawateislami.net/prayer-times/world/pakistan/karachi-prayer-times/",
+      "digest": "ce2fcdd00ede20a3bb1b757e7eb310148de0e1d8354d4860b324b3e62948fa19",
+      "latitude": 24.8608,
+      "longitude": 67.0104,
+      "timezone": "Asia/Karachi",
+      "forecast": "ec285f8c6ed61906d0281049533a1f51ce7eb778ae271fef30b3b711fba6a20c",
+      "scores": [
+        {
+          "key": "fajr",
+          "min": 23,
+          "max": 76,
+          "within": [
+            0,
+            20,
+            31,
+            31
+          ],
+          "rounded": [
+            7,
+            31,
+            31,
+            31
+          ],
+          "plusOne": [
+            0,
+            0,
+            20,
+            31
+          ]
+        },
+        {
+          "key": "sunrise",
+          "min": 70,
+          "max": 128,
+          "within": [
+            0,
+            0,
+            29,
+            31
+          ],
+          "rounded": [
+            0,
+            13,
+            31,
+            31
+          ],
+          "plusOne": [
+            0,
+            0,
+            0,
+            29
+          ]
+        },
+        {
+          "key": "dhuhr",
+          "min": -43,
+          "max": 12,
+          "within": [
+            1,
+            31,
+            31,
+            31
+          ],
+          "rounded": [
+            20,
+            31,
+            31,
+            31
+          ],
+          "plusOne": [
+            0,
+            28,
+            31,
+            31
+          ]
+        },
+        {
+          "key": "asr",
+          "min": -126,
+          "max": -71,
+          "within": [
+            0,
+            0,
+            27,
+            31
+          ],
+          "rounded": [
+            0,
+            11,
+            31,
+            31
+          ],
+          "plusOne": [
+            0,
+            27,
+            31,
+            31
+          ]
+        },
+        {
+          "key": "maghrib",
+          "min": -126,
+          "max": -68,
+          "within": [
+            0,
+            0,
+            28,
+            31
+          ],
+          "rounded": [
+            0,
+            12,
+            31,
+            31
+          ],
+          "plusOne": [
+            0,
+            28,
+            31,
+            31
+          ]
+        },
+        {
+          "key": "isha",
+          "min": -42,
+          "max": 10,
+          "within": [
+            1,
+            31,
+            31,
+            31
+          ],
+          "rounded": [
+            24,
+            31,
+            31,
+            31
+          ],
+          "plusOne": [
+            0,
+            22,
+            31,
+            31
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Z48SR",
+      "year": 2027,
+      "city": "gujranwala",
+      "url": "https://www.dawateislami.net/prayer-times/world/pakistan/gujranwala-prayer-times",
+      "digest": "02f01bd121354b38be64c8f21e5d6244e85f0421e9ab2c32b3b5015c0e7e05ef",
+      "latitude": 32.159008,
+      "longitude": 74.18949,
+      "timezone": "Asia/Karachi",
+      "forecast": "cadbd6bd1170b8667bdaf810253952333c2eaeee94569337667212f505882219",
+      "scores": [
+        {
+          "key": "fajr",
+          "min": 6,
+          "max": 62,
+          "within": [
+            0,
+            30,
+            31,
+            31
+          ],
+          "rounded": [
+            14,
+            31,
+            31,
+            31
+          ],
+          "plusOne": [
+            0,
+            0,
+            30,
+            31
+          ]
+        },
+        {
+          "key": "sunrise",
+          "min": 53,
+          "max": 110,
+          "within": [
+            0,
+            3,
+            31,
+            31
+          ],
+          "rounded": [
+            0,
+            17,
+            31,
+            31
+          ],
+          "plusOne": [
+            0,
+            0,
+            3,
+            31
+          ]
+        },
+        {
+          "key": "dhuhr",
+          "min": -47,
+          "max": 11,
+          "within": [
+            0,
+            31,
+            31,
+            31
+          ],
+          "rounded": [
+            26,
+            31,
+            31,
+            31
+          ],
+          "plusOne": [
+            0,
+            21,
+            31,
+            31
+          ]
+        },
+        {
+          "key": "asr",
+          "min": -145,
+          "max": -86,
+          "within": [
+            0,
+            0,
+            22,
+            31
+          ],
+          "rounded": [
+            0,
+            3,
+            31,
+            31
+          ],
+          "plusOne": [
+            0,
+            22,
+            31,
+            31
+          ]
+        },
+        {
+          "key": "maghrib",
+          "min": -115,
+          "max": -57,
+          "within": [
+            0,
+            1,
+            31,
+            31
+          ],
+          "rounded": [
+            0,
+            13,
+            31,
+            31
+          ],
+          "plusOne": [
+            0,
+            31,
+            31,
+            31
+          ]
+        },
+        {
+          "key": "isha",
+          "min": -47,
+          "max": 12,
+          "within": [
+            1,
+            31,
+            31,
+            31
+          ],
+          "rounded": [
+            24,
+            31,
+            31,
+            31
+          ],
+          "plusOne": [
+            0,
+            26,
+            31,
+            31
+          ]
+        }
+      ]
+    }
+  ],
+  "paired": [
+    {
+      "key": "fajr",
+      "change": 0,
+      "banuri": {
+        "n": 122,
+        "before": 122,
+        "after": 122,
+        "lost": 0
+      },
+      "dawat": {
+        "n": 186,
+        "before": 159,
+        "after": 159,
+        "lost": 0
+      }
+    },
+    {
+      "key": "sunrise",
+      "change": -1,
+      "banuri": {
+        "n": 122,
+        "before": 122,
+        "after": 119,
+        "lost": 3
+      },
+      "dawat": {
+        "n": 186,
+        "before": 19,
+        "after": 162,
+        "lost": 0
+      }
+    },
+    {
+      "key": "dhuhr",
+      "change": 0,
+      "banuri": null,
+      "dawat": {
+        "n": 186,
+        "before": 186,
+        "after": 186,
+        "lost": 0
+      }
+    },
+    {
+      "key": "asr",
+      "change": 1,
+      "banuri": {
+        "n": 122,
+        "before": 122,
+        "after": 100,
+        "lost": 22
+      },
+      "dawat": {
+        "n": 186,
+        "before": 0,
+        "after": 132,
+        "lost": 0
+      }
+    },
+    {
+      "key": "maghrib",
+      "change": 1,
+      "banuri": {
+        "n": 122,
+        "before": 122,
+        "after": 108,
+        "lost": 14
+      },
+      "dawat": {
+        "n": 186,
+        "before": 14,
+        "after": 169,
+        "lost": 0
+      }
+    },
+    {
+      "key": "isha",
+      "change": 0,
+      "banuri": {
+        "n": 122,
+        "before": 122,
+        "after": 122,
+        "lost": 0
+      },
+      "dawat": {
+        "n": 186,
+        "before": 186,
+        "after": 186,
+        "lost": 0
+      }
+    }
+  ],
+  "zawal": {
+    "min": -4,
+    "max": 55,
+    "earlier": 1,
+    "equal": 0,
+    "later": 30
+  }
+}

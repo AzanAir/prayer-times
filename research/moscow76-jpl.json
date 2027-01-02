@@ -1,0 +1,32 @@
+[
+  {
+    "key": "fajr",
+    "exact": 93,
+    "peakSeconds": 44.8
+  },
+  {
+    "key": "sunrise",
+    "exact": 72,
+    "peakSeconds": 55.7
+  },
+  {
+    "key": "dhuhr",
+    "exact": 122,
+    "peakSeconds": 29.8
+  },
+  {
+    "key": "asr",
+    "exact": 122,
+    "peakSeconds": 29.6
+  },
+  {
+    "key": "maghrib",
+    "exact": 97,
+    "peakSeconds": 50
+  },
+  {
+    "key": "isha",
+    "exact": 118,
+    "peakSeconds": 30.9
+  }
+]

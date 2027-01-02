@@ -1,0 +1,82 @@
+{
+  "source": "https://habous.gov.ma/prieres/horaire_hijri_2.php?ville=79",
+  "control": "https://www.habous.gov.ma/data/horaires-2026-10.js",
+  "hashes": {
+    "morocco66/79.txt": "90c8d36f6d4ed606e94bcae7e49f31428f4984a4af9bac1cd0f3975b2759f1a6",
+    "morocco57/2026-10.js": "426bec493cc934558c118051b443696734cba27ab4a1a2e7ebabccf117f62b3c"
+  },
+  "id": "JPJKX",
+  "height": 804,
+  "sheetOffsetMinutes": 60,
+  "decree": "https://bdj.mmsp.gov.ma/Front/ar/PrintDocument.aspx?id_doc=10664",
+  "civilOffsetChange": "2026-09-20",
+  "offsetMismatchDays": 11,
+  "rawCivilWithin3": [
+    7,
+    3,
+    7,
+    7,
+    7,
+    7
+  ],
+  "controlDays": 12,
+  "uniqueMatches": 1,
+  "start": "2026-09-13",
+  "end": "2026-09-30",
+  "days": 18,
+  "thresholds": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "base": {
+    "fajr": [
+      11,
+      18,
+      18,
+      18
+    ],
+    "sunrise": [
+      0,
+      0,
+      0,
+      7
+    ],
+    "dhuhr": [
+      17,
+      18,
+      18,
+      18
+    ],
+    "asr": [
+      14,
+      18,
+      18,
+      18
+    ],
+    "maghrib": [
+      0,
+      14,
+      18,
+      18
+    ],
+    "isha": [
+      17,
+      18,
+      18,
+      18
+    ]
+  },
+  "trialSunrise": [
+    13,
+    18,
+    18,
+    18
+  ],
+  "better": 18,
+  "same": 0,
+  "worse": 0,
+  "maxBase": 4,
+  "maxTrial": 1
+}

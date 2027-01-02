@@ -1,0 +1,1436 @@
+{
+  "points": [
+    {
+      "id": "7QE3N",
+      "latitude": 69.724365,
+      "longitude": 30.055037,
+      "timezone": "Europe/Oslo",
+      "countryCode": "NO"
+    },
+    {
+      "id": "SYTL9",
+      "latitude": 69.683661,
+      "longitude": 18.975338,
+      "timezone": "Europe/Oslo",
+      "countryCode": "NO"
+    },
+    {
+      "id": "C8R66",
+      "latitude": 69.317885,
+      "longitude": 88.212264,
+      "timezone": "Asia/Krasnoyarsk",
+      "countryCode": "RU"
+    },
+    {
+      "id": "3EBFT",
+      "latitude": 68.96778,
+      "longitude": 33.09922,
+      "timezone": "Europe/Moscow",
+      "countryCode": "RU"
+    },
+    {
+      "id": "NJCPV",
+      "latitude": 68.79833,
+      "longitude": 16.54165,
+      "timezone": "Europe/Oslo",
+      "countryCode": "NO"
+    },
+    {
+      "id": "QRXES",
+      "latitude": 68.58491,
+      "longitude": 16.57546,
+      "timezone": "Europe/Oslo",
+      "countryCode": "NO"
+    },
+    {
+      "id": "ETBMX",
+      "latitude": 68.36166,
+      "longitude": -133.72817,
+      "timezone": "America/Inuvik",
+      "countryCode": "CA"
+    },
+    {
+      "id": "7TTAQ",
+      "latitude": 67.8465,
+      "longitude": 20.259791,
+      "timezone": "Europe/Stockholm",
+      "countryCode": "SE"
+    },
+    {
+      "id": "3Y334",
+      "latitude": 67.566965,
+      "longitude": 33.397442,
+      "timezone": "Europe/Moscow",
+      "countryCode": "RU"
+    },
+    {
+      "id": "39R3H",
+      "latitude": 67.212628,
+      "longitude": 23.363697,
+      "timezone": "Europe/Stockholm",
+      "countryCode": "SE"
+    },
+    {
+      "id": "95T48",
+      "latitude": 67.137375,
+      "longitude": 20.665005,
+      "timezone": "Europe/Stockholm",
+      "countryCode": "SE"
+    },
+    {
+      "id": "HNXRV",
+      "latitude": 66.607497,
+      "longitude": 19.841555,
+      "timezone": "Europe/Stockholm",
+      "countryCode": "SE"
+    },
+    {
+      "id": "X5PMH",
+      "latitude": 66.539003,
+      "longitude": 66.593459,
+      "timezone": "Asia/Yekaterinburg",
+      "countryCode": "RU"
+    },
+    {
+      "id": "9CKH9",
+      "latitude": 66.507491,
+      "longitude": 25.696927,
+      "timezone": "Europe/Helsinki",
+      "countryCode": "FI"
+    },
+    {
+      "id": "ERCVS",
+      "latitude": 66.10856,
+      "longitude": 28.17186,
+      "timezone": "Europe/Helsinki",
+      "countryCode": "FI"
+    },
+    {
+      "id": "VG6LA",
+      "latitude": 66.08333,
+      "longitude": 76.63333,
+      "timezone": "Asia/Yekaterinburg",
+      "countryCode": "RU"
+    },
+    {
+      "id": "WRPXG",
+      "latitude": 65.84811,
+      "longitude": 24.14662,
+      "timezone": "Europe/Helsinki",
+      "countryCode": "FI"
+    },
+    {
+      "id": "TA6CG",
+      "latitude": 65.842388,
+      "longitude": 13.198994,
+      "timezone": "Europe/Oslo",
+      "countryCode": "NO"
+    },
+    {
+      "id": "XJZAN",
+      "latitude": 65.831752,
+      "longitude": 24.134105,
+      "timezone": "Europe/Stockholm",
+      "countryCode": "SE"
+    },
+    {
+      "id": "WMTCJ",
+      "latitude": 65.818187,
+      "longitude": 21.688699,
+      "timezone": "Europe/Stockholm",
+      "countryCode": "SE"
+    },
+    {
+      "id": "DM5WD",
+      "latitude": 65.745001,
+      "longitude": 24.580835,
+      "timezone": "Europe/Helsinki",
+      "countryCode": "FI"
+    }
+  ],
+  "keys": [
+    "fajr",
+    "sunrise",
+    "dhuhr",
+    "asr",
+    "maghrib",
+    "isha"
+  ],
+  "variants": [
+    "moving-sun-first",
+    "autumn-dawn",
+    "autumn-retain-close"
+  ],
+  "world": [
+    {
+      "n": 273750,
+      "base": [
+        247153,
+        271389,
+        272085,
+        272320
+      ],
+      "extended": [
+        247436,
+        271567,
+        272159,
+        272363
+      ],
+      "selected": [
+        247291,
+        271552,
+        272159,
+        272363
+      ],
+      "gain": [
+        138,
+        163,
+        74,
+        43
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changed": 181,
+      "worse": 0
+    },
+    {
+      "n": 273750,
+      "base": [
+        255311,
+        272611,
+        273020,
+        273026
+      ],
+      "extended": [
+        255311,
+        272611,
+        273020,
+        273026
+      ],
+      "selected": [
+        255311,
+        272611,
+        273020,
+        273026
+      ],
+      "gain": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changed": 0,
+      "worse": 0
+    },
+    {
+      "n": 273750,
+      "base": [
+        256774,
+        272653,
+        273020,
+        273028
+      ],
+      "extended": [
+        256774,
+        272653,
+        273020,
+        273028
+      ],
+      "selected": [
+        256774,
+        272653,
+        273020,
+        273028
+      ],
+      "gain": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changed": 0,
+      "worse": 0
+    },
+    {
+      "n": 273750,
+      "base": [
+        254823,
+        272605,
+        273020,
+        273026
+      ],
+      "extended": [
+        254823,
+        272605,
+        273020,
+        273026
+      ],
+      "selected": [
+        254823,
+        272605,
+        273020,
+        273026
+      ],
+      "gain": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changed": 0,
+      "worse": 0
+    },
+    {
+      "n": 273587,
+      "base": [
+        255056,
+        272411,
+        272857,
+        272864
+      ],
+      "extended": [
+        255056,
+        272411,
+        272857,
+        272864
+      ],
+      "selected": [
+        255056,
+        272411,
+        272857,
+        272864
+      ],
+      "gain": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changed": 0,
+      "worse": 0
+    },
+    {
+      "n": 273750,
+      "base": [
+        247985,
+        271708,
+        272365,
+        272518
+      ],
+      "extended": [
+        247985,
+        271708,
+        272365,
+        272518
+      ],
+      "selected": [
+        247985,
+        271708,
+        272365,
+        272518
+      ],
+      "gain": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changed": 0,
+      "worse": 0
+    }
+  ],
+  "changed": [
+    {
+      "id": "7QE3N",
+      "n": 365,
+      "base": [
+        282,
+        356,
+        364,
+        364
+      ],
+      "extended": [
+        300,
+        365,
+        365,
+        365
+      ],
+      "selected": [
+        291,
+        365,
+        365,
+        365
+      ],
+      "gain": [
+        9,
+        9,
+        1,
+        1
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changed": 10,
+      "worse": 0
+    },
+    {
+      "id": "SYTL9",
+      "n": 365,
+      "base": [
+        263,
+        352,
+        364,
+        364
+      ],
+      "extended": [
+        275,
+        362,
+        365,
+        365
+      ],
+      "selected": [
+        268,
+        357,
+        365,
+        365
+      ],
+      "gain": [
+        5,
+        5,
+        1,
+        1
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changed": 5,
+      "worse": 0
+    },
+    {
+      "id": "C8R66",
+      "n": 365,
+      "base": [
+        297,
+        360,
+        364,
+        364
+      ],
+      "extended": [
+        311,
+        365,
+        365,
+        365
+      ],
+      "selected": [
+        302,
+        365,
+        365,
+        365
+      ],
+      "gain": [
+        5,
+        5,
+        1,
+        1
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changed": 6,
+      "worse": 0
+    },
+    {
+      "id": "3EBFT",
+      "n": 365,
+      "base": [
+        277,
+        360,
+        363,
+        364
+      ],
+      "extended": [
+        289,
+        365,
+        365,
+        365
+      ],
+      "selected": [
+        282,
+        365,
+        365,
+        365
+      ],
+      "gain": [
+        5,
+        5,
+        2,
+        1
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changed": 7,
+      "worse": 0
+    },
+    {
+      "id": "NJCPV",
+      "n": 365,
+      "base": [
+        299,
+        364,
+        364,
+        364
+      ],
+      "extended": [
+        310,
+        365,
+        365,
+        365
+      ],
+      "selected": [
+        300,
+        365,
+        365,
+        365
+      ],
+      "gain": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changed": 1,
+      "worse": 0
+    },
+    {
+      "id": "QRXES",
+      "n": 365,
+      "base": [
+        287,
+        356,
+        363,
+        363
+      ],
+      "extended": [
+        307,
+        365,
+        365,
+        365
+      ],
+      "selected": [
+        296,
+        365,
+        365,
+        365
+      ],
+      "gain": [
+        9,
+        9,
+        2,
+        2
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changed": 9,
+      "worse": 0
+    },
+    {
+      "id": "ETBMX",
+      "n": 365,
+      "base": [
+        301,
+        347,
+        354,
+        360
+      ],
+      "extended": [
+        325,
+        365,
+        365,
+        365
+      ],
+      "selected": [
+        319,
+        365,
+        365,
+        365
+      ],
+      "gain": [
+        18,
+        18,
+        11,
+        5
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changed": 18,
+      "worse": 0
+    },
+    {
+      "id": "7TTAQ",
+      "n": 365,
+      "base": [
+        229,
+        359,
+        363,
+        363
+      ],
+      "extended": [
+        233,
+        365,
+        365,
+        365
+      ],
+      "selected": [
+        233,
+        365,
+        365,
+        365
+      ],
+      "gain": [
+        4,
+        6,
+        2,
+        2
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changed": 9,
+      "worse": 0
+    },
+    {
+      "id": "3Y334",
+      "n": 365,
+      "base": [
+        302,
+        351,
+        357,
+        362
+      ],
+      "extended": [
+        319,
+        365,
+        365,
+        365
+      ],
+      "selected": [
+        313,
+        364,
+        365,
+        365
+      ],
+      "gain": [
+        11,
+        13,
+        8,
+        3
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changed": 13,
+      "worse": 0
+    },
+    {
+      "id": "39R3H",
+      "n": 365,
+      "base": [
+        183,
+        327,
+        351,
+        358
+      ],
+      "extended": [
+        191,
+        347,
+        365,
+        365
+      ],
+      "selected": [
+        189,
+        343,
+        365,
+        365
+      ],
+      "gain": [
+        6,
+        16,
+        14,
+        7
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changed": 16,
+      "worse": 0
+    },
+    {
+      "id": "95T48",
+      "n": 365,
+      "base": [
+        308,
+        354,
+        361,
+        362
+      ],
+      "extended": [
+        326,
+        365,
+        365,
+        365
+      ],
+      "selected": [
+        319,
+        365,
+        365,
+        365
+      ],
+      "gain": [
+        11,
+        11,
+        4,
+        3
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changed": 12,
+      "worse": 0
+    },
+    {
+      "id": "HNXRV",
+      "n": 365,
+      "base": [
+        290,
+        353,
+        363,
+        364
+      ],
+      "extended": [
+        303,
+        361,
+        365,
+        365
+      ],
+      "selected": [
+        295,
+        358,
+        365,
+        365
+      ],
+      "gain": [
+        5,
+        5,
+        2,
+        1
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changed": 5,
+      "worse": 0
+    },
+    {
+      "id": "X5PMH",
+      "n": 365,
+      "base": [
+        291,
+        358,
+        364,
+        364
+      ],
+      "extended": [
+        306,
+        365,
+        365,
+        365
+      ],
+      "selected": [
+        298,
+        365,
+        365,
+        365
+      ],
+      "gain": [
+        7,
+        7,
+        1,
+        1
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changed": 9,
+      "worse": 0
+    },
+    {
+      "id": "9CKH9",
+      "n": 365,
+      "base": [
+        290,
+        355,
+        363,
+        364
+      ],
+      "extended": [
+        307,
+        365,
+        365,
+        365
+      ],
+      "selected": [
+        298,
+        363,
+        365,
+        365
+      ],
+      "gain": [
+        8,
+        8,
+        2,
+        1
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changed": 8,
+      "worse": 0
+    },
+    {
+      "id": "ERCVS",
+      "n": 365,
+      "base": [
+        306,
+        355,
+        363,
+        364
+      ],
+      "extended": [
+        325,
+        365,
+        365,
+        365
+      ],
+      "selected": [
+        316,
+        365,
+        365,
+        365
+      ],
+      "gain": [
+        10,
+        10,
+        2,
+        1
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changed": 11,
+      "worse": 0
+    },
+    {
+      "id": "VG6LA",
+      "n": 365,
+      "base": [
+        202,
+        349,
+        355,
+        360
+      ],
+      "extended": [
+        208,
+        365,
+        365,
+        365
+      ],
+      "selected": [
+        209,
+        365,
+        365,
+        365
+      ],
+      "gain": [
+        7,
+        16,
+        10,
+        5
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changed": 19,
+      "worse": 0
+    },
+    {
+      "id": "WRPXG",
+      "n": 365,
+      "base": [
+        294,
+        357,
+        363,
+        363
+      ],
+      "extended": [
+        311,
+        365,
+        365,
+        365
+      ],
+      "selected": [
+        302,
+        365,
+        365,
+        365
+      ],
+      "gain": [
+        8,
+        8,
+        2,
+        2
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changed": 9,
+      "worse": 0
+    },
+    {
+      "id": "TA6CG",
+      "n": 365,
+      "base": [
+        304,
+        363,
+        363,
+        364
+      ],
+      "extended": [
+        317,
+        365,
+        365,
+        365
+      ],
+      "selected": [
+        306,
+        365,
+        365,
+        365
+      ],
+      "gain": [
+        2,
+        2,
+        2,
+        1
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changed": 2,
+      "worse": 0
+    },
+    {
+      "id": "XJZAN",
+      "n": 365,
+      "base": [
+        257,
+        363,
+        363,
+        363
+      ],
+      "extended": [
+        262,
+        365,
+        365,
+        365
+      ],
+      "selected": [
+        258,
+        365,
+        365,
+        365
+      ],
+      "gain": [
+        1,
+        2,
+        2,
+        2
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changed": 2,
+      "worse": 0
+    },
+    {
+      "id": "WMTCJ",
+      "n": 365,
+      "base": [
+        292,
+        360,
+        363,
+        364
+      ],
+      "extended": [
+        304,
+        365,
+        365,
+        365
+      ],
+      "selected": [
+        297,
+        365,
+        365,
+        365
+      ],
+      "gain": [
+        5,
+        5,
+        2,
+        1
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changed": 7,
+      "worse": 0
+    },
+    {
+      "id": "DM5WD",
+      "n": 365,
+      "base": [
+        294,
+        363,
+        363,
+        364
+      ],
+      "extended": [
+        302,
+        365,
+        365,
+        365
+      ],
+      "selected": [
+        295,
+        365,
+        365,
+        365
+      ],
+      "gain": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changed": 3,
+      "worse": 0
+    }
+  ],
+  "pairs": [
+    [
+      4056,
+      4056,
+      4056
+    ],
+    [
+      71,
+      56,
+      57
+    ],
+    [
+      32,
+      27,
+      27
+    ],
+    [
+      26,
+      23,
+      23
+    ]
+  ],
+  "recovered": [
+    {
+      "id": "7QE3N",
+      "date": "2027-09-19",
+      "key": "fajr",
+      "delta": 1
+    },
+    {
+      "id": "C8R66",
+      "date": "2027-09-22",
+      "key": "fajr",
+      "delta": 1
+    },
+    {
+      "id": "3EBFT",
+      "date": "2027-09-20",
+      "key": "fajr",
+      "delta": 1
+    },
+    {
+      "id": "3EBFT",
+      "date": "2027-09-21",
+      "key": "fajr",
+      "delta": 1
+    },
+    {
+      "id": "7TTAQ",
+      "date": "2027-09-18",
+      "key": "fajr",
+      "delta": 1
+    },
+    {
+      "id": "7TTAQ",
+      "date": "2027-09-19",
+      "key": "fajr",
+      "delta": 1
+    },
+    {
+      "id": "7TTAQ",
+      "date": "2027-09-20",
+      "key": "fajr",
+      "delta": 1
+    },
+    {
+      "id": "7TTAQ",
+      "date": "2027-09-21",
+      "key": "fajr",
+      "delta": 1
+    },
+    {
+      "id": "X5PMH",
+      "date": "2027-09-11",
+      "key": "fajr",
+      "delta": 1
+    },
+    {
+      "id": "X5PMH",
+      "date": "2027-09-12",
+      "key": "fajr",
+      "delta": 1
+    },
+    {
+      "id": "ERCVS",
+      "date": "2027-09-08",
+      "key": "fajr",
+      "delta": 1
+    },
+    {
+      "id": "VG6LA",
+      "date": "2027-09-09",
+      "key": "fajr",
+      "delta": 1
+    },
+    {
+      "id": "VG6LA",
+      "date": "2027-09-10",
+      "key": "fajr",
+      "delta": 1
+    },
+    {
+      "id": "VG6LA",
+      "date": "2027-09-11",
+      "key": "fajr",
+      "delta": 1
+    },
+    {
+      "id": "WRPXG",
+      "date": "2027-09-10",
+      "key": "fajr",
+      "delta": 1
+    },
+    {
+      "id": "XJZAN",
+      "date": "2027-09-18",
+      "key": "fajr",
+      "delta": 1
+    },
+    {
+      "id": "XJZAN",
+      "date": "2027-09-19",
+      "key": "fajr",
+      "delta": 1
+    },
+    {
+      "id": "XJZAN",
+      "date": "2027-09-20",
+      "key": "fajr",
+      "delta": 1
+    },
+    {
+      "id": "WMTCJ",
+      "date": "2027-09-12",
+      "key": "fajr",
+      "delta": 1
+    },
+    {
+      "id": "WMTCJ",
+      "date": "2027-09-13",
+      "key": "fajr",
+      "delta": 1
+    },
+    {
+      "id": "DM5WD",
+      "date": "2027-09-15",
+      "key": "fajr",
+      "delta": 1
+    },
+    {
+      "id": "DM5WD",
+      "date": "2027-09-16",
+      "key": "fajr",
+      "delta": 1
+    }
+  ],
+  "years": [
+    {
+      "year": 2025,
+      "sites": 29,
+      "days": 10585,
+      "changed": 263,
+      "maxJump": [
+        18,
+        4,
+        5
+      ],
+      "minGap": 357
+    },
+    {
+      "year": 2026,
+      "sites": 29,
+      "days": 10585,
+      "changed": 223,
+      "maxJump": [
+        17,
+        4,
+        5
+      ],
+      "minGap": 349
+    },
+    {
+      "year": 2027,
+      "sites": 29,
+      "days": 10585,
+      "changed": 196,
+      "maxJump": [
+        19,
+        4,
+        5
+      ],
+      "minGap": 345
+    },
+    {
+      "year": 2028,
+      "sites": 29,
+      "days": 10614,
+      "changed": 242,
+      "maxJump": [
+        16,
+        4,
+        5
+      ],
+      "minGap": 345
+    },
+    {
+      "year": 2029,
+      "sites": 29,
+      "days": 10585,
+      "changed": 286,
+      "maxJump": [
+        19,
+        4,
+        5
+      ],
+      "minGap": 355
+    },
+    {
+      "year": 2030,
+      "sites": 29,
+      "days": 10585,
+      "changed": 209,
+      "maxJump": [
+        19,
+        4,
+        5
+      ],
+      "minGap": 354
+    },
+    {
+      "year": 2031,
+      "sites": 29,
+      "days": 10585,
+      "changed": 201,
+      "maxJump": [
+        21,
+        4,
+        5
+      ],
+      "minGap": 343
+    },
+    {
+      "year": 2032,
+      "sites": 29,
+      "days": 10614,
+      "changed": 219,
+      "maxJump": [
+        17,
+        4,
+        5
+      ],
+      "minGap": 347
+    },
+    {
+      "year": 2033,
+      "sites": 29,
+      "days": 10585,
+      "changed": 254,
+      "maxJump": [
+        19,
+        4,
+        5
+      ],
+      "minGap": 362
+    },
+    {
+      "year": 2034,
+      "sites": 29,
+      "days": 10585,
+      "changed": 219,
+      "maxJump": [
+        13,
+        4,
+        5
+      ],
+      "minGap": 351
+    },
+    {
+      "year": 2035,
+      "sites": 29,
+      "days": 10585,
+      "changed": 180,
+      "maxJump": [
+        19,
+        4,
+        5
+      ],
+      "minGap": 350
+    },
+    {
+      "year": 2036,
+      "sites": 29,
+      "days": 10614,
+      "changed": 253,
+      "maxJump": [
+        18,
+        4,
+        5
+      ],
+      "minGap": 347
+    }
+  ]
+}

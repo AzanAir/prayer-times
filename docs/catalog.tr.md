@@ -42,16 +42,42 @@ Bildirimleri tarihli UTC dakikalarına göre sıralayın. Ekranda göstermek iç
 
 ## Kimliğe bağlı yerel vakitler
 
-Bu geliştirme sürümünde `createCatalogCalculator` kimlik ile çağrıldığında varsayılan seçenek `catalogProfile: "local"` olur. Kimlik, koordinatlar, ülke ve saat dilimi doğrulanmış kayıtla eşleşmelidir. Yöntem seçimi ve GPS ile yapılan hesaplar değişmez.
+0.6.0 sürümünden itibaren `createCatalogCalculator` kimlik ile çağrıldığında varsayılan seçenek `catalogProfile: "local"` olur. Kimlik, koordinatlar, ülke ve saat dilimi doğrulanmış kayıtla eşleşmelidir. Yöntem seçimi ve varsayılan GPS hesapları değişmez.
 
 | Kimlik ve yöntem | Tarihler | Yerel kural |
 |---|---|---|
 | NPZJS · `qatar` | 2025–26 | Gün batımı gerektiğinde üst dakikaya yuvarlanır. Akşam için iki dakika, ardından yatsı için 90 dakika eklenir. İkisi de tahmini olarak işaretlenir. |
-| PLL9H · `jakim` | 2022–27 | Kota Bharu’da yalnızca yatsı KTN01 takvimine göre belirlenir. |
+| PLL9H · `jakim` | 2018–27 | Kota Bharu’da yalnızca yatsı KTN01 takvimine göre belirlenir. |
 | 26TG9 · `tunisia` | 2025–27 | 314 m yükseklikle imsak, güneş, akşam ve yatsı tahmini yapılır. On dakikalık hatırlatma imsakla birlikte değişir. |
+| 6B3BY, JL2RS · `tunisia` | 2025–26 | Yalnız akşam için yerel ufuk tahminini kullanır. |
+| 25 kimlik · `moonsighting` | 2026–30 | Açık profil seçilmediğinde genel şafakla öğleye 5, akşama 3 dakika ekler. İkindi tercihini korur. |
+| 15 kimlik · `morocco` | 01.10.2026 – 09.01.2027 | Standart doğuş ile rakım tahmininden erken olanı kullanır. Elle girilen `moroccoHorizon` önceliklidir. |
+
+Fas kimlikleri · 5P88B, 9QC9C, ARHAC, BLT56, F6MV7, FGXVG, FJV9Y, GCXB9, HD6VH, J59XG, JDRFN, JPJKX, SLED5, YGSDP, ZELAG.
 
 Kafsa’da 32 ayrı günde 192 vaktin tamamı bir dakika içindeydi. [Kaynaklar ve denetim](regional-controls.md#gafsa-catalog). Diğer günler doğrudan doğrulanmadı.
 
-Doha’da [Katar Takvim Evi](https://www.qatarch.com/) ile karşılaştırılan 708 günde her iki vakit bir dakika içinde kaldı. Kalan 22 güne de aynı tahmin uygulanır. Bu tarihler doğrudan doğrulanmadı. Kota Bharu’da [JAKIM KTN01](https://www.e-solat.gov.my/portalassets/www2/solat.php?kod=KTN01&lang=BM) ile karşılaştırılan 2.191 yatsının tamamı bir dakika içindeydi.
+Doha’da [Katar Takvim Evi](https://www.qatarch.com/) ile karşılaştırılan 708 günde her iki vakit bir dakika içinde kaldı. Kalan 22 güne de aynı tahmin uygulanır. Bu tarihler doğrudan doğrulanmadı. 0.7.0 sürümünde 2018–27 için Kota Bharu’da [JAKIM KTN01](https://www.e-solat.gov.my/portalassets/www2/solat.php?kod=KTN01&lang=BM) ile karşılaştırılan 3.652 yatsının 3.651’i bir dakika içindeydi.
 
-Önceki nokta hesabı için `calculate("NPZJS", {date:"2026-12-01", method:"qatar", catalogProfile:"standard"})` kullanın. Açıkça seçilen `regionalProfile` veya `jakimRegion` korunur. Koordinatla yapılan çağrılar, diğer kimlikler, yöntemler ve kapsam dışı tarihler aynı kalır. Önbellek anahtarına kimliği ve profili ekleyin. Sürüm yükseltirken etkilenen tarihleri yenileyin.
+Önceki nokta hesabı için `calculate("NPZJS", {date:"2026-12-01", method:"qatar", catalogProfile:"standard"})` kullanın. Açıkça seçilen `regionalProfile` veya `jakimRegion` korunur. Varsayılan koordinat çağrıları, diğer kimlikler, yöntemler ve kapsam dışı tarihler aynı kalır. Önbellek anahtarına kimliği ve profili ekleyin. Sürüm yükseltirken etkilenen tarihleri yenileyin.
+
+Hesaplayıcı iki sonuç farklıysa koordinat ve yerel kural saatlerini birlikte gösterir. Nokta hesabını korumak için **Yalnız koordinat** seçin. Koordinatları düzenlemek şehir seçimini kaldırır. Örnek kod seçiminize göre değişir. Kota Bharu’nun katalog koordinatlarında 2026 yılındaki 365 yatsının 315’i JAKIM KTN01 takvimiyle üç dakika içinde eşleşti. Aynı noktada yerel kuralla 365 yatsının tamamı üç dakika içinde kaldı. Bunların 339’u birebir eşleşti. Bu karşılaştırma KTN02’yi kapsamıyor.
+
+## Kafsa GPS
+
+0.7.0 sürümünde 2025–27 için Oued Ailou’nun incelenen iç kesiminde `tunisia`, `TN`, `Africa/Tunis` ve açıkça `catalogProfile: "local"` seçildiğinde bölgesel seçim yoksa 314 m ufuk tahmini uygulanır. Koordinatlar korunur. INM formülü doğrulamadı. GPS belirsizliği sınırı aşıyorsa `standard` kullanın.
+
+## GPS ve JAKIM yatsısı
+
+0.7.0 sürümünde Kota Bharu ve Jeli’nin doğrulanmış iç kesimlerinde koordinat nesnesiyle birlikte açıkça `catalogProfile: "local"` seçilirse yatsı istasyonu belirlenir. Bunun için `method: "jakim"`, `countryCode: "MY"`, `Asia/Kuala_Lumpur` ve 2022–27 arasında bir tarih gerekir. Yalnız yatsı değişir. Elle seçilmiş `jakimRegion` ve `jakimIshaZone` önceliklidir. Standart profil, profil belirtilmeyen koordinatlar ve kapsam dışındaki noktalar önceki sonucu korur. Profili önbellek anahtarına ekleyin. GPS hata payı bir sınıra ulaşıyorsa bölgeyi [JAKIM](https://www.e-solat.gov.my/) üzerinden kontrol edin.
+
+```ts
+import { createCatalogCalculator } from "@azanair/prayer-times";
+
+const calculate = createCatalogCalculator([]);
+const events = calculate(
+  { latitude: 5.7025, longitude: 101.8432,
+    countryCode: "MY", timezone: "Asia/Kuala_Lumpur" },
+  { date: "2026-06-15", method: "jakim", catalogProfile: "local" }
+);
+```

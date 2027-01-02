@@ -673,7 +673,7 @@ body {
 }
 [data-section="diyanet"] .panel .actions { margin: 16px 0 24px; }
 [data-section="diyanet"] .panel a { font-weight: 600; }
-.content-grid pre, .dev pre {
+.content-grid pre, .dev pre, [data-owner] pre {
   background: #093e3c;
   color: #f5f4dd;
   border-radius: 13px;

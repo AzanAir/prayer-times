@@ -1,0 +1,124 @@
+{
+  "id": "5ZFPR",
+  "year": 2026,
+  "days": 365,
+  "url": "https://www.moonsighting.com/praytable.php?year=2026&tz=Europe/London&lat=51.521648&lon=-0.1067255&method=2&both=false&time=0",
+  "sha256": "1f4436a31739152898b6fcc69085512ce89bf0457365b4fe9d30c39e5c272100",
+  "csv": "897c806d6b90caaa143df8e8737ef0f47fd53602723467cb7ed22bb111541a73",
+  "rows": [
+    {
+      "event": "fajr",
+      "original": [
+        328,
+        365,
+        365,
+        365
+      ],
+      "explicit": [
+        328,
+        365,
+        365,
+        365
+      ],
+      "lostExact": 0,
+      "gainedExact": 0
+    },
+    {
+      "event": "sunrise",
+      "original": [
+        343,
+        365,
+        365,
+        365
+      ],
+      "explicit": [
+        343,
+        365,
+        365,
+        365
+      ],
+      "lostExact": 0,
+      "gainedExact": 0
+    },
+    {
+      "event": "dhuhr",
+      "original": [
+        358,
+        365,
+        365,
+        365
+      ],
+      "explicit": [
+        358,
+        365,
+        365,
+        365
+      ],
+      "lostExact": 0,
+      "gainedExact": 0
+    },
+    {
+      "event": "asr",
+      "original": [
+        291,
+        365,
+        365,
+        365
+      ],
+      "explicit": [
+        291,
+        365,
+        365,
+        365
+      ],
+      "lostExact": 0,
+      "gainedExact": 0
+    },
+    {
+      "event": "maghrib",
+      "original": [
+        347,
+        365,
+        365,
+        365
+      ],
+      "explicit": [
+        347,
+        365,
+        365,
+        365
+      ],
+      "lostExact": 0,
+      "gainedExact": 0
+    },
+    {
+      "event": "isha",
+      "original": [
+        81,
+        102,
+        104,
+        109
+      ],
+      "explicit": [
+        342,
+        365,
+        365,
+        365
+      ],
+      "lostExact": 4,
+      "gainedExact": 265
+    }
+  ],
+  "before": [
+    3,
+    92,
+    104,
+    116
+  ],
+  "after": [
+    3,
+    93,
+    105,
+    117
+  ]
+}

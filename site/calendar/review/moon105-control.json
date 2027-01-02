@@ -1,0 +1,571 @@
+{
+  "rows": [
+    {
+      "id": "39R3H",
+      "year": 2027,
+      "sha256": "1e9aa5cdd2d39ba6e1f21f4d47a230c3f20b1a3ef14506948c976506b77ed0fe",
+      "changed": 26,
+      "available": 323,
+      "missing": 0,
+      "worse": [],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "base": [
+        103,
+        255,
+        278,
+        284
+      ],
+      "now": [
+        120,
+        279,
+        287,
+        287
+      ]
+    },
+    {
+      "id": "3EBFT",
+      "year": 2027,
+      "sha256": "b4132bb1d16573845e3252677afbcd31b6082cf23b2d644dffca420a5627f7a3",
+      "changed": 29,
+      "available": 303,
+      "missing": 0,
+      "worse": [],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "base": [
+        122,
+        251,
+        277,
+        280
+      ],
+      "now": [
+        143,
+        278,
+        285,
+        285
+      ]
+    },
+    {
+      "id": "3Y334",
+      "year": 2027,
+      "sha256": "f233b2d77bb4edd3cb369bade879037bb023d1fe076dfbb0534fc41e655f18fd",
+      "changed": 23,
+      "available": 319,
+      "missing": 0,
+      "worse": [],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "base": [
+        121,
+        252,
+        280,
+        284
+      ],
+      "now": [
+        137,
+        274,
+        289,
+        289
+      ]
+    },
+    {
+      "id": "7QE3N",
+      "year": 2027,
+      "sha256": "3cf11cff969dc715d60ef7fe6fccba80e4b72bc230c6f7d68f93014589d8d107",
+      "changed": 31,
+      "available": 295,
+      "missing": 0,
+      "worse": [],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "base": [
+        124,
+        241,
+        269,
+        274
+      ],
+      "now": [
+        146,
+        270,
+        281,
+        281
+      ]
+    },
+    {
+      "id": "7TTAQ",
+      "year": 2027,
+      "sha256": "f1d06dc3f8d10c61edb3af98a6f518c9390dfa6fca4a837001c42416e8e95c07",
+      "changed": 29,
+      "available": 315,
+      "missing": 0,
+      "worse": [],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "base": [
+        122,
+        255,
+        278,
+        285
+      ],
+      "now": [
+        140,
+        281,
+        289,
+        289
+      ]
+    },
+    {
+      "id": "95T48",
+      "year": 2027,
+      "sha256": "ddeb19311f0ca92aec84b3f4ecd6c0f72f296841a87300a12f8b7247debd8c08",
+      "changed": 31,
+      "available": 325,
+      "missing": 0,
+      "worse": [],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "base": [
+        110,
+        258,
+        280,
+        286
+      ],
+      "now": [
+        132,
+        286,
+        289,
+        289
+      ]
+    },
+    {
+      "id": "9CKH9",
+      "year": 2027,
+      "sha256": "d73186f768b3189dd927bb102c1a5782fe0c7b5a00b549412ed80390e77db54c",
+      "changed": 25,
+      "available": 335,
+      "missing": 0,
+      "worse": [],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "base": [
+        125,
+        279,
+        304,
+        308
+      ],
+      "now": [
+        143,
+        301,
+        310,
+        310
+      ]
+    },
+    {
+      "id": "C8R66",
+      "year": 2027,
+      "sha256": "8657bc8bb8078b46ae837fc45a03240ef4123b9f24af68516875a5a1d9cee39c",
+      "changed": 33,
+      "available": 299,
+      "missing": 0,
+      "worse": [],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "base": [
+        128,
+        247,
+        274,
+        278
+      ],
+      "now": [
+        149,
+        277,
+        284,
+        285
+      ]
+    },
+    {
+      "id": "ERCVS",
+      "year": 2027,
+      "sha256": "3d24fa57274c06f7f50d61b7da54aab627be7a12f6092f205cb38276a8464a2a",
+      "changed": 23,
+      "available": 344,
+      "missing": 0,
+      "worse": [],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "base": [
+        131,
+        304,
+        326,
+        328
+      ],
+      "now": [
+        146,
+        322,
+        330,
+        330
+      ]
+    },
+    {
+      "id": "ETBMX",
+      "year": 2027,
+      "sha256": "2cd3cad74d9a5c5fedf4a8b827f737a6d48ce421baaea7bf593c6500d2f0c62a",
+      "changed": 29,
+      "available": 309,
+      "missing": 0,
+      "worse": [],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "base": [
+        116,
+        251,
+        277,
+        284
+      ],
+      "now": [
+        134,
+        276,
+        289,
+        289
+      ]
+    },
+    {
+      "id": "HNXRV",
+      "year": 2027,
+      "sha256": "7d9b75a272a64ab1256cb8fd9346ddc2c6970a0225bafe18fc1c49b0acac2f53",
+      "changed": 22,
+      "available": 333,
+      "missing": 0,
+      "worse": [],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "base": [
+        130,
+        275,
+        297,
+        304
+      ],
+      "now": [
+        146,
+        297,
+        305,
+        305
+      ]
+    },
+    {
+      "id": "MQ97H",
+      "year": 2027,
+      "sha256": "a435023c3f41d0d3b0e800f55a3741e746a96b2654ab8b5aa9ef9fe04c5e800b",
+      "changed": 26,
+      "available": 237,
+      "missing": 0,
+      "worse": [],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "base": [
+        98,
+        155,
+        187,
+        197
+      ],
+      "now": [
+        110,
+        179,
+        207,
+        208
+      ]
+    },
+    {
+      "id": "NJCPV",
+      "year": 2027,
+      "sha256": "f26c0d8276fe1a3906763a770b612ccef43cf1450417fcb9fd00aa88039dbbe2",
+      "changed": 27,
+      "available": 305,
+      "missing": 0,
+      "worse": [],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "base": [
+        113,
+        250,
+        273,
+        280
+      ],
+      "now": [
+        132,
+        275,
+        285,
+        285
+      ]
+    },
+    {
+      "id": "NMV5Q",
+      "year": 2027,
+      "sha256": "978dd4e900484f0c6d8078aff00ba72c33eb6fabe6b191572a533c2adc895868",
+      "changed": 29,
+      "available": 317,
+      "missing": 0,
+      "worse": [],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "base": [
+        117,
+        259,
+        282,
+        287
+      ],
+      "now": [
+        137,
+        284,
+        291,
+        291
+      ]
+    },
+    {
+      "id": "QRXES",
+      "year": 2027,
+      "sha256": "966b19b9ba2b8e6ad0f40f14ae17051d10e28b5b8c875656b501748cffb01eb3",
+      "changed": 26,
+      "available": 307,
+      "missing": 0,
+      "worse": [],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "base": [
+        121,
+        254,
+        278,
+        281
+      ],
+      "now": [
+        138,
+        276,
+        287,
+        287
+      ]
+    },
+    {
+      "id": "RXJ9F",
+      "year": 2027,
+      "sha256": "c4941f4c0070a5cdb3af4a6b9dd7c302328d0055a632009aa07fe3ce8bf6f7d2",
+      "changed": 25,
+      "available": 239,
+      "missing": 0,
+      "worse": [],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "base": [
+        95,
+        163,
+        194,
+        203
+      ],
+      "now": [
+        106,
+        186,
+        211,
+        212
+      ]
+    },
+    {
+      "id": "SYTL9",
+      "year": 2027,
+      "sha256": "309f3d973a37ab66f4c4e3804425d0356a8d0ca7106b5a5c62ad271045602650",
+      "changed": 30,
+      "available": 296,
+      "missing": 0,
+      "worse": [],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "base": [
+        117,
+        239,
+        266,
+        273
+      ],
+      "now": [
+        134,
+        267,
+        280,
+        280
+      ]
+    },
+    {
+      "id": "SYUH4",
+      "year": 2027,
+      "sha256": "441f87b8b47803a1d9ef3c29a077cb89f17a3445a9084b3a432d67398ed0af57",
+      "changed": 31,
+      "available": 309,
+      "missing": 0,
+      "worse": [],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "base": [
+        126,
+        253,
+        277,
+        285
+      ],
+      "now": [
+        145,
+        279,
+        289,
+        289
+      ]
+    },
+    {
+      "id": "VG6LA",
+      "year": 2027,
+      "sha256": "bd1e6e59f39172ab6e5ada439f7c66401d10a1b2a6e4838923796bd105361b9b",
+      "changed": 18,
+      "available": 345,
+      "missing": 0,
+      "worse": [],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "base": [
+        144,
+        306,
+        331,
+        331
+      ],
+      "now": [
+        157,
+        319,
+        333,
+        333
+      ]
+    },
+    {
+      "id": "WP2YG",
+      "year": 2027,
+      "sha256": "3da6a0052c5c748ed2bfccf76a94090c480be918011a0f73b04687aec0ebc24e",
+      "changed": 25,
+      "available": 323,
+      "missing": 0,
+      "worse": [],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "base": [
+        101,
+        254,
+        276,
+        282
+      ],
+      "now": [
+        117,
+        276,
+        285,
+        285
+      ]
+    },
+    {
+      "id": "X5PMH",
+      "year": 2027,
+      "sha256": "3ac0b97e2c21e215a364fde0e177735e4ae3de128a5bccded4843b38e2c340fe",
+      "changed": 21,
+      "available": 335,
+      "missing": 0,
+      "worse": [],
+      "loss": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "base": [
+        129,
+        284,
+        304,
+        308
+      ],
+      "now": [
+        145,
+        303,
+        310,
+        310
+      ]
+    }
+  ]
+}

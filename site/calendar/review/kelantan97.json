@@ -1,0 +1,165 @@
+{
+  "digest": "f4266d31dbbe8d44b741633e659efe798efcd584eaf3c64636157a940053e2b2",
+  "pages": [
+    13,
+    16,
+    35,
+    46,
+    57,
+    67,
+    68,
+    95,
+    96,
+    97,
+    98,
+    102,
+    107,
+    116,
+    117
+  ],
+  "groups": [
+    {
+      "district": "Kota Bharu",
+      "zone": "KTN01",
+      "edges": [
+        1809,
+        2120
+      ],
+      "total": 86,
+      "skipped": [
+        88,
+        94,
+        95,
+        1809,
+        1912,
+        1914,
+        1916,
+        2102,
+        2118,
+        2120
+      ],
+      "sha256": "638e3633638f9a539a2b0d27317de9b9bdd3212f2eba99f5835ea2cda822f2dd",
+      "days": 365,
+      "station": [
+        339,
+        365,
+        365,
+        365
+      ],
+      "byPoint": "af0d4d304ff66101d823d74935923725304fe357ed2b872b23d5b82cd68aa074",
+      "worse": 0,
+      "lostExact": 0,
+      "before": [
+        {
+          "min": 0,
+          "max": 0,
+          "passing": 0
+        },
+        {
+          "min": 0,
+          "max": 0,
+          "passing": 0
+        },
+        {
+          "min": 0,
+          "max": 88,
+          "passing": 0
+        },
+        {
+          "min": 162,
+          "max": 359,
+          "passing": 0
+        }
+      ],
+      "after": [
+        {
+          "min": 0,
+          "max": 339,
+          "passing": 0
+        },
+        {
+          "min": 0,
+          "max": 365,
+          "passing": 76
+        },
+        {
+          "min": 0,
+          "max": 365,
+          "passing": 76
+        },
+        {
+          "min": 207,
+          "max": 365,
+          "passing": 76
+        }
+      ]
+    },
+    {
+      "district": "Jeli",
+      "zone": "KTN02",
+      "edges": [],
+      "total": 81,
+      "skipped": [
+        1669,
+        1735
+      ],
+      "sha256": "366026979ae7b9eab5f65c10cd284a97acd4e82bf19e04c817968630dcf7ab59",
+      "days": 365,
+      "station": [
+        329,
+        365,
+        365,
+        365
+      ],
+      "byPoint": "e6a05f99cd0a8569085d293fa1d0b51bd1e0495b2afed5089eeea57c79ab6373",
+      "worse": 0,
+      "lostExact": 0,
+      "before": [
+        {
+          "min": 0,
+          "max": 0,
+          "passing": 0
+        },
+        {
+          "min": 0,
+          "max": 40,
+          "passing": 0
+        },
+        {
+          "min": 62,
+          "max": 222,
+          "passing": 0
+        },
+        {
+          "min": 210,
+          "max": 316,
+          "passing": 0
+        }
+      ],
+      "after": [
+        {
+          "min": 0,
+          "max": 329,
+          "passing": 0
+        },
+        {
+          "min": 33,
+          "max": 365,
+          "passing": 79
+        },
+        {
+          "min": 173,
+          "max": 365,
+          "passing": 79
+        },
+        {
+          "min": 249,
+          "max": 365,
+          "passing": 79
+        }
+      ]
+    }
+  ],
+  "outside": 42,
+  "wrong": 0
+}

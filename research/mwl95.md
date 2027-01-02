@@ -1,0 +1,9 @@
+# MWL karşılaştırması · iki tarih ve bir Ramazan
+
+[Minhaj](https://portal.themwl.org/ar/applications) için 30 Aralık 2026 ve 1 Ocak 2027 tarihlerinde aynı sekiz noktayı karşılaştırdık. İlk günün noktaları ve farkları [ilk ölçümde](../site/calendar/review/mwl48.json), ikinci gün ve ortak sayımlar [sonuç dosyasında](../site/calendar/review/mwl95.json). Her dizinin sütunları sırasıyla tam eşleşme, ±1, ±2 ve ±3 dakikadır. Fark, AzanAir eksi kaynaktır.
+
+Southall, Londra ofisi, Londra katalog noktası, Madrid, Berlin, Cape Town ve Nasr'da 84/84 vakit ±1 dakika içinde. İki günde de öğle 1 dakika erken. Öğleyi küresel olarak bir dakika ileri almak Mekke'deki iki tam eşleşmeyi ve Vista'daki 12 tam eşleşmeyi kaybettirir. Mekke'de MWL imsak 2 dakika geç, yatsı 16 ve 15 dakika erken. Ümmü’l-Kurâ aynı noktada 12/12 tam eşleşiyor. Portalın hangi ayarı kullandığı belgelenmedi. Londra'da üç nokta aynı şehre karşılık gelebilir. İki yakın kış tarihi mevsimsel doğrulama sağlamaz.
+
+[Vista takvimi](https://www.masjidalittehad.com/uploads/1/4/2/8/142882997/2026ramadancalendarfinal.pdf#page=1) MWL adını veriyor. [Cami adresi](https://www.masjidalittehad.com/contact-us.html) için [yaklaşık nokta](https://pray.zone/vista/mosques/masjid-al-ittehad) kullanıldı. Kurumun hesap noktası bilinmiyor. 18 Şubat–19 Mart 2026 arasındaki 30 satırın iki aktarımı aynı PDF’ye dayanıyor. 8 Mart'ta basılı altı saat birden 60 dakika ilerliyor. Standart ikindi 30/30, Hanefi kontrolü 0/30 ±3 içinde. Bu sonuç caminin mezhep tercihine ilişkin bir beyan değildir. Standart hesapta her vakit 30/30 ±1 içinde, 180 vaktin 82'si tam eşleşiyor.
+
+Sabit Southall örneklemi korunur. Ayrı kaynaklar genel puana eklenmez. Yöntem ve kimlikler değişmedi. Yerel arşivle tekrar üretmek için paket dizininde önce npm run build, ardından node research/mwl95.mjs çalıştırılır.
